@@ -1,0 +1,273 @@
+# PIXELIQ — System Architecture
+
+Status: Phase 0 baseline · Last updated: 2026-12-05
+
+This document is the architectural source of truth. Later phases implement it; deviations must be recorded in the
+"Decision log" at the bottom with a reason.
+
+---
+
+## 1. Purpose and scope
+
+PIXELIQ accepts an uploaded image and returns an explained quality assessment:
+
+- Six **ML-predicted defect assessments** (blur, underexposure, overexposure, noise, compression artifacts,
+  corruption/severe degradation), each with an ordinal severity and a calibrated confidence.
+- **Integrity checks** on the file itself (decodability, truncation) — deterministic, no confidence value.
+- **Potential visual defects** from regional measurements (localized clipping, localized blur, color cast,
+  low contrast) — rule-based, explicitly labelled as such, no confidence value.
+- **Image statistics** that justify every finding.
+- An **overall quality score (0–100)** and **quality label**, computed by a documented, versioned aggregation of
+  the ML outputs.
+
+Out of scope: semantic defect recognition (e.g., "scratch on a product", "face out of focus"), aesthetic judgement,
+and any external AI/vision API. See `ml-strategy.md` §2 for the precise defect scope.
+
+---
+
+## 2. Processing pipeline
+
+```
+ Upload (multipart)
+   │
+   ▼
+ [api]        Request handling — size-capped streaming read, request id, error mapping
+   │
+   ▼
+ [services/validation]  Magic-byte sniffing, size / dimension / pixel-count limits
+   │
+   ▼
+ [cv/decoding]          Safe decode (Pillow, bomb limits) → EXIF orientation → RGB uint8
+   │                    Integrity findings (truncated, partially decodable) recorded here
+   ▼
+ [cv/preprocessing]     Canonical analysis image: long side = 1024 px (INTER_AREA), grayscale/HSV views
+   │
+   ▼
+ [cv/features]          Versioned feature vector (global + regional tile statistics)
+   │
+   ▼
+ [ml/inference]         QualityModel.predict(features) → per-defect severity probabilities
+   │                    + per-prediction feature contributions + out-of-distribution check
+   ▼
+ [services/decision]    Severity selection, confidence policy, uncertainty flags,
+   │                    rule-based potential defects, quality score + label
+   ▼
+ [services/explanation] Human-readable explanation from contributions + statistics
+   │
+   ▼
+ [db/repository]        Persist analysis, issues, statistics, model version, timing
+   │
+   ▼
+ [api/schemas]          Pydantic response model → JSON
+   │
+   ▼
+ Frontend               Upload → progress → score, issues, statistics charts, explanation, history
+```
+
+Each stage is a plain Python function or class with typed inputs and outputs. No stage imports FastAPI except
+`api/`. No stage except `db/` imports SQLAlchemy. `cv/` and `ml/` have no knowledge of HTTP or the database.
+
+---
+
+## 3. Repository structure
+
+```
+PIXELIQ/
+├── backend/
+│   ├── pyproject.toml            # package metadata; deps; extras: [ml], [dev]
+│   ├── requirements.lock         # fully pinned runtime lock (generated)
+│   ├── src/pixeliq/
+│   │   ├── api/                  # FastAPI routers, dependencies, error handlers (HTTP only)
+│   │   ├── core/                 # settings (pydantic-settings), logging, errors, constants
+│   │   ├── db/                   # SQLAlchemy engine/session, ORM models, repositories
+│   │   ├── schemas/              # Pydantic request/response models (API contract)
+│   │   ├── services/             # validation, analysis orchestration, decision, scoring, explanation
+│   │   ├── cv/                   # decoding, preprocessing, feature extraction (pure NumPy/OpenCV)
+│   │   ├── ml/                   # model interface, artifact loading, inference, OOD check
+│   │   └── main.py               # app factory + lifespan (model loaded once)
+│   └── tests/
+│       ├── unit/                 # cv features, decision logic, scoring, validation
+│       ├── integration/          # API + DB with a test model artifact
+│       └── fixtures/             # tiny generated images (created by test code, not binaries where possible)
+├── frontend/
+│   └── src/
+│       ├── app/                  # router, providers, layout shell
+│       ├── features/analysis/    # upload, progress, result views
+│       ├── features/history/     # history list and detail
+│       ├── components/ui/        # shared primitives (Button, Card, Badge, Meter…)
+│       ├── services/             # typed API client
+│       ├── types/                # API types mirroring backend schemas
+│       └── styles/               # Tailwind entry, design tokens
+├── ml/
+│   ├── configs/                  # degradation + training configs (TOML, stdlib tomllib)
+│   ├── scripts/                  # acquire_sources, generate_dataset, extract_features, train, evaluate
+│   ├── data/                     # (git-ignored) sources/, generated/, features/
+│   ├── artifacts/
+│   │   ├── runs/                 # (git-ignored) every training run
+│   │   └── release/              # the single selected model bundle (committed if small)
+│   └── reports/                  # committed evaluation reports generated by scripts
+├── sample_data/images/           # small, licence-clear demo images + ATTRIBUTION.md
+├── docs/
+├── scripts/                      # dev convenience scripts (setup, run, verify)
+├── docker-compose.yml
+├── .env.example
+└── README.md
+```
+
+### Structural decisions
+
+| Decision | Reason |
+|---|---|
+| Backend is an installable package (`src/pixeliq`), installed editable | `ml/scripts` import the **same** `pixeliq.cv` feature extractor used in serving. One implementation → no train/serve skew. |
+| `models/` from the starter layout is split into `db/` (ORM) and `ml/` (predictive model) | "models" is ambiguous in a project that has both. |
+| `ml/` at repo root holds dataset generation, training and evaluation only | Offline workflows are not part of the API runtime image. |
+| No `notebooks/` directory | Every reported number must come from a script that can be re-run. Notebooks may be added later for exploration only. |
+| `frontend/src/features/*` instead of separate `pages/`, `hooks/` trees | Co-locates each feature's components, hooks and queries; fewer cross-tree imports. |
+| Configs are TOML | `tomllib` is in the standard library on 3.11; no YAML dependency. |
+
+---
+
+## 4. Module responsibilities and interfaces
+
+### 4.1 `cv/` — measurements (deterministic)
+
+- `decoding.decode_image(data: bytes) -> DecodedImage` — returns RGB `uint8` array, original format, original
+  size, EXIF-orientation-corrected, plus `IntegrityReport` (e.g. `truncated=True`, `decoded_fraction`).
+- `preprocessing.to_analysis_image(img) -> AnalysisImage` — long side resized to 1024 px with `INTER_AREA`
+  (never upscaled; images smaller than 1024 are analysed at native size and the scale factor recorded).
+  The fixed working resolution matters: sharpness and noise statistics are scale-dependent.
+- `features.extract(analysis_image) -> FeatureVector` — ordered, named float vector plus
+  `FEATURE_SCHEMA_VERSION`. Grouped statistics are also exposed for the API.
+
+### 4.2 `ml/` — predictions
+
+```python
+class QualityModel(Protocol):
+    metadata: ModelMetadata            # version, algorithm, feature schema version + hash, label schema, metrics
+    def predict(self, x: FeatureVector) -> ModelPrediction: ...
+    def contributions(self, x: FeatureVector) -> dict[str, dict[str, float]] | None: ...
+
+@dataclass
+class ModelPrediction:
+    per_defect: dict[DefectType, SeverityDistribution]   # P(none), P(mild), P(moderate), P(severe)
+    ood: OODReport                                       # in-distribution check against training feature ranges
+```
+
+- `ml/registry.py` loads a **model bundle** (`model.*`, `metadata.json`, `feature_ranges.json`, checksums).
+  Loading refuses a bundle whose feature schema version/hash differs from the running extractor.
+- Implementations: `SklearnBundleModel` (Random Forest, logistic regression, HistGradientBoosting) and
+  `XGBoostBundleModel`. Swapping the deployed model = replacing `ml/artifacts/release/`, no code change.
+
+### 4.3 `services/` — interpretation and orchestration
+
+- `validation` — upload limits and content sniffing (see §7).
+- `decision` — turns probabilities into severity + confidence under the confidence policy
+  (`ml-strategy.md` §8); computes rule-based potential defects from regional statistics.
+- `scoring` — versioned quality score and label (`SCORING_VERSION`).
+- `explanation` — composes the summary from the top feature contributions and the evidence statistics.
+- `analysis` — orchestrates the pipeline; the only service the API calls.
+
+### 4.4 `db/` — persistence
+
+- SQLAlchemy 2.x typed ORM, synchronous engine, SQLite with WAL mode; `DATABASE_URL` makes Postgres a
+  configuration change.
+- Tables (initial): `analyses` (one row per analysis, summary columns for filtering + full result JSON),
+  `analysis_issues` (one row per reported issue, queryable by type/severity).
+- Schema created at startup with `create_all`; Alembic deferred unless the schema changes after first
+  deployment (documented trade-off).
+
+### 4.5 `api/` — HTTP
+
+- Thin routers: parse → call `services.analysis` → map to schema. No CV/ML logic.
+- CPU-bound analysis runs in the thread pool (sync dependency / `run_in_threadpool`) so the event loop stays
+  responsive.
+- Model and DB engine are created once in the FastAPI `lifespan` and injected via dependencies; tests inject a
+  small fixture model.
+
+---
+
+## 5. Distinguishing kinds of output
+
+Every finding carries a `source` field. The frontend renders sources differently.
+
+| `source` | Produced by | Confidence | Example |
+|---|---|---|---|
+| `measurement` | `cv/features` | never | `laplacian_variance = 41.2` |
+| `ml_model` | `ml/` | calibrated probability | blur: moderate, confidence 0.87 |
+| `rule` | `services/decision` | never (`null`) | localized highlight clipping in 3 of 16 tiles |
+| `integrity` | `cv/decoding` | never (deterministic) | file truncated, 62 % decoded |
+| `aggregate` | `services/scoring` | never | quality score 64 → "Fair" |
+
+If the model is uncertain (low max probability, or input out of the training distribution) the response says so
+in `reliability`, and the UI shows the finding as "uncertain" rather than hiding it or inflating it.
+
+---
+
+## 6. Configuration
+
+All runtime configuration is environment-based via `pydantic-settings` with prefix `PIXELIQ_` (see
+`.env.example`). No secrets are needed for the core application; none are committed. Settings are validated
+at startup and the app refuses to start on invalid values.
+
+---
+
+## 7. Security and reliability design
+
+| Threat / failure | Control |
+|---|---|
+| Oversized upload / memory exhaustion | Streaming read with hard byte cap (`PIXELIQ_MAX_UPLOAD_BYTES`, default 15 MiB) → 413. Nginx `client_max_body_size` mirrors it in Docker. |
+| Decompression bomb | `PIL.Image.MAX_IMAGE_PIXELS` set from config (default 50 MP); `DecompressionBombWarning` escalated to error → 422. Dimensions checked from header **before** full decode. |
+| Spoofed extension / content type | Format determined from magic bytes and Pillow's identified format; extension and `Content-Type` are ignored for decisions (logged only). Allow-list: JPEG, PNG, WebP, BMP. |
+| Malformed / hostile file | Decode inside try/except mapping every decoder error to 422 `IMAGE_DECODE_FAILED`; truncated files decoded under a scoped tolerant mode only to produce an integrity finding. Animated images: first frame only. |
+| Path traversal / overwrite | Client filename is never used as a path; stored only as sanitized display text (length-capped). Server-side names are UUID4. |
+| Stored payload execution | Original bytes are not stored. Optional preview is **re-encoded** (WebP, max 512 px, metadata stripped) into a dedicated directory outside any served code path; served with explicit `Content-Type` and `X-Content-Type-Options: nosniff`. |
+| SQL injection | ORM / bound parameters only; no string-built SQL. |
+| Untrusted model artifacts | `joblib`/pickle is code execution: bundles are only loaded from the configured local directory and verified against SHA-256 checksums in `metadata.json`. XGBoost models use the native JSON format. |
+| Cross-origin abuse | CORS allow-list from `PIXELIQ_CORS_ORIGINS`; same-origin via Nginx proxy in Docker. |
+| Information leakage | Error responses use stable codes and safe messages; stack traces only in logs; request id returned for correlation. |
+| Container hardening | Non-root user, slim base image, no build tools in runtime stage, read-only model directory. |
+
+Rate limiting and authentication are out of scope for the assessment and are listed as production gaps in
+the README.
+
+---
+
+## 8. Deployment topology
+
+```
+ browser ──► frontend container (Nginx: static SPA + reverse proxy /api) ──► backend container (Uvicorn/FastAPI)
+                                                                              │
+                                                                              ├── volume: pixeliq-data (SQLite DB, previews)
+                                                                              └── read-only: ml/artifacts/release (model bundle)
+```
+
+- `docker compose up --build` is the single deployment command.
+- Backend healthcheck: `GET /api/v1/health`. Frontend depends on backend being healthy.
+- Images: `python:3.11-slim` (backend), `node:24-alpine` build stage → `nginx:alpine` runtime (frontend).
+
+---
+
+## 9. Performance budget
+
+| Stage | Target (CPU, 12 MP JPEG) |
+|---|---|
+| Decode + resize | < 250 ms |
+| Feature extraction at 1024 px | < 300 ms |
+| Inference + decision | < 50 ms |
+| End-to-end p95 | < 1.5 s |
+
+Measured and reported in Phase 7 (`ml/reports/latency.md`), not assumed.
+
+---
+
+## 10. Decision log
+
+| # | Date | Decision | Alternatives considered | Reason |
+|---|---|---|---|---|
+| 1 | 2026-12-05 | Python 3.11 for backend and Docker | 3.12 (newest numpy/xgboost/shap), 3.14 | 3.11.9 is the local default; all required libraries have 3.11-compatible releases; avoids a second local interpreter. |
+| 2 | 2026-12-05 | OpenCV 4.14 (`opencv-python-headless`) | 5.1 | 5.x is a new major line; 4.14 is mature and covers every operation needed. |
+| 3 | 2026-12-05 | Hybrid: engineered features + supervised tree ensembles | CNN on pixels | Small synthetic dataset, CPU-only, 48 h budget, explainability requirement. A CNN is a stretch goal. |
+| 4 | 2026-12-05 | Ordinal severity per defect (4 classes) rather than binary presence only | binary multi-label; regression | Severity is required in the output and the generation parameters give exact severity labels. |
+| 5 | 2026-12-05 | Score is an engineered aggregation of ML outputs, not a learned regressor | train regressor on MOS | No ground-truth quality score exists for synthetic data; aggregation is transparent and validated against MOS if a licensed MOS dataset is used. |
+| 6 | 2026-12-05 | TypeScript 6.0.x, not 7.0 | 7.0.2 | `typescript-eslint` 8.74 supports TypeScript < 6.1. |
+| 7 | 2026-12-05 | SQLite + `create_all`, Alembic deferred | Alembic from day one | Single-node assessment deployment; schema frozen before first deploy. |

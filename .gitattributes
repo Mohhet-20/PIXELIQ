@@ -1,0 +1,13 @@
+# Normalise text files to LF in the repository (Windows dev machine uses core.autocrlf=true;
+# CRLF in shell scripts and Dockerfiles breaks Linux containers).
+* text=auto eol=lf
+
+*.png  binary
+*.jpg  binary
+*.jpeg binary
+*.webp binary
+*.bmp  binary
+*.tif  binary
+*.tiff binary
+*.joblib binary
+*.ico  binary

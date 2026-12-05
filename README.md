@@ -1,0 +1,109 @@
+# PIXELIQ
+
+**AI-powered image quality and defect detection platform.**
+
+PIXELIQ analyses an uploaded image and returns an explained quality assessment. It reports blur,
+underexposure, overexposure, noise, compression artifacts, and corruption or severe degradation. Each finding
+has a severity and a calibrated confidence, and is backed by image statistics. It also returns an overall
+quality score and a quality label. All inference runs locally. No external AI or vision APIs are used.
+
+> **Project status: Phase 0 — foundation.** This repository currently contains the architecture and
+> engineering plan only. No application code, trained model or evaluation results exist yet. This README
+> will report real measured results once the later phases produce them.
+
+---
+
+## How it works (planned)
+
+```
+upload → validation → safe decode → canonical 1024-px image → CV feature extraction
+       → trained per-defect classifiers (calibrated) → decision + severity + uncertainty
+       → quality score → explanation → SQLite → REST API → React UI
+```
+
+- **Measurements** (OpenCV/NumPy): sharpness, exposure, histogram, contrast, noise, blockiness, color,
+  corruption, and regional statistics.
+- **ML**: one ordinal classifier per defect (none / mild / moderate / severe). Candidates are logistic
+  regression, Random Forest, XGBoost and HistGradientBoosting. They are compared against a threshold baseline,
+  and the deployed model is the one with the best validation results.
+- **Data**: clean source images degraded with known parameters. Train, validation and test splits are made by
+  source image, so variants of one photo never appear in more than one split. A separate real-world test set
+  measures generalization.
+- **Honesty rules**: only ML outputs carry confidence values. Rule-based findings are labelled as rules.
+  Low-confidence and out-of-distribution inputs are flagged as uncertain.
+
+## Documentation
+
+| Document | Contents |
+|---|---|
+| [docs/architecture.md](docs/architecture.md) | Pipeline, modules, interfaces, security, deployment, decision log |
+| [docs/implementation-roadmap.md](docs/implementation-roadmap.md) | Phases, time budget, exit criteria |
+| [docs/dataset-strategy.md](docs/dataset-strategy.md) | Sources, degradation catalogue, reproducibility, leakage-free splits |
+| [docs/ml-strategy.md](docs/ml-strategy.md) | Features, candidate models, selection, calibration, confidence policy, scoring |
+| [docs/api-contract.md](docs/api-contract.md) | REST endpoints, response schema, error envelope |
+| [docs/quality-standards.md](docs/quality-standards.md) | Integrity rules, code standards, testing, definition of done |
+| [docs/assessment-traceability.md](docs/assessment-traceability.md) | Requirement → module → verification → category |
+
+## Technology stack
+
+Versions were checked against PyPI and npm on 2026-12-05 for compatibility with Python 3.11 and Node 24.
+The lock files written in Phase 1 (pip) and Phase 5 (npm) will be the final record of installed versions.
+
+**Backend / ML (Python 3.11)**
+
+| Package | Target version | Note |
+|---|---|---|
+| fastapi | 0.165.2 | |
+| uvicorn[standard] | 0.55.0 | |
+| pydantic / pydantic-settings | 2.14.4 / 2.16.4 | |
+| SQLAlchemy | 2.1.10 | |
+| python-multipart | 0.0.34 | |
+| numpy | 2.4.6 | 2.5.x requires Python ≥ 3.12 |
+| opencv-python-headless | 4.14.0.94 | 5.x is a new major line, so the mature 4.x line is used |
+| Pillow | 13.0.0 | |
+| scikit-learn | 1.9.1 | |
+| xgboost | 3.2.0 | 3.4.x requires Python ≥ 3.12 |
+| joblib | 1.6.0 | |
+| pandas | 3.1.2 | training/evaluation only (`[ml]` extra) |
+| shap | 0.51.0 | optional (`[ml]` extra); 0.54 requires Python ≥ 3.12 |
+| pytest / httpx | 9.2.0 / 0.29.0 | dev |
+| ruff / mypy | 0.17.6 / 2.4.1 | dev |
+
+**Frontend (Node 24.18, npm 11.16)**
+
+| Package | Target version | Note |
+|---|---|---|
+| react / react-dom | 19.3.1 | |
+| vite | 8.4.1 | |
+| typescript | 6.0.3 | 7.0 is outside the range typescript-eslint 8.74 supports (< 6.1) |
+| tailwindcss + @tailwindcss/vite | 4.3.5 | |
+| recharts | 3.11.3 | |
+| @tanstack/react-query | 5.108.5 | |
+| react-router | 8.5.3 | |
+| vitest / @testing-library/react | 5.1.2 / 16.3.3 | |
+| @playwright/test | 1.65.2 | |
+| eslint / typescript-eslint | 10.16.0 / 8.74.0 | |
+
+**Deployment:** Docker + Docker Compose. Images: `python:3.11-slim`, `node:24-alpine` for the build, and
+`nginx:alpine` to serve the frontend.
+
+## Repository layout
+
+See [docs/architecture.md §3](docs/architecture.md#3-repository-structure). In brief: `backend/` (FastAPI
+package `pixeliq`), `frontend/` (React), `ml/` (dataset generation, training, evaluation, release model),
+`sample_data/`, `docs/`.
+
+## Getting started
+
+Setup and run instructions will be added as each phase lands. Configuration is environment-based:
+
+```bash
+cp .env.example .env
+```
+
+## Limitations
+
+Synthetic degradations do not fully represent real camera defects. "Potential visual defects" are limited to
+regional exposure, sharpness and color measurements; PIXELIQ does not recognize semantic defects. See
+[docs/dataset-strategy.md §6](docs/dataset-strategy.md#6-limitations-to-be-repeated-in-the-readme) and
+[docs/ml-strategy.md §12](docs/ml-strategy.md#12-what-will-not-be-claimed).
