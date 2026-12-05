@@ -1,8 +1,16 @@
-# Dataset engineering (Phase 1). Python 3.11. Install into the repository-root virtual environment:
+# Dataset engineering (Phase 1), features (Phase 2), training (Phase 3). Python 3.11.
+# Install into the repository-root virtual environment:
 #   py -3.11 -m venv .venv && .venv\Scripts\python -m pip install -r ml/requirements.txt
 numpy==2.4.6
 opencv-python-headless==4.14.0.94
 pillow==13.0.0
+
+# Training and evaluation (Phase 3). scikit-learn only; XGBoost and SHAP are deliberately not used
+# (docs/model-training.md). Its dependencies are pinned so model bundles reload with the same libraries.
+scikit-learn==1.9.1
+scipy==1.17.1
+joblib==1.6.0
+threadpoolctl==3.8.0
 
 # Development
 pytest==9.2.0

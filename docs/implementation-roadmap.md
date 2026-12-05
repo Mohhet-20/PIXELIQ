@@ -58,7 +58,16 @@ Details and validation findings: `docs/feature-extraction.md`.
 from the train split. Timing is reported in `docs/feature-extraction.md` §9 against the 300 ms target. The
 measurements depend on the environment and are not a serving guarantee.
 
-## Phase 3 — Training and evaluation
+## Phase 3 — Training and evaluation (implemented)
+
+Implemented as specified for Phase 3, in `ml/training/`, with the CLIs `train_models`, `freeze_model` and
+`evaluate_test`. It trains six binary defect-presence heads plus a 3-class quality classifier, using
+photographer-grouped CV. The test split is locked until the bundle is frozen. Details, results and
+deviations from the plan below are in `docs/model-training.md`. The Phase 3 extension added six severity heads
+and a test-use ledger. Open items moved to Phase 4: the OOD check and evidence ranges, and per-prediction
+explanations.
+
+Original plan:
 
 1. Threshold baseline B0; candidates M1–M4 with group-aware CV.
 2. Feature selection report.

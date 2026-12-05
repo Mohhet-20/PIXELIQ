@@ -1,0 +1,1065 @@
+{
+  "evaluated_at": "2026-12-05T18:51:20+00:00",
+  "evaluation": {
+    "defect_reliability": {
+      "blur": [
+        {
+          "bin_high": 0.1,
+          "bin_low": 0.0,
+          "count": 704,
+          "mean_confidence": 0.0019,
+          "observed_frequency": 0.0057
+        },
+        {
+          "bin_high": 0.2,
+          "bin_low": 0.1,
+          "count": 13,
+          "mean_confidence": 0.1692,
+          "observed_frequency": 0.1538
+        },
+        {
+          "bin_high": 0.3,
+          "bin_low": 0.2,
+          "count": 10,
+          "mean_confidence": 0.2809,
+          "observed_frequency": 0.5
+        },
+        {
+          "bin_high": 0.4,
+          "bin_low": 0.3,
+          "count": 9,
+          "mean_confidence": 0.3077,
+          "observed_frequency": 0.3333
+        },
+        {
+          "bin_high": 0.5,
+          "bin_low": 0.4,
+          "count": 13,
+          "mean_confidence": 0.4378,
+          "observed_frequency": 0.4615
+        },
+        {
+          "bin_high": 0.6,
+          "bin_low": 0.5,
+          "count": 5,
+          "mean_confidence": 0.5263,
+          "observed_frequency": 0.8
+        },
+        {
+          "bin_high": 0.7,
+          "bin_low": 0.6,
+          "count": 12,
+          "mean_confidence": 0.652,
+          "observed_frequency": 0.75
+        },
+        {
+          "bin_high": 0.8,
+          "bin_low": 0.7,
+          "count": 7,
+          "mean_confidence": 0.7273,
+          "observed_frequency": 0.5714
+        },
+        {
+          "bin_high": 0.9,
+          "bin_low": 0.8,
+          "count": 14,
+          "mean_confidence": 0.8376,
+          "observed_frequency": 0.8571
+        },
+        {
+          "bin_high": 1.0,
+          "bin_low": 0.9,
+          "count": 211,
+          "mean_confidence": 0.9776,
+          "observed_frequency": 0.9858
+        }
+      ],
+      "compression": [
+        {
+          "bin_high": 0.1,
+          "bin_low": 0.0,
+          "count": 748,
+          "mean_confidence": 0.002,
+          "observed_frequency": 0.0013
+        },
+        {
+          "bin_high": 0.3,
+          "bin_low": 0.2,
+          "count": 3,
+          "mean_confidence": 0.2857,
+          "observed_frequency": 0.3333
+        },
+        {
+          "bin_high": 0.4,
+          "bin_low": 0.3,
+          "count": 1,
+          "mean_confidence": 0.3333,
+          "observed_frequency": 0.0
+        },
+        {
+          "bin_high": 0.6,
+          "bin_low": 0.5,
+          "count": 4,
+          "mean_confidence": 0.6,
+          "observed_frequency": 0.25
+        },
+        {
+          "bin_high": 0.9,
+          "bin_low": 0.8,
+          "count": 9,
+          "mean_confidence": 0.8687,
+          "observed_frequency": 1.0
+        },
+        {
+          "bin_high": 1.0,
+          "bin_low": 0.9,
+          "count": 233,
+          "mean_confidence": 1.0,
+          "observed_frequency": 0.9957
+        }
+      ],
+      "corruption": [
+        {
+          "bin_high": 0.1,
+          "bin_low": 0.0,
+          "count": 883,
+          "mean_confidence": 0.0046,
+          "observed_frequency": 0.0057
+        },
+        {
+          "bin_high": 0.2,
+          "bin_low": 0.1,
+          "count": 9,
+          "mean_confidence": 0.1278,
+          "observed_frequency": 0.3333
+        },
+        {
+          "bin_high": 0.3,
+          "bin_low": 0.2,
+          "count": 17,
+          "mean_confidence": 0.2473,
+          "observed_frequency": 0.1176
+        },
+        {
+          "bin_high": 0.5,
+          "bin_low": 0.4,
+          "count": 3,
+          "mean_confidence": 0.4951,
+          "observed_frequency": 0.3333
+        },
+        {
+          "bin_high": 0.6,
+          "bin_low": 0.5,
+          "count": 3,
+          "mean_confidence": 0.5455,
+          "observed_frequency": 0.3333
+        },
+        {
+          "bin_high": 0.7,
+          "bin_low": 0.6,
+          "count": 4,
+          "mean_confidence": 0.625,
+          "observed_frequency": 0.75
+        },
+        {
+          "bin_high": 0.8,
+          "bin_low": 0.7,
+          "count": 8,
+          "mean_confidence": 0.744,
+          "observed_frequency": 0.875
+        },
+        {
+          "bin_high": 0.9,
+          "bin_low": 0.8,
+          "count": 9,
+          "mean_confidence": 0.8824,
+          "observed_frequency": 0.8889
+        },
+        {
+          "bin_high": 1.0,
+          "bin_low": 0.9,
+          "count": 62,
+          "mean_confidence": 0.9741,
+          "observed_frequency": 0.9516
+        }
+      ],
+      "noise": [
+        {
+          "bin_high": 0.1,
+          "bin_low": 0.0,
+          "count": 651,
+          "mean_confidence": 0.0077,
+          "observed_frequency": 0.0015
+        },
+        {
+          "bin_high": 0.2,
+          "bin_low": 0.1,
+          "count": 67,
+          "mean_confidence": 0.1402,
+          "observed_frequency": 0.0896
+        },
+        {
+          "bin_high": 0.3,
+          "bin_low": 0.2,
+          "count": 33,
+          "mean_confidence": 0.2598,
+          "observed_frequency": 0.2121
+        },
+        {
+          "bin_high": 0.4,
+          "bin_low": 0.3,
+          "count": 14,
+          "mean_confidence": 0.3929,
+          "observed_frequency": 0.5
+        },
+        {
+          "bin_high": 0.5,
+          "bin_low": 0.4,
+          "count": 8,
+          "mean_confidence": 0.5,
+          "observed_frequency": 0.625
+        },
+        {
+          "bin_high": 0.7,
+          "bin_low": 0.6,
+          "count": 17,
+          "mean_confidence": 0.6708,
+          "observed_frequency": 0.7059
+        },
+        {
+          "bin_high": 0.8,
+          "bin_low": 0.7,
+          "count": 1,
+          "mean_confidence": 0.7143,
+          "observed_frequency": 1.0
+        },
+        {
+          "bin_high": 0.9,
+          "bin_low": 0.8,
+          "count": 5,
+          "mean_confidence": 0.8077,
+          "observed_frequency": 1.0
+        },
+        {
+          "bin_high": 1.0,
+          "bin_low": 0.9,
+          "count": 202,
+          "mean_confidence": 0.995,
+          "observed_frequency": 0.9851
+        }
+      ],
+      "overexposure": [
+        {
+          "bin_high": 0.1,
+          "bin_low": 0.0,
+          "count": 795,
+          "mean_confidence": 0.0018,
+          "observed_frequency": 0.0038
+        },
+        {
+          "bin_high": 0.2,
+          "bin_low": 0.1,
+          "count": 31,
+          "mean_confidence": 0.1247,
+          "observed_frequency": 0.0323
+        },
+        {
+          "bin_high": 0.3,
+          "bin_low": 0.2,
+          "count": 1,
+          "mean_confidence": 0.2605,
+          "observed_frequency": 0.0
+        },
+        {
+          "bin_high": 0.4,
+          "bin_low": 0.3,
+          "count": 1,
+          "mean_confidence": 0.3333,
+          "observed_frequency": 1.0
+        },
+        {
+          "bin_high": 0.5,
+          "bin_low": 0.4,
+          "count": 9,
+          "mean_confidence": 0.4333,
+          "observed_frequency": 0.1111
+        },
+        {
+          "bin_high": 0.6,
+          "bin_low": 0.5,
+          "count": 8,
+          "mean_confidence": 0.5714,
+          "observed_frequency": 0.625
+        },
+        {
+          "bin_high": 0.9,
+          "bin_low": 0.8,
+          "count": 8,
+          "mean_confidence": 0.8664,
+          "observed_frequency": 0.875
+        },
+        {
+          "bin_high": 1.0,
+          "bin_low": 0.9,
+          "count": 145,
+          "mean_confidence": 0.9882,
+          "observed_frequency": 0.9724
+        }
+      ],
+      "underexposure": [
+        {
+          "bin_high": 0.1,
+          "bin_low": 0.0,
+          "count": 808,
+          "mean_confidence": 0.0005,
+          "observed_frequency": 0.0012
+        },
+        {
+          "bin_high": 0.3,
+          "bin_low": 0.2,
+          "count": 2,
+          "mean_confidence": 0.2308,
+          "observed_frequency": 0.5
+        },
+        {
+          "bin_high": 0.4,
+          "bin_low": 0.3,
+          "count": 1,
+          "mean_confidence": 0.3333,
+          "observed_frequency": 1.0
+        },
+        {
+          "bin_high": 0.6,
+          "bin_low": 0.5,
+          "count": 9,
+          "mean_confidence": 0.5576,
+          "observed_frequency": 0.8889
+        },
+        {
+          "bin_high": 0.7,
+          "bin_low": 0.6,
+          "count": 3,
+          "mean_confidence": 0.6471,
+          "observed_frequency": 1.0
+        },
+        {
+          "bin_high": 0.8,
+          "bin_low": 0.7,
+          "count": 1,
+          "mean_confidence": 0.7778,
+          "observed_frequency": 0.0
+        },
+        {
+          "bin_high": 0.9,
+          "bin_low": 0.8,
+          "count": 7,
+          "mean_confidence": 0.8788,
+          "observed_frequency": 0.8571
+        },
+        {
+          "bin_high": 1.0,
+          "bin_low": 0.9,
+          "count": 167,
+          "mean_confidence": 0.9984,
+          "observed_frequency": 0.994
+        }
+      ]
+    },
+    "defects": {
+      "exact_match_ratio": 0.8917835671342685,
+      "hamming_loss": 0.018537074148296594,
+      "macro_f1": 0.9470684663285297,
+      "macro_f1_labels_defined": 6,
+      "macro_precision": 0.9508162333329525,
+      "macro_recall": 0.9435563470087479,
+      "mean_average_precision": 0.9768344683846246,
+      "mean_brier": 0.014762312246613877,
+      "mean_ece": 0.009818976589877291,
+      "mean_roc_auc": 0.995237909125582,
+      "micro_f1": 0.9526248399487837,
+      "per_label": {
+        "blur": {
+          "average_precision": 0.982873351355849,
+          "brier": 0.02393085602502459,
+          "confusion": {
+            "fn": 20,
+            "fp": 12,
+            "tn": 729,
+            "tp": 237
+          },
+          "ece": 0.011219572559121302,
+          "f1": 0.9367588932806324,
+          "precision": 0.9518072289156626,
+          "prevalence": 0.2575150300601202,
+          "recall": 0.9221789883268483,
+          "roc_auc": 0.9945178720521747,
+          "specificity": 0.9838056680161943,
+          "support_negative": 741,
+          "support_positive": 257,
+          "threshold": 0.49109907120743035,
+          "undefined": {}
+        },
+        "compression": {
+          "average_precision": 0.9950440643693359,
+          "brier": 0.004242642129059039,
+          "confusion": {
+            "fn": 2,
+            "fp": 4,
+            "tn": 750,
+            "tp": 242
+          },
+          "ece": 0.004588916053655872,
+          "f1": 0.9877551020408163,
+          "precision": 0.983739837398374,
+          "prevalence": 0.24448897795591182,
+          "recall": 0.9918032786885246,
+          "roc_auc": 0.9991031438883332,
+          "specificity": 0.9946949602122016,
+          "support_negative": 754,
+          "support_positive": 244,
+          "threshold": 0.4666666666666667,
+          "undefined": {}
+        },
+        "corruption": {
+          "average_precision": 0.9226148976713098,
+          "brier": 0.01622900099120839,
+          "confusion": {
+            "fn": 10,
+            "fp": 10,
+            "tn": 899,
+            "tp": 79
+          },
+          "ece": 0.009155302321351472,
+          "f1": 0.8876404494382022,
+          "precision": 0.8876404494382022,
+          "prevalence": 0.08917835671342686,
+          "recall": 0.8876404494382022,
+          "roc_auc": 0.98715096228724,
+          "specificity": 0.988998899889989,
+          "support_negative": 909,
+          "support_positive": 89,
+          "threshold": 0.3951612903225806,
+          "undefined": {}
+        },
+        "noise": {
+          "average_precision": 0.9788429498111375,
+          "brier": 0.024578129843466787,
+          "confusion": {
+            "fn": 21,
+            "fp": 11,
+            "tn": 744,
+            "tp": 222
+          },
+          "ece": 0.015375594182084604,
+          "f1": 0.9327731092436975,
+          "precision": 0.9527896995708155,
+          "prevalence": 0.24348697394789579,
+          "recall": 0.9135802469135802,
+          "roc_auc": 0.9940479110457037,
+          "specificity": 0.9854304635761589,
+          "support_negative": 755,
+          "support_positive": 243,
+          "threshold": 0.4464285714285714,
+          "undefined": {}
+        },
+        "overexposure": {
+          "average_precision": 0.9836043930028606,
+          "brier": 0.012995585301452338,
+          "confusion": {
+            "fn": 6,
+            "fp": 8,
+            "tn": 831,
+            "tp": 153
+          },
+          "ece": 0.01105081087307442,
+          "f1": 0.95625,
+          "precision": 0.9503105590062112,
+          "prevalence": 0.1593186372745491,
+          "recall": 0.9622641509433962,
+          "roc_auc": 0.9970015217277233,
+          "specificity": 0.9904648390941597,
+          "support_negative": 839,
+          "support_positive": 159,
+          "threshold": 0.5023809523809524,
+          "undefined": {}
+        },
+        "underexposure": {
+          "average_precision": 0.998027154097255,
+          "brier": 0.006597659189472137,
+          "confusion": {
+            "fn": 3,
+            "fp": 4,
+            "tn": 808,
+            "tp": 183
+          },
+          "ece": 0.007523663549976085,
+          "f1": 0.9812332439678284,
+          "precision": 0.9786096256684492,
+          "prevalence": 0.18637274549098196,
+          "recall": 0.9838709677419355,
+          "roc_auc": 0.9996060437523174,
+          "specificity": 0.9950738916256158,
+          "support_negative": 812,
+          "support_positive": 186,
+          "threshold": 0.43939393939393934,
+          "undefined": {}
+        }
+      },
+      "samples": 998,
+      "weighted_f1": 0.9524416633236982
+    },
+    "defects_by_defect_count": [
+      {
+        "exact_match_ratio": 0.9396,
+        "false_positive_rate": 0.0101,
+        "micro_recall": null,
+        "samples": 182,
+        "true_defects": 0
+      },
+      {
+        "exact_match_ratio": 0.921,
+        "false_positive_rate": 0.0099,
+        "micro_recall": 0.9669,
+        "samples": 544,
+        "true_defects": 1
+      },
+      {
+        "exact_match_ratio": 0.8297,
+        "false_positive_rate": 0.0124,
+        "micro_recall": 0.9368,
+        "samples": 182,
+        "true_defects": 2
+      },
+      {
+        "exact_match_ratio": 0.7444,
+        "false_positive_rate": 0.0074,
+        "micro_recall": 0.9222,
+        "samples": 90,
+        "true_defects": 3
+      }
+    ],
+    "defects_by_operation": [
+      {
+        "group": "clean",
+        "predicted_rate": {
+          "blur": 0.0,
+          "compression": 0.0,
+          "corruption": 0.022,
+          "noise": 0.0,
+          "overexposure": 0.011,
+          "underexposure": 0.0
+        },
+        "samples": 91,
+        "true_rate": {
+          "blur": 0.0,
+          "compression": 0.0,
+          "corruption": 0.0,
+          "noise": 0.0,
+          "overexposure": 0.0,
+          "underexposure": 0.0
+        }
+      },
+      {
+        "group": "benign",
+        "predicted_rate": {
+          "blur": 0.0,
+          "compression": 0.0,
+          "corruption": 0.022,
+          "noise": 0.0,
+          "overexposure": 0.0659,
+          "underexposure": 0.0
+        },
+        "samples": 91,
+        "true_rate": {
+          "blur": 0.0,
+          "compression": 0.0,
+          "corruption": 0.0,
+          "noise": 0.0,
+          "overexposure": 0.0,
+          "underexposure": 0.0
+        }
+      },
+      {
+        "group": "band_loss",
+        "predicted_rate": {
+          "blur": 0.0,
+          "compression": 0.0,
+          "corruption": 0.9583,
+          "noise": 0.0,
+          "overexposure": 0.0,
+          "underexposure": 0.0417
+        },
+        "samples": 24,
+        "true_rate": {
+          "blur": 0.0,
+          "compression": 0.0,
+          "corruption": 1.0,
+          "noise": 0.0,
+          "overexposure": 0.0,
+          "underexposure": 0.0
+        }
+      },
+      {
+        "group": "block_shuffle",
+        "predicted_rate": {
+          "blur": 0.0,
+          "compression": 0.1818,
+          "corruption": 0.6818,
+          "noise": 0.0,
+          "overexposure": 0.0,
+          "underexposure": 0.0
+        },
+        "samples": 22,
+        "true_rate": {
+          "blur": 0.0,
+          "compression": 0.0,
+          "corruption": 1.0,
+          "noise": 0.0,
+          "overexposure": 0.0,
+          "underexposure": 0.0
+        }
+      },
+      {
+        "group": "channel_dropout",
+        "predicted_rate": {
+          "blur": 0.0,
+          "compression": 0.0,
+          "corruption": 0.875,
+          "noise": 0.0,
+          "overexposure": 0.0,
+          "underexposure": 0.0
+        },
+        "samples": 16,
+        "true_rate": {
+          "blur": 0.0,
+          "compression": 0.0,
+          "corruption": 1.0,
+          "noise": 0.0,
+          "overexposure": 0.0,
+          "underexposure": 0.0
+        }
+      },
+      {
+        "group": "defocus_blur",
+        "predicted_rate": {
+          "blur": 1.0,
+          "compression": 0.0,
+          "corruption": 0.0,
+          "noise": 0.0,
+          "overexposure": 0.0,
+          "underexposure": 0.05
+        },
+        "samples": 20,
+        "true_rate": {
+          "blur": 1.0,
+          "compression": 0.0,
+          "corruption": 0.0,
+          "noise": 0.0,
+          "overexposure": 0.0,
+          "underexposure": 0.0
+        }
+      },
+      {
+        "group": "gaussian_blur",
+        "predicted_rate": {
+          "blur": 1.0,
+          "compression": 0.0,
+          "corruption": 0.0294,
+          "noise": 0.0,
+          "overexposure": 0.0,
+          "underexposure": 0.0
+        },
+        "samples": 34,
+        "true_rate": {
+          "blur": 1.0,
+          "compression": 0.0,
+          "corruption": 0.0,
+          "noise": 0.0,
+          "overexposure": 0.0,
+          "underexposure": 0.0
+        }
+      },
+      {
+        "group": "gaussian_noise",
+        "predicted_rate": {
+          "blur": 0.0,
+          "compression": 0.0,
+          "corruption": 0.0,
+          "noise": 1.0,
+          "overexposure": 0.0,
+          "underexposure": 0.0
+        },
+        "samples": 64,
+        "true_rate": {
+          "blur": 0.0,
+          "compression": 0.0,
+          "corruption": 0.0,
+          "noise": 1.0,
+          "overexposure": 0.0,
+          "underexposure": 0.0
+        }
+      },
+      {
+        "group": "jpeg_compression",
+        "predicted_rate": {
+          "blur": 0.044,
+          "compression": 1.0,
+          "corruption": 0.011,
+          "noise": 0.1099,
+          "overexposure": 0.011,
+          "underexposure": 0.0
+        },
+        "samples": 91,
+        "true_rate": {
+          "blur": 0.0,
+          "compression": 1.0,
+          "corruption": 0.0,
+          "noise": 0.0,
+          "overexposure": 0.0,
+          "underexposure": 0.0
+        }
+      },
+      {
+        "group": "jpeg_truncation",
+        "predicted_rate": {
+          "blur": 0.0,
+          "compression": 0.0,
+          "corruption": 1.0,
+          "noise": 0.0,
+          "overexposure": 0.0,
+          "underexposure": 0.0
+        },
+        "samples": 27,
+        "true_rate": {
+          "blur": 0.0,
+          "compression": 0.0,
+          "corruption": 1.0,
+          "noise": 0.0,
+          "overexposure": 0.0,
+          "underexposure": 0.0
+        }
+      },
+      {
+        "group": "motion_blur",
+        "predicted_rate": {
+          "blur": 0.8649,
+          "compression": 0.0,
+          "corruption": 0.0,
+          "noise": 0.0,
+          "overexposure": 0.0,
+          "underexposure": 0.0
+        },
+        "samples": 37,
+        "true_rate": {
+          "blur": 1.0,
+          "compression": 0.0,
+          "corruption": 0.0,
+          "noise": 0.0,
+          "overexposure": 0.0,
+          "underexposure": 0.0
+        }
+      },
+      {
+        "group": "overexpose",
+        "predicted_rate": {
+          "blur": 0.0,
+          "compression": 0.0,
+          "corruption": 0.0,
+          "noise": 0.0,
+          "overexposure": 0.978,
+          "underexposure": 0.0
+        },
+        "samples": 91,
+        "true_rate": {
+          "blur": 0.0,
+          "compression": 0.0,
+          "corruption": 0.0,
+          "noise": 0.0,
+          "overexposure": 1.0,
+          "underexposure": 0.0
+        }
+      },
+      {
+        "group": "salt_pepper_noise",
+        "predicted_rate": {
+          "blur": 0.0,
+          "compression": 0.0,
+          "corruption": 0.0,
+          "noise": 0.963,
+          "overexposure": 0.0,
+          "underexposure": 0.0
+        },
+        "samples": 27,
+        "true_rate": {
+          "blur": 0.0,
+          "compression": 0.0,
+          "corruption": 0.0,
+          "noise": 1.0,
+          "overexposure": 0.0,
+          "underexposure": 0.0
+        }
+      },
+      {
+        "group": "underexpose",
+        "predicted_rate": {
+          "blur": 0.011,
+          "compression": 0.0,
+          "corruption": 0.033,
+          "noise": 0.0,
+          "overexposure": 0.0,
+          "underexposure": 1.0
+        },
+        "samples": 91,
+        "true_rate": {
+          "blur": 0.0,
+          "compression": 0.0,
+          "corruption": 0.0,
+          "noise": 0.0,
+          "overexposure": 0.0,
+          "underexposure": 1.0
+        }
+      },
+      {
+        "group": "pair",
+        "predicted_rate": {
+          "blur": 0.522,
+          "compression": 0.4835,
+          "corruption": 0.0055,
+          "noise": 0.4176,
+          "overexposure": 0.1758,
+          "underexposure": 0.3187
+        },
+        "samples": 182,
+        "true_rate": {
+          "blur": 0.544,
+          "compression": 0.4945,
+          "corruption": 0.0,
+          "noise": 0.456,
+          "overexposure": 0.1813,
+          "underexposure": 0.3242
+        }
+      },
+      {
+        "group": "compound",
+        "predicted_rate": {
+          "blur": 0.7,
+          "compression": 0.7,
+          "corruption": 0.0,
+          "noise": 0.6333,
+          "overexposure": 0.3556,
+          "underexposure": 0.4
+        },
+        "samples": 90,
+        "true_rate": {
+          "blur": 0.7444,
+          "compression": 0.7,
+          "corruption": 0.0,
+          "noise": 0.7667,
+          "overexposure": 0.3889,
+          "underexposure": 0.4
+        }
+      }
+    ],
+    "groups": 63,
+    "quality": {
+      "accuracy": 0.906813627254509,
+      "brier": 0.14250826754024803,
+      "confusion": {
+        "matrix": [
+          [
+            174,
+            3,
+            5
+          ],
+          [
+            3,
+            325,
+            32
+          ],
+          [
+            9,
+            41,
+            406
+          ]
+        ],
+        "rows_true_cols_predicted": [
+          "ACCEPTABLE",
+          "DEGRADED",
+          "DEFECTIVE"
+        ]
+      },
+      "log_loss": 0.25083158868190925,
+      "macro_f1": 0.9135034511595036,
+      "macro_precision": 0.9109070779535194,
+      "macro_recall": 0.9163908703382387,
+      "macro_roc_auc_ovr": 0.9792231556003431,
+      "per_class": {
+        "ACCEPTABLE": {
+          "f1": 0.9456521739130435,
+          "precision": 0.9354838709677419,
+          "recall": 0.9560439560439561,
+          "roc_auc_ovr": 0.9956838504632622,
+          "support": 182
+        },
+        "DEFECTIVE": {
+          "f1": 0.9032258064516129,
+          "precision": 0.9164785553047404,
+          "recall": 0.8903508771929824,
+          "roc_auc_ovr": 0.9683919207613129,
+          "support": 456
+        },
+        "DEGRADED": {
+          "f1": 0.8916323731138546,
+          "precision": 0.8807588075880759,
+          "recall": 0.9027777777777778,
+          "roc_auc_ovr": 0.9735936955764543,
+          "support": 360
+        }
+      },
+      "samples": 998,
+      "top_label_ece": 0.01929481951750849,
+      "undefined": {},
+      "weighted_f1": 0.9067808794740451
+    },
+    "quality_by_group": [
+      {
+        "accuracy": 1.0,
+        "group": "band_loss",
+        "samples": 24
+      },
+      {
+        "accuracy": 0.956,
+        "group": "benign",
+        "samples": 91
+      },
+      {
+        "accuracy": 0.5909,
+        "group": "block_shuffle",
+        "samples": 22
+      },
+      {
+        "accuracy": 0.8125,
+        "group": "channel_dropout",
+        "samples": 16
+      },
+      {
+        "accuracy": 0.956,
+        "group": "clean",
+        "samples": 91
+      },
+      {
+        "accuracy": 0.9889,
+        "group": "compound",
+        "samples": 90
+      },
+      {
+        "accuracy": 0.9,
+        "group": "defocus_blur",
+        "samples": 20
+      },
+      {
+        "accuracy": 0.9706,
+        "group": "gaussian_blur",
+        "samples": 34
+      },
+      {
+        "accuracy": 1.0,
+        "group": "gaussian_noise",
+        "samples": 64
+      },
+      {
+        "accuracy": 0.8571,
+        "group": "jpeg_compression",
+        "samples": 91
+      },
+      {
+        "accuracy": 1.0,
+        "group": "jpeg_truncation",
+        "samples": 27
+      },
+      {
+        "accuracy": 0.8378,
+        "group": "motion_blur",
+        "samples": 37
+      },
+      {
+        "accuracy": 0.7582,
+        "group": "overexpose",
+        "samples": 91
+      },
+      {
+        "accuracy": 0.8681,
+        "group": "pair",
+        "samples": 182
+      },
+      {
+        "accuracy": 0.8889,
+        "group": "salt_pepper_noise",
+        "samples": 27
+      },
+      {
+        "accuracy": 0.989,
+        "group": "underexpose",
+        "samples": 91
+      }
+    ],
+    "samples": 998,
+    "sources": 91,
+    "split": "test"
+  },
+  "evaluation_number": 1,
+  "history": [],
+  "label_distribution": {
+    "defect_positives": {
+      "blur": 257,
+      "compression": 244,
+      "corruption": 89,
+      "noise": 243,
+      "overexposure": 159,
+      "underexposure": 186
+    },
+    "defect_prevalence": {
+      "blur": 0.2575,
+      "compression": 0.2445,
+      "corruption": 0.0892,
+      "noise": 0.2435,
+      "overexposure": 0.1593,
+      "underexposure": 0.1864
+    },
+    "defects_per_sample": {
+      "0": 182,
+      "1": 544,
+      "2": 182,
+      "3": 90
+    },
+    "groups": 63,
+    "quality_counts": {
+      "ACCEPTABLE": 182,
+      "DEFECTIVE": 456,
+      "DEGRADED": 360
+    },
+    "samples": 998,
+    "sources": 91,
+    "variant_kinds": {
+      "benign": 91,
+      "clean": 91,
+      "compound": 90,
+      "corruption": 89,
+      "pair": 182,
+      "single": 455
+    }
+  },
+  "metadata_sha256": "5b15c7e90b0b968e247068732d67bba60568756da4367c549e828736ee79427d",
+  "model_file_sha256_at_evaluation": "657ada74692f25b8f2950c12fb72d8bc887a9a8cf237e933ac00cc9db9023c52",
+  "model_sha256": "657ada74692f25b8f2950c12fb72d8bc887a9a8cf237e933ac00cc9db9023c52",
+  "model_version": "pixeliq-hist_gradient_boosting+hist_gradient_boosting-20261205-e54bc059",
+  "run_id": "20261205T184358Z-e54bc059",
+  "thresholds": {
+    "blur": 0.49109907120743035,
+    "compression": 0.4666666666666667,
+    "corruption": 0.3951612903225806,
+    "noise": 0.4464285714285714,
+    "overexposure": 0.5023809523809524,
+    "underexposure": 0.43939393939393934
+  }
+}

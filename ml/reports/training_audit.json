@@ -1,0 +1,1177 @@
+{
+  "family": "hist_gradient_boosting",
+  "fold_scheme_sensitivity": {
+    "defect_combination": {
+      "blur": {
+        "oof_threshold": 0.4844,
+        "pooled_average_precision": 0.9871
+      },
+      "compression": {
+        "oof_threshold": 0.5755,
+        "pooled_average_precision": 0.9996
+      },
+      "corruption": {
+        "oof_threshold": 0.1873,
+        "pooled_average_precision": 0.9571
+      },
+      "noise": {
+        "oof_threshold": 0.2697,
+        "pooled_average_precision": 0.9787
+      },
+      "overexposure": {
+        "oof_threshold": 0.7351,
+        "pooled_average_precision": 0.9858
+      },
+      "underexposure": {
+        "oof_threshold": 0.1333,
+        "pooled_average_precision": 0.9973
+      }
+    },
+    "overall_quality (current)": {
+      "blur": {
+        "oof_threshold": 0.5002,
+        "pooled_average_precision": 0.9847
+      },
+      "compression": {
+        "oof_threshold": 0.3916,
+        "pooled_average_precision": 0.9994
+      },
+      "corruption": {
+        "oof_threshold": 0.236,
+        "pooled_average_precision": 0.9571
+      },
+      "noise": {
+        "oof_threshold": 0.3309,
+        "pooled_average_precision": 0.9786
+      },
+      "overexposure": {
+        "oof_threshold": 0.7305,
+        "pooled_average_precision": 0.9861
+      },
+      "underexposure": {
+        "oof_threshold": 0.1705,
+        "pooled_average_precision": 0.9974
+      }
+    }
+  },
+  "folds": [
+    {
+      "fold": 0,
+      "held_out_part": {
+        "defect_positives": {
+          "blur": 243,
+          "compression": 220,
+          "corruption": 82,
+          "noise": 241,
+          "overexposure": 134,
+          "underexposure": 182
+        },
+        "defect_prevalence": {
+          "blur": 0.2607,
+          "compression": 0.2361,
+          "corruption": 0.088,
+          "noise": 0.2586,
+          "overexposure": 0.1438,
+          "underexposure": 0.1953
+        },
+        "photographers": 62,
+        "quality_counts": {
+          "ACCEPTABLE": 170,
+          "DEFECTIVE": 418,
+          "DEGRADED": 344
+        },
+        "samples": 932,
+        "sources": 85
+      },
+      "shared_photographers": 0,
+      "shared_sources": 0,
+      "training_part": {
+        "defect_positives": {
+          "blur": 886,
+          "compression": 941,
+          "corruption": 332,
+          "noise": 942,
+          "overexposure": 568,
+          "underexposure": 693
+        },
+        "defect_prevalence": {
+          "blur": 0.2397,
+          "compression": 0.2546,
+          "corruption": 0.0898,
+          "noise": 0.2549,
+          "overexposure": 0.1537,
+          "underexposure": 0.1875
+        },
+        "photographers": 243,
+        "quality_counts": {
+          "ACCEPTABLE": 674,
+          "DEFECTIVE": 1653,
+          "DEGRADED": 1369
+        },
+        "samples": 3696,
+        "sources": 337
+      }
+    },
+    {
+      "fold": 1,
+      "held_out_part": {
+        "defect_positives": {
+          "blur": 229,
+          "compression": 239,
+          "corruption": 83,
+          "noise": 233,
+          "overexposure": 139,
+          "underexposure": 173
+        },
+        "defect_prevalence": {
+          "blur": 0.2462,
+          "compression": 0.257,
+          "corruption": 0.0892,
+          "noise": 0.2505,
+          "overexposure": 0.1495,
+          "underexposure": 0.186
+        },
+        "photographers": 60,
+        "quality_counts": {
+          "ACCEPTABLE": 170,
+          "DEFECTIVE": 418,
+          "DEGRADED": 342
+        },
+        "samples": 930,
+        "sources": 85
+      },
+      "shared_photographers": 0,
+      "shared_sources": 0,
+      "training_part": {
+        "defect_positives": {
+          "blur": 900,
+          "compression": 922,
+          "corruption": 331,
+          "noise": 950,
+          "overexposure": 563,
+          "underexposure": 702
+        },
+        "defect_prevalence": {
+          "blur": 0.2434,
+          "compression": 0.2493,
+          "corruption": 0.0895,
+          "noise": 0.2569,
+          "overexposure": 0.1522,
+          "underexposure": 0.1898
+        },
+        "photographers": 245,
+        "quality_counts": {
+          "ACCEPTABLE": 674,
+          "DEFECTIVE": 1653,
+          "DEGRADED": 1371
+        },
+        "samples": 3698,
+        "sources": 337
+      }
+    },
+    {
+      "fold": 2,
+      "held_out_part": {
+        "defect_positives": {
+          "blur": 208,
+          "compression": 224,
+          "corruption": 84,
+          "noise": 244,
+          "overexposure": 143,
+          "underexposure": 186
+        },
+        "defect_prevalence": {
+          "blur": 0.2254,
+          "compression": 0.2427,
+          "corruption": 0.091,
+          "noise": 0.2644,
+          "overexposure": 0.1549,
+          "underexposure": 0.2015
+        },
+        "photographers": 61,
+        "quality_counts": {
+          "ACCEPTABLE": 168,
+          "DEFECTIVE": 412,
+          "DEGRADED": 343
+        },
+        "samples": 923,
+        "sources": 84
+      },
+      "shared_photographers": 0,
+      "shared_sources": 0,
+      "training_part": {
+        "defect_positives": {
+          "blur": 921,
+          "compression": 937,
+          "corruption": 330,
+          "noise": 939,
+          "overexposure": 559,
+          "underexposure": 689
+        },
+        "defect_prevalence": {
+          "blur": 0.2486,
+          "compression": 0.2529,
+          "corruption": 0.0891,
+          "noise": 0.2534,
+          "overexposure": 0.1509,
+          "underexposure": 0.186
+        },
+        "photographers": 244,
+        "quality_counts": {
+          "ACCEPTABLE": 676,
+          "DEFECTIVE": 1659,
+          "DEGRADED": 1370
+        },
+        "samples": 3705,
+        "sources": 338
+      }
+    },
+    {
+      "fold": 3,
+      "held_out_part": {
+        "defect_positives": {
+          "blur": 225,
+          "compression": 236,
+          "corruption": 82,
+          "noise": 241,
+          "overexposure": 138,
+          "underexposure": 168
+        },
+        "defect_prevalence": {
+          "blur": 0.244,
+          "compression": 0.256,
+          "corruption": 0.0889,
+          "noise": 0.2614,
+          "overexposure": 0.1497,
+          "underexposure": 0.1822
+        },
+        "photographers": 62,
+        "quality_counts": {
+          "ACCEPTABLE": 168,
+          "DEFECTIVE": 411,
+          "DEGRADED": 343
+        },
+        "samples": 922,
+        "sources": 84
+      },
+      "shared_photographers": 0,
+      "shared_sources": 0,
+      "training_part": {
+        "defect_positives": {
+          "blur": 904,
+          "compression": 925,
+          "corruption": 332,
+          "noise": 942,
+          "overexposure": 564,
+          "underexposure": 707
+        },
+        "defect_prevalence": {
+          "blur": 0.2439,
+          "compression": 0.2496,
+          "corruption": 0.0896,
+          "noise": 0.2542,
+          "overexposure": 0.1522,
+          "underexposure": 0.1908
+        },
+        "photographers": 243,
+        "quality_counts": {
+          "ACCEPTABLE": 676,
+          "DEFECTIVE": 1660,
+          "DEGRADED": 1370
+        },
+        "samples": 3706,
+        "sources": 338
+      }
+    },
+    {
+      "fold": 4,
+      "held_out_part": {
+        "defect_positives": {
+          "blur": 224,
+          "compression": 242,
+          "corruption": 83,
+          "noise": 224,
+          "overexposure": 148,
+          "underexposure": 166
+        },
+        "defect_prevalence": {
+          "blur": 0.2432,
+          "compression": 0.2628,
+          "corruption": 0.0901,
+          "noise": 0.2432,
+          "overexposure": 0.1607,
+          "underexposure": 0.1802
+        },
+        "photographers": 60,
+        "quality_counts": {
+          "ACCEPTABLE": 168,
+          "DEFECTIVE": 412,
+          "DEGRADED": 341
+        },
+        "samples": 921,
+        "sources": 84
+      },
+      "shared_photographers": 0,
+      "shared_sources": 0,
+      "training_part": {
+        "defect_positives": {
+          "blur": 905,
+          "compression": 919,
+          "corruption": 331,
+          "noise": 959,
+          "overexposure": 554,
+          "underexposure": 709
+        },
+        "defect_prevalence": {
+          "blur": 0.2441,
+          "compression": 0.2479,
+          "corruption": 0.0893,
+          "noise": 0.2587,
+          "overexposure": 0.1494,
+          "underexposure": 0.1913
+        },
+        "photographers": 245,
+        "quality_counts": {
+          "ACCEPTABLE": 676,
+          "DEFECTIVE": 1659,
+          "DEGRADED": 1372
+        },
+        "samples": 3707,
+        "sources": 338
+      }
+    }
+  ],
+  "generated_at": "2026-12-05T19:48:31+00:00",
+  "imbalance": {
+    "decision": "keep current (no class weighting; per-defect thresholds)",
+    "decision_rule": "adopt class weighting only if mean pooled out-of-fold AP improves by more than 0.01",
+    "family": "hist_gradient_boosting",
+    "mean_ap_gain_of_weighting": 0.0003,
+    "variants": {
+      "class_weight_balanced": {
+        "mean_pooled_average_precision": 0.9842,
+        "params": {
+          "class_weight": "balanced",
+          "learning_rate": 0.05,
+          "max_iter": 300,
+          "max_leaf_nodes": 31
+        },
+        "per_defect": {
+          "blur": {
+            "folds": [
+              {
+                "average_precision": 0.9853,
+                "positives": 243,
+                "precision_at_0_5": 0.9424,
+                "precision_at_oof_threshold": 0.9388,
+                "prevalence": 0.2607,
+                "recall_at_0_5": 0.9424,
+                "recall_at_oof_threshold": 0.9465
+              },
+              {
+                "average_precision": 0.9839,
+                "positives": 229,
+                "precision_at_0_5": 0.9505,
+                "precision_at_oof_threshold": 0.9464,
+                "prevalence": 0.2462,
+                "recall_at_0_5": 0.9214,
+                "recall_at_oof_threshold": 0.9258
+              },
+              {
+                "average_precision": 0.9858,
+                "positives": 208,
+                "precision_at_0_5": 0.9087,
+                "precision_at_oof_threshold": 0.905,
+                "prevalence": 0.2254,
+                "recall_at_0_5": 0.9567,
+                "recall_at_oof_threshold": 0.9615
+              },
+              {
+                "average_precision": 0.9931,
+                "positives": 225,
+                "precision_at_0_5": 0.943,
+                "precision_at_oof_threshold": 0.9432,
+                "prevalence": 0.244,
+                "recall_at_0_5": 0.9556,
+                "recall_at_oof_threshold": 0.96
+              },
+              {
+                "average_precision": 0.9757,
+                "positives": 224,
+                "precision_at_0_5": 0.9167,
+                "precision_at_oof_threshold": 0.913,
+                "prevalence": 0.2432,
+                "recall_at_0_5": 0.933,
+                "recall_at_oof_threshold": 0.9375
+              }
+            ],
+            "mean_fold_average_precision": 0.9848,
+            "mean_fold_recall_at_0_5": 0.9418,
+            "mean_fold_recall_at_oof_threshold": 0.9463,
+            "min_fold_average_precision": 0.9757,
+            "oof_threshold": 0.4399,
+            "pooled_average_precision": 0.9842
+          },
+          "compression": {
+            "folds": [
+              {
+                "average_precision": 0.9997,
+                "positives": 220,
+                "precision_at_0_5": 0.9865,
+                "precision_at_oof_threshold": 0.9865,
+                "prevalence": 0.2361,
+                "recall_at_0_5": 0.9955,
+                "recall_at_oof_threshold": 1.0
+              },
+              {
+                "average_precision": 0.9999,
+                "positives": 239,
+                "precision_at_0_5": 0.9876,
+                "precision_at_oof_threshold": 0.9876,
+                "prevalence": 0.257,
+                "recall_at_0_5": 1.0,
+                "recall_at_oof_threshold": 1.0
+              },
+              {
+                "average_precision": 0.9998,
+                "positives": 224,
+                "precision_at_0_5": 0.9955,
+                "precision_at_oof_threshold": 0.9911,
+                "prevalence": 0.2427,
+                "recall_at_0_5": 0.9911,
+                "recall_at_oof_threshold": 0.9955
+              },
+              {
+                "average_precision": 0.998,
+                "positives": 236,
+                "precision_at_0_5": 0.9871,
+                "precision_at_oof_threshold": 0.9871,
+                "prevalence": 0.256,
+                "recall_at_0_5": 0.9703,
+                "recall_at_oof_threshold": 0.9746
+              },
+              {
+                "average_precision": 0.9999,
+                "positives": 242,
+                "precision_at_0_5": 0.9959,
+                "precision_at_oof_threshold": 0.9959,
+                "prevalence": 0.2628,
+                "recall_at_0_5": 0.9917,
+                "recall_at_oof_threshold": 0.9917
+              }
+            ],
+            "mean_fold_average_precision": 0.9995,
+            "mean_fold_recall_at_0_5": 0.9897,
+            "mean_fold_recall_at_oof_threshold": 0.9924,
+            "min_fold_average_precision": 0.998,
+            "oof_threshold": 0.2691,
+            "pooled_average_precision": 0.9994
+          },
+          "corruption": {
+            "folds": [
+              {
+                "average_precision": 0.9667,
+                "positives": 82,
+                "precision_at_0_5": 0.9146,
+                "precision_at_oof_threshold": 0.875,
+                "prevalence": 0.088,
+                "recall_at_0_5": 0.9146,
+                "recall_at_oof_threshold": 0.939
+              },
+              {
+                "average_precision": 0.9738,
+                "positives": 83,
+                "precision_at_0_5": 0.9359,
+                "precision_at_oof_threshold": 0.9059,
+                "prevalence": 0.0892,
+                "recall_at_0_5": 0.8795,
+                "recall_at_oof_threshold": 0.9277
+              },
+              {
+                "average_precision": 0.9534,
+                "positives": 84,
+                "precision_at_0_5": 0.9167,
+                "precision_at_oof_threshold": 0.9167,
+                "prevalence": 0.091,
+                "recall_at_0_5": 0.9167,
+                "recall_at_oof_threshold": 0.9167
+              },
+              {
+                "average_precision": 0.9398,
+                "positives": 82,
+                "precision_at_0_5": 0.8571,
+                "precision_at_oof_threshold": 0.8261,
+                "prevalence": 0.0889,
+                "recall_at_0_5": 0.878,
+                "recall_at_oof_threshold": 0.9268
+              },
+              {
+                "average_precision": 0.9673,
+                "positives": 83,
+                "precision_at_0_5": 0.9351,
+                "precision_at_oof_threshold": 0.9136,
+                "prevalence": 0.0901,
+                "recall_at_0_5": 0.8675,
+                "recall_at_oof_threshold": 0.8916
+              }
+            ],
+            "mean_fold_average_precision": 0.9602,
+            "mean_fold_recall_at_0_5": 0.8913,
+            "mean_fold_recall_at_oof_threshold": 0.9204,
+            "min_fold_average_precision": 0.9398,
+            "oof_threshold": 0.2261,
+            "pooled_average_precision": 0.9597
+          },
+          "noise": {
+            "folds": [
+              {
+                "average_precision": 0.9808,
+                "positives": 241,
+                "precision_at_0_5": 0.9522,
+                "precision_at_oof_threshold": 0.96,
+                "prevalence": 0.2586,
+                "recall_at_0_5": 0.9087,
+                "recall_at_oof_threshold": 0.8963
+              },
+              {
+                "average_precision": 0.9741,
+                "positives": 233,
+                "precision_at_0_5": 0.913,
+                "precision_at_oof_threshold": 0.9248,
+                "prevalence": 0.2505,
+                "recall_at_0_5": 0.9013,
+                "recall_at_oof_threshold": 0.897
+              },
+              {
+                "average_precision": 0.9821,
+                "positives": 244,
+                "precision_at_0_5": 0.9456,
+                "precision_at_oof_threshold": 0.9492,
+                "prevalence": 0.2644,
+                "recall_at_0_5": 0.9262,
+                "recall_at_oof_threshold": 0.918
+              },
+              {
+                "average_precision": 0.9791,
+                "positives": 241,
+                "precision_at_0_5": 0.9554,
+                "precision_at_oof_threshold": 0.9638,
+                "prevalence": 0.2614,
+                "recall_at_0_5": 0.888,
+                "recall_at_oof_threshold": 0.8838
+              },
+              {
+                "average_precision": 0.9798,
+                "positives": 224,
+                "precision_at_0_5": 0.9614,
+                "precision_at_oof_threshold": 0.9802,
+                "prevalence": 0.2432,
+                "recall_at_0_5": 0.8884,
+                "recall_at_oof_threshold": 0.8839
+              }
+            ],
+            "mean_fold_average_precision": 0.9792,
+            "mean_fold_recall_at_0_5": 0.9025,
+            "mean_fold_recall_at_oof_threshold": 0.8958,
+            "min_fold_average_precision": 0.9741,
+            "oof_threshold": 0.6106,
+            "pooled_average_precision": 0.979
+          },
+          "overexposure": {
+            "folds": [
+              {
+                "average_precision": 0.9784,
+                "positives": 134,
+                "precision_at_0_5": 0.9007,
+                "precision_at_oof_threshold": 0.9538,
+                "prevalence": 0.1438,
+                "recall_at_0_5": 0.9478,
+                "recall_at_oof_threshold": 0.9254
+              },
+              {
+                "average_precision": 0.9972,
+                "positives": 139,
+                "precision_at_0_5": 0.9855,
+                "precision_at_oof_threshold": 1.0,
+                "prevalence": 0.1495,
+                "recall_at_0_5": 0.9784,
+                "recall_at_oof_threshold": 0.9281
+              },
+              {
+                "average_precision": 0.9904,
+                "positives": 143,
+                "precision_at_0_5": 0.9583,
+                "precision_at_oof_threshold": 0.9854,
+                "prevalence": 0.1549,
+                "recall_at_0_5": 0.965,
+                "recall_at_oof_threshold": 0.9441
+              },
+              {
+                "average_precision": 0.9905,
+                "positives": 138,
+                "precision_at_0_5": 0.9241,
+                "precision_at_oof_threshold": 0.9778,
+                "prevalence": 0.1497,
+                "recall_at_0_5": 0.971,
+                "recall_at_oof_threshold": 0.9565
+              },
+              {
+                "average_precision": 0.9736,
+                "positives": 148,
+                "precision_at_0_5": 0.9139,
+                "precision_at_oof_threshold": 0.9306,
+                "prevalence": 0.1607,
+                "recall_at_0_5": 0.9324,
+                "recall_at_oof_threshold": 0.9054
+              }
+            ],
+            "mean_fold_average_precision": 0.986,
+            "mean_fold_recall_at_0_5": 0.9589,
+            "mean_fold_recall_at_oof_threshold": 0.9319,
+            "min_fold_average_precision": 0.9736,
+            "oof_threshold": 0.9598,
+            "pooled_average_precision": 0.9858
+          },
+          "underexposure": {
+            "folds": [
+              {
+                "average_precision": 0.9987,
+                "positives": 182,
+                "precision_at_0_5": 0.9836,
+                "precision_at_oof_threshold": 0.9836,
+                "prevalence": 0.1953,
+                "recall_at_0_5": 0.989,
+                "recall_at_oof_threshold": 0.989
+              },
+              {
+                "average_precision": 0.9959,
+                "positives": 173,
+                "precision_at_0_5": 0.9543,
+                "precision_at_oof_threshold": 0.9543,
+                "prevalence": 0.186,
+                "recall_at_0_5": 0.9653,
+                "recall_at_oof_threshold": 0.9653
+              },
+              {
+                "average_precision": 0.9959,
+                "positives": 186,
+                "precision_at_0_5": 0.963,
+                "precision_at_oof_threshold": 0.963,
+                "prevalence": 0.2015,
+                "recall_at_0_5": 0.9785,
+                "recall_at_oof_threshold": 0.9785
+              },
+              {
+                "average_precision": 0.9991,
+                "positives": 168,
+                "precision_at_0_5": 0.9819,
+                "precision_at_oof_threshold": 0.9819,
+                "prevalence": 0.1822,
+                "recall_at_0_5": 0.9702,
+                "recall_at_oof_threshold": 0.9702
+              },
+              {
+                "average_precision": 0.9981,
+                "positives": 166,
+                "precision_at_0_5": 0.9379,
+                "precision_at_oof_threshold": 0.9432,
+                "prevalence": 0.1802,
+                "recall_at_0_5": 1.0,
+                "recall_at_oof_threshold": 1.0
+              }
+            ],
+            "mean_fold_average_precision": 0.9975,
+            "mean_fold_recall_at_0_5": 0.9806,
+            "mean_fold_recall_at_oof_threshold": 0.9806,
+            "min_fold_average_precision": 0.9959,
+            "oof_threshold": 0.5448,
+            "pooled_average_precision": 0.9972
+          }
+        },
+        "seconds": 207.8
+      },
+      "no_class_weight (current)": {
+        "mean_pooled_average_precision": 0.9839,
+        "params": {
+          "learning_rate": 0.05,
+          "max_iter": 300,
+          "max_leaf_nodes": 31
+        },
+        "per_defect": {
+          "blur": {
+            "folds": [
+              {
+                "average_precision": 0.9863,
+                "positives": 243,
+                "precision_at_0_5": 0.9496,
+                "precision_at_oof_threshold": 0.9496,
+                "prevalence": 0.2607,
+                "recall_at_0_5": 0.93,
+                "recall_at_oof_threshold": 0.93
+              },
+              {
+                "average_precision": 0.9853,
+                "positives": 229,
+                "precision_at_0_5": 0.9581,
+                "precision_at_oof_threshold": 0.9581,
+                "prevalence": 0.2462,
+                "recall_at_0_5": 0.8996,
+                "recall_at_oof_threshold": 0.8996
+              },
+              {
+                "average_precision": 0.9866,
+                "positives": 208,
+                "precision_at_0_5": 0.9209,
+                "precision_at_oof_threshold": 0.9209,
+                "prevalence": 0.2254,
+                "recall_at_0_5": 0.9519,
+                "recall_at_oof_threshold": 0.9519
+              },
+              {
+                "average_precision": 0.9936,
+                "positives": 225,
+                "precision_at_0_5": 0.9595,
+                "precision_at_oof_threshold": 0.9595,
+                "prevalence": 0.244,
+                "recall_at_0_5": 0.9467,
+                "recall_at_oof_threshold": 0.9467
+              },
+              {
+                "average_precision": 0.9739,
+                "positives": 224,
+                "precision_at_0_5": 0.9289,
+                "precision_at_oof_threshold": 0.9289,
+                "prevalence": 0.2432,
+                "recall_at_0_5": 0.933,
+                "recall_at_oof_threshold": 0.933
+              }
+            ],
+            "mean_fold_average_precision": 0.9851,
+            "mean_fold_recall_at_0_5": 0.9322,
+            "mean_fold_recall_at_oof_threshold": 0.9322,
+            "min_fold_average_precision": 0.9739,
+            "oof_threshold": 0.5002,
+            "pooled_average_precision": 0.9847
+          },
+          "compression": {
+            "folds": [
+              {
+                "average_precision": 0.9998,
+                "positives": 220,
+                "precision_at_0_5": 0.9909,
+                "precision_at_oof_threshold": 0.9909,
+                "prevalence": 0.2361,
+                "recall_at_0_5": 0.9909,
+                "recall_at_oof_threshold": 0.9909
+              },
+              {
+                "average_precision": 0.9998,
+                "positives": 239,
+                "precision_at_0_5": 0.9835,
+                "precision_at_oof_threshold": 0.9835,
+                "prevalence": 0.257,
+                "recall_at_0_5": 1.0,
+                "recall_at_oof_threshold": 1.0
+              },
+              {
+                "average_precision": 0.9997,
+                "positives": 224,
+                "precision_at_0_5": 0.991,
+                "precision_at_oof_threshold": 0.9911,
+                "prevalence": 0.2427,
+                "recall_at_0_5": 0.9866,
+                "recall_at_oof_threshold": 0.9955
+              },
+              {
+                "average_precision": 0.9982,
+                "positives": 236,
+                "precision_at_0_5": 0.9913,
+                "precision_at_oof_threshold": 0.9914,
+                "prevalence": 0.256,
+                "recall_at_0_5": 0.9703,
+                "recall_at_oof_threshold": 0.9746
+              },
+              {
+                "average_precision": 1.0,
+                "positives": 242,
+                "precision_at_0_5": 0.9959,
+                "precision_at_oof_threshold": 0.9959,
+                "prevalence": 0.2628,
+                "recall_at_0_5": 0.9917,
+                "recall_at_oof_threshold": 0.9917
+              }
+            ],
+            "mean_fold_average_precision": 0.9995,
+            "mean_fold_recall_at_0_5": 0.9879,
+            "mean_fold_recall_at_oof_threshold": 0.9905,
+            "min_fold_average_precision": 0.9982,
+            "oof_threshold": 0.3916,
+            "pooled_average_precision": 0.9994
+          },
+          "corruption": {
+            "folds": [
+              {
+                "average_precision": 0.9671,
+                "positives": 82,
+                "precision_at_0_5": 0.9367,
+                "precision_at_oof_threshold": 0.939,
+                "prevalence": 0.088,
+                "recall_at_0_5": 0.9024,
+                "recall_at_oof_threshold": 0.939
+              },
+              {
+                "average_precision": 0.9696,
+                "positives": 83,
+                "precision_at_0_5": 0.9351,
+                "precision_at_oof_threshold": 0.8941,
+                "prevalence": 0.0892,
+                "recall_at_0_5": 0.8675,
+                "recall_at_oof_threshold": 0.9157
+              },
+              {
+                "average_precision": 0.9413,
+                "positives": 84,
+                "precision_at_0_5": 0.9383,
+                "precision_at_oof_threshold": 0.9157,
+                "prevalence": 0.091,
+                "recall_at_0_5": 0.9048,
+                "recall_at_oof_threshold": 0.9048
+              },
+              {
+                "average_precision": 0.9414,
+                "positives": 82,
+                "precision_at_0_5": 0.8642,
+                "precision_at_oof_threshold": 0.8588,
+                "prevalence": 0.0889,
+                "recall_at_0_5": 0.8537,
+                "recall_at_oof_threshold": 0.8902
+              },
+              {
+                "average_precision": 0.9712,
+                "positives": 83,
+                "precision_at_0_5": 0.96,
+                "precision_at_oof_threshold": 0.9474,
+                "prevalence": 0.0901,
+                "recall_at_0_5": 0.8675,
+                "recall_at_oof_threshold": 0.8675
+              }
+            ],
+            "mean_fold_average_precision": 0.9581,
+            "mean_fold_recall_at_0_5": 0.8792,
+            "mean_fold_recall_at_oof_threshold": 0.9034,
+            "min_fold_average_precision": 0.9413,
+            "oof_threshold": 0.236,
+            "pooled_average_precision": 0.9571
+          },
+          "noise": {
+            "folds": [
+              {
+                "average_precision": 0.9813,
+                "positives": 241,
+                "precision_at_0_5": 0.9727,
+                "precision_at_oof_threshold": 0.9559,
+                "prevalence": 0.2586,
+                "recall_at_0_5": 0.888,
+                "recall_at_oof_threshold": 0.9004
+              },
+              {
+                "average_precision": 0.9732,
+                "positives": 233,
+                "precision_at_0_5": 0.9231,
+                "precision_at_oof_threshold": 0.9039,
+                "prevalence": 0.2505,
+                "recall_at_0_5": 0.8755,
+                "recall_at_oof_threshold": 0.8884
+              },
+              {
+                "average_precision": 0.9809,
+                "positives": 244,
+                "precision_at_0_5": 0.9449,
+                "precision_at_oof_threshold": 0.9378,
+                "prevalence": 0.2644,
+                "recall_at_0_5": 0.9139,
+                "recall_at_oof_threshold": 0.9262
+              },
+              {
+                "average_precision": 0.9799,
+                "positives": 241,
+                "precision_at_0_5": 0.9631,
+                "precision_at_oof_threshold": 0.96,
+                "prevalence": 0.2614,
+                "recall_at_0_5": 0.8672,
+                "recall_at_oof_threshold": 0.8963
+              },
+              {
+                "average_precision": 0.9792,
+                "positives": 224,
+                "precision_at_0_5": 0.9803,
+                "precision_at_oof_threshold": 0.9709,
+                "prevalence": 0.2432,
+                "recall_at_0_5": 0.8884,
+                "recall_at_oof_threshold": 0.8929
+              }
+            ],
+            "mean_fold_average_precision": 0.9789,
+            "mean_fold_recall_at_0_5": 0.8866,
+            "mean_fold_recall_at_oof_threshold": 0.9008,
+            "min_fold_average_precision": 0.9732,
+            "oof_threshold": 0.3309,
+            "pooled_average_precision": 0.9786
+          },
+          "overexposure": {
+            "folds": [
+              {
+                "average_precision": 0.9802,
+                "positives": 134,
+                "precision_at_0_5": 0.9265,
+                "precision_at_oof_threshold": 0.9545,
+                "prevalence": 0.1438,
+                "recall_at_0_5": 0.9403,
+                "recall_at_oof_threshold": 0.9403
+              },
+              {
+                "average_precision": 0.9969,
+                "positives": 139,
+                "precision_at_0_5": 0.9853,
+                "precision_at_oof_threshold": 0.9925,
+                "prevalence": 0.1495,
+                "recall_at_0_5": 0.964,
+                "recall_at_oof_threshold": 0.9568
+              },
+              {
+                "average_precision": 0.9891,
+                "positives": 143,
+                "precision_at_0_5": 0.965,
+                "precision_at_oof_threshold": 0.9786,
+                "prevalence": 0.1549,
+                "recall_at_0_5": 0.965,
+                "recall_at_oof_threshold": 0.958
+              },
+              {
+                "average_precision": 0.9916,
+                "positives": 138,
+                "precision_at_0_5": 0.9301,
+                "precision_at_oof_threshold": 0.9429,
+                "prevalence": 0.1497,
+                "recall_at_0_5": 0.9638,
+                "recall_at_oof_threshold": 0.9565
+              },
+              {
+                "average_precision": 0.9735,
+                "positives": 148,
+                "precision_at_0_5": 0.9262,
+                "precision_at_oof_threshold": 0.9252,
+                "prevalence": 0.1607,
+                "recall_at_0_5": 0.9324,
+                "recall_at_oof_threshold": 0.9189
+              }
+            ],
+            "mean_fold_average_precision": 0.9863,
+            "mean_fold_recall_at_0_5": 0.9531,
+            "mean_fold_recall_at_oof_threshold": 0.9461,
+            "min_fold_average_precision": 0.9735,
+            "oof_threshold": 0.7305,
+            "pooled_average_precision": 0.9861
+          },
+          "underexposure": {
+            "folds": [
+              {
+                "average_precision": 0.9986,
+                "positives": 182,
+                "precision_at_0_5": 0.9834,
+                "precision_at_oof_threshold": 0.9783,
+                "prevalence": 0.1953,
+                "recall_at_0_5": 0.978,
+                "recall_at_oof_threshold": 0.989
+              },
+              {
+                "average_precision": 0.9956,
+                "positives": 173,
+                "precision_at_0_5": 0.9489,
+                "precision_at_oof_threshold": 0.9497,
+                "prevalence": 0.186,
+                "recall_at_0_5": 0.9653,
+                "recall_at_oof_threshold": 0.9827
+              },
+              {
+                "average_precision": 0.9967,
+                "positives": 186,
+                "precision_at_0_5": 0.9628,
+                "precision_at_oof_threshold": 0.9632,
+                "prevalence": 0.2015,
+                "recall_at_0_5": 0.9731,
+                "recall_at_oof_threshold": 0.9839
+              },
+              {
+                "average_precision": 0.9988,
+                "positives": 168,
+                "precision_at_0_5": 0.9818,
+                "precision_at_oof_threshold": 0.9759,
+                "prevalence": 0.1822,
+                "recall_at_0_5": 0.9643,
+                "recall_at_oof_threshold": 0.9643
+              },
+              {
+                "average_precision": 0.9985,
+                "positives": 166,
+                "precision_at_0_5": 0.9432,
+                "precision_at_oof_threshold": 0.9432,
+                "prevalence": 0.1802,
+                "recall_at_0_5": 1.0,
+                "recall_at_oof_threshold": 1.0
+              }
+            ],
+            "mean_fold_average_precision": 0.9976,
+            "mean_fold_recall_at_0_5": 0.9761,
+            "mean_fold_recall_at_oof_threshold": 0.984,
+            "min_fold_average_precision": 0.9956,
+            "oof_threshold": 0.1705,
+            "pooled_average_precision": 0.9974
+          }
+        },
+        "seconds": 43.4
+      }
+    },
+    "worst_head_ap_change_of_weighting": -0.0005
+  },
+  "learning_curve": [
+    {
+      "fraction_of_training_photographers": 0.5,
+      "mean_average_precision": 0.976,
+      "mean_training_samples_per_fold": 1847.2,
+      "pooled_average_precision": {
+        "blur": 0.9807,
+        "compression": 0.9989,
+        "corruption": 0.9277,
+        "noise": 0.9702,
+        "overexposure": 0.9831,
+        "underexposure": 0.9953
+      }
+    },
+    {
+      "fraction_of_training_photographers": 0.75,
+      "mean_average_precision": 0.9817,
+      "mean_training_samples_per_fold": 2780.4,
+      "pooled_average_precision": {
+        "blur": 0.9814,
+        "compression": 0.9993,
+        "corruption": 0.9521,
+        "noise": 0.9763,
+        "overexposure": 0.9839,
+        "underexposure": 0.9971
+      }
+    },
+    {
+      "fraction_of_training_photographers": 1.0,
+      "mean_average_precision": 0.9839,
+      "mean_training_samples_per_fold": 3702.4,
+      "pooled_average_precision": {
+        "blur": 0.9847,
+        "compression": 0.9994,
+        "corruption": 0.9571,
+        "noise": 0.9786,
+        "overexposure": 0.9861,
+        "underexposure": 0.9974
+      }
+    }
+  ],
+  "params": {
+    "learning_rate": 0.05,
+    "max_iter": 300,
+    "max_leaf_nodes": 31
+  },
+  "split": "train",
+  "stratification": [
+    {
+      "distinct_strata": 3,
+      "group_separation_problems": [],
+      "held_out_sizes": [
+        932,
+        930,
+        923,
+        922,
+        921
+      ],
+      "max_abs_prevalence_deviation": {
+        "blur": 0.0186,
+        "compression": 0.0148,
+        "corruption": 0.0016,
+        "noise": 0.0124,
+        "overexposure": 0.009,
+        "underexposure": 0.0125
+      },
+      "max_quality_share_deviation": 0.0024,
+      "max_relative_prevalence_deviation": {
+        "blur": 0.0762,
+        "compression": 0.059,
+        "corruption": 0.0179,
+        "noise": 0.0485,
+        "overexposure": 0.0593,
+        "underexposure": 0.0661
+      },
+      "mean_max_relative_deviation": 0.0545,
+      "stratify_on": "overall_quality (current)"
+    },
+    {
+      "distinct_strata": 20,
+      "group_separation_problems": [],
+      "held_out_sizes": [
+        920,
+        932,
+        919,
+        923,
+        934
+      ],
+      "max_abs_prevalence_deviation": {
+        "blur": 0.0007,
+        "compression": 0.0016,
+        "corruption": 0.0016,
+        "noise": 0.0021,
+        "overexposure": 0.0028,
+        "underexposure": 0.0019
+      },
+      "max_quality_share_deviation": 0.0097,
+      "max_relative_prevalence_deviation": {
+        "blur": 0.0029,
+        "compression": 0.0064,
+        "corruption": 0.0179,
+        "noise": 0.0082,
+        "overexposure": 0.0185,
+        "underexposure": 0.01
+      },
+      "mean_max_relative_deviation": 0.0106,
+      "stratify_on": "defect_combination"
+    },
+    {
+      "distinct_strata": 4,
+      "group_separation_problems": [],
+      "held_out_sizes": [
+        922,
+        922,
+        922,
+        932,
+        930
+      ],
+      "max_abs_prevalence_deviation": {
+        "blur": 0.0138,
+        "compression": 0.0094,
+        "corruption": 0.0006,
+        "noise": 0.0158,
+        "overexposure": 0.0165,
+        "underexposure": 0.0083
+      },
+      "max_quality_share_deviation": 0.0062,
+      "max_relative_prevalence_deviation": {
+        "blur": 0.0566,
+        "compression": 0.0375,
+        "corruption": 0.0067,
+        "noise": 0.0618,
+        "overexposure": 0.1088,
+        "underexposure": 0.0439
+      },
+      "mean_max_relative_deviation": 0.0525,
+      "stratify_on": "corruption_x_quality"
+    }
+  ],
+  "stratification_decision": "Current mean max relative prevalence deviation 0.0545; best alternative 'defect_combination' 0.0106. Rule: change the stratification target only if an alternative halves the current deviation. 'defect_combination' halves the deviation, so its effect on the out-of-fold estimates was measured: largest pooled-AP change 0.0024, largest F1-threshold change 0.1839. Second-stage rule: adopt only if some head's pooled out-of-fold AP changes by more than 0.01 (the estimates the folds feed would otherwise be the same within selection noise). **Decision: keep stratifying on overall quality** (better quality-class balance; the frozen presence and quality components were built on these folds)."
+}

@@ -100,13 +100,16 @@ PIXELIQ/
 │       └── styles/               # Tailwind entry, design tokens
 ├── ml/                           # run from the repo root: python -m ml.scripts.<name>
 │   ├── requirements.txt          # pinned dataset/ML dependencies (root .venv)
-│   ├── configs/                  # dataset.toml (implemented); training config (Phase 3)
+│   ├── configs/                  # dataset.toml; training.toml (Phase 3)
 │   ├── data_engineering/         # Phase 1: acquisition, source loading, degradations, labelling,
 │   │                             #   splitting, generation, validation, statistics, strict decoder
 │   ├── features/                 # Phase 2: preprocessing, feature families, schema, extractor, table I/O
+│   ├── training/                 # Phase 3: targets, data checks, grouped CV, models, severity heads, selection,
+│   │                             #   calibration, metrics, explainability, bundle + test guard and ledger,
+│   │                             #   training-design audit, reports
 │   ├── scripts/                  # acquire_commons, prepare_dataset, generate_degradations,
-│   │                             #   validate_dataset, dataset_report, extract_features, feature_report;
-│   │                             #   later train, evaluate
+│   │                             #   validate_dataset, dataset_report, extract_features, feature_report,
+│   │                             #   train_models, freeze_model, evaluate_test, audit_training
 │   ├── tests/                    # pytest, synthetic fixtures only
 │   ├── datasets/                 # (git-ignored) source/, prepared/, generated/<split>/, manifests/, features/
 │   ├── artifacts/
@@ -286,3 +289,8 @@ Measured and reported in Phase 7 (`ml/reports/latency.md`), not assumed.
 | 11 | 2026-12-05 | Group-aware split by photographer | split by source image | Commons authors often upload series of the same scene; per-image splits would leak scenes across partitions. |
 | 12 | 2026-12-05 | All generated samples stored in one lossless format | keep compressed samples as JPEG | A per-label container format would leak the compression label to any feature that reads file metadata. |
 | 13 | 2026-12-05 | Feature engine in `ml/features`, imported by the backend; backend package scaffolding moved to Phase 4 | `backend/src/pixeliq/cv` as planned in Phase 0 | Phase 2 was specified as a feature engine under `ml/`. One implementation shared by training and serving still holds; the backend image will include `ml/features` and the decoder it uses. |
+| 14 | 2026-12-05 | Phase 3 trains binary presence heads + a direct 3-class quality classifier; severity output open for Phase 4 | ordinal severity heads (decision #4) | The Phase 3 specification asked for presence and overall quality. **Resolved 2026-12-06 by #16.** |
+| 15 | 2026-12-05 | scikit-learn only (HistGradientBoosting); no XGBoost, no SHAP | XGBoost + TreeSHAP | Neither was installed; scikit-learn's boosting and permutation importance cover the requirement without new dependencies. |
+| 16 | 2026-12-06 | Six severity heads (0–3) beside the unchanged presence heads and quality classifier; multiclass and Frank & Hall ordinal decompositions compared, chosen on validation macro-averaged MAE | derive severity from presence probability | Decision #4. Severity is predicted from the features, never from a presence probability; presence and severity are separate outputs and may disagree (`model-training.md` §1). |
+| 17 | 2026-12-06 | Test-split use is recorded in an append-only ledger (`ml/reports/test_evaluations.jsonl`); a new model on a used split requires a declared extension, and reports are numbered, never overwritten | overwrite `test_evaluation.json` | The severity heads were evaluated on a test split already used for presence and quality. The ledger and the disclosure in every report keep that visible (`model-training.md` §7). |
+| 18 | 2026-12-06 | CV stays stratified on overall quality; HGB stays unweighted; final fit stays train-only | stratify on defect combination; class weights; refit on train+validation | Train-only audit (`ml/reports/training_audit.md`): the alternatives changed pooled out-of-fold AP by ≤ 0.003 and class weights cost ~5× training time; refitting would leave no held-out check of the frozen thresholds and calibrators. |

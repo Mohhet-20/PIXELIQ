@@ -1,0 +1,84 @@
+# PIXELIQ training configuration (Phase 3). See docs/model-training.md.
+#
+# The SHA-256 of this file's parsed content is recorded in every run and model bundle. Candidate grids are
+# deliberately small: the dataset has 422 training sources, and a large search would mostly fit noise in the
+# cross-validation estimate.
+
+[training]
+seed = 20261205
+# The feature table must have been written with exactly this schema (Phase 2, schema 1.0.0 at 1024 px).
+feature_schema_fingerprint = "4954989d7cd119f98bcc97225db1578d7b57703289958afe0629d945cbcf1119"
+
+[cv]
+# Grouped by photographer (group_id); every source belongs to exactly one group, so sources never cross folds.
+n_splits = 5
+group_key = "group_id"
+# Stratification target for StratifiedGroupKFold (the 3-class overall quality label).
+stratify_on = "overall_quality"
+
+[selection]
+# Hyperparameters within a model family: chosen on train cross-validation only.
+#   defects: mean over the six heads of out-of-fold average precision (threshold-free)
+#   quality: out-of-fold macro F1 (argmax decision)
+# Model family: chosen on the validation split by macro F1 (defects: mean of per-defect F1 at the thresholds
+# chosen on train out-of-fold predictions). Families within `tie_margin` are decided by the secondary metric
+# (defects: mean validation average precision; quality: validation multiclass Brier score), then by the
+# simplicity order below.
+tie_margin = 0.01
+simplicity_order = ["dummy", "logistic_regression", "hist_gradient_boosting", "random_forest"]
+
+[thresholds]
+# Per-defect decision threshold maximising F1 on train out-of-fold probabilities. Candidates are the distinct
+# out-of-fold probabilities; ties go to the threshold closest to 0.5.
+objective = "f1"
+
+[calibration]
+# Fitted on train out-of-fold probabilities; chosen by validation Brier score. "none" is kept unless a method
+# lowers the validation Brier score by more than `min_brier_improvement`.
+methods = ["none", "sigmoid", "isotonic"]
+min_brier_improvement = 0.0005
+ece_bins = 10
+
+[severity]
+# Six ordinal severity heads (0 none, 1 mild, 2 moderate, 3 severe), independent of the presence heads.
+# Each (family, approach) pair reuses that family's grid under [candidates]. Random forests are not tried:
+# they were dominated on presence and give the largest artifacts. Hyperparameters per pair: train CV, mean over
+# heads of macro-averaged MAE. Pair: validation macro-averaged MAE (lower is better); within `tie_margin`,
+# quadratic-weighted kappa, then the simplicity order. Decision: arg-max of the level distribution.
+approaches = ["multiclass", "ordinal"]
+families = ["dummy", "logistic_regression", "hist_gradient_boosting"]
+simplicity_order = ["dummy/multiclass", "logistic_regression/multiclass", "logistic_regression/ordinal",
+                    "hist_gradient_boosting/multiclass", "hist_gradient_boosting/ordinal"]
+
+[explainability]
+permutation_repeats = 5
+
+# ---- Candidate models. Each grid entry is one configuration; every key is passed to the estimator. ----
+
+[[candidates.dummy]]
+strategy = "prior"
+
+[[candidates.logistic_regression]]
+C = 0.1
+[[candidates.logistic_regression]]
+C = 1.0
+[[candidates.logistic_regression]]
+C = 10.0
+
+[[candidates.random_forest]]
+n_estimators = 300
+max_features = "sqrt"
+min_samples_leaf = 1
+[[candidates.random_forest]]
+n_estimators = 300
+max_features = "sqrt"
+min_samples_leaf = 4
+
+[[candidates.hist_gradient_boosting]]
+learning_rate = 0.1
+max_iter = 200
+max_leaf_nodes = 15
+[[candidates.hist_gradient_boosting]]
+learning_rate = 0.05
+max_iter = 300
+max_leaf_nodes = 31

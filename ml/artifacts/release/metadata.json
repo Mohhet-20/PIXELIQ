@@ -1,0 +1,500 @@
+{
+  "artifacts": {
+    "model.joblib": {
+      "bytes": 8599001,
+      "sha256": "275dd294ccaf23cea633be7f288ea33a22b64f4a2c62b213981de835942030bb"
+    }
+  },
+  "bundle_format_version": "2.0",
+  "created_at": "2026-12-05T20:02:52+00:00",
+  "cv": {
+    "group_key": "group_id",
+    "n_splits": 5,
+    "seed": 20261205,
+    "strategy": "StratifiedGroupKFold(shuffle=True)",
+    "stratify_on": "overall_quality"
+  },
+  "dataset": {
+    "extraction_runtime": {
+      "numpy": "2.4.6",
+      "opencv": "4.14.0",
+      "pillow": "13.0.0",
+      "python": "3.11.9"
+    },
+    "feature_count": 60,
+    "feature_schema_fingerprint": "4954989d7cd119f98bcc97225db1578d7b57703289958afe0629d945cbcf1119",
+    "feature_schema_version": "1.0.0",
+    "feature_sidecar_sha256": "2e17a8cdf86c935d2fc41ce0640de1bb885f311161ea272acbfbe4c4044053b3",
+    "features_csv_sha256": "d68aaabd5e54303cea64a2e0a72859a2c55fa31298369df2fa842fad7932608c",
+    "samples_manifest_sha256": "94e4409b8cfe6f1c09c53284d91035f0ef60342e44dd34a6b293f45b60d5d0ba",
+    "sources_manifest_sha256": "331dabc74aa04225f74ae221174fc5ad8da427e7851ccf60a884b06443e1a98e",
+    "splits_used_for_fitting": [
+      "train"
+    ],
+    "splits_used_for_selection": [
+      "validation"
+    ],
+    "test_split_loaded": false,
+    "train": {
+      "defect_positives": {
+        "blur": 1129,
+        "compression": 1161,
+        "corruption": 414,
+        "noise": 1183,
+        "overexposure": 702,
+        "underexposure": 875
+      },
+      "defect_prevalence": {
+        "blur": 0.2439,
+        "compression": 0.2509,
+        "corruption": 0.0895,
+        "noise": 0.2556,
+        "overexposure": 0.1517,
+        "underexposure": 0.1891
+      },
+      "defects_per_sample": {
+        "0": 844,
+        "1": 2524,
+        "2": 840,
+        "3": 420
+      },
+      "groups": 305,
+      "quality_counts": {
+        "ACCEPTABLE": 844,
+        "DEFECTIVE": 2071,
+        "DEGRADED": 1713
+      },
+      "samples": 4628,
+      "severity_counts": {
+        "blur": {
+          "0": 3499,
+          "1": 295,
+          "2": 399,
+          "3": 435
+        },
+        "compression": {
+          "0": 3467,
+          "1": 298,
+          "2": 434,
+          "3": 429
+        },
+        "corruption": {
+          "0": 4214,
+          "1": 145,
+          "2": 154,
+          "3": 115
+        },
+        "noise": {
+          "0": 3445,
+          "1": 275,
+          "2": 477,
+          "3": 431
+        },
+        "overexposure": {
+          "0": 3926,
+          "1": 192,
+          "2": 245,
+          "3": 265
+        },
+        "underexposure": {
+          "0": 3753,
+          "1": 228,
+          "2": 324,
+          "3": 323
+        }
+      },
+      "sources": 422,
+      "variant_kinds": {
+        "benign": 422,
+        "clean": 422,
+        "compound": 420,
+        "corruption": 414,
+        "pair": 840,
+        "single": 2110
+      }
+    },
+    "validation": {
+      "defect_positives": {
+        "blur": 237,
+        "compression": 244,
+        "corruption": 89,
+        "noise": 269,
+        "overexposure": 154,
+        "underexposure": 176
+      },
+      "defect_prevalence": {
+        "blur": 0.2396,
+        "compression": 0.2467,
+        "corruption": 0.09,
+        "noise": 0.272,
+        "overexposure": 0.1557,
+        "underexposure": 0.178
+      },
+      "defects_per_sample": {
+        "0": 180,
+        "1": 539,
+        "2": 180,
+        "3": 90
+      },
+      "groups": 61,
+      "quality_counts": {
+        "ACCEPTABLE": 180,
+        "DEFECTIVE": 446,
+        "DEGRADED": 363
+      },
+      "samples": 989,
+      "severity_counts": {
+        "blur": {
+          "0": 752,
+          "1": 43,
+          "2": 92,
+          "3": 102
+        },
+        "compression": {
+          "0": 745,
+          "1": 57,
+          "2": 94,
+          "3": 93
+        },
+        "corruption": {
+          "0": 900,
+          "1": 27,
+          "2": 34,
+          "3": 28
+        },
+        "noise": {
+          "0": 720,
+          "1": 61,
+          "2": 105,
+          "3": 103
+        },
+        "overexposure": {
+          "0": 835,
+          "1": 36,
+          "2": 65,
+          "3": 53
+        },
+        "underexposure": {
+          "0": 813,
+          "1": 54,
+          "2": 66,
+          "3": 56
+        }
+      },
+      "sources": 90,
+      "variant_kinds": {
+        "benign": 90,
+        "clean": 90,
+        "compound": 90,
+        "corruption": 89,
+        "pair": 180,
+        "single": 450
+      }
+    }
+  },
+  "defect_model": {
+    "calibration": "isotonic",
+    "candidate": "hist_gradient_boosting#1",
+    "family": "hist_gradient_boosting",
+    "params": {
+      "learning_rate": 0.05,
+      "max_iter": 300,
+      "max_leaf_nodes": 31
+    },
+    "pipeline": "Pipeline(steps=[('model',\n                 HistGradientBoostingClassifier(early_stopping=False,\n                                                learning_rate=0.05,\n                                                max_iter=300,\n                                                random_state=20261205))])",
+    "preprocessing": "none (raw features; internal 255-bin quantisation fitted on training rows)",
+    "threshold_objective": "max F1 on train out-of-fold probabilities",
+    "thresholds": {
+      "blur": 0.49109907120743035,
+      "compression": 0.4666666666666667,
+      "corruption": 0.3951612903225806,
+      "noise": 0.4464285714285714,
+      "overexposure": 0.5023809523809524,
+      "underexposure": 0.43939393939393934
+    }
+  },
+  "features": {
+    "names": [
+      "sharp_laplacian_var",
+      "sharp_laplacian_var_norm",
+      "sharp_tenengrad_mean",
+      "sharp_gradient_p50",
+      "sharp_gradient_p90",
+      "sharp_gradient_p99",
+      "sharp_edge_density",
+      "sharp_hf_energy_ratio",
+      "sharp_multiscale_ratio",
+      "sharp_tile_max",
+      "sharp_tile_median",
+      "sharp_tile_min",
+      "lum_mean",
+      "lum_median",
+      "lum_p01",
+      "lum_p05",
+      "lum_p25",
+      "lum_p75",
+      "lum_p95",
+      "lum_p99",
+      "lum_dark_fraction",
+      "lum_bright_fraction",
+      "exposure_shadow_clip_fraction",
+      "exposure_highlight_clip_fraction",
+      "exposure_key_ev",
+      "hist_entropy",
+      "hist_skewness",
+      "hist_occupied_fraction",
+      "region_lum_tile_min",
+      "region_lum_tile_max",
+      "region_lum_tile_std",
+      "region_highlight_clip_tile_max",
+      "region_shadow_clip_tile_max",
+      "contrast_rms",
+      "contrast_range_p05_p95",
+      "contrast_range_p01_p99",
+      "contrast_michelson_p05_p95",
+      "contrast_local_mean",
+      "noise_sigma_global",
+      "noise_sigma_flat_p10",
+      "noise_sigma_cells_p50",
+      "noise_mad_residual",
+      "noise_impulse_fraction",
+      "noise_chroma_sigma_flat",
+      "compression_blockiness_h",
+      "compression_blockiness_v",
+      "compression_blockiness_mean",
+      "corrupt_uniform_row_fraction",
+      "corrupt_uniform_midtone_row_fraction",
+      "corrupt_longest_uniform_run",
+      "corrupt_constant_block_fraction",
+      "corrupt_constant_midtone_block_fraction",
+      "corrupt_row_jump_ratio",
+      "corrupt_col_jump_ratio",
+      "corrupt_row_activity_jump_ratio",
+      "corrupt_dead_channel_fraction",
+      "color_saturation_mean",
+      "color_saturation_std",
+      "color_colorfulness",
+      "color_cast"
+    ],
+    "schema_fingerprint": "4954989d7cd119f98bcc97225db1578d7b57703289958afe0629d945cbcf1119",
+    "schema_version": "1.0.0"
+  },
+  "model_version": "pixeliq-hist_gradient_boosting-20261205-1201ad5d",
+  "quality_model": {
+    "calibration": "sigmoid",
+    "candidate": "hist_gradient_boosting#1",
+    "decision": "arg-max of class probabilities",
+    "family": "hist_gradient_boosting",
+    "params": {
+      "learning_rate": 0.05,
+      "max_iter": 300,
+      "max_leaf_nodes": 31
+    },
+    "pipeline": "Pipeline(steps=[('model',\n                 HistGradientBoostingClassifier(early_stopping=False,\n                                                learning_rate=0.05,\n                                                max_iter=300,\n                                                random_state=20261205))])",
+    "preprocessing": "none (raw features; internal 255-bin quantisation fitted on training rows)"
+  },
+  "run_id": "20261205T200252Z-1201ad5d",
+  "runtime": {
+    "joblib": "1.6.0",
+    "numpy": "2.4.6",
+    "opencv-python-headless": "4.14.0.94",
+    "pillow": "13.0.0",
+    "python": "3.11.9",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.17.1"
+  },
+  "seeds": {
+    "cv": 20261205,
+    "training": 20261205
+  },
+  "severity_model": {
+    "approach": "multiclass",
+    "calibration": "none (severity probabilities are not post-hoc calibrated; no calibrated confidence is claimed)",
+    "candidate": "hist_gradient_boosting#0/multiclass",
+    "decision": "arg-max of the level distribution",
+    "family": "hist_gradient_boosting",
+    "level_names": [
+      "none",
+      "mild",
+      "moderate",
+      "severe"
+    ],
+    "levels": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "params": {
+      "learning_rate": 0.1,
+      "max_iter": 200,
+      "max_leaf_nodes": 15
+    },
+    "pipeline": "Pipeline(steps=[('model',\n                 HistGradientBoostingClassifier(early_stopping=False,\n                                                max_iter=200, max_leaf_nodes=15,\n                                                random_state=20261205))])",
+    "preprocessing": "none (raw features; internal 255-bin quantisation fitted on training rows)"
+  },
+  "targets": {
+    "defects": {
+      "definition": "binary presence: samples.jsonl labels[defect] >= 1 (generator severity 0-3); multi-label",
+      "names": [
+        "blur",
+        "underexposure",
+        "overexposure",
+        "noise",
+        "compression",
+        "corruption"
+      ],
+      "negatives": "clean and benign samples (all operations at severity 0) are negative for every defect"
+    },
+    "quality": {
+      "classes": [
+        "ACCEPTABLE",
+        "DEGRADED",
+        "DEFECTIVE"
+      ],
+      "definition": "samples.jsonl overall_quality, verified equal to ml.data_engineering.labeling.overall_quality"
+    },
+    "severity": {
+      "definition": "samples.jsonl labels[defect] (0-3), verified equal to labeling.labels_from_operations; 0 for absent defects; compound samples keep every defect's severity",
+      "levels": {
+        "0": "none",
+        "1": "mild",
+        "2": "moderate",
+        "3": "severe"
+      },
+      "names": [
+        "blur",
+        "underexposure",
+        "overexposure",
+        "noise",
+        "compression",
+        "corruption"
+      ]
+    }
+  },
+  "training_config": {
+    "calibration": {
+      "ece_bins": 10,
+      "methods": [
+        "none",
+        "sigmoid",
+        "isotonic"
+      ],
+      "min_brier_improvement": 0.0005
+    },
+    "candidates": {
+      "dummy": [
+        {
+          "strategy": "prior"
+        }
+      ],
+      "hist_gradient_boosting": [
+        {
+          "learning_rate": 0.1,
+          "max_iter": 200,
+          "max_leaf_nodes": 15
+        },
+        {
+          "learning_rate": 0.05,
+          "max_iter": 300,
+          "max_leaf_nodes": 31
+        }
+      ],
+      "logistic_regression": [
+        {
+          "C": 0.1
+        },
+        {
+          "C": 1.0
+        },
+        {
+          "C": 10.0
+        }
+      ],
+      "random_forest": [
+        {
+          "max_features": "sqrt",
+          "min_samples_leaf": 1,
+          "n_estimators": 300
+        },
+        {
+          "max_features": "sqrt",
+          "min_samples_leaf": 4,
+          "n_estimators": 300
+        }
+      ]
+    },
+    "cv": {
+      "group_key": "group_id",
+      "n_splits": 5,
+      "stratify_on": "overall_quality"
+    },
+    "explainability": {
+      "permutation_repeats": 5
+    },
+    "selection": {
+      "simplicity_order": [
+        "dummy",
+        "logistic_regression",
+        "hist_gradient_boosting",
+        "random_forest"
+      ],
+      "tie_margin": 0.01
+    },
+    "severity": {
+      "approaches": [
+        "multiclass",
+        "ordinal"
+      ],
+      "families": [
+        "dummy",
+        "logistic_regression",
+        "hist_gradient_boosting"
+      ],
+      "simplicity_order": [
+        "dummy/multiclass",
+        "logistic_regression/multiclass",
+        "logistic_regression/ordinal",
+        "hist_gradient_boosting/multiclass",
+        "hist_gradient_boosting/ordinal"
+      ]
+    },
+    "thresholds": {
+      "objective": "f1"
+    },
+    "training": {
+      "feature_schema_fingerprint": "4954989d7cd119f98bcc97225db1578d7b57703289958afe0629d945cbcf1119",
+      "seed": 20261205
+    }
+  },
+  "training_config_sha256": "1201ad5da76ec28037633fc06a724d59008587cf097e1755e975b3c2edaf29fc",
+  "validation": {
+    "defect_probabilities_sha256": "90041bf4168ac2b789c409415bcfe615d27de60c9c3625a0614640e127b9a94b",
+    "defects": {
+      "macro_f1": 0.9415757474373522,
+      "mean_average_precision": 0.9743626514010498,
+      "mean_brier": 0.016742081394256817,
+      "mean_roc_auc": 0.9938015544742539,
+      "micro_f1": 0.9456427955133736,
+      "weighted_f1": 0.9455181022724057
+    },
+    "note": "validation took part in model, threshold-free family and calibration selection; these metrics are optimistic. The locked test evaluation is the unbiased estimate.",
+    "quality": {
+      "accuracy": 0.9029322548028311,
+      "brier": 0.14879077631252963,
+      "macro_f1": 0.9098745408743899,
+      "macro_roc_auc_ovr": 0.9750007180238932,
+      "weighted_f1": 0.9030878196845974
+    },
+    "quality_probabilities_sha256": "92d27575adcf62243080c48acd69c54bbc4bef12ea6116b6d06d638b0789c8a1",
+    "severity": {
+      "mean_accuracy": 0.9440512301988541,
+      "mean_macro_f1": 0.8094020222475328,
+      "mean_macro_mae": 0.2551182779339789,
+      "mean_mae": 0.07751937984496124,
+      "mean_mae_when_present": 0.3361290110972248,
+      "mean_quadratic_weighted_kappa": 0.9182330288719305
+    },
+    "severity_probabilities_sha256": "6a4c19e642ec7b06f3bc7c08b10595ec760885a0df3a95b57f88c93736e38d15"
+  }
+}

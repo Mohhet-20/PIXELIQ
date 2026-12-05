@@ -1,0 +1,6736 @@
+{
+  "artifacts": {
+    "model.joblib": {
+      "bytes": 8599001,
+      "sha256": "275dd294ccaf23cea633be7f288ea33a22b64f4a2c62b213981de835942030bb"
+    }
+  },
+  "cv": {
+    "folds": [
+      {
+        "fold": 0,
+        "held_out_defect_prevalence": {
+          "blur": 0.2607,
+          "compression": 0.2361,
+          "corruption": 0.088,
+          "noise": 0.2586,
+          "overexposure": 0.1438,
+          "underexposure": 0.1953
+        },
+        "held_out_groups": 62,
+        "held_out_quality_counts": {
+          "ACCEPTABLE": 170,
+          "DEFECTIVE": 418,
+          "DEGRADED": 344
+        },
+        "held_out_samples": 932,
+        "held_out_sources": 85,
+        "shared_groups": 0,
+        "shared_sources": 0,
+        "train_samples": 3696
+      },
+      {
+        "fold": 1,
+        "held_out_defect_prevalence": {
+          "blur": 0.2462,
+          "compression": 0.257,
+          "corruption": 0.0892,
+          "noise": 0.2505,
+          "overexposure": 0.1495,
+          "underexposure": 0.186
+        },
+        "held_out_groups": 60,
+        "held_out_quality_counts": {
+          "ACCEPTABLE": 170,
+          "DEFECTIVE": 418,
+          "DEGRADED": 342
+        },
+        "held_out_samples": 930,
+        "held_out_sources": 85,
+        "shared_groups": 0,
+        "shared_sources": 0,
+        "train_samples": 3698
+      },
+      {
+        "fold": 2,
+        "held_out_defect_prevalence": {
+          "blur": 0.2254,
+          "compression": 0.2427,
+          "corruption": 0.091,
+          "noise": 0.2644,
+          "overexposure": 0.1549,
+          "underexposure": 0.2015
+        },
+        "held_out_groups": 61,
+        "held_out_quality_counts": {
+          "ACCEPTABLE": 168,
+          "DEFECTIVE": 412,
+          "DEGRADED": 343
+        },
+        "held_out_samples": 923,
+        "held_out_sources": 84,
+        "shared_groups": 0,
+        "shared_sources": 0,
+        "train_samples": 3705
+      },
+      {
+        "fold": 3,
+        "held_out_defect_prevalence": {
+          "blur": 0.244,
+          "compression": 0.256,
+          "corruption": 0.0889,
+          "noise": 0.2614,
+          "overexposure": 0.1497,
+          "underexposure": 0.1822
+        },
+        "held_out_groups": 62,
+        "held_out_quality_counts": {
+          "ACCEPTABLE": 168,
+          "DEFECTIVE": 411,
+          "DEGRADED": 343
+        },
+        "held_out_samples": 922,
+        "held_out_sources": 84,
+        "shared_groups": 0,
+        "shared_sources": 0,
+        "train_samples": 3706
+      },
+      {
+        "fold": 4,
+        "held_out_defect_prevalence": {
+          "blur": 0.2432,
+          "compression": 0.2628,
+          "corruption": 0.0901,
+          "noise": 0.2432,
+          "overexposure": 0.1607,
+          "underexposure": 0.1802
+        },
+        "held_out_groups": 60,
+        "held_out_quality_counts": {
+          "ACCEPTABLE": 168,
+          "DEFECTIVE": 412,
+          "DEGRADED": 341
+        },
+        "held_out_samples": 921,
+        "held_out_sources": 84,
+        "shared_groups": 0,
+        "shared_sources": 0,
+        "train_samples": 3707
+      }
+    ],
+    "group_key": "group_id",
+    "n_splits": 5,
+    "seed": 20261205,
+    "strategy": "StratifiedGroupKFold(shuffle=True)",
+    "stratify_on": "overall_quality"
+  },
+  "dataset": {
+    "extraction_runtime": {
+      "numpy": "2.4.6",
+      "opencv": "4.14.0",
+      "pillow": "13.0.0",
+      "python": "3.11.9"
+    },
+    "feature_count": 60,
+    "feature_schema_fingerprint": "4954989d7cd119f98bcc97225db1578d7b57703289958afe0629d945cbcf1119",
+    "feature_schema_version": "1.0.0",
+    "feature_sidecar_sha256": "2e17a8cdf86c935d2fc41ce0640de1bb885f311161ea272acbfbe4c4044053b3",
+    "features_csv_sha256": "d68aaabd5e54303cea64a2e0a72859a2c55fa31298369df2fa842fad7932608c",
+    "samples_manifest_sha256": "94e4409b8cfe6f1c09c53284d91035f0ef60342e44dd34a6b293f45b60d5d0ba",
+    "sources_manifest_sha256": "331dabc74aa04225f74ae221174fc5ad8da427e7851ccf60a884b06443e1a98e",
+    "splits_used_for_fitting": [
+      "train"
+    ],
+    "splits_used_for_selection": [
+      "validation"
+    ],
+    "test": {
+      "groups": 63,
+      "samples": 998,
+      "sources": 91
+    },
+    "test_split_loaded": false,
+    "train": {
+      "defect_positives": {
+        "blur": 1129,
+        "compression": 1161,
+        "corruption": 414,
+        "noise": 1183,
+        "overexposure": 702,
+        "underexposure": 875
+      },
+      "defect_prevalence": {
+        "blur": 0.2439,
+        "compression": 0.2509,
+        "corruption": 0.0895,
+        "noise": 0.2556,
+        "overexposure": 0.1517,
+        "underexposure": 0.1891
+      },
+      "defects_per_sample": {
+        "0": 844,
+        "1": 2524,
+        "2": 840,
+        "3": 420
+      },
+      "groups": 305,
+      "quality_counts": {
+        "ACCEPTABLE": 844,
+        "DEFECTIVE": 2071,
+        "DEGRADED": 1713
+      },
+      "samples": 4628,
+      "severity_counts": {
+        "blur": {
+          "0": 3499,
+          "1": 295,
+          "2": 399,
+          "3": 435
+        },
+        "compression": {
+          "0": 3467,
+          "1": 298,
+          "2": 434,
+          "3": 429
+        },
+        "corruption": {
+          "0": 4214,
+          "1": 145,
+          "2": 154,
+          "3": 115
+        },
+        "noise": {
+          "0": 3445,
+          "1": 275,
+          "2": 477,
+          "3": 431
+        },
+        "overexposure": {
+          "0": 3926,
+          "1": 192,
+          "2": 245,
+          "3": 265
+        },
+        "underexposure": {
+          "0": 3753,
+          "1": 228,
+          "2": 324,
+          "3": 323
+        }
+      },
+      "sources": 422,
+      "variant_kinds": {
+        "benign": 422,
+        "clean": 422,
+        "compound": 420,
+        "corruption": 414,
+        "pair": 840,
+        "single": 2110
+      }
+    },
+    "validation": {
+      "defect_positives": {
+        "blur": 237,
+        "compression": 244,
+        "corruption": 89,
+        "noise": 269,
+        "overexposure": 154,
+        "underexposure": 176
+      },
+      "defect_prevalence": {
+        "blur": 0.2396,
+        "compression": 0.2467,
+        "corruption": 0.09,
+        "noise": 0.272,
+        "overexposure": 0.1557,
+        "underexposure": 0.178
+      },
+      "defects_per_sample": {
+        "0": 180,
+        "1": 539,
+        "2": 180,
+        "3": 90
+      },
+      "groups": 61,
+      "quality_counts": {
+        "ACCEPTABLE": 180,
+        "DEFECTIVE": 446,
+        "DEGRADED": 363
+      },
+      "samples": 989,
+      "severity_counts": {
+        "blur": {
+          "0": 752,
+          "1": 43,
+          "2": 92,
+          "3": 102
+        },
+        "compression": {
+          "0": 745,
+          "1": 57,
+          "2": 94,
+          "3": 93
+        },
+        "corruption": {
+          "0": 900,
+          "1": 27,
+          "2": 34,
+          "3": 28
+        },
+        "noise": {
+          "0": 720,
+          "1": 61,
+          "2": 105,
+          "3": 103
+        },
+        "overexposure": {
+          "0": 835,
+          "1": 36,
+          "2": 65,
+          "3": 53
+        },
+        "underexposure": {
+          "0": 813,
+          "1": 54,
+          "2": 66,
+          "3": 56
+        }
+      },
+      "sources": 90,
+      "variant_kinds": {
+        "benign": 90,
+        "clean": 90,
+        "compound": 90,
+        "corruption": 89,
+        "pair": 180,
+        "single": 450
+      }
+    }
+  },
+  "defects": {
+    "calibration": [
+      {
+        "method": "none",
+        "validation_brier": {
+          "blur": 0.027448771120434593,
+          "compression": 0.00445850012978063,
+          "corruption": 0.0201801807387527,
+          "noise": 0.037521586828916015,
+          "overexposure": 0.014673252515494771,
+          "underexposure": 0.007191195939394765
+        },
+        "validation_ece": {
+          "blur": 0.024482705671024268,
+          "compression": 0.005397324318313649,
+          "corruption": 0.020182979498613723,
+          "noise": 0.03142869333561402,
+          "overexposure": 0.015984620804002075,
+          "underexposure": 0.007720728305885358
+        },
+        "validation_macro_f1": 0.9415757474373522,
+        "validation_mean_brier": 0.018578914545462247,
+        "validation_mean_ece": 0.017532841988908848
+      },
+      {
+        "method": "sigmoid",
+        "validation_brier": {
+          "blur": 0.024769589356017467,
+          "compression": 0.004170003945787225,
+          "corruption": 0.018165881112086925,
+          "noise": 0.03370282457008983,
+          "overexposure": 0.013265925917671185,
+          "underexposure": 0.00670698609123141
+        },
+        "validation_ece": {
+          "blur": 0.012229588821443432,
+          "compression": 0.00535282790876102,
+          "corruption": 0.011712269662508254,
+          "noise": 0.013044220140538156,
+          "overexposure": 0.008964162924229462,
+          "underexposure": 0.006120487835703323
+        },
+        "validation_macro_f1": 0.9415757474373522,
+        "validation_mean_brier": 0.016796868498814007,
+        "validation_mean_ece": 0.009570592882197275
+      },
+      {
+        "method": "isotonic",
+        "validation_brier": {
+          "blur": 0.02412252670279968,
+          "compression": 0.004324098949623747,
+          "corruption": 0.01770067777560635,
+          "noise": 0.03379335623895418,
+          "overexposure": 0.013848740716668785,
+          "underexposure": 0.0066630879818881565
+        },
+        "validation_ece": {
+          "blur": 0.010023889352988305,
+          "compression": 0.004381757734016324,
+          "corruption": 0.012413474848927058,
+          "noise": 0.007120072615928587,
+          "overexposure": 0.008006572836690574,
+          "underexposure": 0.00378707095476906
+        },
+        "validation_macro_f1": 0.9415757474373522,
+        "validation_mean_brier": 0.016742081394256817,
+        "validation_mean_ece": 0.007622139723886652
+      }
+    ],
+    "calibration_method": "isotonic",
+    "candidates": [
+      {
+        "candidate": "dummy#0",
+        "cv_average_precision": {
+          "blur": 0.23646540743871036,
+          "compression": 0.24400939237826513,
+          "corruption": 0.08874139304543652,
+          "noise": 0.2501277241151886,
+          "overexposure": 0.1479187985468094,
+          "underexposure": 0.18400916721765226
+        },
+        "cv_macro_f1_at_oof_thresholds": 0.32435434858309115,
+        "cv_mean_average_precision": 0.19187864712367705,
+        "cv_mean_brier": 0.15438560145685057,
+        "cv_mean_roc_auc": 0.48802220214333275,
+        "cv_seconds": 0.0,
+        "family": "dummy",
+        "params": {
+          "strategy": "prior"
+        }
+      },
+      {
+        "candidate": "logistic_regression#0",
+        "cv_average_precision": {
+          "blur": 0.9549430504553734,
+          "compression": 0.9879585415023813,
+          "corruption": 0.8503182422749688,
+          "noise": 0.9513967165199098,
+          "overexposure": 0.9786895885073723,
+          "underexposure": 0.995621887438332
+        },
+        "cv_macro_f1_at_oof_thresholds": 0.9069226551542119,
+        "cv_mean_average_precision": 0.9531546711163896,
+        "cv_mean_brier": 0.034750923125092294,
+        "cv_mean_roc_auc": 0.9885858025801683,
+        "cv_seconds": 0.7,
+        "family": "logistic_regression",
+        "params": {
+          "C": 0.1
+        }
+      },
+      {
+        "candidate": "logistic_regression#1",
+        "cv_average_precision": {
+          "blur": 0.9636456150100926,
+          "compression": 0.9931816711481706,
+          "corruption": 0.8612603143754327,
+          "noise": 0.9557031864892412,
+          "overexposure": 0.9780646307350207,
+          "underexposure": 0.9972183433372548
+        },
+        "cv_macro_f1_at_oof_thresholds": 0.9131442784486367,
+        "cv_mean_average_precision": 0.9581789601825355,
+        "cv_mean_brier": 0.03135192589700691,
+        "cv_mean_roc_auc": 0.9900548430964452,
+        "cv_seconds": 1.0,
+        "family": "logistic_regression",
+        "params": {
+          "C": 1.0
+        }
+      },
+      {
+        "candidate": "logistic_regression#2",
+        "cv_average_precision": {
+          "blur": 0.9647452288819622,
+          "compression": 0.9942034881162339,
+          "corruption": 0.8550156726850295,
+          "noise": 0.9556433753410377,
+          "overexposure": 0.9689461020145099,
+          "underexposure": 0.9969495421376942
+        },
+        "cv_macro_f1_at_oof_thresholds": 0.9090245759150326,
+        "cv_mean_average_precision": 0.9559172348627446,
+        "cv_mean_brier": 0.03178878018626929,
+        "cv_mean_roc_auc": 0.9897129506368719,
+        "cv_seconds": 1.4,
+        "family": "logistic_regression",
+        "params": {
+          "C": 10.0
+        }
+      },
+      {
+        "candidate": "random_forest#0",
+        "cv_average_precision": {
+          "blur": 0.9779272075400294,
+          "compression": 0.9986870977599401,
+          "corruption": 0.9301228584804923,
+          "noise": 0.9710343248243862,
+          "overexposure": 0.9778220188810242,
+          "underexposure": 0.9964564351271951
+        },
+        "cv_macro_f1_at_oof_thresholds": 0.9333381200777547,
+        "cv_mean_average_precision": 0.9753416571021778,
+        "cv_mean_brier": 0.021222392682224145,
+        "cv_mean_roc_auc": 0.994032188848926,
+        "cv_seconds": 28.0,
+        "family": "random_forest",
+        "params": {
+          "max_features": "sqrt",
+          "min_samples_leaf": 1,
+          "n_estimators": 300
+        }
+      },
+      {
+        "candidate": "random_forest#1",
+        "cv_average_precision": {
+          "blur": 0.9766098442547712,
+          "compression": 0.9984154673602954,
+          "corruption": 0.9256183984097287,
+          "noise": 0.9703061411448104,
+          "overexposure": 0.9779356601680274,
+          "underexposure": 0.9963013636033187
+        },
+        "cv_macro_f1_at_oof_thresholds": 0.9317038002411554,
+        "cv_mean_average_precision": 0.9741978124901586,
+        "cv_mean_brier": 0.022460694482284337,
+        "cv_mean_roc_auc": 0.9935320073269348,
+        "cv_seconds": 28.4,
+        "family": "random_forest",
+        "params": {
+          "max_features": "sqrt",
+          "min_samples_leaf": 4,
+          "n_estimators": 300
+        }
+      },
+      {
+        "candidate": "hist_gradient_boosting#0",
+        "cv_average_precision": {
+          "blur": 0.9846902732954691,
+          "compression": 0.9995172603560855,
+          "corruption": 0.9531228932386984,
+          "noise": 0.978813728638872,
+          "overexposure": 0.9862695740790813,
+          "underexposure": 0.9976621469432745
+        },
+        "cv_macro_f1_at_oof_thresholds": 0.9492835105316296,
+        "cv_mean_average_precision": 0.9833459794252467,
+        "cv_mean_brier": 0.015921147611758925,
+        "cv_mean_roc_auc": 0.9961607685222035,
+        "cv_seconds": 16.7,
+        "family": "hist_gradient_boosting",
+        "params": {
+          "learning_rate": 0.1,
+          "max_iter": 200,
+          "max_leaf_nodes": 15
+        }
+      },
+      {
+        "candidate": "hist_gradient_boosting#1",
+        "cv_average_precision": {
+          "blur": 0.9846588418801426,
+          "compression": 0.9993704412537744,
+          "corruption": 0.9571224786696735,
+          "noise": 0.9786351759940416,
+          "overexposure": 0.9860789899580424,
+          "underexposure": 0.997377712093606
+        },
+        "cv_macro_f1_at_oof_thresholds": 0.9470334198645577,
+        "cv_mean_average_precision": 0.9838739399748802,
+        "cv_mean_brier": 0.01671894994759432,
+        "cv_mean_roc_auc": 0.996154786948304,
+        "cv_seconds": 36.8,
+        "family": "hist_gradient_boosting",
+        "params": {
+          "learning_rate": 0.05,
+          "max_iter": 300,
+          "max_leaf_nodes": 31
+        }
+      }
+    ],
+    "families": [
+      {
+        "candidate": "dummy#0",
+        "family": "dummy",
+        "params": {
+          "strategy": "prior"
+        },
+        "thresholds_from_train_oof": {
+          "blur": 0.11985930735930736,
+          "compression": 0.1239546803345023,
+          "corruption": 0.044534412955465584,
+          "noise": 0.12672064777327935,
+          "overexposure": 0.07472349608848125,
+          "underexposure": 0.09298245614035087
+        },
+        "validation": {
+          "macro_f1": 0.3244669331575369,
+          "mean_average_precision": 0.19700033704078193,
+          "mean_brier": 0.1543599320386698,
+          "mean_ece": 0.006751521125931773,
+          "mean_roc_auc": 0.5,
+          "micro_f1": 0.3291566943544981,
+          "per_defect": {
+            "blur": {
+              "average_precision": 0.2396359959555106,
+              "f1": 0.3866231647634584,
+              "precision": 0.2396359959555106,
+              "recall": 1.0,
+              "roc_auc": 0.5
+            },
+            "compression": {
+              "average_precision": 0.24671385237613752,
+              "f1": 0.3957826439578264,
+              "precision": 0.24671385237613752,
+              "recall": 1.0,
+              "roc_auc": 0.5
+            },
+            "corruption": {
+              "average_precision": 0.08998988877654196,
+              "f1": 0.16512059369202226,
+              "precision": 0.08998988877654196,
+              "recall": 1.0,
+              "roc_auc": 0.5
+            },
+            "noise": {
+              "average_precision": 0.27199191102123355,
+              "f1": 0.4276629570747218,
+              "precision": 0.27199191102123355,
+              "recall": 1.0,
+              "roc_auc": 0.5
+            },
+            "overexposure": {
+              "average_precision": 0.1557128412537917,
+              "f1": 0.2694663167104112,
+              "precision": 0.1557128412537917,
+              "recall": 1.0,
+              "roc_auc": 0.5
+            },
+            "underexposure": {
+              "average_precision": 0.17795753286147623,
+              "f1": 0.3021459227467811,
+              "precision": 0.17795753286147623,
+              "recall": 1.0,
+              "roc_auc": 0.5
+            }
+          },
+          "weighted_f1": 0.35296254802666915
+        },
+        "validation_macro_f1": 0.3244669331575369,
+        "validation_macro_f1_at_0_5": 0.0,
+        "validation_mean_average_precision": 0.19700033704078193
+      },
+      {
+        "candidate": "logistic_regression#1",
+        "family": "logistic_regression",
+        "params": {
+          "C": 1.0
+        },
+        "thresholds_from_train_oof": {
+          "blur": 0.7235123644385684,
+          "compression": 0.59004076919109,
+          "corruption": 0.8369064972702226,
+          "noise": 0.7302457800975858,
+          "overexposure": 0.8111600486415783,
+          "underexposure": 0.7720791981249046
+        },
+        "validation": {
+          "macro_f1": 0.8991321708287807,
+          "mean_average_precision": 0.9466749586955197,
+          "mean_brier": 0.03595883043975339,
+          "mean_ece": 0.04169339994603983,
+          "mean_roc_auc": 0.9871428919371695,
+          "micro_f1": 0.9100213219616204,
+          "per_defect": {
+            "blur": {
+              "average_precision": 0.9594956392440989,
+              "f1": 0.9040511727078892,
+              "precision": 0.9137931034482759,
+              "recall": 0.8945147679324894,
+              "roc_auc": 0.9835936798635425
+            },
+            "compression": {
+              "average_precision": 0.9891088747214087,
+              "f1": 0.9518072289156626,
+              "precision": 0.9330708661417323,
+              "recall": 0.9713114754098361,
+              "roc_auc": 0.9962702167455166
+            },
+            "corruption": {
+              "average_precision": 0.8146783146638816,
+              "f1": 0.7619047619047619,
+              "precision": 0.72,
+              "recall": 0.8089887640449438,
+              "roc_auc": 0.9743071161048689
+            },
+            "noise": {
+              "average_precision": 0.9541258434354372,
+              "f1": 0.8775894538606404,
+              "precision": 0.8893129770992366,
+              "recall": 0.8661710037174721,
+              "roc_auc": 0.9775712515489468
+            },
+            "overexposure": {
+              "average_precision": 0.9682911657078427,
+              "f1": 0.9250814332247557,
+              "precision": 0.9281045751633987,
+              "recall": 0.922077922077922,
+              "roc_auc": 0.9921144723539932
+            },
+            "underexposure": {
+              "average_precision": 0.9943499144004484,
+              "f1": 0.9743589743589743,
+              "precision": 0.9771428571428571,
+              "recall": 0.9715909090909091,
+              "roc_auc": 0.99900061500615
+            }
+          },
+          "weighted_f1": 0.9104635576467229
+        },
+        "validation_macro_f1": 0.8991321708287807,
+        "validation_macro_f1_at_0_5": 0.87539148670639,
+        "validation_mean_average_precision": 0.9466749586955197
+      },
+      {
+        "candidate": "random_forest#0",
+        "family": "random_forest",
+        "params": {
+          "max_features": "sqrt",
+          "min_samples_leaf": 1,
+          "n_estimators": 300
+        },
+        "thresholds_from_train_oof": {
+          "blur": 0.41000000000000003,
+          "compression": 0.475,
+          "corruption": 0.305,
+          "noise": 0.4683333333333333,
+          "overexposure": 0.35833333333333334,
+          "underexposure": 0.45166666666666666
+        },
+        "validation": {
+          "macro_f1": 0.9239494063503159,
+          "mean_average_precision": 0.970243137402706,
+          "mean_brier": 0.02191660113095907,
+          "mean_ece": 0.025279182114369168,
+          "mean_roc_auc": 0.9929027144796487,
+          "micro_f1": 0.9316017316017317,
+          "per_defect": {
+            "blur": {
+              "average_precision": 0.9721129348459266,
+              "f1": 0.9205020920502092,
+              "precision": 0.9128630705394191,
+              "recall": 0.9282700421940928,
+              "roc_auc": 0.9914714067690098
+            },
+            "compression": {
+              "average_precision": 0.9994497511130238,
+              "f1": 0.9877049180327869,
+              "precision": 0.9877049180327869,
+              "recall": 0.9877049180327869,
+              "roc_auc": 0.9998239630322368
+            },
+            "corruption": {
+              "average_precision": 0.9044433438204817,
+              "f1": 0.8432432432432433,
+              "precision": 0.8125,
+              "recall": 0.8764044943820225,
+              "roc_auc": 0.9857303370786517
+            },
+            "noise": {
+              "average_precision": 0.9717797912962829,
+              "f1": 0.8951612903225806,
+              "precision": 0.9779735682819384,
+              "recall": 0.8252788104089219,
+              "roc_auc": 0.9868003923998347
+            },
+            "overexposure": {
+              "average_precision": 0.9789805704012909,
+              "f1": 0.9225806451612903,
+              "precision": 0.9166666666666666,
+              "recall": 0.9285714285714286,
+              "roc_auc": 0.9947118749513959
+            },
+            "underexposure": {
+              "average_precision": 0.994692432939229,
+              "f1": 0.9745042492917847,
+              "precision": 0.9717514124293786,
+              "recall": 0.9772727272727273,
+              "roc_auc": 0.9988783126467629
+            }
+          },
+          "weighted_f1": 0.9312200160748634
+        },
+        "validation_macro_f1": 0.9239494063503159,
+        "validation_macro_f1_at_0_5": 0.9143881032876511,
+        "validation_mean_average_precision": 0.970243137402706
+      },
+      {
+        "candidate": "hist_gradient_boosting#1",
+        "family": "hist_gradient_boosting",
+        "params": {
+          "learning_rate": 0.05,
+          "max_iter": 300,
+          "max_leaf_nodes": 31
+        },
+        "thresholds_from_train_oof": {
+          "blur": 0.5001853843773717,
+          "compression": 0.3916179862168666,
+          "corruption": 0.23598193246572402,
+          "noise": 0.33087579912105425,
+          "overexposure": 0.7304791148112038,
+          "underexposure": 0.17045388628388447
+        },
+        "validation": {
+          "macro_f1": 0.9415757474373522,
+          "mean_average_precision": 0.9792971672632983,
+          "mean_brier": 0.018578914545462247,
+          "mean_ece": 0.017532841988908848,
+          "mean_roc_auc": 0.9947212567655712,
+          "micro_f1": 0.9456427955133736,
+          "per_defect": {
+            "blur": {
+              "average_precision": 0.9812092610942369,
+              "f1": 0.9319148936170213,
+              "precision": 0.9399141630901288,
+              "recall": 0.9240506329113924,
+              "roc_auc": 0.9936091659933566
+            },
+            "compression": {
+              "average_precision": 0.999671795104089,
+              "f1": 0.9877049180327869,
+              "precision": 0.9877049180327869,
+              "recall": 0.9877049180327869,
+              "roc_auc": 0.999889976895148
+            },
+            "corruption": {
+              "average_precision": 0.9388588253009891,
+              "f1": 0.8864864864864865,
+              "precision": 0.8541666666666666,
+              "recall": 0.9213483146067416,
+              "roc_auc": 0.9912983770287142
+            },
+            "noise": {
+              "average_precision": 0.9764371820785946,
+              "f1": 0.915057915057915,
+              "precision": 0.9518072289156626,
+              "recall": 0.8810408921933085,
+              "roc_auc": 0.9888888888888889
+            },
+            "overexposure": {
+              "average_precision": 0.9822263758647742,
+              "f1": 0.9536423841059603,
+              "precision": 0.972972972972973,
+              "recall": 0.935064935064935,
+              "roc_auc": 0.9951862508748737
+            },
+            "underexposure": {
+              "average_precision": 0.9973795641371057,
+              "f1": 0.9746478873239437,
+              "precision": 0.9664804469273743,
+              "recall": 0.9829545454545454,
+              "roc_auc": 0.9994548809124455
+            }
+          },
+          "weighted_f1": 0.9455181022724057
+        },
+        "validation_macro_f1": 0.9415757474373522,
+        "validation_macro_f1_at_0_5": 0.9385285988610198,
+        "validation_mean_average_precision": 0.9792971672632983
+      }
+    ],
+    "selected_candidate": "hist_gradient_boosting#1",
+    "selected_family": "hist_gradient_boosting",
+    "selected_params": {
+      "learning_rate": 0.05,
+      "max_iter": 300,
+      "max_leaf_nodes": 31
+    },
+    "selection_reason": "highest validation_macro_f1",
+    "thresholds": {
+      "blur": 0.49109907120743035,
+      "compression": 0.4666666666666667,
+      "corruption": 0.3951612903225806,
+      "noise": 0.4464285714285714,
+      "overexposure": 0.5023809523809524,
+      "underexposure": 0.43939393939393934
+    }
+  },
+  "explainability": {
+    "correlated_feature_pairs_train": [
+      {
+        "a": "corrupt_uniform_row_fraction",
+        "b": "corrupt_longest_uniform_run",
+        "spearman": 1.0
+      },
+      {
+        "a": "exposure_highlight_clip_fraction",
+        "b": "region_highlight_clip_tile_max",
+        "spearman": 0.989
+      },
+      {
+        "a": "exposure_shadow_clip_fraction",
+        "b": "region_shadow_clip_tile_max",
+        "spearman": 0.987
+      },
+      {
+        "a": "lum_mean",
+        "b": "exposure_key_ev",
+        "spearman": 0.983
+      },
+      {
+        "a": "sharp_laplacian_var",
+        "b": "sharp_tile_median",
+        "spearman": 0.976
+      },
+      {
+        "a": "lum_mean",
+        "b": "lum_median",
+        "spearman": 0.972
+      },
+      {
+        "a": "sharp_tenengrad_mean",
+        "b": "sharp_gradient_p90",
+        "spearman": 0.971
+      },
+      {
+        "a": "compression_blockiness_h",
+        "b": "compression_blockiness_mean",
+        "spearman": 0.971
+      },
+      {
+        "a": "compression_blockiness_v",
+        "b": "compression_blockiness_mean",
+        "spearman": 0.971
+      },
+      {
+        "a": "lum_p05",
+        "b": "lum_dark_fraction",
+        "spearman": -0.966
+      },
+      {
+        "a": "sharp_laplacian_var",
+        "b": "sharp_tile_max",
+        "spearman": 0.962
+      },
+      {
+        "a": "sharp_gradient_p90",
+        "b": "contrast_local_mean",
+        "spearman": 0.962
+      },
+      {
+        "a": "sharp_laplacian_var_norm",
+        "b": "sharp_hf_energy_ratio",
+        "spearman": 0.96
+      },
+      {
+        "a": "contrast_rms",
+        "b": "contrast_range_p05_p95",
+        "spearman": 0.956
+      },
+      {
+        "a": "lum_median",
+        "b": "exposure_key_ev",
+        "spearman": 0.955
+      },
+      {
+        "a": "lum_p25",
+        "b": "exposure_key_ev",
+        "spearman": 0.955
+      },
+      {
+        "a": "sharp_tenengrad_mean",
+        "b": "contrast_local_mean",
+        "spearman": 0.954
+      },
+      {
+        "a": "lum_p99",
+        "b": "lum_bright_fraction",
+        "spearman": 0.948
+      },
+      {
+        "a": "noise_sigma_global",
+        "b": "noise_sigma_cells_p50",
+        "spearman": 0.947
+      },
+      {
+        "a": "sharp_edge_density",
+        "b": "contrast_local_mean",
+        "spearman": 0.942
+      },
+      {
+        "a": "sharp_tenengrad_mean",
+        "b": "sharp_gradient_p99",
+        "spearman": 0.941
+      },
+      {
+        "a": "sharp_laplacian_var",
+        "b": "noise_sigma_global",
+        "spearman": 0.932
+      },
+      {
+        "a": "lum_mean",
+        "b": "lum_p75",
+        "spearman": 0.932
+      },
+      {
+        "a": "lum_p05",
+        "b": "contrast_michelson_p05_p95",
+        "spearman": -0.928
+      },
+      {
+        "a": "lum_p75",
+        "b": "region_lum_tile_max",
+        "spearman": 0.928
+      },
+      {
+        "a": "sharp_tile_median",
+        "b": "noise_sigma_global",
+        "spearman": 0.926
+      },
+      {
+        "a": "sharp_laplacian_var",
+        "b": "noise_impulse_fraction",
+        "spearman": 0.918
+      },
+      {
+        "a": "sharp_tile_max",
+        "b": "noise_impulse_fraction",
+        "spearman": 0.917
+      },
+      {
+        "a": "lum_p95",
+        "b": "lum_bright_fraction",
+        "spearman": 0.915
+      },
+      {
+        "a": "sharp_tile_median",
+        "b": "contrast_local_mean",
+        "spearman": 0.913
+      },
+      {
+        "a": "lum_mean",
+        "b": "lum_p25",
+        "spearman": 0.912
+      },
+      {
+        "a": "lum_p25",
+        "b": "region_lum_tile_min",
+        "spearman": 0.911
+      },
+      {
+        "a": "sharp_gradient_p90",
+        "b": "sharp_edge_density",
+        "spearman": 0.908
+      },
+      {
+        "a": "lum_p95",
+        "b": "region_lum_tile_max",
+        "spearman": 0.907
+      },
+      {
+        "a": "sharp_laplacian_var",
+        "b": "contrast_local_mean",
+        "spearman": 0.905
+      },
+      {
+        "a": "lum_p01",
+        "b": "lum_p05",
+        "spearman": 0.903
+      },
+      {
+        "a": "sharp_laplacian_var",
+        "b": "sharp_laplacian_var_norm",
+        "spearman": 0.902
+      }
+    ],
+    "family_permutation": {
+      "baseline": {
+        "average_precision": {
+          "blur": 0.9758378884144354,
+          "compression": 0.9996406327382001,
+          "corruption": 0.9325089232824985,
+          "noise": 0.9726865970030733,
+          "overexposure": 0.9738739576374944,
+          "underexposure": 0.9916279093305972
+        },
+        "quality_log_loss": 0.26958721763683624,
+        "quality_macro_f1": 0.9098745408743899
+      },
+      "defects": {
+        "blur": [
+          {
+            "mean_ap_drop": 0.49223,
+            "name": "sharpness",
+            "std": 0.02421
+          },
+          {
+            "mean_ap_drop": 0.02702,
+            "name": "noise",
+            "std": 0.00485
+          },
+          {
+            "mean_ap_drop": 0.01285,
+            "name": "corruption",
+            "std": 0.00403
+          },
+          {
+            "mean_ap_drop": 0.01271,
+            "name": "compression",
+            "std": 0.00168
+          },
+          {
+            "mean_ap_drop": 0.00672,
+            "name": "exposure",
+            "std": 0.00239
+          },
+          {
+            "mean_ap_drop": 0.00099,
+            "name": "color",
+            "std": 0.00086
+          },
+          {
+            "mean_ap_drop": 0.00095,
+            "name": "contrast",
+            "std": 0.00086
+          }
+        ],
+        "compression": [
+          {
+            "mean_ap_drop": 0.65859,
+            "name": "compression",
+            "std": 0.02206
+          },
+          {
+            "mean_ap_drop": 0.05906,
+            "name": "noise",
+            "std": 0.0078
+          },
+          {
+            "mean_ap_drop": 0.01395,
+            "name": "corruption",
+            "std": 0.00558
+          },
+          {
+            "mean_ap_drop": 0.00333,
+            "name": "sharpness",
+            "std": 0.00225
+          },
+          {
+            "mean_ap_drop": 0.00037,
+            "name": "exposure",
+            "std": 0.00032
+          },
+          {
+            "mean_ap_drop": 5e-05,
+            "name": "contrast",
+            "std": 3e-05
+          },
+          {
+            "mean_ap_drop": 5e-05,
+            "name": "color",
+            "std": 4e-05
+          }
+        ],
+        "corruption": [
+          {
+            "mean_ap_drop": 0.732,
+            "name": "corruption",
+            "std": 0.01527
+          },
+          {
+            "mean_ap_drop": 0.22258,
+            "name": "noise",
+            "std": 0.0215
+          },
+          {
+            "mean_ap_drop": 0.20288,
+            "name": "compression",
+            "std": 0.021
+          },
+          {
+            "mean_ap_drop": 0.16063,
+            "name": "exposure",
+            "std": 0.03363
+          },
+          {
+            "mean_ap_drop": 0.02107,
+            "name": "color",
+            "std": 0.00724
+          },
+          {
+            "mean_ap_drop": 0.01199,
+            "name": "sharpness",
+            "std": 0.00555
+          },
+          {
+            "mean_ap_drop": 0.00512,
+            "name": "contrast",
+            "std": 0.00149
+          }
+        ],
+        "noise": [
+          {
+            "mean_ap_drop": 0.58585,
+            "name": "noise",
+            "std": 0.01783
+          },
+          {
+            "mean_ap_drop": 0.08821,
+            "name": "compression",
+            "std": 0.00524
+          },
+          {
+            "mean_ap_drop": 0.02277,
+            "name": "exposure",
+            "std": 0.00287
+          },
+          {
+            "mean_ap_drop": 0.01594,
+            "name": "sharpness",
+            "std": 0.00196
+          },
+          {
+            "mean_ap_drop": 0.00991,
+            "name": "corruption",
+            "std": 0.00303
+          },
+          {
+            "mean_ap_drop": 0.00125,
+            "name": "contrast",
+            "std": 0.00155
+          },
+          {
+            "mean_ap_drop": -0.00011,
+            "name": "color",
+            "std": 0.0003
+          }
+        ],
+        "overexposure": [
+          {
+            "mean_ap_drop": 0.81025,
+            "name": "exposure",
+            "std": 0.00803
+          },
+          {
+            "mean_ap_drop": 0.00683,
+            "name": "color",
+            "std": 0.00214
+          },
+          {
+            "mean_ap_drop": 0.0036,
+            "name": "compression",
+            "std": 0.00153
+          },
+          {
+            "mean_ap_drop": 0.00332,
+            "name": "sharpness",
+            "std": 0.00123
+          },
+          {
+            "mean_ap_drop": 0.00261,
+            "name": "noise",
+            "std": 0.00157
+          },
+          {
+            "mean_ap_drop": 0.00162,
+            "name": "corruption",
+            "std": 0.00289
+          },
+          {
+            "mean_ap_drop": 0.00038,
+            "name": "contrast",
+            "std": 0.00016
+          }
+        ],
+        "underexposure": [
+          {
+            "mean_ap_drop": 0.81466,
+            "name": "exposure",
+            "std": 0.00249
+          },
+          {
+            "mean_ap_drop": 0.0068,
+            "name": "color",
+            "std": 0.00248
+          },
+          {
+            "mean_ap_drop": 0.00204,
+            "name": "sharpness",
+            "std": 0.00035
+          },
+          {
+            "mean_ap_drop": 0.00185,
+            "name": "noise",
+            "std": 0.00081
+          },
+          {
+            "mean_ap_drop": 0.001,
+            "name": "corruption",
+            "std": 0.00018
+          },
+          {
+            "mean_ap_drop": 0.00038,
+            "name": "compression",
+            "std": 6e-05
+          },
+          {
+            "mean_ap_drop": 0.00023,
+            "name": "contrast",
+            "std": 9e-05
+          }
+        ]
+      },
+      "quality": [
+        {
+          "mean_log_loss_rise": 0.78355,
+          "mean_macro_f1_drop": 0.2418,
+          "name": "compression",
+          "std": 0.00682
+        },
+        {
+          "mean_log_loss_rise": 0.53375,
+          "mean_macro_f1_drop": 0.21653,
+          "name": "exposure",
+          "std": 0.01157
+        },
+        {
+          "mean_log_loss_rise": 0.49745,
+          "mean_macro_f1_drop": 0.22731,
+          "name": "noise",
+          "std": 0.00732
+        },
+        {
+          "mean_log_loss_rise": 0.23023,
+          "mean_macro_f1_drop": 0.09647,
+          "name": "corruption",
+          "std": 0.00477
+        },
+        {
+          "mean_log_loss_rise": 0.18603,
+          "mean_macro_f1_drop": 0.08404,
+          "name": "sharpness",
+          "std": 0.00547
+        },
+        {
+          "mean_log_loss_rise": 0.01643,
+          "mean_macro_f1_drop": 0.00234,
+          "name": "color",
+          "std": 0.00328
+        },
+        {
+          "mean_log_loss_rise": 0.00581,
+          "mean_macro_f1_drop": 0.00203,
+          "name": "contrast",
+          "std": 0.00297
+        }
+      ]
+    },
+    "feature_descriptions": {
+      "color_cast": {
+        "description": "Euclidean distance of the mean chromaticity ((mean_c + 1) / sum(mean + 1)) from neutral (1/3, 1/3, 1/3); gray-world colour cast.",
+        "family": "color",
+        "unit": "ratio"
+      },
+      "color_colorfulness": {
+        "description": "Hasler & Suesstrunk (2003): sqrt(sd_rg^2 + sd_yb^2) + 0.3 sqrt(mean_rg^2 + mean_yb^2), rg = R - G, yb = (R + G)/2 - B.",
+        "family": "color",
+        "unit": "luma"
+      },
+      "color_saturation_mean": {
+        "description": "Mean HSV saturation (max-min)/max, 0 where max = 0.",
+        "family": "color",
+        "unit": "fraction"
+      },
+      "color_saturation_std": {
+        "description": "Standard deviation of HSV saturation.",
+        "family": "color",
+        "unit": "fraction"
+      },
+      "compression_blockiness_h": {
+        "description": "(max over the 8 column phases of mean |horizontal neighbour difference| + 0.1) / (mean of the other 7 phases + 0.1): 8-px grid-boundary periodicity at vertical boundaries.",
+        "family": "compression",
+        "unit": "ratio"
+      },
+      "compression_blockiness_mean": {
+        "description": "Mean of the horizontal and vertical blockiness.",
+        "family": "compression",
+        "unit": "ratio"
+      },
+      "compression_blockiness_v": {
+        "description": "(max over the 8 row phases of mean |vertical neighbour difference| + 0.1) / (mean of the other 7 phases + 0.1): 8-px grid-boundary periodicity at horizontal boundaries.",
+        "family": "compression",
+        "unit": "ratio"
+      },
+      "contrast_local_mean": {
+        "description": "Mean over pixels of the Y' standard deviation in a 7x7 window.",
+        "family": "contrast",
+        "unit": "luma"
+      },
+      "contrast_michelson_p05_p95": {
+        "description": "(p95 - p05) / (p95 + p05 + 1) of Y' (robust Michelson contrast).",
+        "family": "contrast",
+        "unit": "ratio"
+      },
+      "contrast_range_p01_p99": {
+        "description": "99th minus 1st percentile of Y'.",
+        "family": "contrast",
+        "unit": "luma"
+      },
+      "contrast_range_p05_p95": {
+        "description": "95th minus 5th percentile of Y'.",
+        "family": "contrast",
+        "unit": "luma"
+      },
+      "contrast_rms": {
+        "description": "Standard deviation of Y' (RMS contrast).",
+        "family": "contrast",
+        "unit": "luma"
+      },
+      "corrupt_col_jump_ratio": {
+        "description": "Same as corrupt_row_jump_ratio for differences between neighbouring columns.",
+        "family": "corruption",
+        "unit": "ratio"
+      },
+      "corrupt_constant_block_fraction": {
+        "description": "Fraction of 8x8 blocks whose Y' standard deviation is < 1.",
+        "family": "corruption",
+        "unit": "fraction"
+      },
+      "corrupt_constant_midtone_block_fraction": {
+        "description": "Fraction of 8x8 blocks that are constant with mean Y' in [16, 239].",
+        "family": "corruption",
+        "unit": "fraction"
+      },
+      "corrupt_dead_channel_fraction": {
+        "description": "Max over R, G, B of the fraction of pixels with Y' >= 32 whose channel is <= 2.",
+        "family": "corruption",
+        "unit": "fraction"
+      },
+      "corrupt_longest_uniform_run": {
+        "description": "Longest run of consecutive uniform rows divided by the image height.",
+        "family": "corruption",
+        "unit": "fraction"
+      },
+      "corrupt_row_activity_jump_ratio": {
+        "description": "max_r |a(r+1) - a(r)| / (median_r a(r) + 1), a(r) = mean |Y'(r, c+1) - Y'(r, c)| (abrupt change of within-row detail, e.g. a band of garbage data).",
+        "family": "corruption",
+        "unit": "ratio"
+      },
+      "corrupt_row_jump_ratio": {
+        "description": "max_r d(r) / (median_r d(r) + 1), d(r) = mean |Y'(r+1, c) - Y'(r, c)| over columns.",
+        "family": "corruption",
+        "unit": "ratio"
+      },
+      "corrupt_uniform_midtone_row_fraction": {
+        "description": "Fraction of rows that are uniform and have mean Y' in [16, 239].",
+        "family": "corruption",
+        "unit": "fraction"
+      },
+      "corrupt_uniform_row_fraction": {
+        "description": "Fraction of rows whose Y' standard deviation is < 1.",
+        "family": "corruption",
+        "unit": "fraction"
+      },
+      "exposure_highlight_clip_fraction": {
+        "description": "Fraction of pixels with at least one channel >= 253.",
+        "family": "exposure",
+        "unit": "fraction"
+      },
+      "exposure_key_ev": {
+        "description": "log2(exp(mean(ln(0.0001 + Y_linear))) / 0.18): log-average linear luminance relative to mid-grey; bounded below by log2(1e-4/0.18) ~ -10.8.",
+        "family": "exposure",
+        "unit": "EV"
+      },
+      "exposure_shadow_clip_fraction": {
+        "description": "Fraction of pixels whose R, G and B are all <= 2.",
+        "family": "exposure",
+        "unit": "fraction"
+      },
+      "hist_entropy": {
+        "description": "Shannon entropy of the 256-bin histogram of rounded Y'.",
+        "family": "exposure",
+        "unit": "bits"
+      },
+      "hist_occupied_fraction": {
+        "description": "Fraction of the 256 Y' levels that occur.",
+        "family": "exposure",
+        "unit": "fraction"
+      },
+      "hist_skewness": {
+        "description": "Third central moment of Y' / (variance + 1)^1.5.",
+        "family": "exposure",
+        "unit": "dimensionless"
+      },
+      "lum_bright_fraction": {
+        "description": "Fraction of pixels with Y' > 223.",
+        "family": "exposure",
+        "unit": "fraction"
+      },
+      "lum_dark_fraction": {
+        "description": "Fraction of pixels with Y' < 32.",
+        "family": "exposure",
+        "unit": "fraction"
+      },
+      "lum_mean": {
+        "description": "Mean of Y'.",
+        "family": "exposure",
+        "unit": "luma"
+      },
+      "lum_median": {
+        "description": "Median of Y'.",
+        "family": "exposure",
+        "unit": "luma"
+      },
+      "lum_p01": {
+        "description": "1st percentile of Y'.",
+        "family": "exposure",
+        "unit": "luma"
+      },
+      "lum_p05": {
+        "description": "5th percentile of Y'.",
+        "family": "exposure",
+        "unit": "luma"
+      },
+      "lum_p25": {
+        "description": "25th percentile of Y'.",
+        "family": "exposure",
+        "unit": "luma"
+      },
+      "lum_p75": {
+        "description": "75th percentile of Y'.",
+        "family": "exposure",
+        "unit": "luma"
+      },
+      "lum_p95": {
+        "description": "95th percentile of Y'.",
+        "family": "exposure",
+        "unit": "luma"
+      },
+      "lum_p99": {
+        "description": "99th percentile of Y'.",
+        "family": "exposure",
+        "unit": "luma"
+      },
+      "noise_chroma_sigma_flat": {
+        "description": "Mean of the flat-cell (p10) Immerkaer sigma of R'-Y' and B'-Y'.",
+        "family": "noise",
+        "unit": "luma"
+      },
+      "noise_impulse_fraction": {
+        "description": "Fraction of pixels whose Y' exceeds the maximum, or is below the minimum, of its 8 neighbours by more than 48 (isolated impulses).",
+        "family": "noise",
+        "unit": "fraction"
+      },
+      "noise_mad_residual": {
+        "description": "1.4826 * MAD of (Y' - median3x3(Y')) over pixels at or below the 25th percentile of gradient magnitude.",
+        "family": "noise",
+        "unit": "luma"
+      },
+      "noise_sigma_cells_p50": {
+        "description": "Median over 16x16 cells of the per-cell Immerkaer sigma.",
+        "family": "noise",
+        "unit": "luma"
+      },
+      "noise_sigma_flat_p10": {
+        "description": "10th percentile over 16x16 cells of the per-cell Immerkaer sigma (flattest cells).",
+        "family": "noise",
+        "unit": "luma"
+      },
+      "noise_sigma_global": {
+        "description": "Immerkaer (1996) noise sigma of Y': sqrt(pi/2) / 6 * mean |Immerkaer response|.",
+        "family": "noise",
+        "unit": "luma"
+      },
+      "region_highlight_clip_tile_max": {
+        "description": "Maximum over 4x4 tiles of the tile's highlight-clip fraction (localized clipping).",
+        "family": "exposure",
+        "unit": "fraction"
+      },
+      "region_lum_tile_max": {
+        "description": "Maximum mean Y' over a 4x4 grid of tiles.",
+        "family": "exposure",
+        "unit": "luma"
+      },
+      "region_lum_tile_min": {
+        "description": "Minimum mean Y' over a 4x4 grid of tiles.",
+        "family": "exposure",
+        "unit": "luma"
+      },
+      "region_lum_tile_std": {
+        "description": "Standard deviation of tile mean Y' over a 4x4 grid.",
+        "family": "exposure",
+        "unit": "luma"
+      },
+      "region_shadow_clip_tile_max": {
+        "description": "Maximum over 4x4 tiles of the tile's shadow-clip fraction (localized crushed shadows).",
+        "family": "exposure",
+        "unit": "fraction"
+      },
+      "sharp_edge_density": {
+        "description": "Fraction of pixels marked by Canny (thresholds 50/150, L2 gradient) on Y'.",
+        "family": "sharpness",
+        "unit": "fraction"
+      },
+      "sharp_gradient_p50": {
+        "description": "Median Sobel gradient magnitude.",
+        "family": "sharpness",
+        "unit": "luma/px"
+      },
+      "sharp_gradient_p90": {
+        "description": "90th percentile of Sobel gradient magnitude.",
+        "family": "sharpness",
+        "unit": "luma/px"
+      },
+      "sharp_gradient_p99": {
+        "description": "99th percentile of Sobel gradient magnitude.",
+        "family": "sharpness",
+        "unit": "luma/px"
+      },
+      "sharp_hf_energy_ratio": {
+        "description": "Share of Hann-windowed (zero-padded to an efficient FFT size) power spectrum, DC excluded, at radial frequency >= 0.25 cycles/px; 0 for a constant image.",
+        "family": "sharpness",
+        "unit": "fraction"
+      },
+      "sharp_laplacian_var": {
+        "description": "Variance of the 4-neighbour Laplacian of Y' (Pech-Pacheco et al., 2000).",
+        "family": "sharpness",
+        "unit": "luma^2"
+      },
+      "sharp_laplacian_var_norm": {
+        "description": "sharp_laplacian_var / (Var(Y') + 1): Laplacian energy relative to global contrast.",
+        "family": "sharpness",
+        "unit": "ratio"
+      },
+      "sharp_multiscale_ratio": {
+        "description": "sharp_laplacian_var / (Laplacian variance of Y' area-downscaled by 2 + 1); falls when the finest scale has lost detail relative to the coarser scale.",
+        "family": "sharpness",
+        "unit": "ratio"
+      },
+      "sharp_tenengrad_mean": {
+        "description": "Mean of squared Sobel gradient magnitude (Tenengrad), Sobel scaled to luma/px.",
+        "family": "sharpness",
+        "unit": "(luma/px)^2"
+      },
+      "sharp_tile_max": {
+        "description": "Maximum Laplacian variance over a 4x4 grid of tiles.",
+        "family": "sharpness",
+        "unit": "luma^2"
+      },
+      "sharp_tile_median": {
+        "description": "Median Laplacian variance over a 4x4 grid of tiles.",
+        "family": "sharpness",
+        "unit": "luma^2"
+      },
+      "sharp_tile_min": {
+        "description": "Minimum Laplacian variance over a 4x4 grid of tiles.",
+        "family": "sharpness",
+        "unit": "luma^2"
+      }
+    },
+    "feature_permutation": {
+      "baseline": {
+        "average_precision": {
+          "blur": 0.9758378884144354,
+          "compression": 0.9996406327382001,
+          "corruption": 0.9325089232824985,
+          "noise": 0.9726865970030733,
+          "overexposure": 0.9738739576374944,
+          "underexposure": 0.9916279093305972
+        },
+        "quality_log_loss": 0.26958721763683624,
+        "quality_macro_f1": 0.9098745408743899
+      },
+      "defects": {
+        "blur": [
+          {
+            "mean_ap_drop": 0.02761,
+            "name": "sharp_gradient_p99",
+            "std": 0.00755
+          },
+          {
+            "mean_ap_drop": 0.02591,
+            "name": "sharp_tile_max",
+            "std": 0.00394
+          },
+          {
+            "mean_ap_drop": 0.01274,
+            "name": "sharp_multiscale_ratio",
+            "std": 0.00324
+          },
+          {
+            "mean_ap_drop": 0.01187,
+            "name": "noise_impulse_fraction",
+            "std": 0.00238
+          },
+          {
+            "mean_ap_drop": 0.00857,
+            "name": "sharp_tile_min",
+            "std": 0.00125
+          },
+          {
+            "mean_ap_drop": 0.00779,
+            "name": "sharp_hf_energy_ratio",
+            "std": 0.00231
+          },
+          {
+            "mean_ap_drop": 0.00621,
+            "name": "sharp_gradient_p90",
+            "std": 0.00112
+          },
+          {
+            "mean_ap_drop": 0.00237,
+            "name": "noise_mad_residual",
+            "std": 0.00146
+          },
+          {
+            "mean_ap_drop": 0.00165,
+            "name": "compression_blockiness_v",
+            "std": 0.00108
+          },
+          {
+            "mean_ap_drop": 0.00112,
+            "name": "compression_blockiness_h",
+            "std": 0.00084
+          },
+          {
+            "mean_ap_drop": 0.0011,
+            "name": "compression_blockiness_mean",
+            "std": 0.00081
+          },
+          {
+            "mean_ap_drop": 0.0008,
+            "name": "sharp_laplacian_var_norm",
+            "std": 0.00091
+          },
+          {
+            "mean_ap_drop": 0.0008,
+            "name": "corrupt_row_jump_ratio",
+            "std": 0.00054
+          },
+          {
+            "mean_ap_drop": 0.00079,
+            "name": "hist_occupied_fraction",
+            "std": 0.00084
+          },
+          {
+            "mean_ap_drop": 0.00073,
+            "name": "color_cast",
+            "std": 0.00013
+          },
+          {
+            "mean_ap_drop": 0.0007,
+            "name": "corrupt_row_activity_jump_ratio",
+            "std": 0.00054
+          },
+          {
+            "mean_ap_drop": 0.00056,
+            "name": "lum_p75",
+            "std": 0.00025
+          },
+          {
+            "mean_ap_drop": 0.00046,
+            "name": "contrast_local_mean",
+            "std": 0.00073
+          },
+          {
+            "mean_ap_drop": 0.00043,
+            "name": "region_lum_tile_min",
+            "std": 0.0002
+          },
+          {
+            "mean_ap_drop": 0.00039,
+            "name": "exposure_shadow_clip_fraction",
+            "std": 0.00027
+          },
+          {
+            "mean_ap_drop": 0.00039,
+            "name": "corrupt_col_jump_ratio",
+            "std": 0.00167
+          },
+          {
+            "mean_ap_drop": 0.00027,
+            "name": "sharp_gradient_p50",
+            "std": 0.00055
+          },
+          {
+            "mean_ap_drop": 0.00026,
+            "name": "hist_entropy",
+            "std": 0.00024
+          },
+          {
+            "mean_ap_drop": 0.00018,
+            "name": "lum_mean",
+            "std": 9e-05
+          },
+          {
+            "mean_ap_drop": 0.00018,
+            "name": "color_colorfulness",
+            "std": 0.00088
+          },
+          {
+            "mean_ap_drop": 0.00016,
+            "name": "lum_p99",
+            "std": 0.00033
+          },
+          {
+            "mean_ap_drop": 0.00014,
+            "name": "noise_sigma_global",
+            "std": 0.00019
+          },
+          {
+            "mean_ap_drop": 0.00013,
+            "name": "lum_p25",
+            "std": 6e-05
+          },
+          {
+            "mean_ap_drop": 9e-05,
+            "name": "region_lum_tile_std",
+            "std": 0.00017
+          },
+          {
+            "mean_ap_drop": 9e-05,
+            "name": "color_saturation_mean",
+            "std": 0.00011
+          },
+          {
+            "mean_ap_drop": 8e-05,
+            "name": "exposure_key_ev",
+            "std": 6e-05
+          },
+          {
+            "mean_ap_drop": 8e-05,
+            "name": "noise_sigma_flat_p10",
+            "std": 0.00049
+          },
+          {
+            "mean_ap_drop": 7e-05,
+            "name": "region_lum_tile_max",
+            "std": 0.00015
+          },
+          {
+            "mean_ap_drop": 6e-05,
+            "name": "lum_p01",
+            "std": 9e-05
+          },
+          {
+            "mean_ap_drop": 6e-05,
+            "name": "region_shadow_clip_tile_max",
+            "std": 0.00011
+          },
+          {
+            "mean_ap_drop": 0.0,
+            "name": "sharp_tile_median",
+            "std": 0.00013
+          },
+          {
+            "mean_ap_drop": 0.0,
+            "name": "lum_p95",
+            "std": 0.00018
+          },
+          {
+            "mean_ap_drop": 0.0,
+            "name": "corrupt_uniform_row_fraction",
+            "std": 0.0001
+          },
+          {
+            "mean_ap_drop": 0.0,
+            "name": "corrupt_uniform_midtone_row_fraction",
+            "std": 0.0
+          },
+          {
+            "mean_ap_drop": 0.0,
+            "name": "corrupt_longest_uniform_run",
+            "std": 0.0
+          },
+          {
+            "mean_ap_drop": -2e-05,
+            "name": "corrupt_constant_midtone_block_fraction",
+            "std": 6e-05
+          },
+          {
+            "mean_ap_drop": -3e-05,
+            "name": "sharp_laplacian_var",
+            "std": 0.00015
+          },
+          {
+            "mean_ap_drop": -3e-05,
+            "name": "contrast_michelson_p05_p95",
+            "std": 0.00052
+          },
+          {
+            "mean_ap_drop": -5e-05,
+            "name": "contrast_range_p05_p95",
+            "std": 0.00015
+          },
+          {
+            "mean_ap_drop": -9e-05,
+            "name": "region_highlight_clip_tile_max",
+            "std": 0.00025
+          },
+          {
+            "mean_ap_drop": -0.0001,
+            "name": "corrupt_dead_channel_fraction",
+            "std": 0.00073
+          },
+          {
+            "mean_ap_drop": -0.00017,
+            "name": "hist_skewness",
+            "std": 0.00027
+          },
+          {
+            "mean_ap_drop": -0.00023,
+            "name": "lum_median",
+            "std": 8e-05
+          },
+          {
+            "mean_ap_drop": -0.00023,
+            "name": "corrupt_constant_block_fraction",
+            "std": 0.00016
+          },
+          {
+            "mean_ap_drop": -0.00026,
+            "name": "exposure_highlight_clip_fraction",
+            "std": 0.00049
+          },
+          {
+            "mean_ap_drop": -0.00027,
+            "name": "contrast_rms",
+            "std": 0.00014
+          },
+          {
+            "mean_ap_drop": -0.00033,
+            "name": "lum_bright_fraction",
+            "std": 0.0007
+          },
+          {
+            "mean_ap_drop": -0.00035,
+            "name": "lum_dark_fraction",
+            "std": 0.0002
+          },
+          {
+            "mean_ap_drop": -0.00039,
+            "name": "sharp_edge_density",
+            "std": 0.00016
+          },
+          {
+            "mean_ap_drop": -0.00067,
+            "name": "contrast_range_p01_p99",
+            "std": 0.00036
+          },
+          {
+            "mean_ap_drop": -0.00067,
+            "name": "color_saturation_std",
+            "std": 0.00056
+          },
+          {
+            "mean_ap_drop": -0.00077,
+            "name": "sharp_tenengrad_mean",
+            "std": 0.00081
+          },
+          {
+            "mean_ap_drop": -0.00086,
+            "name": "noise_chroma_sigma_flat",
+            "std": 0.00051
+          },
+          {
+            "mean_ap_drop": -0.00101,
+            "name": "noise_sigma_cells_p50",
+            "std": 0.00065
+          },
+          {
+            "mean_ap_drop": -0.00116,
+            "name": "lum_p05",
+            "std": 0.00028
+          }
+        ],
+        "compression": [
+          {
+            "mean_ap_drop": 0.15828,
+            "name": "compression_blockiness_mean",
+            "std": 0.01108
+          },
+          {
+            "mean_ap_drop": 0.04155,
+            "name": "noise_chroma_sigma_flat",
+            "std": 0.0083
+          },
+          {
+            "mean_ap_drop": 0.01173,
+            "name": "compression_blockiness_h",
+            "std": 0.0024
+          },
+          {
+            "mean_ap_drop": 0.00415,
+            "name": "corrupt_uniform_midtone_row_fraction",
+            "std": 0.0
+          },
+          {
+            "mean_ap_drop": 0.00245,
+            "name": "corrupt_col_jump_ratio",
+            "std": 0.00205
+          },
+          {
+            "mean_ap_drop": 0.00068,
+            "name": "corrupt_row_jump_ratio",
+            "std": 0.00013
+          },
+          {
+            "mean_ap_drop": 0.00015,
+            "name": "noise_sigma_flat_p10",
+            "std": 9e-05
+          },
+          {
+            "mean_ap_drop": 0.00013,
+            "name": "hist_occupied_fraction",
+            "std": 5e-05
+          },
+          {
+            "mean_ap_drop": 0.00011,
+            "name": "sharp_gradient_p50",
+            "std": 5e-05
+          },
+          {
+            "mean_ap_drop": 0.00011,
+            "name": "sharp_gradient_p90",
+            "std": 3e-05
+          },
+          {
+            "mean_ap_drop": 8e-05,
+            "name": "sharp_multiscale_ratio",
+            "std": 6e-05
+          },
+          {
+            "mean_ap_drop": 6e-05,
+            "name": "sharp_tile_max",
+            "std": 6e-05
+          },
+          {
+            "mean_ap_drop": 6e-05,
+            "name": "sharp_tile_min",
+            "std": 1e-05
+          },
+          {
+            "mean_ap_drop": 5e-05,
+            "name": "contrast_local_mean",
+            "std": 2e-05
+          },
+          {
+            "mean_ap_drop": 5e-05,
+            "name": "noise_impulse_fraction",
+            "std": 4e-05
+          },
+          {
+            "mean_ap_drop": 4e-05,
+            "name": "sharp_edge_density",
+            "std": 1e-05
+          },
+          {
+            "mean_ap_drop": 4e-05,
+            "name": "exposure_highlight_clip_fraction",
+            "std": 1e-05
+          },
+          {
+            "mean_ap_drop": 4e-05,
+            "name": "noise_mad_residual",
+            "std": 1e-05
+          },
+          {
+            "mean_ap_drop": 3e-05,
+            "name": "lum_p95",
+            "std": 1e-05
+          },
+          {
+            "mean_ap_drop": 3e-05,
+            "name": "hist_entropy",
+            "std": 1e-05
+          },
+          {
+            "mean_ap_drop": 3e-05,
+            "name": "region_lum_tile_min",
+            "std": 1e-05
+          },
+          {
+            "mean_ap_drop": 3e-05,
+            "name": "color_cast",
+            "std": 0.0
+          },
+          {
+            "mean_ap_drop": 2e-05,
+            "name": "contrast_michelson_p05_p95",
+            "std": 1e-05
+          },
+          {
+            "mean_ap_drop": 2e-05,
+            "name": "corrupt_longest_uniform_run",
+            "std": 0.0
+          },
+          {
+            "mean_ap_drop": 2e-05,
+            "name": "corrupt_constant_block_fraction",
+            "std": 4e-05
+          },
+          {
+            "mean_ap_drop": 2e-05,
+            "name": "color_colorfulness",
+            "std": 1e-05
+          },
+          {
+            "mean_ap_drop": 1e-05,
+            "name": "sharp_tile_median",
+            "std": 3e-05
+          },
+          {
+            "mean_ap_drop": 1e-05,
+            "name": "lum_p75",
+            "std": 2e-05
+          },
+          {
+            "mean_ap_drop": 1e-05,
+            "name": "noise_sigma_global",
+            "std": 1e-05
+          },
+          {
+            "mean_ap_drop": 1e-05,
+            "name": "compression_blockiness_v",
+            "std": 5e-05
+          },
+          {
+            "mean_ap_drop": 0.0,
+            "name": "sharp_laplacian_var_norm",
+            "std": 0.0
+          },
+          {
+            "mean_ap_drop": 0.0,
+            "name": "lum_mean",
+            "std": 0.0
+          },
+          {
+            "mean_ap_drop": 0.0,
+            "name": "lum_median",
+            "std": 0.0
+          },
+          {
+            "mean_ap_drop": 0.0,
+            "name": "lum_p01",
+            "std": 2e-05
+          },
+          {
+            "mean_ap_drop": 0.0,
+            "name": "lum_p05",
+            "std": 0.0
+          },
+          {
+            "mean_ap_drop": 0.0,
+            "name": "lum_p99",
+            "std": 0.0
+          },
+          {
+            "mean_ap_drop": 0.0,
+            "name": "lum_bright_fraction",
+            "std": 0.0
+          },
+          {
+            "mean_ap_drop": 0.0,
+            "name": "exposure_shadow_clip_fraction",
+            "std": 0.0
+          },
+          {
+            "mean_ap_drop": 0.0,
+            "name": "exposure_key_ev",
+            "std": 0.0
+          },
+          {
+            "mean_ap_drop": 0.0,
+            "name": "hist_skewness",
+            "std": 0.0
+          },
+          {
+            "mean_ap_drop": 0.0,
+            "name": "region_lum_tile_std",
+            "std": 1e-05
+          },
+          {
+            "mean_ap_drop": -0.0,
+            "name": "region_shadow_clip_tile_max",
+            "std": 2e-05
+          },
+          {
+            "mean_ap_drop": 0.0,
+            "name": "contrast_rms",
+            "std": 0.0
+          },
+          {
+            "mean_ap_drop": 0.0,
+            "name": "contrast_range_p05_p95",
+            "std": 0.0
+          },
+          {
+            "mean_ap_drop": 0.0,
+            "name": "contrast_range_p01_p99",
+            "std": 0.0
+          },
+          {
+            "mean_ap_drop": 0.0,
+            "name": "noise_sigma_cells_p50",
+            "std": 1e-05
+          },
+          {
+            "mean_ap_drop": 0.0,
+            "name": "corrupt_uniform_row_fraction",
+            "std": 0.0
+          },
+          {
+            "mean_ap_drop": 0.0,
+            "name": "corrupt_constant_midtone_block_fraction",
+            "std": 0.0
+          },
+          {
+            "mean_ap_drop": 0.0,
+            "name": "corrupt_dead_channel_fraction",
+            "std": 8e-05
+          },
+          {
+            "mean_ap_drop": 0.0,
+            "name": "color_saturation_mean",
+            "std": 0.0
+          },
+          {
+            "mean_ap_drop": 0.0,
+            "name": "color_saturation_std",
+            "std": 1e-05
+          },
+          {
+            "mean_ap_drop": -1e-05,
+            "name": "sharp_gradient_p99",
+            "std": 2e-05
+          },
+          {
+            "mean_ap_drop": -1e-05,
+            "name": "sharp_hf_energy_ratio",
+            "std": 1e-05
+          },
+          {
+            "mean_ap_drop": -1e-05,
+            "name": "lum_p25",
+            "std": 1e-05
+          },
+          {
+            "mean_ap_drop": -1e-05,
+            "name": "region_highlight_clip_tile_max",
+            "std": 3e-05
+          },
+          {
+            "mean_ap_drop": -3e-05,
+            "name": "sharp_laplacian_var",
+            "std": 1e-05
+          },
+          {
+            "mean_ap_drop": -3e-05,
+            "name": "region_lum_tile_max",
+            "std": 3e-05
+          },
+          {
+            "mean_ap_drop": -4e-05,
+            "name": "sharp_tenengrad_mean",
+            "std": 1e-05
+          },
+          {
+            "mean_ap_drop": -4e-05,
+            "name": "corrupt_row_activity_jump_ratio",
+            "std": 1e-05
+          },
+          {
+            "mean_ap_drop": -6e-05,
+            "name": "lum_dark_fraction",
+            "std": 1e-05
+          }
+        ],
+        "corruption": [
+          {
+            "mean_ap_drop": 0.145,
+            "name": "corrupt_dead_channel_fraction",
+            "std": 0.02075
+          },
+          {
+            "mean_ap_drop": 0.1352,
+            "name": "corrupt_longest_uniform_run",
+            "std": 0.00899
+          },
+          {
+            "mean_ap_drop": 0.07889,
+            "name": "corrupt_row_activity_jump_ratio",
+            "std": 0.00882
+          },
+          {
+            "mean_ap_drop": 0.07064,
+            "name": "compression_blockiness_h",
+            "std": 0.01071
+          },
+          {
+            "mean_ap_drop": 0.06489,
+            "name": "noise_chroma_sigma_flat",
+            "std": 0.00905
+          },
+          {
+            "mean_ap_drop": 0.03514,
+            "name": "corrupt_row_jump_ratio",
+            "std": 0.00514
+          },
+          {
+            "mean_ap_drop": 0.02398,
+            "name": "color_cast",
+            "std": 0.00286
+          },
+          {
+            "mean_ap_drop": 0.02327,
+            "name": "corrupt_col_jump_ratio",
+            "std": 0.00223
+          },
+          {
+            "mean_ap_drop": 0.02227,
+            "name": "compression_blockiness_mean",
+            "std": 0.00825
+          },
+          {
+            "mean_ap_drop": 0.01896,
+            "name": "corrupt_uniform_midtone_row_fraction",
+            "std": 0.00325
+          },
+          {
+            "mean_ap_drop": 0.01891,
+            "name": "noise_sigma_global",
+            "std": 0.00531
+          },
+          {
+            "mean_ap_drop": 0.0166,
+            "name": "lum_p99",
+            "std": 0.00385
+          },
+          {
+            "mean_ap_drop": 0.01389,
+            "name": "compression_blockiness_v",
+            "std": 0.00556
+          },
+          {
+            "mean_ap_drop": 0.01272,
+            "name": "exposure_highlight_clip_fraction",
+            "std": 0.00358
+          },
+          {
+            "mean_ap_drop": 0.00723,
+            "name": "lum_p95",
+            "std": 0.001
+          },
+          {
+            "mean_ap_drop": 0.00679,
+            "name": "region_highlight_clip_tile_max",
+            "std": 0.00318
+          },
+          {
+            "mean_ap_drop": 0.00618,
+            "name": "exposure_shadow_clip_fraction",
+            "std": 0.00428
+          },
+          {
+            "mean_ap_drop": 0.00572,
+            "name": "sharp_gradient_p50",
+            "std": 0.00426
+          },
+          {
+            "mean_ap_drop": 0.00534,
+            "name": "color_saturation_std",
+            "std": 0.00545
+          },
+          {
+            "mean_ap_drop": 0.00515,
+            "name": "noise_sigma_flat_p10",
+            "std": 0.00373
+          },
+          {
+            "mean_ap_drop": 0.00457,
+            "name": "noise_sigma_cells_p50",
+            "std": 0.00178
+          },
+          {
+            "mean_ap_drop": 0.0045,
+            "name": "hist_occupied_fraction",
+            "std": 0.00256
+          },
+          {
+            "mean_ap_drop": 0.00446,
+            "name": "noise_mad_residual",
+            "std": 0.00784
+          },
+          {
+            "mean_ap_drop": 0.00439,
+            "name": "color_saturation_mean",
+            "std": 0.00239
+          },
+          {
+            "mean_ap_drop": 0.00402,
+            "name": "sharp_tile_min",
+            "std": 0.00267
+          },
+          {
+            "mean_ap_drop": 0.00396,
+            "name": "corrupt_constant_midtone_block_fraction",
+            "std": 0.00381
+          },
+          {
+            "mean_ap_drop": 0.00307,
+            "name": "noise_impulse_fraction",
+            "std": 0.00211
+          },
+          {
+            "mean_ap_drop": 0.00248,
+            "name": "region_shadow_clip_tile_max",
+            "std": 0.00147
+          },
+          {
+            "mean_ap_drop": 0.0022,
+            "name": "contrast_michelson_p05_p95",
+            "std": 0.00069
+          },
+          {
+            "mean_ap_drop": 0.00192,
+            "name": "sharp_gradient_p99",
+            "std": 0.00075
+          },
+          {
+            "mean_ap_drop": 0.00183,
+            "name": "color_colorfulness",
+            "std": 0.00093
+          },
+          {
+            "mean_ap_drop": 0.00159,
+            "name": "lum_p25",
+            "std": 0.00051
+          },
+          {
+            "mean_ap_drop": 0.00155,
+            "name": "corrupt_uniform_row_fraction",
+            "std": 0.00034
+          },
+          {
+            "mean_ap_drop": 0.0015,
+            "name": "lum_bright_fraction",
+            "std": 0.0033
+          },
+          {
+            "mean_ap_drop": 0.0014,
+            "name": "contrast_rms",
+            "std": 0.00046
+          },
+          {
+            "mean_ap_drop": 0.00122,
+            "name": "sharp_multiscale_ratio",
+            "std": 0.00106
+          },
+          {
+            "mean_ap_drop": 0.00097,
+            "name": "region_lum_tile_min",
+            "std": 0.00041
+          },
+          {
+            "mean_ap_drop": 0.00088,
+            "name": "region_lum_tile_std",
+            "std": 0.0004
+          },
+          {
+            "mean_ap_drop": 0.00087,
+            "name": "sharp_tile_max",
+            "std": 0.00075
+          },
+          {
+            "mean_ap_drop": 0.00048,
+            "name": "lum_median",
+            "std": 0.00047
+          },
+          {
+            "mean_ap_drop": 0.00038,
+            "name": "contrast_range_p01_p99",
+            "std": 0.00047
+          },
+          {
+            "mean_ap_drop": 0.00034,
+            "name": "sharp_edge_density",
+            "std": 0.00018
+          },
+          {
+            "mean_ap_drop": 0.00033,
+            "name": "sharp_laplacian_var_norm",
+            "std": 0.00063
+          },
+          {
+            "mean_ap_drop": 0.00033,
+            "name": "lum_p75",
+            "std": 0.00046
+          },
+          {
+            "mean_ap_drop": 0.0003,
+            "name": "region_lum_tile_max",
+            "std": 0.00029
+          },
+          {
+            "mean_ap_drop": 0.00028,
+            "name": "sharp_tile_median",
+            "std": 0.00128
+          },
+          {
+            "mean_ap_drop": 0.00028,
+            "name": "lum_dark_fraction",
+            "std": 0.00072
+          },
+          {
+            "mean_ap_drop": 0.00023,
+            "name": "hist_skewness",
+            "std": 0.00044
+          },
+          {
+            "mean_ap_drop": 0.00021,
+            "name": "contrast_local_mean",
+            "std": 8e-05
+          },
+          {
+            "mean_ap_drop": 0.0002,
+            "name": "corrupt_constant_block_fraction",
+            "std": 0.00079
+          },
+          {
+            "mean_ap_drop": 0.00019,
+            "name": "lum_p01",
+            "std": 0.00101
+          },
+          {
+            "mean_ap_drop": 0.00014,
+            "name": "lum_p05",
+            "std": 0.00037
+          },
+          {
+            "mean_ap_drop": 0.00012,
+            "name": "sharp_hf_energy_ratio",
+            "std": 0.00037
+          },
+          {
+            "mean_ap_drop": 0.0001,
+            "name": "sharp_tenengrad_mean",
+            "std": 0.00018
+          },
+          {
+            "mean_ap_drop": 6e-05,
+            "name": "hist_entropy",
+            "std": 0.00131
+          },
+          {
+            "mean_ap_drop": 1e-05,
+            "name": "contrast_range_p05_p95",
+            "std": 0.00024
+          },
+          {
+            "mean_ap_drop": -3e-05,
+            "name": "sharp_gradient_p90",
+            "std": 0.00027
+          },
+          {
+            "mean_ap_drop": -8e-05,
+            "name": "lum_mean",
+            "std": 0.00021
+          },
+          {
+            "mean_ap_drop": -0.00025,
+            "name": "exposure_key_ev",
+            "std": 0.00036
+          },
+          {
+            "mean_ap_drop": -0.00059,
+            "name": "sharp_laplacian_var",
+            "std": 8e-05
+          }
+        ],
+        "noise": [
+          {
+            "mean_ap_drop": 0.30874,
+            "name": "noise_chroma_sigma_flat",
+            "std": 0.01524
+          },
+          {
+            "mean_ap_drop": 0.05852,
+            "name": "noise_sigma_flat_p10",
+            "std": 0.00394
+          },
+          {
+            "mean_ap_drop": 0.0529,
+            "name": "noise_impulse_fraction",
+            "std": 0.00476
+          },
+          {
+            "mean_ap_drop": 0.01995,
+            "name": "compression_blockiness_h",
+            "std": 0.00475
+          },
+          {
+            "mean_ap_drop": 0.01105,
+            "name": "corrupt_row_activity_jump_ratio",
+            "std": 0.00114
+          },
+          {
+            "mean_ap_drop": 0.00867,
+            "name": "exposure_shadow_clip_fraction",
+            "std": 0.00106
+          },
+          {
+            "mean_ap_drop": 0.00784,
+            "name": "compression_blockiness_mean",
+            "std": 0.00273
+          },
+          {
+            "mean_ap_drop": 0.00664,
+            "name": "noise_sigma_cells_p50",
+            "std": 0.00291
+          },
+          {
+            "mean_ap_drop": 0.00582,
+            "name": "sharp_tile_min",
+            "std": 0.0025
+          },
+          {
+            "mean_ap_drop": 0.00552,
+            "name": "compression_blockiness_v",
+            "std": 0.00027
+          },
+          {
+            "mean_ap_drop": 0.00307,
+            "name": "region_highlight_clip_tile_max",
+            "std": 0.00106
+          },
+          {
+            "mean_ap_drop": 0.00257,
+            "name": "corrupt_constant_block_fraction",
+            "std": 0.0021
+          },
+          {
+            "mean_ap_drop": 0.0023,
+            "name": "hist_entropy",
+            "std": 0.0008
+          },
+          {
+            "mean_ap_drop": 0.00214,
+            "name": "sharp_multiscale_ratio",
+            "std": 0.00112
+          },
+          {
+            "mean_ap_drop": 0.00204,
+            "name": "corrupt_row_jump_ratio",
+            "std": 0.00147
+          },
+          {
+            "mean_ap_drop": 0.00154,
+            "name": "sharp_gradient_p99",
+            "std": 0.0011
+          },
+          {
+            "mean_ap_drop": 0.00127,
+            "name": "sharp_tile_max",
+            "std": 0.00047
+          },
+          {
+            "mean_ap_drop": 0.00124,
+            "name": "noise_mad_residual",
+            "std": 0.00075
+          },
+          {
+            "mean_ap_drop": 0.00108,
+            "name": "exposure_highlight_clip_fraction",
+            "std": 0.00021
+          },
+          {
+            "mean_ap_drop": 0.00077,
+            "name": "sharp_laplacian_var",
+            "std": 0.0006
+          },
+          {
+            "mean_ap_drop": 0.00067,
+            "name": "region_shadow_clip_tile_max",
+            "std": 0.00022
+          },
+          {
+            "mean_ap_drop": 0.00066,
+            "name": "sharp_gradient_p50",
+            "std": 0.00052
+          },
+          {
+            "mean_ap_drop": 0.0006,
+            "name": "noise_sigma_global",
+            "std": 0.0004
+          },
+          {
+            "mean_ap_drop": 0.00058,
+            "name": "sharp_edge_density",
+            "std": 0.00062
+          },
+          {
+            "mean_ap_drop": 0.00058,
+            "name": "sharp_tile_median",
+            "std": 0.00089
+          },
+          {
+            "mean_ap_drop": 0.00058,
+            "name": "lum_p95",
+            "std": 0.00083
+          },
+          {
+            "mean_ap_drop": 0.0005,
+            "name": "region_lum_tile_std",
+            "std": 0.00066
+          },
+          {
+            "mean_ap_drop": 0.0003,
+            "name": "sharp_laplacian_var_norm",
+            "std": 0.00037
+          },
+          {
+            "mean_ap_drop": 0.0003,
+            "name": "lum_p99",
+            "std": 0.00023
+          },
+          {
+            "mean_ap_drop": 0.0003,
+            "name": "hist_skewness",
+            "std": 0.00042
+          },
+          {
+            "mean_ap_drop": 0.00029,
+            "name": "lum_p75",
+            "std": 0.00082
+          },
+          {
+            "mean_ap_drop": 0.00025,
+            "name": "sharp_gradient_p90",
+            "std": 0.00029
+          },
+          {
+            "mean_ap_drop": 0.00024,
+            "name": "contrast_range_p01_p99",
+            "std": 0.00048
+          },
+          {
+            "mean_ap_drop": 0.00018,
+            "name": "color_saturation_std",
+            "std": 0.0002
+          },
+          {
+            "mean_ap_drop": 0.00017,
+            "name": "lum_p25",
+            "std": 0.00027
+          },
+          {
+            "mean_ap_drop": 0.00017,
+            "name": "contrast_local_mean",
+            "std": 0.00047
+          },
+          {
+            "mean_ap_drop": 0.00016,
+            "name": "color_colorfulness",
+            "std": 0.00079
+          },
+          {
+            "mean_ap_drop": 0.00014,
+            "name": "corrupt_col_jump_ratio",
+            "std": 0.00048
+          },
+          {
+            "mean_ap_drop": 0.00013,
+            "name": "lum_bright_fraction",
+            "std": 0.0003
+          },
+          {
+            "mean_ap_drop": 0.00013,
+            "name": "region_lum_tile_max",
+            "std": 0.00022
+          },
+          {
+            "mean_ap_drop": 0.00013,
+            "name": "corrupt_dead_channel_fraction",
+            "std": 0.00026
+          },
+          {
+            "mean_ap_drop": 0.0001,
+            "name": "contrast_rms",
+            "std": 0.00031
+          },
+          {
+            "mean_ap_drop": 3e-05,
+            "name": "sharp_hf_energy_ratio",
+            "std": 0.0003
+          },
+          {
+            "mean_ap_drop": 1e-05,
+            "name": "corrupt_uniform_midtone_row_fraction",
+            "std": 4e-05
+          },
+          {
+            "mean_ap_drop": 1e-05,
+            "name": "corrupt_longest_uniform_run",
+            "std": 3e-05
+          },
+          {
+            "mean_ap_drop": 1e-05,
+            "name": "color_cast",
+            "std": 0.00049
+          },
+          {
+            "mean_ap_drop": -1e-05,
+            "name": "lum_mean",
+            "std": 0.00032
+          },
+          {
+            "mean_ap_drop": -1e-05,
+            "name": "lum_median",
+            "std": 0.00035
+          },
+          {
+            "mean_ap_drop": -1e-05,
+            "name": "hist_occupied_fraction",
+            "std": 0.00037
+          },
+          {
+            "mean_ap_drop": -1e-05,
+            "name": "corrupt_uniform_row_fraction",
+            "std": 0.0
+          },
+          {
+            "mean_ap_drop": -0.0001,
+            "name": "color_saturation_mean",
+            "std": 0.00011
+          },
+          {
+            "mean_ap_drop": -0.00011,
+            "name": "contrast_michelson_p05_p95",
+            "std": 0.00015
+          },
+          {
+            "mean_ap_drop": -0.00013,
+            "name": "contrast_range_p05_p95",
+            "std": 0.00021
+          },
+          {
+            "mean_ap_drop": -0.00016,
+            "name": "lum_p05",
+            "std": 0.00028
+          },
+          {
+            "mean_ap_drop": -0.00016,
+            "name": "lum_dark_fraction",
+            "std": 0.00029
+          },
+          {
+            "mean_ap_drop": -0.0003,
+            "name": "exposure_key_ev",
+            "std": 0.00028
+          },
+          {
+            "mean_ap_drop": -0.00033,
+            "name": "lum_p01",
+            "std": 0.00028
+          },
+          {
+            "mean_ap_drop": -0.00033,
+            "name": "region_lum_tile_min",
+            "std": 0.00028
+          },
+          {
+            "mean_ap_drop": -0.0006,
+            "name": "corrupt_constant_midtone_block_fraction",
+            "std": 0.00041
+          },
+          {
+            "mean_ap_drop": -0.00086,
+            "name": "sharp_tenengrad_mean",
+            "std": 0.00041
+          }
+        ],
+        "overexposure": [
+          {
+            "mean_ap_drop": 0.14018,
+            "name": "exposure_highlight_clip_fraction",
+            "std": 0.01138
+          },
+          {
+            "mean_ap_drop": 0.01208,
+            "name": "lum_p95",
+            "std": 0.0026
+          },
+          {
+            "mean_ap_drop": 0.00558,
+            "name": "lum_p99",
+            "std": 0.00368
+          },
+          {
+            "mean_ap_drop": 0.00266,
+            "name": "sharp_multiscale_ratio",
+            "std": 0.00196
+          },
+          {
+            "mean_ap_drop": 0.00165,
+            "name": "noise_chroma_sigma_flat",
+            "std": 0.00165
+          },
+          {
+            "mean_ap_drop": 0.00151,
+            "name": "color_saturation_std",
+            "std": 0.00164
+          },
+          {
+            "mean_ap_drop": 0.00139,
+            "name": "lum_median",
+            "std": 0.00022
+          },
+          {
+            "mean_ap_drop": 0.00133,
+            "name": "lum_p01",
+            "std": 0.0003
+          },
+          {
+            "mean_ap_drop": 0.00088,
+            "name": "corrupt_constant_midtone_block_fraction",
+            "std": 0.00068
+          },
+          {
+            "mean_ap_drop": 0.00079,
+            "name": "region_highlight_clip_tile_max",
+            "std": 0.00029
+          },
+          {
+            "mean_ap_drop": 0.00073,
+            "name": "corrupt_dead_channel_fraction",
+            "std": 0.00023
+          },
+          {
+            "mean_ap_drop": 0.00056,
+            "name": "color_colorfulness",
+            "std": 0.00116
+          },
+          {
+            "mean_ap_drop": 0.00054,
+            "name": "exposure_key_ev",
+            "std": 8e-05
+          },
+          {
+            "mean_ap_drop": 0.00047,
+            "name": "lum_p05",
+            "std": 0.0001
+          },
+          {
+            "mean_ap_drop": 0.00047,
+            "name": "hist_skewness",
+            "std": 0.00036
+          },
+          {
+            "mean_ap_drop": 0.00033,
+            "name": "lum_mean",
+            "std": 0.00035
+          },
+          {
+            "mean_ap_drop": 0.00029,
+            "name": "noise_sigma_flat_p10",
+            "std": 0.00077
+          },
+          {
+            "mean_ap_drop": 0.00028,
+            "name": "noise_impulse_fraction",
+            "std": 0.00035
+          },
+          {
+            "mean_ap_drop": 0.00028,
+            "name": "corrupt_row_activity_jump_ratio",
+            "std": 0.00033
+          },
+          {
+            "mean_ap_drop": 0.00026,
+            "name": "compression_blockiness_mean",
+            "std": 0.00039
+          },
+          {
+            "mean_ap_drop": 0.0002,
+            "name": "sharp_gradient_p99",
+            "std": 0.00029
+          },
+          {
+            "mean_ap_drop": 0.00019,
+            "name": "lum_dark_fraction",
+            "std": 0.00063
+          },
+          {
+            "mean_ap_drop": 0.00018,
+            "name": "noise_mad_residual",
+            "std": 0.00075
+          },
+          {
+            "mean_ap_drop": 0.00015,
+            "name": "contrast_range_p05_p95",
+            "std": 0.00016
+          },
+          {
+            "mean_ap_drop": 0.0001,
+            "name": "hist_occupied_fraction",
+            "std": 7e-05
+          },
+          {
+            "mean_ap_drop": 9e-05,
+            "name": "contrast_range_p01_p99",
+            "std": 8e-05
+          },
+          {
+            "mean_ap_drop": 8e-05,
+            "name": "sharp_laplacian_var_norm",
+            "std": 0.00012
+          },
+          {
+            "mean_ap_drop": 8e-05,
+            "name": "corrupt_row_jump_ratio",
+            "std": 9e-05
+          },
+          {
+            "mean_ap_drop": 6e-05,
+            "name": "sharp_hf_energy_ratio",
+            "std": 0.0003
+          },
+          {
+            "mean_ap_drop": 6e-05,
+            "name": "corrupt_col_jump_ratio",
+            "std": 0.00016
+          },
+          {
+            "mean_ap_drop": 5e-05,
+            "name": "noise_sigma_global",
+            "std": 4e-05
+          },
+          {
+            "mean_ap_drop": 2e-05,
+            "name": "contrast_local_mean",
+            "std": 1e-05
+          },
+          {
+            "mean_ap_drop": 0.0,
+            "name": "corrupt_uniform_row_fraction",
+            "std": 0.0
+          },
+          {
+            "mean_ap_drop": 0.0,
+            "name": "corrupt_uniform_midtone_row_fraction",
+            "std": 0.0
+          },
+          {
+            "mean_ap_drop": 0.0,
+            "name": "corrupt_longest_uniform_run",
+            "std": 0.0
+          },
+          {
+            "mean_ap_drop": -2e-05,
+            "name": "region_shadow_clip_tile_max",
+            "std": 0.00043
+          },
+          {
+            "mean_ap_drop": -4e-05,
+            "name": "sharp_tenengrad_mean",
+            "std": 5e-05
+          },
+          {
+            "mean_ap_drop": -4e-05,
+            "name": "sharp_tile_max",
+            "std": 9e-05
+          },
+          {
+            "mean_ap_drop": -5e-05,
+            "name": "sharp_gradient_p90",
+            "std": 4e-05
+          },
+          {
+            "mean_ap_drop": -5e-05,
+            "name": "sharp_edge_density",
+            "std": 4e-05
+          },
+          {
+            "mean_ap_drop": -9e-05,
+            "name": "compression_blockiness_v",
+            "std": 0.0004
+          },
+          {
+            "mean_ap_drop": -0.00011,
+            "name": "contrast_rms",
+            "std": 0.00049
+          },
+          {
+            "mean_ap_drop": -0.00013,
+            "name": "sharp_gradient_p50",
+            "std": 0.00034
+          },
+          {
+            "mean_ap_drop": -0.00015,
+            "name": "region_lum_tile_max",
+            "std": 0.00038
+          },
+          {
+            "mean_ap_drop": -0.00017,
+            "name": "exposure_shadow_clip_fraction",
+            "std": 0.00058
+          },
+          {
+            "mean_ap_drop": -0.00017,
+            "name": "color_cast",
+            "std": 0.00177
+          },
+          {
+            "mean_ap_drop": -0.00028,
+            "name": "sharp_tile_min",
+            "std": 0.00119
+          },
+          {
+            "mean_ap_drop": -0.0003,
+            "name": "sharp_tile_median",
+            "std": 0.00047
+          },
+          {
+            "mean_ap_drop": -0.00039,
+            "name": "compression_blockiness_h",
+            "std": 0.00043
+          },
+          {
+            "mean_ap_drop": -0.00039,
+            "name": "corrupt_constant_block_fraction",
+            "std": 0.00014
+          },
+          {
+            "mean_ap_drop": -0.00044,
+            "name": "noise_sigma_cells_p50",
+            "std": 0.00093
+          },
+          {
+            "mean_ap_drop": -0.00053,
+            "name": "contrast_michelson_p05_p95",
+            "std": 0.00036
+          },
+          {
+            "mean_ap_drop": -0.00058,
+            "name": "sharp_laplacian_var",
+            "std": 0.00051
+          },
+          {
+            "mean_ap_drop": -0.0006,
+            "name": "color_saturation_mean",
+            "std": 0.00092
+          },
+          {
+            "mean_ap_drop": -0.00062,
+            "name": "region_lum_tile_std",
+            "std": 0.00042
+          },
+          {
+            "mean_ap_drop": -0.0017,
+            "name": "lum_p75",
+            "std": 0.00196
+          },
+          {
+            "mean_ap_drop": -0.00218,
+            "name": "lum_p25",
+            "std": 0.00237
+          },
+          {
+            "mean_ap_drop": -0.00227,
+            "name": "hist_entropy",
+            "std": 0.0019
+          },
+          {
+            "mean_ap_drop": -0.0023,
+            "name": "lum_bright_fraction",
+            "std": 0.00277
+          },
+          {
+            "mean_ap_drop": -0.00342,
+            "name": "region_lum_tile_min",
+            "std": 0.00084
+          }
+        ],
+        "underexposure": [
+          {
+            "mean_ap_drop": 0.21567,
+            "name": "hist_occupied_fraction",
+            "std": 0.01215
+          },
+          {
+            "mean_ap_drop": 0.00497,
+            "name": "color_cast",
+            "std": 0.00207
+          },
+          {
+            "mean_ap_drop": 0.00291,
+            "name": "region_highlight_clip_tile_max",
+            "std": 0.00192
+          },
+          {
+            "mean_ap_drop": 0.00146,
+            "name": "exposure_shadow_clip_fraction",
+            "std": 0.0004
+          },
+          {
+            "mean_ap_drop": 0.00108,
+            "name": "lum_p01",
+            "std": 0.00011
+          },
+          {
+            "mean_ap_drop": 0.00086,
+            "name": "exposure_highlight_clip_fraction",
+            "std": 0.00012
+          },
+          {
+            "mean_ap_drop": 0.00073,
+            "name": "noise_chroma_sigma_flat",
+            "std": 0.0003
+          },
+          {
+            "mean_ap_drop": 0.00059,
+            "name": "corrupt_row_jump_ratio",
+            "std": 0.00011
+          },
+          {
+            "mean_ap_drop": 0.00058,
+            "name": "exposure_key_ev",
+            "std": 0.00012
+          },
+          {
+            "mean_ap_drop": 0.0005,
+            "name": "lum_mean",
+            "std": 0.00012
+          },
+          {
+            "mean_ap_drop": 0.00045,
+            "name": "corrupt_row_activity_jump_ratio",
+            "std": 8e-05
+          },
+          {
+            "mean_ap_drop": 0.00041,
+            "name": "noise_impulse_fraction",
+            "std": 0.00015
+          },
+          {
+            "mean_ap_drop": 0.00039,
+            "name": "sharp_tile_min",
+            "std": 0.00011
+          },
+          {
+            "mean_ap_drop": 0.00033,
+            "name": "lum_p25",
+            "std": 4e-05
+          },
+          {
+            "mean_ap_drop": 0.00031,
+            "name": "noise_sigma_flat_p10",
+            "std": 7e-05
+          },
+          {
+            "mean_ap_drop": 0.00029,
+            "name": "lum_median",
+            "std": 6e-05
+          },
+          {
+            "mean_ap_drop": 0.00027,
+            "name": "region_lum_tile_min",
+            "std": 0.0001
+          },
+          {
+            "mean_ap_drop": 0.00027,
+            "name": "noise_mad_residual",
+            "std": 5e-05
+          },
+          {
+            "mean_ap_drop": 0.00025,
+            "name": "sharp_tenengrad_mean",
+            "std": 0.00014
+          },
+          {
+            "mean_ap_drop": 0.00022,
+            "name": "sharp_tile_max",
+            "std": 4e-05
+          },
+          {
+            "mean_ap_drop": 0.00022,
+            "name": "compression_blockiness_h",
+            "std": 5e-05
+          },
+          {
+            "mean_ap_drop": 0.00022,
+            "name": "color_saturation_std",
+            "std": 0.00012
+          },
+          {
+            "mean_ap_drop": 0.0002,
+            "name": "compression_blockiness_mean",
+            "std": 0.00011
+          },
+          {
+            "mean_ap_drop": 0.00019,
+            "name": "sharp_gradient_p50",
+            "std": 4e-05
+          },
+          {
+            "mean_ap_drop": 0.00019,
+            "name": "sharp_hf_energy_ratio",
+            "std": 5e-05
+          },
+          {
+            "mean_ap_drop": 0.00019,
+            "name": "contrast_range_p01_p99",
+            "std": 0.00011
+          },
+          {
+            "mean_ap_drop": 0.00018,
+            "name": "sharp_multiscale_ratio",
+            "std": 0.0001
+          },
+          {
+            "mean_ap_drop": 0.00016,
+            "name": "sharp_edge_density",
+            "std": 0.00014
+          },
+          {
+            "mean_ap_drop": 0.00015,
+            "name": "lum_p05",
+            "std": 6e-05
+          },
+          {
+            "mean_ap_drop": 0.00014,
+            "name": "sharp_gradient_p90",
+            "std": 9e-05
+          },
+          {
+            "mean_ap_drop": 0.00014,
+            "name": "corrupt_longest_uniform_run",
+            "std": 4e-05
+          },
+          {
+            "mean_ap_drop": 0.00014,
+            "name": "corrupt_col_jump_ratio",
+            "std": 5e-05
+          },
+          {
+            "mean_ap_drop": 0.00013,
+            "name": "sharp_gradient_p99",
+            "std": 2e-05
+          },
+          {
+            "mean_ap_drop": 0.00013,
+            "name": "lum_dark_fraction",
+            "std": 0.00013
+          },
+          {
+            "mean_ap_drop": 0.00012,
+            "name": "contrast_michelson_p05_p95",
+            "std": 4e-05
+          },
+          {
+            "mean_ap_drop": 0.00011,
+            "name": "sharp_laplacian_var_norm",
+            "std": 0.00026
+          },
+          {
+            "mean_ap_drop": 0.00011,
+            "name": "noise_sigma_cells_p50",
+            "std": 4e-05
+          },
+          {
+            "mean_ap_drop": 0.00011,
+            "name": "compression_blockiness_v",
+            "std": 3e-05
+          },
+          {
+            "mean_ap_drop": 0.00011,
+            "name": "corrupt_dead_channel_fraction",
+            "std": 4e-05
+          },
+          {
+            "mean_ap_drop": 8e-05,
+            "name": "contrast_range_p05_p95",
+            "std": 5e-05
+          },
+          {
+            "mean_ap_drop": 7e-05,
+            "name": "region_lum_tile_max",
+            "std": 8e-05
+          },
+          {
+            "mean_ap_drop": 7e-05,
+            "name": "region_lum_tile_std",
+            "std": 6e-05
+          },
+          {
+            "mean_ap_drop": 6e-05,
+            "name": "hist_entropy",
+            "std": 5e-05
+          },
+          {
+            "mean_ap_drop": 6e-05,
+            "name": "corrupt_constant_midtone_block_fraction",
+            "std": 3e-05
+          },
+          {
+            "mean_ap_drop": 6e-05,
+            "name": "color_colorfulness",
+            "std": 0.00207
+          },
+          {
+            "mean_ap_drop": 5e-05,
+            "name": "hist_skewness",
+            "std": 6e-05
+          },
+          {
+            "mean_ap_drop": 5e-05,
+            "name": "corrupt_uniform_midtone_row_fraction",
+            "std": 0.0
+          },
+          {
+            "mean_ap_drop": 4e-05,
+            "name": "noise_sigma_global",
+            "std": 8e-05
+          },
+          {
+            "mean_ap_drop": 4e-05,
+            "name": "color_saturation_mean",
+            "std": 6e-05
+          },
+          {
+            "mean_ap_drop": 3e-05,
+            "name": "sharp_tile_median",
+            "std": 6e-05
+          },
+          {
+            "mean_ap_drop": 3e-05,
+            "name": "contrast_local_mean",
+            "std": 5e-05
+          },
+          {
+            "mean_ap_drop": 2e-05,
+            "name": "lum_p75",
+            "std": 2e-05
+          },
+          {
+            "mean_ap_drop": 1e-05,
+            "name": "corrupt_constant_block_fraction",
+            "std": 3e-05
+          },
+          {
+            "mean_ap_drop": 0.0,
+            "name": "sharp_laplacian_var",
+            "std": 0.0
+          },
+          {
+            "mean_ap_drop": 0.0,
+            "name": "corrupt_uniform_row_fraction",
+            "std": 0.0
+          },
+          {
+            "mean_ap_drop": -2e-05,
+            "name": "region_shadow_clip_tile_max",
+            "std": 0.00027
+          },
+          {
+            "mean_ap_drop": -6e-05,
+            "name": "contrast_rms",
+            "std": 5e-05
+          },
+          {
+            "mean_ap_drop": -0.00109,
+            "name": "lum_p99",
+            "std": 0.00206
+          },
+          {
+            "mean_ap_drop": -0.00221,
+            "name": "lum_bright_fraction",
+            "std": 0.00261
+          },
+          {
+            "mean_ap_drop": -0.00254,
+            "name": "lum_p95",
+            "std": 0.00133
+          }
+        ]
+      },
+      "quality": [
+        {
+          "mean_log_loss_rise": 0.37273,
+          "mean_macro_f1_drop": 0.14301,
+          "name": "noise_chroma_sigma_flat",
+          "std": 0.01213
+        },
+        {
+          "mean_log_loss_rise": 0.26587,
+          "mean_macro_f1_drop": 0.12537,
+          "name": "compression_blockiness_mean",
+          "std": 0.00721
+        },
+        {
+          "mean_log_loss_rise": 0.11239,
+          "mean_macro_f1_drop": 0.06932,
+          "name": "hist_occupied_fraction",
+          "std": 0.00831
+        },
+        {
+          "mean_log_loss_rise": 0.07831,
+          "mean_macro_f1_drop": 0.02372,
+          "name": "corrupt_dead_channel_fraction",
+          "std": 0.00696
+        },
+        {
+          "mean_log_loss_rise": 0.06878,
+          "mean_macro_f1_drop": 0.02956,
+          "name": "compression_blockiness_v",
+          "std": 0.00283
+        },
+        {
+          "mean_log_loss_rise": 0.05224,
+          "mean_macro_f1_drop": 0.02072,
+          "name": "noise_sigma_flat_p10",
+          "std": 0.00367
+        },
+        {
+          "mean_log_loss_rise": 0.05114,
+          "mean_macro_f1_drop": 0.03533,
+          "name": "noise_impulse_fraction",
+          "std": 0.00187
+        },
+        {
+          "mean_log_loss_rise": 0.04881,
+          "mean_macro_f1_drop": 0.02676,
+          "name": "sharp_multiscale_ratio",
+          "std": 0.00263
+        },
+        {
+          "mean_log_loss_rise": 0.03927,
+          "mean_macro_f1_drop": 0.01846,
+          "name": "sharp_edge_density",
+          "std": 0.00099
+        },
+        {
+          "mean_log_loss_rise": 0.03157,
+          "mean_macro_f1_drop": 0.01526,
+          "name": "corrupt_row_activity_jump_ratio",
+          "std": 0.0044
+        },
+        {
+          "mean_log_loss_rise": 0.03106,
+          "mean_macro_f1_drop": 0.0161,
+          "name": "lum_p99",
+          "std": 0.00183
+        },
+        {
+          "mean_log_loss_rise": 0.03102,
+          "mean_macro_f1_drop": 0.00774,
+          "name": "compression_blockiness_h",
+          "std": 0.00206
+        },
+        {
+          "mean_log_loss_rise": 0.02442,
+          "mean_macro_f1_drop": 0.01312,
+          "name": "exposure_highlight_clip_fraction",
+          "std": 0.00565
+        },
+        {
+          "mean_log_loss_rise": 0.01457,
+          "mean_macro_f1_drop": 0.0069,
+          "name": "sharp_tile_min",
+          "std": 0.00278
+        },
+        {
+          "mean_log_loss_rise": 0.01454,
+          "mean_macro_f1_drop": 0.00542,
+          "name": "sharp_gradient_p99",
+          "std": 0.00191
+        },
+        {
+          "mean_log_loss_rise": 0.01442,
+          "mean_macro_f1_drop": 0.005,
+          "name": "noise_sigma_global",
+          "std": 0.00153
+        },
+        {
+          "mean_log_loss_rise": 0.01419,
+          "mean_macro_f1_drop": 0.00463,
+          "name": "noise_mad_residual",
+          "std": 0.00191
+        },
+        {
+          "mean_log_loss_rise": 0.01321,
+          "mean_macro_f1_drop": 0.0028,
+          "name": "lum_bright_fraction",
+          "std": 0.00291
+        },
+        {
+          "mean_log_loss_rise": 0.01192,
+          "mean_macro_f1_drop": 0.00341,
+          "name": "exposure_shadow_clip_fraction",
+          "std": 0.00217
+        },
+        {
+          "mean_log_loss_rise": 0.01114,
+          "mean_macro_f1_drop": 0.00202,
+          "name": "corrupt_col_jump_ratio",
+          "std": 0.0046
+        },
+        {
+          "mean_log_loss_rise": 0.01078,
+          "mean_macro_f1_drop": 0.00791,
+          "name": "corrupt_longest_uniform_run",
+          "std": 0.00226
+        },
+        {
+          "mean_log_loss_rise": 0.00847,
+          "mean_macro_f1_drop": 0.00389,
+          "name": "color_cast",
+          "std": 0.00075
+        },
+        {
+          "mean_log_loss_rise": 0.00813,
+          "mean_macro_f1_drop": 0.00421,
+          "name": "color_saturation_mean",
+          "std": 0.00086
+        },
+        {
+          "mean_log_loss_rise": 0.00604,
+          "mean_macro_f1_drop": 0.00293,
+          "name": "corrupt_constant_block_fraction",
+          "std": 0.00082
+        },
+        {
+          "mean_log_loss_rise": 0.00597,
+          "mean_macro_f1_drop": 0.00507,
+          "name": "hist_entropy",
+          "std": 0.00296
+        },
+        {
+          "mean_log_loss_rise": 0.00555,
+          "mean_macro_f1_drop": 0.00097,
+          "name": "sharp_tile_max",
+          "std": 0.00083
+        },
+        {
+          "mean_log_loss_rise": 0.00501,
+          "mean_macro_f1_drop": 0.00053,
+          "name": "corrupt_uniform_midtone_row_fraction",
+          "std": 0.00089
+        },
+        {
+          "mean_log_loss_rise": 0.00431,
+          "mean_macro_f1_drop": 0.00369,
+          "name": "sharp_gradient_p90",
+          "std": 0.00192
+        },
+        {
+          "mean_log_loss_rise": 0.00426,
+          "mean_macro_f1_drop": 0.00099,
+          "name": "lum_p01",
+          "std": 0.00143
+        },
+        {
+          "mean_log_loss_rise": 0.00343,
+          "mean_macro_f1_drop": 0.00171,
+          "name": "lum_p95",
+          "std": 0.00196
+        },
+        {
+          "mean_log_loss_rise": 0.00323,
+          "mean_macro_f1_drop": 0.00151,
+          "name": "region_highlight_clip_tile_max",
+          "std": 0.00131
+        },
+        {
+          "mean_log_loss_rise": 0.00311,
+          "mean_macro_f1_drop": 0.00256,
+          "name": "contrast_michelson_p05_p95",
+          "std": 0.00093
+        },
+        {
+          "mean_log_loss_rise": 0.00278,
+          "mean_macro_f1_drop": 0.00199,
+          "name": "sharp_laplacian_var_norm",
+          "std": 0.00145
+        },
+        {
+          "mean_log_loss_rise": 0.00268,
+          "mean_macro_f1_drop": 0.00217,
+          "name": "corrupt_constant_midtone_block_fraction",
+          "std": 0.00134
+        },
+        {
+          "mean_log_loss_rise": 0.00264,
+          "mean_macro_f1_drop": 0.00259,
+          "name": "noise_sigma_cells_p50",
+          "std": 0.00176
+        },
+        {
+          "mean_log_loss_rise": 0.00221,
+          "mean_macro_f1_drop": 0.00037,
+          "name": "corrupt_row_jump_ratio",
+          "std": 0.00154
+        },
+        {
+          "mean_log_loss_rise": 0.00173,
+          "mean_macro_f1_drop": 0.0022,
+          "name": "contrast_range_p05_p95",
+          "std": 0.00133
+        },
+        {
+          "mean_log_loss_rise": 0.00165,
+          "mean_macro_f1_drop": 0.00032,
+          "name": "sharp_gradient_p50",
+          "std": 0.00085
+        },
+        {
+          "mean_log_loss_rise": 0.00164,
+          "mean_macro_f1_drop": 0.0012,
+          "name": "lum_p75",
+          "std": 0.00101
+        },
+        {
+          "mean_log_loss_rise": 0.00153,
+          "mean_macro_f1_drop": 0.00142,
+          "name": "sharp_laplacian_var",
+          "std": 0.00125
+        },
+        {
+          "mean_log_loss_rise": 0.00099,
+          "mean_macro_f1_drop": 0.00197,
+          "name": "lum_p05",
+          "std": 0.00067
+        },
+        {
+          "mean_log_loss_rise": 0.00098,
+          "mean_macro_f1_drop": 0.00073,
+          "name": "region_lum_tile_std",
+          "std": 0.00125
+        },
+        {
+          "mean_log_loss_rise": 0.00095,
+          "mean_macro_f1_drop": -1e-05,
+          "name": "lum_mean",
+          "std": 0.00091
+        },
+        {
+          "mean_log_loss_rise": 0.00095,
+          "mean_macro_f1_drop": 0.00094,
+          "name": "contrast_rms",
+          "std": 0.00032
+        },
+        {
+          "mean_log_loss_rise": 0.00075,
+          "mean_macro_f1_drop": -3e-05,
+          "name": "contrast_local_mean",
+          "std": 0.00148
+        },
+        {
+          "mean_log_loss_rise": 0.00073,
+          "mean_macro_f1_drop": -0.00021,
+          "name": "hist_skewness",
+          "std": 0.00075
+        },
+        {
+          "mean_log_loss_rise": 0.00071,
+          "mean_macro_f1_drop": 0.00049,
+          "name": "sharp_hf_energy_ratio",
+          "std": 0.00124
+        },
+        {
+          "mean_log_loss_rise": 0.00057,
+          "mean_macro_f1_drop": 0.00217,
+          "name": "sharp_tenengrad_mean",
+          "std": 0.00125
+        },
+        {
+          "mean_log_loss_rise": 0.00045,
+          "mean_macro_f1_drop": -0.00067,
+          "name": "corrupt_uniform_row_fraction",
+          "std": 0.00034
+        },
+        {
+          "mean_log_loss_rise": 0.00041,
+          "mean_macro_f1_drop": 0.00167,
+          "name": "sharp_tile_median",
+          "std": 0.00178
+        },
+        {
+          "mean_log_loss_rise": 0.00029,
+          "mean_macro_f1_drop": -9e-05,
+          "name": "contrast_range_p01_p99",
+          "std": 0.00084
+        },
+        {
+          "mean_log_loss_rise": 0.00024,
+          "mean_macro_f1_drop": -0.00154,
+          "name": "region_shadow_clip_tile_max",
+          "std": 0.00091
+        },
+        {
+          "mean_log_loss_rise": 0.00014,
+          "mean_macro_f1_drop": 0.00264,
+          "name": "region_lum_tile_min",
+          "std": 0.00067
+        },
+        {
+          "mean_log_loss_rise": 1e-05,
+          "mean_macro_f1_drop": 0.00076,
+          "name": "exposure_key_ev",
+          "std": 0.00081
+        },
+        {
+          "mean_log_loss_rise": -6e-05,
+          "mean_macro_f1_drop": -0.00028,
+          "name": "region_lum_tile_max",
+          "std": 0.00116
+        },
+        {
+          "mean_log_loss_rise": -9e-05,
+          "mean_macro_f1_drop": -0.00028,
+          "name": "lum_p25",
+          "std": 0.00091
+        },
+        {
+          "mean_log_loss_rise": -0.00045,
+          "mean_macro_f1_drop": -0.00256,
+          "name": "color_colorfulness",
+          "std": 0.00276
+        },
+        {
+          "mean_log_loss_rise": -0.00105,
+          "mean_macro_f1_drop": -0.00076,
+          "name": "color_saturation_std",
+          "std": 0.00283
+        },
+        {
+          "mean_log_loss_rise": -0.00106,
+          "mean_macro_f1_drop": 0.00063,
+          "name": "lum_median",
+          "std": 0.00164
+        },
+        {
+          "mean_log_loss_rise": -0.00135,
+          "mean_macro_f1_drop": 0.00085,
+          "name": "lum_dark_fraction",
+          "std": 0.00127
+        }
+      ]
+    },
+    "native": {
+      "defects_kind": "not available for this model family",
+      "quality_kind": "not available for this model family"
+    },
+    "permutation_repeats": 5,
+    "permutation_split": "validation",
+    "train_rank_auc_of_top_features": {
+      "blur": {
+        "color_cast": 0.5097,
+        "color_saturation_std": 0.4203,
+        "compression_blockiness_h": 0.3313,
+        "compression_blockiness_mean": 0.3324,
+        "compression_blockiness_v": 0.3461,
+        "corrupt_col_jump_ratio": 0.3356,
+        "corrupt_dead_channel_fraction": 0.3032,
+        "corrupt_longest_uniform_run": 0.4734,
+        "corrupt_row_activity_jump_ratio": 0.228,
+        "corrupt_row_jump_ratio": 0.3497,
+        "corrupt_uniform_midtone_row_fraction": 0.4891,
+        "exposure_highlight_clip_fraction": 0.3671,
+        "exposure_shadow_clip_fraction": 0.4014,
+        "hist_occupied_fraction": 0.3136,
+        "lum_median": 0.4469,
+        "lum_p01": 0.5664,
+        "lum_p95": 0.4127,
+        "lum_p99": 0.4046,
+        "noise_chroma_sigma_flat": 0.5109,
+        "noise_impulse_fraction": 0.1743,
+        "noise_mad_residual": 0.3954,
+        "noise_sigma_cells_p50": 0.2603,
+        "noise_sigma_flat_p10": 0.3927,
+        "region_highlight_clip_tile_max": 0.3727,
+        "sharp_gradient_p90": 0.1827,
+        "sharp_gradient_p99": 0.1034,
+        "sharp_hf_energy_ratio": 0.1542,
+        "sharp_multiscale_ratio": 0.2308,
+        "sharp_tile_max": 0.1188,
+        "sharp_tile_min": 0.3484
+      },
+      "compression": {
+        "color_cast": 0.4803,
+        "color_saturation_std": 0.5107,
+        "compression_blockiness_h": 0.9865,
+        "compression_blockiness_mean": 0.9866,
+        "compression_blockiness_v": 0.9809,
+        "corrupt_col_jump_ratio": 0.7327,
+        "corrupt_dead_channel_fraction": 0.5744,
+        "corrupt_longest_uniform_run": 0.4937,
+        "corrupt_row_activity_jump_ratio": 0.6948,
+        "corrupt_row_jump_ratio": 0.6801,
+        "corrupt_uniform_midtone_row_fraction": 0.4854,
+        "exposure_highlight_clip_fraction": 0.5974,
+        "exposure_shadow_clip_fraction": 0.5665,
+        "hist_occupied_fraction": 0.6884,
+        "lum_median": 0.5675,
+        "lum_p01": 0.5623,
+        "lum_p95": 0.5706,
+        "lum_p99": 0.5576,
+        "noise_chroma_sigma_flat": 0.0994,
+        "noise_impulse_fraction": 0.4122,
+        "noise_mad_residual": 0.2744,
+        "noise_sigma_cells_p50": 0.279,
+        "noise_sigma_flat_p10": 0.2506,
+        "region_highlight_clip_tile_max": 0.5988,
+        "sharp_gradient_p90": 0.507,
+        "sharp_gradient_p99": 0.488,
+        "sharp_hf_energy_ratio": 0.398,
+        "sharp_multiscale_ratio": 0.2506,
+        "sharp_tile_max": 0.3929,
+        "sharp_tile_min": 0.4538
+      },
+      "corruption": {
+        "color_cast": 0.5423,
+        "color_saturation_std": 0.6382,
+        "compression_blockiness_h": 0.566,
+        "compression_blockiness_mean": 0.6134,
+        "compression_blockiness_v": 0.6336,
+        "corrupt_col_jump_ratio": 0.6505,
+        "corrupt_dead_channel_fraction": 0.6406,
+        "corrupt_longest_uniform_run": 0.673,
+        "corrupt_row_activity_jump_ratio": 0.7549,
+        "corrupt_row_jump_ratio": 0.7939,
+        "corrupt_uniform_midtone_row_fraction": 0.667,
+        "exposure_highlight_clip_fraction": 0.4682,
+        "exposure_shadow_clip_fraction": 0.4258,
+        "hist_occupied_fraction": 0.5731,
+        "lum_median": 0.5034,
+        "lum_p01": 0.4969,
+        "lum_p95": 0.4971,
+        "lum_p99": 0.4838,
+        "noise_chroma_sigma_flat": 0.4243,
+        "noise_impulse_fraction": 0.5942,
+        "noise_mad_residual": 0.4845,
+        "noise_sigma_cells_p50": 0.5253,
+        "noise_sigma_flat_p10": 0.4656,
+        "region_highlight_clip_tile_max": 0.478,
+        "sharp_gradient_p90": 0.5645,
+        "sharp_gradient_p99": 0.6277,
+        "sharp_hf_energy_ratio": 0.5707,
+        "sharp_multiscale_ratio": 0.5907,
+        "sharp_tile_max": 0.615,
+        "sharp_tile_min": 0.4885
+      },
+      "noise": {
+        "color_cast": 0.4927,
+        "color_saturation_std": 0.5645,
+        "compression_blockiness_h": 0.4078,
+        "compression_blockiness_mean": 0.4041,
+        "compression_blockiness_v": 0.4181,
+        "corrupt_col_jump_ratio": 0.3353,
+        "corrupt_dead_channel_fraction": 0.6062,
+        "corrupt_longest_uniform_run": 0.4415,
+        "corrupt_row_activity_jump_ratio": 0.5072,
+        "corrupt_row_jump_ratio": 0.298,
+        "corrupt_uniform_midtone_row_fraction": 0.4664,
+        "exposure_highlight_clip_fraction": 0.5906,
+        "exposure_shadow_clip_fraction": 0.7165,
+        "hist_occupied_fraction": 0.5809,
+        "lum_median": 0.4445,
+        "lum_p01": 0.3827,
+        "lum_p95": 0.454,
+        "lum_p99": 0.5102,
+        "noise_chroma_sigma_flat": 0.7317,
+        "noise_impulse_fraction": 0.6788,
+        "noise_mad_residual": 0.7495,
+        "noise_sigma_cells_p50": 0.7906,
+        "noise_sigma_flat_p10": 0.8563,
+        "region_highlight_clip_tile_max": 0.5576,
+        "sharp_gradient_p90": 0.6022,
+        "sharp_gradient_p99": 0.5287,
+        "sharp_hf_energy_ratio": 0.7156,
+        "sharp_multiscale_ratio": 0.7742,
+        "sharp_tile_max": 0.6431,
+        "sharp_tile_min": 0.8801
+      },
+      "overexposure": {
+        "color_cast": 0.4111,
+        "color_saturation_std": 0.456,
+        "compression_blockiness_h": 0.5842,
+        "compression_blockiness_mean": 0.5828,
+        "compression_blockiness_v": 0.5788,
+        "corrupt_col_jump_ratio": 0.611,
+        "corrupt_dead_channel_fraction": 0.4677,
+        "corrupt_longest_uniform_run": 0.5921,
+        "corrupt_row_activity_jump_ratio": 0.6216,
+        "corrupt_row_jump_ratio": 0.6041,
+        "corrupt_uniform_midtone_row_fraction": 0.4745,
+        "exposure_highlight_clip_fraction": 0.9893,
+        "exposure_shadow_clip_fraction": 0.3192,
+        "hist_occupied_fraction": 0.609,
+        "lum_median": 0.9217,
+        "lum_p01": 0.7958,
+        "lum_p95": 0.9844,
+        "lum_p99": 0.9725,
+        "noise_chroma_sigma_flat": 0.3757,
+        "noise_impulse_fraction": 0.6511,
+        "noise_mad_residual": 0.2596,
+        "noise_sigma_cells_p50": 0.5068,
+        "noise_sigma_flat_p10": 0.33,
+        "region_highlight_clip_tile_max": 0.9809,
+        "sharp_gradient_p90": 0.6427,
+        "sharp_gradient_p99": 0.7464,
+        "sharp_hf_energy_ratio": 0.5601,
+        "sharp_multiscale_ratio": 0.5279,
+        "sharp_tile_max": 0.6677,
+        "sharp_tile_min": 0.4619
+      },
+      "underexposure": {
+        "color_cast": 0.5317,
+        "color_saturation_std": 0.5762,
+        "compression_blockiness_h": 0.3841,
+        "compression_blockiness_mean": 0.3792,
+        "compression_blockiness_v": 0.3835,
+        "corrupt_col_jump_ratio": 0.3675,
+        "corrupt_dead_channel_fraction": 0.4379,
+        "corrupt_longest_uniform_run": 0.4822,
+        "corrupt_row_activity_jump_ratio": 0.384,
+        "corrupt_row_jump_ratio": 0.3624,
+        "corrupt_uniform_midtone_row_fraction": 0.5051,
+        "exposure_highlight_clip_fraction": 0.1118,
+        "exposure_shadow_clip_fraction": 0.7394,
+        "hist_occupied_fraction": 0.026,
+        "lum_median": 0.0772,
+        "lum_p01": 0.193,
+        "lum_p95": 0.0148,
+        "lum_p99": 0.0438,
+        "noise_chroma_sigma_flat": 0.6558,
+        "noise_impulse_fraction": 0.3514,
+        "noise_mad_residual": 0.5125,
+        "noise_sigma_cells_p50": 0.4862,
+        "noise_sigma_flat_p10": 0.5555,
+        "region_highlight_clip_tile_max": 0.0931,
+        "sharp_gradient_p90": 0.2992,
+        "sharp_gradient_p99": 0.238,
+        "sharp_hf_energy_ratio": 0.5461,
+        "sharp_multiscale_ratio": 0.5519,
+        "sharp_tile_max": 0.3463,
+        "sharp_tile_min": 0.4737
+      }
+    }
+  },
+  "model_version": "pixeliq-hist_gradient_boosting-20261205-1201ad5d",
+  "quality": {
+    "calibration": [
+      {
+        "method": "none",
+        "validation_brier": 0.16076981257100517,
+        "validation_log_loss": 0.3762440610541101,
+        "validation_macro_f1": 0.9098745408743899,
+        "validation_top_label_ece": 0.062073034482847664
+      },
+      {
+        "method": "sigmoid",
+        "validation_brier": 0.14879077631252963,
+        "validation_log_loss": 0.26958721763683624,
+        "validation_macro_f1": 0.9098745408743899,
+        "validation_top_label_ece": 0.006667049975607403
+      },
+      {
+        "method": "isotonic",
+        "validation_brier": 0.15002616315903425,
+        "validation_log_loss": 0.2745374694690829,
+        "validation_macro_f1": 0.9059240732350564,
+        "validation_top_label_ece": 0.019789095983949515
+      }
+    ],
+    "calibration_method": "sigmoid",
+    "candidates": [
+      {
+        "candidate": "dummy#0",
+        "cv_accuracy": 0.4474935177182368,
+        "cv_brier": 0.6294915249888315,
+        "cv_log_loss": 1.0380431817133693,
+        "cv_macro_f1": 0.20610041299696472,
+        "cv_macro_precision": 0.4474935177182368,
+        "cv_macro_recall": 0.3333333333333333,
+        "cv_macro_roc_auc_ovr": 0.49869584546061246,
+        "cv_seconds": 0.0,
+        "cv_top_label_ece": 1.6870261609347459e-06,
+        "cv_weighted_f1": 0.27668579644557945,
+        "family": "dummy",
+        "params": {
+          "strategy": "prior"
+        }
+      },
+      {
+        "candidate": "logistic_regression#0",
+        "cv_accuracy": 0.800561797752809,
+        "cv_brier": 0.293854737748397,
+        "cv_log_loss": 0.5155250905786956,
+        "cv_macro_f1": 0.8024578835737195,
+        "cv_macro_precision": 0.7904531200434617,
+        "cv_macro_recall": 0.822743871419993,
+        "cv_macro_roc_auc_ovr": 0.9271024905940236,
+        "cv_seconds": 0.6,
+        "cv_top_label_ece": 0.03883597759735709,
+        "cv_weighted_f1": 0.8003969639608294,
+        "family": "logistic_regression",
+        "params": {
+          "C": 0.1
+        }
+      },
+      {
+        "candidate": "logistic_regression#1",
+        "cv_accuracy": 0.810933448573898,
+        "cv_brier": 0.2792589045627699,
+        "cv_log_loss": 0.5012988083969919,
+        "cv_macro_f1": 0.8144354287025456,
+        "cv_macro_precision": 0.8032636561172736,
+        "cv_macro_recall": 0.8312769088932533,
+        "cv_macro_roc_auc_ovr": 0.9307013152675209,
+        "cv_seconds": 0.8,
+        "cv_top_label_ece": 0.023524385133989138,
+        "cv_weighted_f1": 0.8106142165583011,
+        "family": "logistic_regression",
+        "params": {
+          "C": 1.0
+        }
+      },
+      {
+        "candidate": "logistic_regression#2",
+        "cv_accuracy": 0.8105012964563526,
+        "cv_brier": 0.2770623879319523,
+        "cv_log_loss": 0.5043398532856865,
+        "cv_macro_f1": 0.8145940775738337,
+        "cv_macro_precision": 0.8038172522261496,
+        "cv_macro_recall": 0.8304533819313541,
+        "cv_macro_roc_auc_ovr": 0.9313733792892203,
+        "cv_seconds": 1.6,
+        "cv_top_label_ece": 0.02081511055664672,
+        "cv_weighted_f1": 0.8101979761255562,
+        "family": "logistic_regression",
+        "params": {
+          "C": 10.0
+        }
+      },
+      {
+        "candidate": "random_forest#0",
+        "cv_accuracy": 0.8876404494382022,
+        "cv_brier": 0.1838725391337751,
+        "cv_log_loss": 0.3357004423761625,
+        "cv_macro_f1": 0.8906768994101456,
+        "cv_macro_precision": 0.8938921110057098,
+        "cv_macro_recall": 0.88767974872385,
+        "cv_macro_roc_auc_ovr": 0.9753946156690473,
+        "cv_seconds": 6.2,
+        "cv_top_label_ece": 0.09452607317775862,
+        "cv_weighted_f1": 0.8877246815705703,
+        "family": "random_forest",
+        "params": {
+          "max_features": "sqrt",
+          "min_samples_leaf": 1,
+          "n_estimators": 300
+        }
+      },
+      {
+        "candidate": "random_forest#1",
+        "cv_accuracy": 0.8846153846153846,
+        "cv_brier": 0.1926806303016219,
+        "cv_log_loss": 0.35455647326590883,
+        "cv_macro_f1": 0.8877406255951431,
+        "cv_macro_precision": 0.8855112948934719,
+        "cv_macro_recall": 0.890275904980952,
+        "cv_macro_roc_auc_ovr": 0.9733918113551351,
+        "cv_seconds": 5.9,
+        "cv_top_label_ece": 0.10601957746058682,
+        "cv_weighted_f1": 0.8846535801191837,
+        "family": "random_forest",
+        "params": {
+          "max_features": "sqrt",
+          "min_samples_leaf": 4,
+          "n_estimators": 300
+        }
+      },
+      {
+        "candidate": "hist_gradient_boosting#0",
+        "cv_accuracy": 0.9014693171996543,
+        "cv_brier": 0.15235613917928537,
+        "cv_log_loss": 0.3060814757463454,
+        "cv_macro_f1": 0.906219174588943,
+        "cv_macro_precision": 0.9076090678155646,
+        "cv_macro_recall": 0.9048703492322003,
+        "cv_macro_roc_auc_ovr": 0.9776815983438213,
+        "cv_seconds": 7.6,
+        "cv_top_label_ece": 0.04369295477645822,
+        "cv_weighted_f1": 0.9015207379421811,
+        "family": "hist_gradient_boosting",
+        "params": {
+          "learning_rate": 0.1,
+          "max_iter": 200,
+          "max_leaf_nodes": 15
+        }
+      },
+      {
+        "candidate": "hist_gradient_boosting#1",
+        "cv_accuracy": 0.9036300777873811,
+        "cv_brier": 0.15608736475840546,
+        "cv_log_loss": 0.35616033568787536,
+        "cv_macro_f1": 0.908982300120079,
+        "cv_macro_precision": 0.9108087052947714,
+        "cv_macro_recall": 0.9072505992919785,
+        "cv_macro_roc_auc_ovr": 0.9791221360328675,
+        "cv_seconds": 19.5,
+        "cv_top_label_ece": 0.0595906594690162,
+        "cv_weighted_f1": 0.9037308932688777,
+        "family": "hist_gradient_boosting",
+        "params": {
+          "learning_rate": 0.05,
+          "max_iter": 300,
+          "max_leaf_nodes": 31
+        }
+      }
+    ],
+    "families": [
+      {
+        "candidate": "dummy#0",
+        "family": "dummy",
+        "params": {
+          "strategy": "prior"
+        },
+        "validation": {
+          "accuracy": 0.45096056622851366,
+          "brier": 0.6288151400913529,
+          "log_loss": 1.0371228253192717,
+          "macro_f1": 0.2072009291521487,
+          "macro_precision": 0.45096056622851366,
+          "macro_recall": 0.3333333333333333,
+          "macro_roc_auc_ovr": 0.5,
+          "top_label_ece": 0.003467048510276849,
+          "weighted_f1": 0.28031834500058134
+        },
+        "validation_brier": 0.6288151400913529,
+        "validation_macro_f1": 0.2072009291521487,
+        "validation_per_class_f1": {
+          "ACCEPTABLE": 0.0,
+          "DEFECTIVE": 0.621602787456446,
+          "DEGRADED": 0.0
+        }
+      },
+      {
+        "candidate": "logistic_regression#2",
+        "family": "logistic_regression",
+        "params": {
+          "C": 10.0
+        },
+        "validation": {
+          "accuracy": 0.7987866531850354,
+          "brier": 0.28308839234042193,
+          "log_loss": 0.5092466403181821,
+          "macro_f1": 0.8103455542748906,
+          "macro_precision": 0.8018343180468929,
+          "macro_recall": 0.821624177637223,
+          "macro_roc_auc_ovr": 0.92554259415963,
+          "top_label_ece": 0.02296643506271972,
+          "weighted_f1": 0.7983382408806882
+        },
+        "validation_brier": 0.28308839234042193,
+        "validation_macro_f1": 0.8103455542748906,
+        "validation_per_class_f1": {
+          "ACCEPTABLE": 0.8713910761154856,
+          "DEFECTIVE": 0.8018648018648019,
+          "DEGRADED": 0.7577807848443843
+        }
+      },
+      {
+        "candidate": "random_forest#0",
+        "family": "random_forest",
+        "params": {
+          "max_features": "sqrt",
+          "min_samples_leaf": 1,
+          "n_estimators": 300
+        },
+        "validation": {
+          "accuracy": 0.8695652173913043,
+          "brier": 0.1967543871475115,
+          "log_loss": 0.34699891418134426,
+          "macro_f1": 0.8749191646342882,
+          "macro_precision": 0.8838402265134896,
+          "macro_recall": 0.8674312770317663,
+          "macro_roc_auc_ovr": 0.970379219653455,
+          "top_label_ece": 0.07984159083249077,
+          "weighted_f1": 0.869906401677901
+        },
+        "validation_brier": 0.1967543871475115,
+        "validation_macro_f1": 0.8749191646342882,
+        "validation_per_class_f1": {
+          "ACCEPTABLE": 0.9011627906976745,
+          "DEFECTIVE": 0.8730512249443207,
+          "DEGRADED": 0.8505434782608695
+        }
+      },
+      {
+        "candidate": "hist_gradient_boosting#1",
+        "family": "hist_gradient_boosting",
+        "params": {
+          "learning_rate": 0.05,
+          "max_iter": 300,
+          "max_leaf_nodes": 31
+        },
+        "validation": {
+          "accuracy": 0.9029322548028311,
+          "brier": 0.16076981257100517,
+          "log_loss": 0.3762440610541101,
+          "macro_f1": 0.9098745408743899,
+          "macro_precision": 0.9139080932624065,
+          "macro_recall": 0.9061238832131616,
+          "macro_roc_auc_ovr": 0.9749402808101818,
+          "top_label_ece": 0.062073034482847664,
+          "weighted_f1": 0.9030878196845974
+        },
+        "validation_brier": 0.16076981257100517,
+        "validation_macro_f1": 0.9098745408743899,
+        "validation_per_class_f1": {
+          "ACCEPTABLE": 0.9405099150141643,
+          "DEFECTIVE": 0.896551724137931,
+          "DEGRADED": 0.8925619834710744
+        }
+      }
+    ],
+    "selected_candidate": "hist_gradient_boosting#1",
+    "selected_family": "hist_gradient_boosting",
+    "selected_params": {
+      "learning_rate": 0.05,
+      "max_iter": 300,
+      "max_leaf_nodes": 31
+    },
+    "selection_reason": "highest validation_macro_f1"
+  },
+  "run_id": "20261205T200252Z-1201ad5d",
+  "severity": {
+    "candidates": [
+      {
+        "candidate": "dummy#0/multiclass",
+        "cv_macro_mae": {
+          "blur": 1.5,
+          "compression": 1.5,
+          "corruption": 1.5,
+          "noise": 1.5,
+          "overexposure": 1.5,
+          "underexposure": 1.5
+        },
+        "cv_mean_macro_f1": 0.2224095404476424,
+        "cv_mean_macro_mae": 1.5,
+        "cv_mean_mae": 0.4138936905790838,
+        "cv_mean_mae_when_present": 2.084800283877858,
+        "cv_mean_quadratic_weighted_kappa": null,
+        "cv_seconds": 0.1,
+        "pair": "dummy/multiclass",
+        "params": {
+          "strategy": "prior"
+        }
+      },
+      {
+        "candidate": "logistic_regression#0/multiclass",
+        "cv_macro_mae": {
+          "blur": 0.33292456776082313,
+          "compression": 0.12351949581484348,
+          "corruption": 0.26207000536061087,
+          "noise": 0.276350804268766,
+          "overexposure": 0.3562036628009656,
+          "underexposure": 0.1280406531328085
+        },
+        "cv_mean_macro_f1": 0.7248097075875464,
+        "cv_mean_macro_mae": 0.24651819818980295,
+        "cv_mean_mae": 0.14441083261307983,
+        "cv_mean_mae_when_present": 0.2982624867940125,
+        "cv_mean_quadratic_weighted_kappa": 0.8571395857706321,
+        "cv_seconds": 4.3,
+        "pair": "logistic_regression/multiclass",
+        "params": {
+          "C": 0.1
+        }
+      },
+      {
+        "candidate": "logistic_regression#1/multiclass",
+        "cv_macro_mae": {
+          "blur": 0.32696138130181407,
+          "compression": 0.10560400988721441,
+          "corruption": 0.2515062850850107,
+          "noise": 0.2531623315955497,
+          "overexposure": 0.3660572743362428,
+          "underexposure": 0.12763810279605692
+        },
+        "cv_mean_macro_f1": 0.7380795617080146,
+        "cv_mean_macro_mae": 0.23848823083364812,
+        "cv_mean_mae": 0.1328147507922789,
+        "cv_mean_mae_when_present": 0.2905816691109767,
+        "cv_mean_quadratic_weighted_kappa": 0.8683352136332444,
+        "cv_seconds": 8.0,
+        "pair": "logistic_regression/multiclass",
+        "params": {
+          "C": 1.0
+        }
+      },
+      {
+        "candidate": "logistic_regression#2/multiclass",
+        "cv_macro_mae": {
+          "blur": 0.3354132889260823,
+          "compression": 0.11026073369310471,
+          "corruption": 0.2573197938503243,
+          "noise": 0.25524767371722673,
+          "overexposure": 0.36187465817289344,
+          "underexposure": 0.13911945778774298
+        },
+        "cv_mean_macro_f1": 0.7381962785620352,
+        "cv_mean_macro_mae": 0.24320593435789573,
+        "cv_mean_mae": 0.13173437049841544,
+        "cv_mean_mae_when_present": 0.29681147144896214,
+        "cv_mean_quadratic_weighted_kappa": 0.8689627720945717,
+        "cv_seconds": 14.4,
+        "pair": "logistic_regression/multiclass",
+        "params": {
+          "C": 10.0
+        }
+      },
+      {
+        "candidate": "logistic_regression#0/ordinal",
+        "cv_macro_mae": {
+          "blur": 0.5278840080938765,
+          "compression": 0.25615220719071713,
+          "corruption": 0.4185735448063171,
+          "noise": 0.46129986348828006,
+          "overexposure": 0.5885128010338451,
+          "underexposure": 0.21778889238110716
+        },
+        "cv_mean_macro_f1": 0.6245083061570021,
+        "cv_mean_macro_mae": 0.4117018861656905,
+        "cv_mean_mae": 0.1483002016709882,
+        "cv_mean_mae_when_present": 0.501802621366923,
+        "cv_mean_quadratic_weighted_kappa": 0.860172365428315,
+        "cv_seconds": 2.0,
+        "pair": "logistic_regression/ordinal",
+        "params": {
+          "C": 0.1
+        }
+      },
+      {
+        "candidate": "logistic_regression#1/ordinal",
+        "cv_macro_mae": {
+          "blur": 0.4843419045193573,
+          "compression": 0.1845178545993042,
+          "corruption": 0.33958817448073647,
+          "noise": 0.4130197859848081,
+          "overexposure": 0.5291425308613339,
+          "underexposure": 0.18561255226984563
+        },
+        "cv_mean_macro_f1": 0.6695839705326901,
+        "cv_mean_macro_mae": 0.35603713378589763,
+        "cv_mean_mae": 0.13443532123307403,
+        "cv_mean_mae_when_present": 0.43316494750124795,
+        "cv_mean_quadratic_weighted_kappa": 0.874957897886001,
+        "cv_seconds": 2.8,
+        "pair": "logistic_regression/ordinal",
+        "params": {
+          "C": 1.0
+        }
+      },
+      {
+        "candidate": "logistic_regression#2/ordinal",
+        "cv_macro_mae": {
+          "blur": 0.4791478046102907,
+          "compression": 0.16688590394533287,
+          "corruption": 0.32112986307898816,
+          "noise": 0.38602246353023395,
+          "overexposure": 0.5249886245276087,
+          "underexposure": 0.17917114536784745
+        },
+        "cv_mean_macro_f1": 0.6804474193596847,
+        "cv_mean_macro_mae": 0.3428909675100504,
+        "cv_mean_mae": 0.1298977239988476,
+        "cv_mean_mae_when_present": 0.41714443293682274,
+        "cv_mean_quadratic_weighted_kappa": 0.8814004168501088,
+        "cv_seconds": 5.5,
+        "pair": "logistic_regression/ordinal",
+        "params": {
+          "C": 10.0
+        }
+      },
+      {
+        "candidate": "hist_gradient_boosting#0/multiclass",
+        "cv_macro_mae": {
+          "blur": 0.35208594932461756,
+          "compression": 0.13259327748475044,
+          "corruption": 0.266458574548425,
+          "noise": 0.22733858270609136,
+          "overexposure": 0.40322980610342163,
+          "underexposure": 0.10321582775059622
+        },
+        "cv_mean_macro_f1": 0.8058971584528706,
+        "cv_mean_macro_mae": 0.247487002986317,
+        "cv_mean_mae": 0.07198934024776721,
+        "cv_mean_mae_when_present": 0.3278779204448391,
+        "cv_mean_quadratic_weighted_kappa": 0.9291131934368083,
+        "cv_seconds": 48.4,
+        "pair": "hist_gradient_boosting/multiclass",
+        "params": {
+          "learning_rate": 0.1,
+          "max_iter": 200,
+          "max_leaf_nodes": 15
+        }
+      },
+      {
+        "candidate": "hist_gradient_boosting#1/multiclass",
+        "cv_macro_mae": {
+          "blur": 0.3499958088796209,
+          "compression": 0.1446932269677676,
+          "corruption": 0.2787095239755537,
+          "noise": 0.22148679130993187,
+          "overexposure": 0.40367353003351114,
+          "underexposure": 0.10592269218680783
+        },
+        "cv_mean_macro_f1": 0.8051067240048647,
+        "cv_mean_macro_mae": 0.25074692889219885,
+        "cv_mean_mae": 0.07285364448285796,
+        "cv_mean_mae_when_present": 0.33300862440844864,
+        "cv_mean_quadratic_weighted_kappa": 0.9279129845211974,
+        "cv_seconds": 104.7,
+        "pair": "hist_gradient_boosting/multiclass",
+        "params": {
+          "learning_rate": 0.05,
+          "max_iter": 300,
+          "max_leaf_nodes": 31
+        }
+      },
+      {
+        "candidate": "hist_gradient_boosting#0/ordinal",
+        "cv_macro_mae": {
+          "blur": 0.3158926780114932,
+          "compression": 0.12622659898552796,
+          "corruption": 0.24857581240876303,
+          "noise": 0.2102207838030628,
+          "overexposure": 0.36574556909601463,
+          "underexposure": 0.099996181245578
+        },
+        "cv_mean_macro_f1": 0.8106748949610676,
+        "cv_mean_macro_mae": 0.22777627059173997,
+        "cv_mean_mae": 0.06864016133679056,
+        "cv_mean_mae_when_present": 0.3007212165420389,
+        "cv_mean_quadratic_weighted_kappa": 0.9352499603961992,
+        "cv_seconds": 45.0,
+        "pair": "hist_gradient_boosting/ordinal",
+        "params": {
+          "learning_rate": 0.1,
+          "max_iter": 200,
+          "max_leaf_nodes": 15
+        }
+      },
+      {
+        "candidate": "hist_gradient_boosting#1/ordinal",
+        "cv_macro_mae": {
+          "blur": 0.30791147088902426,
+          "compression": 0.13070294994606194,
+          "corruption": 0.27253315192082517,
+          "noise": 0.21667120968745096,
+          "overexposure": 0.38274734678086775,
+          "underexposure": 0.10533319130729127
+        },
+        "cv_mean_macro_f1": 0.8042968397222405,
+        "cv_mean_macro_mae": 0.23598322008858688,
+        "cv_mean_mae": 0.06918035148372227,
+        "cv_mean_mae_when_present": 0.31110116755675915,
+        "cv_mean_quadratic_weighted_kappa": 0.934739701143312,
+        "cv_seconds": 108.5,
+        "pair": "hist_gradient_boosting/ordinal",
+        "params": {
+          "learning_rate": 0.05,
+          "max_iter": 300,
+          "max_leaf_nodes": 31
+        }
+      }
+    ],
+    "decision": "arg-max of the level distribution",
+    "pairs": [
+      {
+        "approach": "multiclass",
+        "candidate": "dummy#0/multiclass",
+        "family": "dummy",
+        "neg_validation_mean_macro_mae": -1.5,
+        "pair": "dummy/multiclass",
+        "params": {
+          "strategy": "prior"
+        },
+        "validation_macro_mae": {
+          "blur": 1.5,
+          "compression": 1.5,
+          "corruption": 1.5,
+          "noise": 1.5,
+          "overexposure": 1.5,
+          "underexposure": 1.5
+        },
+        "validation_mean_macro_f1": 0.22235584511382478,
+        "validation_mean_macro_mae": 1.5,
+        "validation_mean_mae": 0.42045837546343107,
+        "validation_mean_mae_when_present": 2.1142681936819314,
+        "validation_mean_quadratic_weighted_kappa": null
+      },
+      {
+        "approach": "multiclass",
+        "candidate": "logistic_regression#1/multiclass",
+        "family": "logistic_regression",
+        "neg_validation_mean_macro_mae": -0.26161663232256505,
+        "pair": "logistic_regression/multiclass",
+        "params": {
+          "C": 1.0
+        },
+        "validation_macro_mae": {
+          "blur": 0.37556393165875945,
+          "compression": 0.11790819538008651,
+          "corruption": 0.3425739184562714,
+          "noise": 0.2964631349648459,
+          "overexposure": 0.31614971556644816,
+          "underexposure": 0.1210408979089791
+        },
+        "validation_mean_macro_f1": 0.7146333730337388,
+        "validation_mean_macro_mae": 0.26161663232256505,
+        "validation_mean_mae": 0.15470171890798787,
+        "validation_mean_mae_when_present": 0.3139112341490474,
+        "validation_mean_quadratic_weighted_kappa": 0.8427202716540586
+      },
+      {
+        "approach": "ordinal",
+        "candidate": "logistic_regression#2/ordinal",
+        "family": "logistic_regression",
+        "neg_validation_mean_macro_mae": -0.37113534004634524,
+        "pair": "logistic_regression/ordinal",
+        "params": {
+          "C": 10.0
+        },
+        "validation_macro_mae": {
+          "blur": 0.5499880398505379,
+          "compression": 0.17832192299185223,
+          "corruption": 0.3845448179271709,
+          "noise": 0.43503188877015075,
+          "overexposure": 0.4960695324397166,
+          "underexposure": 0.18285583829864271
+        },
+        "validation_mean_macro_f1": 0.6617962906815333,
+        "validation_mean_macro_mae": 0.37113534004634524,
+        "validation_mean_mae": 0.1479609032692956,
+        "validation_mean_mae_when_present": 0.4349321950217861,
+        "validation_mean_quadratic_weighted_kappa": 0.8600282754980341
+      },
+      {
+        "approach": "multiclass",
+        "candidate": "hist_gradient_boosting#0/multiclass",
+        "family": "hist_gradient_boosting",
+        "neg_validation_mean_macro_mae": -0.2551182779339789,
+        "pair": "hist_gradient_boosting/multiclass",
+        "params": {
+          "learning_rate": 0.1,
+          "max_iter": 200,
+          "max_leaf_nodes": 15
+        },
+        "validation_macro_mae": {
+          "blur": 0.39151859044609605,
+          "compression": 0.11387990925709661,
+          "corruption": 0.2744771241830065,
+          "noise": 0.25592827805693874,
+          "overexposure": 0.40972181181903256,
+          "underexposure": 0.08518395384170291
+        },
+        "validation_mean_macro_f1": 0.8094020222475328,
+        "validation_mean_macro_mae": 0.2551182779339789,
+        "validation_mean_mae": 0.07751937984496124,
+        "validation_mean_mae_when_present": 0.3361290110972248,
+        "validation_mean_quadratic_weighted_kappa": 0.9182330288719305
+      },
+      {
+        "approach": "ordinal",
+        "candidate": "hist_gradient_boosting#0/ordinal",
+        "family": "hist_gradient_boosting",
+        "neg_validation_mean_macro_mae": -0.2581233774939376,
+        "pair": "hist_gradient_boosting/ordinal",
+        "params": {
+          "learning_rate": 0.1,
+          "max_iter": 200,
+          "max_leaf_nodes": 15
+        },
+        "validation_macro_mae": {
+          "blur": 0.419904877463108,
+          "compression": 0.11108193707264757,
+          "corruption": 0.2620362589480237,
+          "noise": 0.25495154631166483,
+          "overexposure": 0.39905417756649253,
+          "underexposure": 0.10171146760168899
+        },
+        "validation_mean_macro_f1": 0.7926692920055706,
+        "validation_mean_macro_mae": 0.2581233774939376,
+        "validation_mean_mae": 0.07836198179979777,
+        "validation_mean_mae_when_present": 0.3399369923196307,
+        "validation_mean_quadratic_weighted_kappa": 0.9247763405081009
+      }
+    ],
+    "selected_approach": "multiclass",
+    "selected_candidate": "hist_gradient_boosting#0/multiclass",
+    "selected_family": "hist_gradient_boosting",
+    "selected_pair": "hist_gradient_boosting/multiclass",
+    "selected_params": {
+      "learning_rate": 0.1,
+      "max_iter": 200,
+      "max_leaf_nodes": 15
+    },
+    "selection_reason": "3 candidates within 0.01 of the best validation mean macro-MAE (lower); 2 of them within 0.01 of the best validation_mean_quadratic_weighted_kappa (hist_gradient_boosting/multiclass, hist_gradient_boosting/ordinal); simplest of those"
+  },
+  "targets": {
+    "defects": {
+      "definition": "binary presence: samples.jsonl labels[defect] >= 1 (generator severity 0-3); multi-label",
+      "names": [
+        "blur",
+        "underexposure",
+        "overexposure",
+        "noise",
+        "compression",
+        "corruption"
+      ],
+      "negatives": "clean and benign samples (all operations at severity 0) are negative for every defect"
+    },
+    "quality": {
+      "classes": [
+        "ACCEPTABLE",
+        "DEGRADED",
+        "DEFECTIVE"
+      ],
+      "definition": "samples.jsonl overall_quality, verified equal to ml.data_engineering.labeling.overall_quality"
+    },
+    "severity": {
+      "definition": "samples.jsonl labels[defect] (0-3), verified equal to labeling.labels_from_operations; 0 for absent defects; compound samples keep every defect's severity",
+      "levels": {
+        "0": "none",
+        "1": "mild",
+        "2": "moderate",
+        "3": "severe"
+      },
+      "names": [
+        "blur",
+        "underexposure",
+        "overexposure",
+        "noise",
+        "compression",
+        "corruption"
+      ]
+    }
+  },
+  "validation_evaluation": {
+    "defect_reliability": {
+      "blur": [
+        {
+          "bin_high": 0.1,
+          "bin_low": 0.0,
+          "count": 704,
+          "mean_confidence": 0.0019,
+          "observed_frequency": 0.0043
+        },
+        {
+          "bin_high": 0.2,
+          "bin_low": 0.1,
+          "count": 15,
+          "mean_confidence": 0.1692,
+          "observed_frequency": 0.0667
+        },
+        {
+          "bin_high": 0.3,
+          "bin_low": 0.2,
+          "count": 13,
+          "mean_confidence": 0.279,
+          "observed_frequency": 0.3077
+        },
+        {
+          "bin_high": 0.4,
+          "bin_low": 0.3,
+          "count": 5,
+          "mean_confidence": 0.3255,
+          "observed_frequency": 0.4
+        },
+        {
+          "bin_high": 0.5,
+          "bin_low": 0.4,
+          "count": 19,
+          "mean_confidence": 0.4538,
+          "observed_frequency": 0.4211
+        },
+        {
+          "bin_high": 0.6,
+          "bin_low": 0.5,
+          "count": 3,
+          "mean_confidence": 0.5263,
+          "observed_frequency": 0.6667
+        },
+        {
+          "bin_high": 0.7,
+          "bin_low": 0.6,
+          "count": 6,
+          "mean_confidence": 0.6471,
+          "observed_frequency": 0.5
+        },
+        {
+          "bin_high": 0.8,
+          "bin_low": 0.7,
+          "count": 6,
+          "mean_confidence": 0.7273,
+          "observed_frequency": 1.0
+        },
+        {
+          "bin_high": 0.9,
+          "bin_low": 0.8,
+          "count": 16,
+          "mean_confidence": 0.8342,
+          "observed_frequency": 0.6875
+        },
+        {
+          "bin_high": 1.0,
+          "bin_low": 0.9,
+          "count": 202,
+          "mean_confidence": 0.975,
+          "observed_frequency": 0.9752
+        }
+      ],
+      "compression": [
+        {
+          "bin_high": 0.1,
+          "bin_low": 0.0,
+          "count": 741,
+          "mean_confidence": 0.0012,
+          "observed_frequency": 0.0027
+        },
+        {
+          "bin_high": 0.2,
+          "bin_low": 0.1,
+          "count": 1,
+          "mean_confidence": 0.125,
+          "observed_frequency": 1.0
+        },
+        {
+          "bin_high": 0.3,
+          "bin_low": 0.2,
+          "count": 1,
+          "mean_confidence": 0.2857,
+          "observed_frequency": 0.0
+        },
+        {
+          "bin_high": 0.4,
+          "bin_low": 0.3,
+          "count": 2,
+          "mean_confidence": 0.3187,
+          "observed_frequency": 0.0
+        },
+        {
+          "bin_high": 0.6,
+          "bin_low": 0.5,
+          "count": 2,
+          "mean_confidence": 0.6,
+          "observed_frequency": 0.0
+        },
+        {
+          "bin_high": 0.9,
+          "bin_low": 0.8,
+          "count": 6,
+          "mean_confidence": 0.8709,
+          "observed_frequency": 0.8333
+        },
+        {
+          "bin_high": 1.0,
+          "bin_low": 0.9,
+          "count": 236,
+          "mean_confidence": 1.0,
+          "observed_frequency": 1.0
+        }
+      ],
+      "corruption": [
+        {
+          "bin_high": 0.1,
+          "bin_low": 0.0,
+          "count": 867,
+          "mean_confidence": 0.0049,
+          "observed_frequency": 0.0035
+        },
+        {
+          "bin_high": 0.2,
+          "bin_low": 0.1,
+          "count": 11,
+          "mean_confidence": 0.1501,
+          "observed_frequency": 0.0909
+        },
+        {
+          "bin_high": 0.3,
+          "bin_low": 0.2,
+          "count": 15,
+          "mean_confidence": 0.2356,
+          "observed_frequency": 0.2
+        },
+        {
+          "bin_high": 0.5,
+          "bin_low": 0.4,
+          "count": 3,
+          "mean_confidence": 0.4868,
+          "observed_frequency": 0.6667
+        },
+        {
+          "bin_high": 0.6,
+          "bin_low": 0.5,
+          "count": 2,
+          "mean_confidence": 0.5455,
+          "observed_frequency": 1.0
+        },
+        {
+          "bin_high": 0.7,
+          "bin_low": 0.6,
+          "count": 3,
+          "mean_confidence": 0.625,
+          "observed_frequency": 0.0
+        },
+        {
+          "bin_high": 0.8,
+          "bin_low": 0.7,
+          "count": 11,
+          "mean_confidence": 0.7434,
+          "observed_frequency": 0.8182
+        },
+        {
+          "bin_high": 0.9,
+          "bin_low": 0.8,
+          "count": 5,
+          "mean_confidence": 0.8824,
+          "observed_frequency": 0.6
+        },
+        {
+          "bin_high": 1.0,
+          "bin_low": 0.9,
+          "count": 72,
+          "mean_confidence": 0.9767,
+          "observed_frequency": 0.9167
+        }
+      ],
+      "noise": [
+        {
+          "bin_high": 0.1,
+          "bin_low": 0.0,
+          "count": 609,
+          "mean_confidence": 0.0076,
+          "observed_frequency": 0.0066
+        },
+        {
+          "bin_high": 0.2,
+          "bin_low": 0.1,
+          "count": 75,
+          "mean_confidence": 0.1421,
+          "observed_frequency": 0.16
+        },
+        {
+          "bin_high": 0.3,
+          "bin_low": 0.2,
+          "count": 51,
+          "mean_confidence": 0.2577,
+          "observed_frequency": 0.2941
+        },
+        {
+          "bin_high": 0.4,
+          "bin_low": 0.3,
+          "count": 5,
+          "mean_confidence": 0.3929,
+          "observed_frequency": 0.2
+        },
+        {
+          "bin_high": 0.5,
+          "bin_low": 0.4,
+          "count": 6,
+          "mean_confidence": 0.5,
+          "observed_frequency": 0.5
+        },
+        {
+          "bin_high": 0.6,
+          "bin_low": 0.5,
+          "count": 2,
+          "mean_confidence": 0.6,
+          "observed_frequency": 0.5
+        },
+        {
+          "bin_high": 0.7,
+          "bin_low": 0.6,
+          "count": 26,
+          "mean_confidence": 0.6713,
+          "observed_frequency": 0.7308
+        },
+        {
+          "bin_high": 0.8,
+          "bin_low": 0.7,
+          "count": 1,
+          "mean_confidence": 0.7111,
+          "observed_frequency": 1.0
+        },
+        {
+          "bin_high": 0.9,
+          "bin_low": 0.8,
+          "count": 1,
+          "mean_confidence": 0.8077,
+          "observed_frequency": 1.0
+        },
+        {
+          "bin_high": 1.0,
+          "bin_low": 0.9,
+          "count": 213,
+          "mean_confidence": 0.9953,
+          "observed_frequency": 0.9953
+        }
+      ],
+      "overexposure": [
+        {
+          "bin_high": 0.1,
+          "bin_low": 0.0,
+          "count": 798,
+          "mean_confidence": 0.0021,
+          "observed_frequency": 0.005
+        },
+        {
+          "bin_high": 0.2,
+          "bin_low": 0.1,
+          "count": 36,
+          "mean_confidence": 0.1234,
+          "observed_frequency": 0.1389
+        },
+        {
+          "bin_high": 0.5,
+          "bin_low": 0.4,
+          "count": 7,
+          "mean_confidence": 0.4333,
+          "observed_frequency": 0.1429
+        },
+        {
+          "bin_high": 0.6,
+          "bin_low": 0.5,
+          "count": 3,
+          "mean_confidence": 0.5714,
+          "observed_frequency": 1.0
+        },
+        {
+          "bin_high": 0.9,
+          "bin_low": 0.8,
+          "count": 4,
+          "mean_confidence": 0.8636,
+          "observed_frequency": 0.5
+        },
+        {
+          "bin_high": 1.0,
+          "bin_low": 0.9,
+          "count": 141,
+          "mean_confidence": 0.9879,
+          "observed_frequency": 0.9858
+        }
+      ],
+      "underexposure": [
+        {
+          "bin_high": 0.1,
+          "bin_low": 0.0,
+          "count": 803,
+          "mean_confidence": 0.0008,
+          "observed_frequency": 0.0012
+        },
+        {
+          "bin_high": 0.3,
+          "bin_low": 0.2,
+          "count": 5,
+          "mean_confidence": 0.2308,
+          "observed_frequency": 0.2
+        },
+        {
+          "bin_high": 0.4,
+          "bin_low": 0.3,
+          "count": 2,
+          "mean_confidence": 0.3333,
+          "observed_frequency": 0.5
+        },
+        {
+          "bin_high": 0.6,
+          "bin_low": 0.5,
+          "count": 9,
+          "mean_confidence": 0.567,
+          "observed_frequency": 0.5556
+        },
+        {
+          "bin_high": 0.7,
+          "bin_low": 0.6,
+          "count": 4,
+          "mean_confidence": 0.652,
+          "observed_frequency": 0.75
+        },
+        {
+          "bin_high": 0.8,
+          "bin_low": 0.7,
+          "count": 3,
+          "mean_confidence": 0.7778,
+          "observed_frequency": 1.0
+        },
+        {
+          "bin_high": 0.9,
+          "bin_low": 0.8,
+          "count": 7,
+          "mean_confidence": 0.8681,
+          "observed_frequency": 1.0
+        },
+        {
+          "bin_high": 1.0,
+          "bin_low": 0.9,
+          "count": 156,
+          "mean_confidence": 0.999,
+          "observed_frequency": 0.9936
+        }
+      ]
+    },
+    "defects": {
+      "exact_match_ratio": 0.8796764408493428,
+      "hamming_loss": 0.021233569261880688,
+      "macro_f1": 0.9415757474373522,
+      "macro_f1_labels_defined": 6,
+      "macro_precision": 0.9455077327675987,
+      "macro_recall": 0.9386940397106183,
+      "mean_average_precision": 0.9743626514010498,
+      "mean_brier": 0.016742081394256817,
+      "mean_ece": 0.007622139723886652,
+      "mean_roc_auc": 0.9938015544742539,
+      "micro_f1": 0.9456427955133736,
+      "per_label": {
+        "blur": {
+          "average_precision": 0.9758378884144354,
+          "brier": 0.02412252670279968,
+          "confusion": {
+            "fn": 18,
+            "fp": 14,
+            "tn": 738,
+            "tp": 219
+          },
+          "ece": 0.010023889352988305,
+          "f1": 0.9319148936170213,
+          "precision": 0.9399141630901288,
+          "prevalence": 0.2396359959555106,
+          "recall": 0.9240506329113924,
+          "roc_auc": 0.9917772017236737,
+          "specificity": 0.9813829787234043,
+          "support_negative": 752,
+          "support_positive": 237,
+          "threshold": 0.49109907120743035,
+          "undefined": {}
+        },
+        "compression": {
+          "average_precision": 0.9996406327382001,
+          "brier": 0.004324098949623747,
+          "confusion": {
+            "fn": 3,
+            "fp": 3,
+            "tn": 742,
+            "tp": 241
+          },
+          "ece": 0.004381757734016324,
+          "f1": 0.9877049180327869,
+          "precision": 0.9877049180327869,
+          "prevalence": 0.24671385237613752,
+          "recall": 0.9877049180327869,
+          "roc_auc": 0.999889976895148,
+          "specificity": 0.9959731543624161,
+          "support_negative": 745,
+          "support_positive": 244,
+          "threshold": 0.4666666666666667,
+          "undefined": {}
+        },
+        "corruption": {
+          "average_precision": 0.9325089232824985,
+          "brier": 0.01770067777560635,
+          "confusion": {
+            "fn": 7,
+            "fp": 14,
+            "tn": 886,
+            "tp": 82
+          },
+          "ece": 0.012413474848927058,
+          "f1": 0.8864864864864865,
+          "precision": 0.8541666666666666,
+          "prevalence": 0.08998988877654196,
+          "recall": 0.9213483146067416,
+          "roc_auc": 0.990936329588015,
+          "specificity": 0.9844444444444445,
+          "support_negative": 900,
+          "support_positive": 89,
+          "threshold": 0.3951612903225806,
+          "undefined": {}
+        },
+        "noise": {
+          "average_precision": 0.9726865970030733,
+          "brier": 0.03379335623895418,
+          "confusion": {
+            "fn": 32,
+            "fp": 12,
+            "tn": 708,
+            "tp": 237
+          },
+          "ece": 0.007120072615928587,
+          "f1": 0.915057915057915,
+          "precision": 0.9518072289156626,
+          "prevalence": 0.27199191102123355,
+          "recall": 0.8810408921933085,
+          "roc_auc": 0.9887675547294507,
+          "specificity": 0.9833333333333333,
+          "support_negative": 720,
+          "support_positive": 269,
+          "threshold": 0.4464285714285714,
+          "undefined": {}
+        },
+        "overexposure": {
+          "average_precision": 0.9738739576374944,
+          "brier": 0.013848740716668785,
+          "confusion": {
+            "fn": 10,
+            "fp": 4,
+            "tn": 831,
+            "tp": 144
+          },
+          "ece": 0.008006572836690574,
+          "f1": 0.9536423841059603,
+          "precision": 0.972972972972973,
+          "prevalence": 0.1557128412537917,
+          "recall": 0.935064935064935,
+          "roc_auc": 0.9924760867874641,
+          "specificity": 0.9952095808383233,
+          "support_negative": 835,
+          "support_positive": 154,
+          "threshold": 0.5023809523809524,
+          "undefined": {}
+        },
+        "underexposure": {
+          "average_precision": 0.9916279093305972,
+          "brier": 0.0066630879818881565,
+          "confusion": {
+            "fn": 3,
+            "fp": 6,
+            "tn": 807,
+            "tp": 173
+          },
+          "ece": 0.00378707095476906,
+          "f1": 0.9746478873239437,
+          "precision": 0.9664804469273743,
+          "prevalence": 0.17795753286147623,
+          "recall": 0.9829545454545454,
+          "roc_auc": 0.9989621771217712,
+          "specificity": 0.992619926199262,
+          "support_negative": 813,
+          "support_positive": 176,
+          "threshold": 0.43939393939393934,
+          "undefined": {}
+        }
+      },
+      "samples": 989,
+      "weighted_f1": 0.9455181022724057
+    },
+    "defects_by_defect_count": [
+      {
+        "exact_match_ratio": 0.9056,
+        "false_positive_rate": 0.0157,
+        "micro_recall": null,
+        "samples": 180,
+        "true_defects": 0
+      },
+      {
+        "exact_match_ratio": 0.9295,
+        "false_positive_rate": 0.0104,
+        "micro_recall": 0.9777,
+        "samples": 539,
+        "true_defects": 1
+      },
+      {
+        "exact_match_ratio": 0.8111,
+        "false_positive_rate": 0.0097,
+        "micro_recall": 0.9194,
+        "samples": 180,
+        "true_defects": 2
+      },
+      {
+        "exact_match_ratio": 0.6667,
+        "false_positive_rate": 0.0037,
+        "micro_recall": 0.8815,
+        "samples": 90,
+        "true_defects": 3
+      }
+    ],
+    "defects_by_operation": [
+      {
+        "group": "clean",
+        "predicted_rate": {
+          "blur": 0.0111,
+          "compression": 0.0,
+          "corruption": 0.0778,
+          "noise": 0.0,
+          "overexposure": 0.0,
+          "underexposure": 0.0
+        },
+        "samples": 90,
+        "true_rate": {
+          "blur": 0.0,
+          "compression": 0.0,
+          "corruption": 0.0,
+          "noise": 0.0,
+          "overexposure": 0.0,
+          "underexposure": 0.0
+        }
+      },
+      {
+        "group": "benign",
+        "predicted_rate": {
+          "blur": 0.0,
+          "compression": 0.0111,
+          "corruption": 0.0444,
+          "noise": 0.0,
+          "overexposure": 0.0444,
+          "underexposure": 0.0
+        },
+        "samples": 90,
+        "true_rate": {
+          "blur": 0.0,
+          "compression": 0.0,
+          "corruption": 0.0,
+          "noise": 0.0,
+          "overexposure": 0.0,
+          "underexposure": 0.0
+        }
+      },
+      {
+        "group": "band_loss",
+        "predicted_rate": {
+          "blur": 0.0,
+          "compression": 0.0,
+          "corruption": 0.9643,
+          "noise": 0.0,
+          "overexposure": 0.0,
+          "underexposure": 0.0357
+        },
+        "samples": 28,
+        "true_rate": {
+          "blur": 0.0,
+          "compression": 0.0,
+          "corruption": 1.0,
+          "noise": 0.0,
+          "overexposure": 0.0,
+          "underexposure": 0.0
+        }
+      },
+      {
+        "group": "block_shuffle",
+        "predicted_rate": {
+          "blur": 0.0,
+          "compression": 0.0455,
+          "corruption": 0.8636,
+          "noise": 0.0,
+          "overexposure": 0.0,
+          "underexposure": 0.0
+        },
+        "samples": 22,
+        "true_rate": {
+          "blur": 0.0,
+          "compression": 0.0,
+          "corruption": 1.0,
+          "noise": 0.0,
+          "overexposure": 0.0,
+          "underexposure": 0.0
+        }
+      },
+      {
+        "group": "channel_dropout",
+        "predicted_rate": {
+          "blur": 0.0,
+          "compression": 0.0,
+          "corruption": 0.8636,
+          "noise": 0.0,
+          "overexposure": 0.0,
+          "underexposure": 0.0455
+        },
+        "samples": 22,
+        "true_rate": {
+          "blur": 0.0,
+          "compression": 0.0,
+          "corruption": 1.0,
+          "noise": 0.0,
+          "overexposure": 0.0,
+          "underexposure": 0.0
+        }
+      },
+      {
+        "group": "defocus_blur",
+        "predicted_rate": {
+          "blur": 1.0,
+          "compression": 0.0,
+          "corruption": 0.0,
+          "noise": 0.0,
+          "overexposure": 0.0,
+          "underexposure": 0.0
+        },
+        "samples": 29,
+        "true_rate": {
+          "blur": 1.0,
+          "compression": 0.0,
+          "corruption": 0.0,
+          "noise": 0.0,
+          "overexposure": 0.0,
+          "underexposure": 0.0
+        }
+      },
+      {
+        "group": "gaussian_blur",
+        "predicted_rate": {
+          "blur": 1.0,
+          "compression": 0.0,
+          "corruption": 0.0,
+          "noise": 0.0,
+          "overexposure": 0.0,
+          "underexposure": 0.0345
+        },
+        "samples": 29,
+        "true_rate": {
+          "blur": 1.0,
+          "compression": 0.0,
+          "corruption": 0.0,
+          "noise": 0.0,
+          "overexposure": 0.0,
+          "underexposure": 0.0
+        }
+      },
+      {
+        "group": "gaussian_noise",
+        "predicted_rate": {
+          "blur": 0.0517,
+          "compression": 0.0,
+          "corruption": 0.0,
+          "noise": 1.0,
+          "overexposure": 0.0,
+          "underexposure": 0.0
+        },
+        "samples": 58,
+        "true_rate": {
+          "blur": 0.0,
+          "compression": 0.0,
+          "corruption": 0.0,
+          "noise": 1.0,
+          "overexposure": 0.0,
+          "underexposure": 0.0
+        }
+      },
+      {
+        "group": "jpeg_compression",
+        "predicted_rate": {
+          "blur": 0.0444,
+          "compression": 0.9889,
+          "corruption": 0.0,
+          "noise": 0.1111,
+          "overexposure": 0.0,
+          "underexposure": 0.0
+        },
+        "samples": 90,
+        "true_rate": {
+          "blur": 0.0,
+          "compression": 1.0,
+          "corruption": 0.0,
+          "noise": 0.0,
+          "overexposure": 0.0,
+          "underexposure": 0.0
+        }
+      },
+      {
+        "group": "jpeg_truncation",
+        "predicted_rate": {
+          "blur": 0.0,
+          "compression": 0.0,
+          "corruption": 1.0,
+          "noise": 0.0,
+          "overexposure": 0.0,
+          "underexposure": 0.0
+        },
+        "samples": 17,
+        "true_rate": {
+          "blur": 0.0,
+          "compression": 0.0,
+          "corruption": 1.0,
+          "noise": 0.0,
+          "overexposure": 0.0,
+          "underexposure": 0.0
+        }
+      },
+      {
+        "group": "motion_blur",
+        "predicted_rate": {
+          "blur": 0.9688,
+          "compression": 0.0,
+          "corruption": 0.0,
+          "noise": 0.0,
+          "overexposure": 0.0,
+          "underexposure": 0.0312
+        },
+        "samples": 32,
+        "true_rate": {
+          "blur": 1.0,
+          "compression": 0.0,
+          "corruption": 0.0,
+          "noise": 0.0,
+          "overexposure": 0.0,
+          "underexposure": 0.0
+        }
+      },
+      {
+        "group": "overexpose",
+        "predicted_rate": {
+          "blur": 0.0111,
+          "compression": 0.0,
+          "corruption": 0.0111,
+          "noise": 0.0,
+          "overexposure": 0.9667,
+          "underexposure": 0.0
+        },
+        "samples": 90,
+        "true_rate": {
+          "blur": 0.0,
+          "compression": 0.0,
+          "corruption": 0.0,
+          "noise": 0.0,
+          "overexposure": 1.0,
+          "underexposure": 0.0
+        }
+      },
+      {
+        "group": "salt_pepper_noise",
+        "predicted_rate": {
+          "blur": 0.0,
+          "compression": 0.0312,
+          "corruption": 0.0312,
+          "noise": 1.0,
+          "overexposure": 0.0,
+          "underexposure": 0.0
+        },
+        "samples": 32,
+        "true_rate": {
+          "blur": 0.0,
+          "compression": 0.0,
+          "corruption": 0.0,
+          "noise": 1.0,
+          "overexposure": 0.0,
+          "underexposure": 0.0
+        }
+      },
+      {
+        "group": "underexpose",
+        "predicted_rate": {
+          "blur": 0.0111,
+          "compression": 0.0,
+          "corruption": 0.0111,
+          "noise": 0.0,
+          "overexposure": 0.0,
+          "underexposure": 1.0
+        },
+        "samples": 90,
+        "true_rate": {
+          "blur": 0.0,
+          "compression": 0.0,
+          "corruption": 0.0,
+          "noise": 0.0,
+          "overexposure": 0.0,
+          "underexposure": 1.0
+        }
+      },
+      {
+        "group": "pair",
+        "predicted_rate": {
+          "blur": 0.4611,
+          "compression": 0.45,
+          "corruption": 0.0,
+          "noise": 0.5111,
+          "overexposure": 0.1333,
+          "underexposure": 0.3222
+        },
+        "samples": 180,
+        "true_rate": {
+          "blur": 0.4889,
+          "compression": 0.4556,
+          "corruption": 0.0,
+          "noise": 0.5722,
+          "overexposure": 0.15,
+          "underexposure": 0.3333
+        }
+      },
+      {
+        "group": "compound",
+        "predicted_rate": {
+          "blur": 0.5667,
+          "compression": 0.7889,
+          "corruption": 0.0,
+          "noise": 0.6333,
+          "overexposure": 0.3667,
+          "underexposure": 0.3
+        },
+        "samples": 90,
+        "true_rate": {
+          "blur": 0.6556,
+          "compression": 0.8,
+          "corruption": 0.0,
+          "noise": 0.8444,
+          "overexposure": 0.4111,
+          "underexposure": 0.2889
+        }
+      }
+    ],
+    "groups": 61,
+    "presence_severity_agreement": {
+      "blur": {
+        "agreement": 0.9848,
+        "decision_without_severity": 10,
+        "severity_without_decision": 5
+      },
+      "compression": {
+        "agreement": 0.997,
+        "decision_without_severity": 2,
+        "severity_without_decision": 1
+      },
+      "corruption": {
+        "agreement": 0.9869,
+        "decision_without_severity": 12,
+        "severity_without_decision": 1
+      },
+      "noise": {
+        "agreement": 0.9808,
+        "decision_without_severity": 18,
+        "severity_without_decision": 1
+      },
+      "overexposure": {
+        "agreement": 0.996,
+        "decision_without_severity": 1,
+        "severity_without_decision": 3
+      },
+      "underexposure": {
+        "agreement": 0.9939,
+        "decision_without_severity": 3,
+        "severity_without_decision": 3
+      }
+    },
+    "quality": {
+      "accuracy": 0.9029322548028311,
+      "brier": 0.14879077631252963,
+      "confusion": {
+        "matrix": [
+          [
+            166,
+            2,
+            12
+          ],
+          [
+            1,
+            324,
+            38
+          ],
+          [
+            6,
+            37,
+            403
+          ]
+        ],
+        "rows_true_cols_predicted": [
+          "ACCEPTABLE",
+          "DEGRADED",
+          "DEFECTIVE"
+        ]
+      },
+      "log_loss": 0.26958721763683624,
+      "macro_f1": 0.9098745408743899,
+      "macro_precision": 0.9139080932624065,
+      "macro_recall": 0.9061238832131616,
+      "macro_roc_auc_ovr": 0.9750007180238932,
+      "per_class": {
+        "ACCEPTABLE": {
+          "f1": 0.9405099150141643,
+          "precision": 0.9595375722543352,
+          "recall": 0.9222222222222223,
+          "roc_auc_ovr": 0.9918417799752781,
+          "support": 180
+        },
+        "DEFECTIVE": {
+          "f1": 0.896551724137931,
+          "precision": 0.8896247240618101,
+          "recall": 0.9035874439461884,
+          "roc_auc_ovr": 0.9630189364847344,
+          "support": 446
+        },
+        "DEGRADED": {
+          "f1": 0.8925619834710744,
+          "precision": 0.8925619834710744,
+          "recall": 0.8925619834710744,
+          "roc_auc_ovr": 0.970141437611667,
+          "support": 363
+        }
+      },
+      "samples": 989,
+      "top_label_ece": 0.006667049975607403,
+      "undefined": {},
+      "weighted_f1": 0.9030878196845974
+    },
+    "quality_by_group": [
+      {
+        "accuracy": 1.0,
+        "group": "band_loss",
+        "samples": 28
+      },
+      {
+        "accuracy": 0.9111,
+        "group": "benign",
+        "samples": 90
+      },
+      {
+        "accuracy": 0.8636,
+        "group": "block_shuffle",
+        "samples": 22
+      },
+      {
+        "accuracy": 0.7727,
+        "group": "channel_dropout",
+        "samples": 22
+      },
+      {
+        "accuracy": 0.9333,
+        "group": "clean",
+        "samples": 90
+      },
+      {
+        "accuracy": 0.9778,
+        "group": "compound",
+        "samples": 90
+      },
+      {
+        "accuracy": 0.931,
+        "group": "defocus_blur",
+        "samples": 29
+      },
+      {
+        "accuracy": 0.931,
+        "group": "gaussian_blur",
+        "samples": 29
+      },
+      {
+        "accuracy": 0.9828,
+        "group": "gaussian_noise",
+        "samples": 58
+      },
+      {
+        "accuracy": 0.9,
+        "group": "jpeg_compression",
+        "samples": 90
+      },
+      {
+        "accuracy": 1.0,
+        "group": "jpeg_truncation",
+        "samples": 17
+      },
+      {
+        "accuracy": 0.8438,
+        "group": "motion_blur",
+        "samples": 32
+      },
+      {
+        "accuracy": 0.7333,
+        "group": "overexpose",
+        "samples": 90
+      },
+      {
+        "accuracy": 0.85,
+        "group": "pair",
+        "samples": 180
+      },
+      {
+        "accuracy": 1.0,
+        "group": "salt_pepper_noise",
+        "samples": 32
+      },
+      {
+        "accuracy": 0.9778,
+        "group": "underexpose",
+        "samples": 90
+      }
+    ],
+    "samples": 989,
+    "severity": {
+      "mean_accuracy": 0.9440512301988541,
+      "mean_macro_f1": 0.8094020222475328,
+      "mean_macro_mae": 0.2551182779339789,
+      "mean_mae": 0.07751937984496124,
+      "mean_mae_when_present": 0.3361290110972248,
+      "mean_quadratic_weighted_kappa": 0.9182330288719305,
+      "per_defect": {
+        "blur": {
+          "accuracy": 0.9029322548028311,
+          "confusion": {
+            "matrix": [
+              [
+                740,
+                1,
+                7,
+                4
+              ],
+              [
+                4,
+                26,
+                8,
+                5
+              ],
+              [
+                9,
+                10,
+                56,
+                17
+              ],
+              [
+                8,
+                7,
+                16,
+                71
+              ]
+            ],
+            "rows_true_cols_predicted": [
+              "0",
+              "1",
+              "2",
+              "3"
+            ]
+          },
+          "error_distance": {
+            "counts": {
+              "0": 893,
+              "1": 56,
+              "2": 28,
+              "3": 12
+            },
+            "shares": {
+              "0": 0.9029322548028311,
+              "1": 0.056622851365015166,
+              "2": 0.028311425682507583,
+              "3": 0.012133468149646108
+            }
+          },
+          "log_loss": 0.3976249570140947,
+          "macro_f1": 0.7287890852659926,
+          "macro_mae": 0.39151859044609605,
+          "mae": 0.14964610717896865,
+          "mae_by_true_level": {
+            "0": 0.03590425531914894,
+            "1": 0.5116279069767442,
+            "2": 0.4891304347826087,
+            "3": 0.5294117647058824
+          },
+          "mae_when_present": 0.510548523206751,
+          "per_level": {
+            "0": {
+              "f1": 0.9781890284203569,
+              "precision": 0.9724047306176085,
+              "recall": 0.9840425531914894,
+              "roc_auc_ovr": 0.9931883472484065,
+              "support": 752
+            },
+            "1": {
+              "f1": 0.5977011494252874,
+              "precision": 0.5909090909090909,
+              "recall": 0.6046511627906976,
+              "roc_auc_ovr": 0.9700821082649098,
+              "support": 43
+            },
+            "2": {
+              "f1": 0.6256983240223464,
+              "precision": 0.6436781609195402,
+              "recall": 0.6086956521739131,
+              "roc_auc_ovr": 0.9561824438951093,
+              "support": 92
+            },
+            "3": {
+              "f1": 0.7135678391959799,
+              "precision": 0.7319587628865979,
+              "recall": 0.696078431372549,
+              "roc_auc_ovr": 0.9645975639410217,
+              "support": 102
+            }
+          },
+          "predicted_distribution": {
+            "0": 761,
+            "1": 44,
+            "2": 87,
+            "3": 97
+          },
+          "quadratic_weighted_kappa": 0.8650611605677472,
+          "support": {
+            "0": 752,
+            "1": 43,
+            "2": 92,
+            "3": 102
+          },
+          "top_label_ece": 0.06244272354993141,
+          "undefined": {}
+        },
+        "compression": {
+          "accuracy": 0.9625884732052579,
+          "confusion": {
+            "matrix": [
+              [
+                743,
+                2,
+                0,
+                0
+              ],
+              [
+                2,
+                47,
+                8,
+                0
+              ],
+              [
+                1,
+                12,
+                76,
+                5
+              ],
+              [
+                0,
+                0,
+                7,
+                86
+              ]
+            ],
+            "rows_true_cols_predicted": [
+              "0",
+              "1",
+              "2",
+              "3"
+            ]
+          },
+          "error_distance": {
+            "counts": {
+              "0": 952,
+              "1": 36,
+              "2": 1,
+              "3": 0
+            },
+            "shares": {
+              "0": 0.9625884732052579,
+              "1": 0.03640040444893832,
+              "2": 0.0010111223458038423,
+              "3": 0.0
+            }
+          },
+          "log_loss": 0.127095776949076,
+          "macro_f1": 0.88741523643778,
+          "macro_mae": 0.11387990925709661,
+          "mae": 0.03842264914054601,
+          "mae_by_true_level": {
+            "0": 0.0026845637583892616,
+            "1": 0.17543859649122806,
+            "2": 0.20212765957446807,
+            "3": 0.07526881720430108
+          },
+          "mae_when_present": 0.14754098360655737,
+          "per_level": {
+            "0": {
+              "f1": 0.9966465459423206,
+              "precision": 0.9959785522788204,
+              "recall": 0.9973154362416108,
+              "roc_auc_ovr": 0.9999064803608758,
+              "support": 745
+            },
+            "1": {
+              "f1": 0.7966101694915254,
+              "precision": 0.7704918032786885,
+              "recall": 0.8245614035087719,
+              "roc_auc_ovr": 0.9927339808749341,
+              "support": 57
+            },
+            "2": {
+              "f1": 0.8216216216216217,
+              "precision": 0.8351648351648352,
+              "recall": 0.8085106382978723,
+              "roc_auc_ovr": 0.9912278616426958,
+              "support": 94
+            },
+            "3": {
+              "f1": 0.9347826086956522,
+              "precision": 0.945054945054945,
+              "recall": 0.9247311827956989,
+              "roc_auc_ovr": 0.9988719278033794,
+              "support": 93
+            }
+          },
+          "predicted_distribution": {
+            "0": 746,
+            "1": 61,
+            "2": 91,
+            "3": 91
+          },
+          "quadratic_weighted_kappa": 0.9796667108694691,
+          "support": {
+            "0": 745,
+            "1": 57,
+            "2": 94,
+            "3": 93
+          },
+          "top_label_ece": 0.027100746835744868,
+          "undefined": {}
+        },
+        "corruption": {
+          "accuracy": 0.9666329625884732,
+          "confusion": {
+            "matrix": [
+              [
+                890,
+                3,
+                5,
+                2
+              ],
+              [
+                8,
+                16,
+                2,
+                1
+              ],
+              [
+                4,
+                3,
+                25,
+                2
+              ],
+              [
+                2,
+                0,
+                1,
+                25
+              ]
+            ],
+            "rows_true_cols_predicted": [
+              "0",
+              "1",
+              "2",
+              "3"
+            ]
+          },
+          "error_distance": {
+            "counts": {
+              "0": 956,
+              "1": 19,
+              "2": 10,
+              "3": 4
+            },
+            "shares": {
+              "0": 0.9666329625884732,
+              "1": 0.019211324570273004,
+              "2": 0.010111223458038422,
+              "3": 0.004044489383215369
+            }
+          },
+          "log_loss": 0.18730034111229943,
+          "macro_f1": 0.8120237693305312,
+          "macro_mae": 0.2744771241830065,
+          "mae": 0.05156723963599596,
+          "mae_by_true_level": {
+            "0": 0.021111111111111112,
+            "1": 0.4444444444444444,
+            "2": 0.38235294117647056,
+            "3": 0.25
+          },
+          "mae_when_present": 0.3595505617977528,
+          "per_level": {
+            "0": {
+              "f1": 0.9866962305986696,
+              "precision": 0.9845132743362832,
+              "recall": 0.9888888888888889,
+              "roc_auc_ovr": 0.9904868913857678,
+              "support": 900
+            },
+            "1": {
+              "f1": 0.6530612244897959,
+              "precision": 0.7272727272727273,
+              "recall": 0.5925925925925926,
+              "roc_auc_ovr": 0.9716254716254716,
+              "support": 27
+            },
+            "2": {
+              "f1": 0.746268656716418,
+              "precision": 0.7575757575757576,
+              "recall": 0.7352941176470589,
+              "roc_auc_ovr": 0.9905451185709886,
+              "support": 34
+            },
+            "3": {
+              "f1": 0.8620689655172413,
+              "precision": 0.8333333333333334,
+              "recall": 0.8928571428571429,
+              "roc_auc_ovr": 0.9966552698082355,
+              "support": 28
+            }
+          },
+          "predicted_distribution": {
+            "0": 904,
+            "1": 22,
+            "2": 33,
+            "3": 30
+          },
+          "quadratic_weighted_kappa": 0.8773508675055186,
+          "support": {
+            "0": 900,
+            "1": 27,
+            "2": 34,
+            "3": 28
+          },
+          "top_label_ece": 0.030518168901830855,
+          "undefined": {}
+        },
+        "noise": {
+          "accuracy": 0.9383215369059656,
+          "confusion": {
+            "matrix": [
+              [
+                717,
+                0,
+                2,
+                1
+              ],
+              [
+                12,
+                44,
+                4,
+                1
+              ],
+              [
+                22,
+                3,
+                77,
+                3
+              ],
+              [
+                6,
+                0,
+                7,
+                90
+              ]
+            ],
+            "rows_true_cols_predicted": [
+              "0",
+              "1",
+              "2",
+              "3"
+            ]
+          },
+          "error_distance": {
+            "counts": {
+              "0": 928,
+              "1": 29,
+              "2": 25,
+              "3": 7
+            },
+            "shares": {
+              "0": 0.9383215369059656,
+              "1": 0.029322548028311426,
+              "2": 0.025278058645096056,
+              "3": 0.007077856420626896
+            }
+          },
+          "log_loss": 0.3142079736331811,
+          "macro_f1": 0.8711340616553886,
+          "macro_mae": 0.25592827805693874,
+          "mae": 0.10111223458038422,
+          "mae_by_true_level": {
+            "0": 0.009722222222222222,
+            "1": 0.29508196721311475,
+            "2": 0.47619047619047616,
+            "3": 0.24271844660194175
+          },
+          "mae_when_present": 0.34572490706319703,
+          "per_level": {
+            "0": {
+              "f1": 0.970886932972241,
+              "precision": 0.9471598414795245,
+              "recall": 0.9958333333333333,
+              "roc_auc_ovr": 0.9898543990086741,
+              "support": 720
+            },
+            "1": {
+              "f1": 0.8148148148148148,
+              "precision": 0.9361702127659575,
+              "recall": 0.7213114754098361,
+              "roc_auc_ovr": 0.9819460146975693,
+              "support": 61
+            },
+            "2": {
+              "f1": 0.7897435897435897,
+              "precision": 0.8555555555555555,
+              "recall": 0.7333333333333333,
+              "roc_auc_ovr": 0.975727213962508,
+              "support": 105
+            },
+            "3": {
+              "f1": 0.9090909090909091,
+              "precision": 0.9473684210526315,
+              "recall": 0.8737864077669902,
+              "roc_auc_ovr": 0.9980166122422144,
+              "support": 103
+            }
+          },
+          "predicted_distribution": {
+            "0": 757,
+            "1": 47,
+            "2": 90,
+            "3": 95
+          },
+          "quadratic_weighted_kappa": 0.9072228112434102,
+          "support": {
+            "0": 720,
+            "1": 61,
+            "2": 105,
+            "3": 103
+          },
+          "top_label_ece": 0.04834866719993375,
+          "undefined": {}
+        },
+        "overexposure": {
+          "accuracy": 0.9191102123356926,
+          "confusion": {
+            "matrix": [
+              [
+                829,
+                2,
+                3,
+                1
+              ],
+              [
+                5,
+                19,
+                8,
+                4
+              ],
+              [
+                5,
+                15,
+                28,
+                17
+              ],
+              [
+                0,
+                1,
+                19,
+                33
+              ]
+            ],
+            "rows_true_cols_predicted": [
+              "0",
+              "1",
+              "2",
+              "3"
+            ]
+          },
+          "error_distance": {
+            "counts": {
+              "0": 909,
+              "1": 66,
+              "2": 13,
+              "3": 1
+            },
+            "shares": {
+              "0": 0.9191102123356926,
+              "1": 0.06673407482305359,
+              "2": 0.01314459049544995,
+              "3": 0.0010111223458038423
+            }
+          },
+          "log_loss": 0.35381846771020753,
+          "macro_f1": 0.6443464160300758,
+          "macro_mae": 0.40972181181903256,
+          "mae": 0.09605662285136501,
+          "mae_by_true_level": {
+            "0": 0.013173652694610778,
+            "1": 0.5833333333333334,
+            "2": 0.6461538461538462,
+            "3": 0.39622641509433965
+          },
+          "mae_when_present": 0.5454545454545454,
+          "per_level": {
+            "0": {
+              "f1": 0.9904420549581839,
+              "precision": 0.9880810488676997,
+              "recall": 0.9928143712574851,
+              "roc_auc_ovr": 0.9958939264328486,
+              "support": 835
+            },
+            "1": {
+              "f1": 0.5205479452054794,
+              "precision": 0.5135135135135135,
+              "recall": 0.5277777777777778,
+              "roc_auc_ovr": 0.9648769966188644,
+              "support": 36
+            },
+            "2": {
+              "f1": 0.45528455284552843,
+              "precision": 0.4827586206896552,
+              "recall": 0.4307692307692308,
+              "roc_auc_ovr": 0.9538628038628039,
+              "support": 65
+            },
+            "3": {
+              "f1": 0.6111111111111112,
+              "precision": 0.6,
+              "recall": 0.6226415094339622,
+              "roc_auc_ovr": 0.9750040316078052,
+              "support": 53
+            }
+          },
+          "predicted_distribution": {
+            "0": 839,
+            "1": 37,
+            "2": 58,
+            "3": 55
+          },
+          "quadratic_weighted_kappa": 0.9043675426928574,
+          "support": {
+            "0": 835,
+            "1": 36,
+            "2": 65,
+            "3": 53
+          },
+          "top_label_ece": 0.05879124089906132,
+          "undefined": {}
+        },
+        "underexposure": {
+          "accuracy": 0.974721941354904,
+          "confusion": {
+            "matrix": [
+              [
+                807,
+                3,
+                3,
+                0
+              ],
+              [
+                3,
+                44,
+                7,
+                0
+              ],
+              [
+                0,
+                4,
+                60,
+                2
+              ],
+              [
+                0,
+                0,
+                3,
+                53
+              ]
+            ],
+            "rows_true_cols_predicted": [
+              "0",
+              "1",
+              "2",
+              "3"
+            ]
+          },
+          "error_distance": {
+            "counts": {
+              "0": 964,
+              "1": 22,
+              "2": 3,
+              "3": 0
+            },
+            "shares": {
+              "0": 0.974721941354904,
+              "1": 0.022244691607684528,
+              "2": 0.003033367037411527,
+              "3": 0.0
+            }
+          },
+          "log_loss": 0.12975908189572563,
+          "macro_f1": 0.9127035647654274,
+          "macro_mae": 0.08518395384170291,
+          "mae": 0.028311425682507583,
+          "mae_by_true_level": {
+            "0": 0.01107011070110701,
+            "1": 0.18518518518518517,
+            "2": 0.09090909090909091,
+            "3": 0.05357142857142857
+          },
+          "mae_when_present": 0.10795454545454546,
+          "per_level": {
+            "0": {
+              "f1": 0.9944547134935305,
+              "precision": 0.9962962962962963,
+              "recall": 0.992619926199262,
+              "roc_auc_ovr": 0.999280163256178,
+              "support": 813
+            },
+            "1": {
+              "f1": 0.8380952380952381,
+              "precision": 0.8627450980392157,
+              "recall": 0.8148148148148148,
+              "roc_auc_ovr": 0.9947514359279065,
+              "support": 54
+            },
+            "2": {
+              "f1": 0.8633093525179856,
+              "precision": 0.821917808219178,
+              "recall": 0.9090909090909091,
+              "roc_auc_ovr": 0.9953379953379953,
+              "support": 66
+            },
+            "3": {
+              "f1": 0.954954954954955,
+              "precision": 0.9636363636363636,
+              "recall": 0.9464285714285714,
+              "roc_auc_ovr": 0.9995406522737713,
+              "support": 56
+            }
+          },
+          "predicted_distribution": {
+            "0": 810,
+            "1": 51,
+            "2": 73,
+            "3": 55
+          },
+          "quadratic_weighted_kappa": 0.9757290803525801,
+          "support": {
+            "0": 813,
+            "1": 54,
+            "2": 66,
+            "3": 56
+          },
+          "top_label_ece": 0.020647063961600633,
+          "undefined": {}
+        }
+      }
+    },
+    "severity_by_group": [
+      {
+        "group": "band_loss",
+        "mae": {
+          "blur": 0.0,
+          "compression": 0.0,
+          "corruption": 0.321,
+          "noise": 0.0,
+          "overexposure": 0.0,
+          "underexposure": 0.036
+        },
+        "mean_true_severity": {
+          "blur": 0.0,
+          "compression": 0.0,
+          "corruption": 1.964,
+          "noise": 0.0,
+          "overexposure": 0.0,
+          "underexposure": 0.0
+        },
+        "samples": 28
+      },
+      {
+        "group": "benign",
+        "mae": {
+          "blur": 0.0,
+          "compression": 0.011,
+          "corruption": 0.089,
+          "noise": 0.0,
+          "overexposure": 0.1,
+          "underexposure": 0.0
+        },
+        "mean_true_severity": {
+          "blur": 0.0,
+          "compression": 0.0,
+          "corruption": 0.0,
+          "noise": 0.0,
+          "overexposure": 0.0,
+          "underexposure": 0.0
+        },
+        "samples": 90
+      },
+      {
+        "group": "block_shuffle",
+        "mae": {
+          "blur": 0.0,
+          "compression": 0.045,
+          "corruption": 0.409,
+          "noise": 0.0,
+          "overexposure": 0.0,
+          "underexposure": 0.0
+        },
+        "mean_true_severity": {
+          "blur": 0.0,
+          "compression": 0.0,
+          "corruption": 2.091,
+          "noise": 0.0,
+          "overexposure": 0.0,
+          "underexposure": 0.0
+        },
+        "samples": 22
+      },
+      {
+        "group": "channel_dropout",
+        "mae": {
+          "blur": 0.0,
+          "compression": 0.0,
+          "corruption": 0.636,
+          "noise": 0.0,
+          "overexposure": 0.0,
+          "underexposure": 0.045
+        },
+        "mean_true_severity": {
+          "blur": 0.0,
+          "compression": 0.0,
+          "corruption": 1.864,
+          "noise": 0.0,
+          "overexposure": 0.0,
+          "underexposure": 0.0
+        },
+        "samples": 22
+      },
+      {
+        "group": "clean",
+        "mae": {
+          "blur": 0.033,
+          "compression": 0.0,
+          "corruption": 0.1,
+          "noise": 0.0,
+          "overexposure": 0.0,
+          "underexposure": 0.0
+        },
+        "mean_true_severity": {
+          "blur": 0.0,
+          "compression": 0.0,
+          "corruption": 0.0,
+          "noise": 0.0,
+          "overexposure": 0.0,
+          "underexposure": 0.0
+        },
+        "samples": 90
+      },
+      {
+        "group": "compound",
+        "mae": {
+          "blur": 0.478,
+          "compression": 0.078,
+          "corruption": 0.0,
+          "noise": 0.611,
+          "overexposure": 0.211,
+          "underexposure": 0.067
+        },
+        "mean_true_severity": {
+          "blur": 1.667,
+          "compression": 2.044,
+          "corruption": 0.0,
+          "noise": 2.111,
+          "overexposure": 1.033,
+          "underexposure": 0.711
+        },
+        "samples": 90
+      },
+      {
+        "group": "defocus_blur",
+        "mae": {
+          "blur": 0.103,
+          "compression": 0.0,
+          "corruption": 0.0,
+          "noise": 0.0,
+          "overexposure": 0.0,
+          "underexposure": 0.0
+        },
+        "mean_true_severity": {
+          "blur": 2.103,
+          "compression": 0.0,
+          "corruption": 0.0,
+          "noise": 0.0,
+          "overexposure": 0.0,
+          "underexposure": 0.0
+        },
+        "samples": 29
+      },
+      {
+        "group": "gaussian_blur",
+        "mae": {
+          "blur": 0.138,
+          "compression": 0.0,
+          "corruption": 0.0,
+          "noise": 0.0,
+          "overexposure": 0.0,
+          "underexposure": 0.069
+        },
+        "mean_true_severity": {
+          "blur": 2.103,
+          "compression": 0.0,
+          "corruption": 0.0,
+          "noise": 0.0,
+          "overexposure": 0.0,
+          "underexposure": 0.0
+        },
+        "samples": 29
+      },
+      {
+        "group": "gaussian_noise",
+        "mae": {
+          "blur": 0.052,
+          "compression": 0.0,
+          "corruption": 0.0,
+          "noise": 0.034,
+          "overexposure": 0.0,
+          "underexposure": 0.0
+        },
+        "mean_true_severity": {
+          "blur": 0.0,
+          "compression": 0.0,
+          "corruption": 0.0,
+          "noise": 2.034,
+          "overexposure": 0.0,
+          "underexposure": 0.0
+        },
+        "samples": 58
+      },
+      {
+        "group": "jpeg_compression",
+        "mae": {
+          "blur": 0.067,
+          "compression": 0.2,
+          "corruption": 0.0,
+          "noise": 0.056,
+          "overexposure": 0.0,
+          "underexposure": 0.0
+        },
+        "mean_true_severity": {
+          "blur": 0.0,
+          "compression": 1.889,
+          "corruption": 0.0,
+          "noise": 0.0,
+          "overexposure": 0.0,
+          "underexposure": 0.0
+        },
+        "samples": 90
+      },
+      {
+        "group": "jpeg_truncation",
+        "mae": {
+          "blur": 0.0,
+          "compression": 0.0,
+          "corruption": 0.0,
+          "noise": 0.0,
+          "overexposure": 0.0,
+          "underexposure": 0.0
+        },
+        "mean_true_severity": {
+          "blur": 0.0,
+          "compression": 0.0,
+          "corruption": 2.176,
+          "noise": 0.0,
+          "overexposure": 0.0,
+          "underexposure": 0.0
+        },
+        "samples": 17
+      },
+      {
+        "group": "motion_blur",
+        "mae": {
+          "blur": 0.469,
+          "compression": 0.0,
+          "corruption": 0.0,
+          "noise": 0.0,
+          "overexposure": 0.0,
+          "underexposure": 0.031
+        },
+        "mean_true_severity": {
+          "blur": 2.188,
+          "compression": 0.0,
+          "corruption": 0.0,
+          "noise": 0.0,
+          "overexposure": 0.0,
+          "underexposure": 0.0
+        },
+        "samples": 32
+      },
+      {
+        "group": "overexpose",
+        "mae": {
+          "blur": 0.022,
+          "compression": 0.0,
+          "corruption": 0.022,
+          "noise": 0.0,
+          "overexposure": 0.522,
+          "underexposure": 0.0
+        },
+        "mean_true_severity": {
+          "blur": 0.0,
+          "compression": 0.0,
+          "corruption": 0.0,
+          "noise": 0.0,
+          "overexposure": 2.0,
+          "underexposure": 0.0
+        },
+        "samples": 90
+      },
+      {
+        "group": "pair",
+        "mae": {
+          "blur": 0.372,
+          "compression": 0.061,
+          "corruption": 0.0,
+          "noise": 0.211,
+          "overexposure": 0.111,
+          "underexposure": 0.067
+        },
+        "mean_true_severity": {
+          "blur": 1.061,
+          "compression": 0.944,
+          "corruption": 0.0,
+          "noise": 1.133,
+          "overexposure": 0.289,
+          "underexposure": 0.622
+        },
+        "samples": 180
+      },
+      {
+        "group": "salt_pepper_noise",
+        "mae": {
+          "blur": 0.0,
+          "compression": 0.0,
+          "corruption": 0.0,
+          "noise": 0.0,
+          "overexposure": 0.0,
+          "underexposure": 0.0
+        },
+        "mean_true_severity": {
+          "blur": 0.0,
+          "compression": 0.0,
+          "corruption": 0.0,
+          "noise": 2.125,
+          "overexposure": 0.0,
+          "underexposure": 0.0
+        },
+        "samples": 32
+      },
+      {
+        "group": "underexpose",
+        "mae": {
+          "blur": 0.022,
+          "compression": 0.0,
+          "corruption": 0.0,
+          "noise": 0.0,
+          "overexposure": 0.0,
+          "underexposure": 0.056
+        },
+        "mean_true_severity": {
+          "blur": 0.0,
+          "compression": 0.0,
+          "corruption": 0.0,
+          "noise": 0.0,
+          "overexposure": 0.0,
+          "underexposure": 1.978
+        },
+        "samples": 90
+      }
+    ],
+    "sources": 90,
+    "split": "validation"
+  },
+  "wall_time_s": 584.9
+}

@@ -1,6 +1,15 @@
 # PIXELIQ — ML Strategy
 
-Status: Phase 0 plan · Implemented in Phases 1 (features) and 3 (training/evaluation)
+Status: Phase 0 plan · Features implemented in Phase 2 · Training and evaluation implemented in Phase 3.
+**What was actually built in Phase 3, and where it differs from this plan, is in `model-training.md`.**
+The main differences:
+- Phase 3 trains binary presence heads plus a direct 3-class quality classifier. Severity heads were added
+  in the Phase 3 extension as separate models, not as one ordinal head that also gives presence
+  (`model-training.md` §1, §6).
+- Cross-validation is grouped by photographer (`group_id`), not by `source_id`.
+- Calibrators are fitted on train out-of-fold probabilities and chosen on validation.
+- The candidates are Dummy, logistic regression, random forest and HistGradientBoosting. B0 and XGBoost were
+  not built.
 
 ## 1. Approach
 
@@ -77,6 +86,9 @@ row-wise; column damage is covered by the column jump ratio).
 | M3 | XGBoost (`hist`) | Gradient boosting candidate; native per-prediction SHAP contributions (`pred_contribs`). |
 | M4 | HistGradientBoosting (scikit-learn) | Boosting fallback if XGBoost/scikit-learn compatibility breaks. |
 
+*Implemented (Phase 3):* Dummy (prior), logistic regression, random forest, HistGradientBoosting. XGBoost is
+not installed and was not added; the dummy baseline replaces B0. See `model-training.md` §4.
+
 Each candidate is trained as six per-defect classifiers (one per head), sharing the feature set.
 Hyper-parameters: small random/grid search on train with group-aware CV (`GroupKFold` by `source_id`), scored
 on the validation split. Search spaces live in `ml/configs/training.toml`.
@@ -109,6 +121,9 @@ All numbers come from `ml/scripts/evaluate.py` and are reproducible with one com
 
 ## 7. Calibration
 
+*Implemented (Phase 3):* calibrators are fitted on train out-of-fold probabilities; validation chooses none /
+sigmoid / isotonic by Brier score. Validation and test ECE are reported (`model-training.md` §5–7).
+
 Tree ensembles are not calibrated by default. Calibrate each head on the validation split
 (`CalibratedClassifierCV` with `cv="prefit"`-equivalent / `FrozenEstimator`, sigmoid vs. isotonic chosen by
 validation Brier score with group-aware CV to avoid fitting and assessing on the same data). Report ECE before
@@ -119,6 +134,11 @@ and after.
 - `confidence` is reported **only for ML heads** and equals the calibrated probability of the reported outcome:
   - if a defect is reported: `P(severity ≥ mild)`; the severity shown is the arg-max over severity levels;
   - for a "not detected" head: `P(none)`.
+
+  *As implemented (Phase 3):* presence and severity are separate heads. The calibrated presence probability
+  is the one that can play the role of `P(severity ≥ mild)`. The severity heads' probabilities are not
+  calibrated, and the two heads can disagree. Phase 4 must define how the API reports that
+  (`model-training.md` §9).
 - A head is flagged `uncertain` when its probability of the reported outcome is below a threshold chosen on
   validation (initial value 0.60), or when the image is out of distribution.
 - **Out-of-distribution check**: per-feature 0.5–99.5 percentile ranges from the training set; if more than

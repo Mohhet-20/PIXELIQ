@@ -1,0 +1,13 @@
+{
+  "frozen": true,
+  "metadata_sha256": "da709afac77543c72af0f6e597b02df0060c7aee7f6cb898254c20ffc5530fdb",
+  "model_sha256": "275dd294ccaf23cea633be7f288ea33a22b64f4a2c62b213981de835942030bb",
+  "reproduction": {
+    "checked_at": "2026-12-05T20:12:54+00:00",
+    "defect_probabilities_sha256": "90041bf4168ac2b789c409415bcfe615d27de60c9c3625a0614640e127b9a94b",
+    "quality_probabilities_sha256": "92d27575adcf62243080c48acd69c54bbc4bef12ea6116b6d06d638b0789c8a1",
+    "severity_probabilities_sha256": "6a4c19e642ec7b06f3bc7c08b10595ec760885a0df3a95b57f88c93736e38d15",
+    "validation_predictions_reproduced": true
+  },
+  "run_id": "20261205T200252Z-1201ad5d"
+}
