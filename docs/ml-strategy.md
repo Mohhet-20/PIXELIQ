@@ -39,22 +39,26 @@ Six independent **ordinal classification** heads, one per defect `d`:
 PIXELIQ does **not** claim semantic defect recognition (objects, scratches, stains, faces). That would need a
 labelled real-world defect dataset that this project does not have.
 
-## 3. Features (candidates — final set chosen by evidence)
+## 3. Features (implemented in Phase 2 — final set chosen by evidence in Phase 3)
 
-Computed by `pixeliq.cv.features` on the canonical 1024-px image; the extractor is versioned
-(`FEATURE_SCHEMA_VERSION`) and shared between training and serving.
+Computed by `ml.features` (schema `1.0.0`, 60 features) and shared by training and serving. Scale-dependent
+features use the canonical analysis image (long side ≤ 1024 px). Every feature's definition, unit and
+limitation is in [`feature-extraction.md`](feature-extraction.md); a summary:
 
-| Group | Candidates |
+| Family | Implemented features |
 |---|---|
-| Sharpness | Laplacian variance; Laplacian variance normalized by RMS contrast; Tenengrad (Sobel energy) mean; gradient magnitude p50/p90/p99; Canny edge density; high-frequency FFT energy ratio; per-tile sharpness max / median / spread |
-| Exposure | luminance mean, median, std; percentiles p1/p5/p95/p99; fraction ≤ 10 and ≥ 245; fraction exactly 0 / 255; dynamic range (p99 − p1) |
-| Histogram | luminance histogram entropy; skewness; mass in lowest/highest 10 % of bins |
-| Contrast | RMS contrast; Michelson contrast on p5/p95 |
-| Noise | Immerkær fast noise σ estimate; median-filter residual std in low-gradient (flat) regions; chroma residual std |
-| Compression | 8×8 blockiness ratio (boundary vs. interior differences, horizontal + vertical). Pixel-derived only: JPEG container metadata (e.g. quantisation tables) is excluded because all training samples are stored losslessly and such a feature would not transfer (see `dataset-engineering.md` §5.3) |
-| Color | HSV saturation mean/std; Hasselt–Süsstrunk colorfulness; gray-world channel deviation |
-| Corruption | fraction of constant rows/columns; longest identical-row run; fraction of uniform 16×16 blocks; inter-row discontinuity energy; channel correlation anomalies |
-| Regional | 4×4 tile statistics for brightness and sharpness: min, max, std |
+| Sharpness (12) | Laplacian variance (raw and contrast-normalised); Tenengrad; gradient p50/p90/p99; Canny edge density; high-frequency spectral energy ratio; full/half-scale Laplacian ratio; 4×4 tile Laplacian variance max/median/min |
+| Exposure, histogram, regional (21) | Y' mean, median, p1/p5/p25/p75/p95/p99; dark/bright fractions; per-channel shadow/highlight clipping; linear-light log-average key (EV); histogram entropy, skewness, occupied levels; 4×4 tile mean min/max/std; tile-max highlight and shadow clipping |
+| Contrast (5) | RMS; p5–p95 and p1–p99 ranges; robust Michelson; mean 7×7 local standard deviation |
+| Noise (6) | Immerkær σ (global, flattest-cell p10, cell median); MAD of median residual in low-gradient pixels; impulse fraction; chroma flat-cell σ |
+| Compression (3) | Phase-invariant 8-px blockiness, horizontal/vertical/mean, pixel-derived only (no container metadata; see `dataset-engineering.md` §5.3). This is a general 8-px grid-boundary indicator: it also responds to block shuffle, truncated re-encoded files and grid-aligned content (`feature-extraction.md` §4.5), so Phase 3 reports results per degradation operation. Ringing is not measured |
+| Corruption (9) | uniform rows (all / mid-tone); longest uniform run; constant 8×8 blocks (all / mid-tone); row and column jump ratios; row-activity jump ratio; dead-channel fraction |
+| Colour (4) | HSV saturation mean/std; Hasler–Süsstrunk colourfulness; gray-world colour cast |
+
+Changes from the Phase 0 candidate list: fixed clip levels (≤ 2 / ≥ 253 per channel) replace "≤ 10 / ≥ 245"
+and "exactly 0 / 255"; uniform 8×8 blocks replace 16×16; the "channel correlation anomaly" candidate became the
+better-defined dead-channel fraction; constant-column fractions were not added (decoders fill missing data
+row-wise; column damage is covered by the column jump ratio).
 
 **Feature selection protocol (train split only):**
 1. Remove near-constant features.

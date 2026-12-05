@@ -1,6 +1,6 @@
 # PIXELIQ — Implementation Roadmap
 
-Status: Phase 0 and Phase 1 (dataset engineering) complete · Budget: 48 hours total
+Status: Phases 0–2 complete (foundation, dataset engineering, CV feature extraction engine) · Budget: 48 hours total
 
 Every phase ends with explicit exit criteria. A phase is not complete until its checks pass and its docs are
 updated. Time estimates include tests.
@@ -9,9 +9,9 @@ updated. Time estimates include tests.
 |---|---|---|---|
 | 0 | Foundation: inspection, architecture, plans, repo config | 1.5 h | — |
 | 1 | Dataset engineering (sources, degradations, labels, splits, validation) — **done** | 5 h | 0 |
-| 2 | Backend package + CV core (decoding, preprocessing, features) + feature tables | 5 h | 1 |
+| 2 | CV feature extraction engine (decoding, preprocessing, features, schema) + feature tables — **done** | 5 h | 1 |
 | 3 | Training, model selection, calibration, evaluation reports, model bundle | 6 h | 2 |
-| 4 | Inference, decision, scoring, explanation, persistence, REST API | 6 h | 3 (bundle), 2 |
+| 4 | Backend package, inference, decision, scoring, explanation, persistence, REST API | 6 h | 3 (bundle), 2 |
 | 5 | Frontend | 8 h | 4 (contract) |
 | 6 | Docker + Compose deployment | 3 h | 4, 5 |
 | 7 | Real-world evaluation, samples, docs, final verification | 5 h | all |
@@ -37,18 +37,26 @@ Details: `docs/dataset-engineering.md`. Code: `ml/data_engineering/`, `ml/script
 
 **Exit:** tests, ruff and mypy green; real dataset generated; `validate_dataset` reports no failures; dataset card generated from real data.
 
-## Phase 2 — Backend package, CV core and feature tables
+## Phase 2 — CV feature extraction engine (implemented)
 
-1. `backend/pyproject.toml` with runtime deps and `[dev]` extras; editable install into the repository `.venv`.
-2. `core/settings.py` (pydantic-settings, `PIXELIQ_` prefix), `core/logging.py`, `core/errors.py`.
-3. `cv/decoding.py`: reuse the validated decoding rules from `ml/data_engineering/image_validator.py` (magic bytes, bomb limit, EXIF, alpha, 16-bit), plus a scoped truncated-decode `IntegrityReport` for uploads.
-4. `cv/preprocessing.py`: canonical 1024-px analysis image (same resizing as dataset preparation).
-5. `cv/features.py`: full candidate feature set, named and versioned. JPEG container metadata is excluded (it would leak labels on this dataset; see dataset-engineering §5.3).
-6. `ml/scripts/extract_features.py`: run the serving extractor over `samples.jsonl` → feature table keyed by `sample_id`.
-7. `main.py` with lifespan and `GET /api/v1/health` (reports `model_loaded: false` honestly).
-8. Tests: directional feature tests on synthetic arrays; malformed-file tests.
+Scope changed from the original plan: Phase 2 was specified as the feature extraction engine only. The backend
+package items planned here (`backend/pyproject.toml`, settings, logging, health endpoint) move to Phase 4,
+which will import the engine instead of re-implementing it (decision log #13).
 
-**Exit:** `pytest` green; ruff and mypy clean; feature extraction < 300 ms at 1024 px; feature table for every valid sample.
+1. `ml/data_engineering/image_validator.decode_image`: the Phase 1 strict decoder extended with input metadata
+   (stored size, EXIF orientation, alpha, frames); thread-safe; oversized images get their own error.
+2. `ml/features/`: preprocessing (limits, alpha, grayscale, canonical analysis resolution), seven feature
+   families (60 features), versioned schema with a pinned fingerprint, typed results with stable error codes.
+3. `ml/scripts/extract_features.py` (feature table for every sample, manifest-hash verified) and
+   `ml/scripts/feature_report.py` (train/validation-only validation report).
+4. Tests: formats, colour modes, EXIF, limits, invalid/truncated/malformed inputs, edge-case finiteness,
+   determinism, schema pinning, directional checks per family, CLIs.
+
+Details and validation findings: `docs/feature-extraction.md`.
+
+**Exit:** `pytest` green; ruff and mypy clean; feature table for every valid sample; validation report generated
+from the train split. Timing is reported in `docs/feature-extraction.md` §9 against the 300 ms target. The
+measurements depend on the environment and are not a serving guarantee.
 
 ## Phase 3 — Training and evaluation
 
@@ -63,6 +71,9 @@ bundle loads via `pixeliq.ml.registry` with schema check.
 
 ## Phase 4 — Inference service and API
 
+0. Backend package (moved from Phase 2): `backend/pyproject.toml`, `core/settings.py`, `core/logging.py`,
+   `core/errors.py`, `main.py` with `GET /api/v1/health`; the service calls `ml.features` for decoding and
+   features (one implementation for training and serving).
 1. Pydantic schemas (freeze contract; export OpenAPI + TS types).
 2. `ml/registry.py`, `ml/inference.py`, OOD check.
 3. `services/decision.py`, `scoring.py`, `explanation.py`, `analysis.py`.
@@ -70,6 +81,11 @@ bundle loads via `pixeliq.ml.registry` with schema check.
 5. Routers: analyze, analyses list/detail, preview, model.
 6. Integration tests with a small fixture bundle: happy path, every error code, pagination, persistence round
    trip.
+7. Serving constraints from `docs/feature-extraction.md` §9–10:
+   - bounded extraction concurrency and per-request limits (size, time, memory);
+   - worker processes, because Pillow decoding is serialised within a process;
+   - the OpenCV thread count set once at application startup;
+   - a repeatable latency and throughput benchmark, kept in the repository and run on the target hardware.
 
 **Exit:** all endpoints pass integration tests; OpenAPI matches `api-contract.md`; p95 latency measured.
 

@@ -8,6 +8,7 @@ result instead of an exception escaping the pipeline.
 from __future__ import annotations
 
 import io
+import threading
 import warnings
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -51,24 +52,35 @@ class ImageDecodeError(ValueError):
     """Raised when bytes cannot be decoded into a valid image."""
 
 
+class ImageTooLargeError(ImageDecodeError):
+    """The declared pixel count exceeds the decoding limit (decompression-bomb guard)."""
+
+
+# Pillow's pixel limit and truncation flag are process-global; the lock keeps concurrent strict
+# decodes (e.g. a threaded API server) from observing each other's temporary settings.
+_PIL_GLOBALS_LOCK = threading.Lock()
+
+
 def _open_strict(data: bytes, max_pixels: int) -> Image.Image:
     """Open and fully decode image bytes, treating truncation and bomb warnings as errors."""
-    previous_limit = Image.MAX_IMAGE_PIXELS
-    previous_truncated = ImageFile.LOAD_TRUNCATED_IMAGES
-    Image.MAX_IMAGE_PIXELS = max_pixels
-    ImageFile.LOAD_TRUNCATED_IMAGES = False
-    try:
-        with warnings.catch_warnings():
-            warnings.simplefilter("error", Image.DecompressionBombWarning)
-            image = Image.open(io.BytesIO(data))
-            image.load()
-            return image
-    except (UnidentifiedImageError, OSError, SyntaxError, ValueError, Image.DecompressionBombError,
-            Image.DecompressionBombWarning, EOFError) as exc:
-        raise ImageDecodeError(f"{type(exc).__name__}: {exc}") from exc
-    finally:
-        Image.MAX_IMAGE_PIXELS = previous_limit
-        ImageFile.LOAD_TRUNCATED_IMAGES = previous_truncated
+    with _PIL_GLOBALS_LOCK:
+        previous_limit = Image.MAX_IMAGE_PIXELS
+        previous_truncated = ImageFile.LOAD_TRUNCATED_IMAGES
+        Image.MAX_IMAGE_PIXELS = max_pixels
+        ImageFile.LOAD_TRUNCATED_IMAGES = False
+        try:
+            with warnings.catch_warnings():
+                warnings.simplefilter("error", Image.DecompressionBombWarning)
+                image = Image.open(io.BytesIO(data))
+                image.load()
+                return image
+        except (Image.DecompressionBombError, Image.DecompressionBombWarning) as exc:
+            raise ImageTooLargeError(f"{type(exc).__name__}: {exc}") from exc
+        except (UnidentifiedImageError, OSError, SyntaxError, ValueError, EOFError) as exc:
+            raise ImageDecodeError(f"{type(exc).__name__}: {exc}") from exc
+        finally:
+            Image.MAX_IMAGE_PIXELS = previous_limit
+            ImageFile.LOAD_TRUNCATED_IMAGES = previous_truncated
 
 
 def check_image_bytes(
@@ -127,22 +139,98 @@ def check_image_file(
     )
 
 
-def _to_rgb_uint8(image: Image.Image) -> np.ndarray:
+# Conversion contract (recorded in the feature schema, ml/features/schema.py): any change here changes
+# decoded pixels and therefore the feature-schema fingerprint.
+ALPHA_BACKGROUND: tuple[int, int, int] = (255, 255, 255)  # alpha is composited over opaque white
+SIXTEEN_BIT_PEAK = 65535.0  # I;16* modes: value / 65535 * 255, rounded half to even, clipped
+_SIXTEEN_BIT_MODES = ("I;16", "I;16L", "I;16B", "I;16N")
+_ALPHA_MODES = ("RGBA", "LA", "PA")  # plus palette images with a transparency entry
+
+
+def _has_alpha(image: Image.Image) -> bool:
+    return image.mode in _ALPHA_MODES or (image.mode == "P" and "transparency" in image.info)
+
+
+def _convert_to_rgb(image: Image.Image) -> tuple[np.ndarray, float]:
+    """RGB uint8 pixels plus the fraction of not fully opaque pixels (0.0 without alpha)."""
     mode = image.mode
-    if mode in ("I;16", "I;16L", "I;16B", "I;16N", "I"):
+    if mode in (*_SIXTEEN_BIT_MODES, "I"):
         array = np.asarray(image, dtype=np.float64)
-        peak = 65535.0 if mode.startswith("I;16") else max(float(array.max()), 1.0)
+        peak = SIXTEEN_BIT_PEAK if mode in _SIXTEEN_BIT_MODES else max(float(array.max()), 1.0)
         gray = np.clip(np.round(array / peak * 255.0), 0, 255).astype(np.uint8)
-        return np.repeat(gray[:, :, None], 3, axis=2)
+        return np.repeat(gray[:, :, None], 3, axis=2), 0.0
     if mode == "F":
         array = np.asarray(image, dtype=np.float64)
         gray = np.clip(np.round(array * 255.0 if array.max() <= 1.0 else array), 0, 255).astype(np.uint8)
-        return np.repeat(gray[:, :, None], 3, axis=2)
-    if mode in ("RGBA", "LA", "PA") or (mode == "P" and "transparency" in image.info):
-        rgba = image.convert("RGBA")
-        background = Image.new("RGBA", rgba.size, (255, 255, 255, 255))
-        return np.asarray(Image.alpha_composite(background, rgba).convert("RGB"), dtype=np.uint8)
-    return np.asarray(image.convert("RGB"), dtype=np.uint8)
+        return np.repeat(gray[:, :, None], 3, axis=2), 0.0
+    if _has_alpha(image):
+        rgba = image.convert("RGBA")  # converted once; alpha statistics and compositing share it
+        alpha = np.asarray(rgba, dtype=np.uint8)[:, :, 3]
+        transparent = float((alpha < 255).mean()) if alpha.size else 0.0
+        background = Image.new("RGBA", rgba.size, (*ALPHA_BACKGROUND, 255))
+        return np.asarray(Image.alpha_composite(background, rgba).convert("RGB"), dtype=np.uint8), transparent
+    return np.asarray(image.convert("RGB"), dtype=np.uint8), 0.0
+
+
+@dataclass(frozen=True)
+class DecodedImage:
+    """A decoded image plus the facts about the container that decoding discarded.
+
+    ``rgb`` is (H, W, 3) uint8 after EXIF orientation and alpha compositing. ``stored_width`` /
+    ``stored_height`` are the dimensions as stored in the file; ``width`` / ``height`` are after
+    orientation (they differ only for EXIF rotations of 90/270 degrees).
+    """
+
+    rgb: np.ndarray
+    format: str | None
+    mode: str
+    stored_width: int
+    stored_height: int
+    exif_orientation: int
+    has_alpha: bool
+    alpha_transparent_fraction: float
+    n_frames: int
+
+    @property
+    def height(self) -> int:
+        return int(self.rgb.shape[0])
+
+    @property
+    def width(self) -> int:
+        return int(self.rgb.shape[1])
+
+
+def _exif_orientation(image: Image.Image) -> int:
+    try:
+        value = image.getexif().get(0x0112, 1)
+    except (OSError, ValueError, SyntaxError):
+        return 1
+    return int(value) if isinstance(value, int) and 1 <= value <= 8 else 1
+
+
+def decode_image(data: bytes, *, max_pixels: int) -> DecodedImage:
+    """Strictly decode bytes into a :class:`DecodedImage`. Raises ImageDecodeError on any failure.
+
+    Same conversion rules as :func:`decode_rgb` (first frame, EXIF orientation, alpha over white,
+    16-bit scaled to 8 bits); additionally reports the container facts needed as metadata.
+    """
+    image = _open_strict(data, max_pixels)
+    try:
+        image.seek(0)
+        container_format = image.format
+        orientation = _exif_orientation(image)
+        stored_width, stored_height = image.size
+        mode = image.mode
+        n_frames = int(getattr(image, "n_frames", 1))
+        has_alpha = _has_alpha(image)
+        image = ImageOps.exif_transpose(image) or image
+    except (OSError, ValueError, SyntaxError) as exc:
+        raise ImageDecodeError(f"orientation handling failed: {exc}") from exc
+    converted, transparent = _convert_to_rgb(image)
+    rgb = np.ascontiguousarray(converted)
+    return DecodedImage(rgb=rgb, format=container_format or sniff_format(data[:16]), mode=mode,
+                        stored_width=stored_width, stored_height=stored_height, exif_orientation=orientation,
+                        has_alpha=has_alpha, alpha_transparent_fraction=transparent, n_frames=n_frames)
 
 
 def decode_rgb(data: bytes, *, max_pixels: int) -> np.ndarray:
@@ -151,11 +239,4 @@ def decode_rgb(data: bytes, *, max_pixels: int) -> np.ndarray:
     Alpha is composited over white; 16-bit images are scaled to 8 bits; only the first frame of
     multi-frame images is used. Raises ImageDecodeError on any failure.
     """
-    image = _open_strict(data, max_pixels)
-    try:
-        image.seek(0)
-        image = ImageOps.exif_transpose(image) or image
-    except (OSError, ValueError) as exc:
-        raise ImageDecodeError(f"orientation handling failed: {exc}") from exc
-    rgb = _to_rgb_uint8(image)
-    return np.ascontiguousarray(rgb)
+    return decode_image(data, max_pixels=max_pixels).rgb

@@ -37,13 +37,13 @@ and any external AI/vision API. See `ml-strategy.md` §2 for the precise defect 
  [services/validation]  Magic-byte sniffing, size / dimension / pixel-count limits
    │
    ▼
- [cv/decoding]          Safe decode (Pillow, bomb limits) → EXIF orientation → RGB uint8
-   │                    Integrity findings (truncated, partially decodable) recorded here
+ [ml.features: decode]  Strict decode (Pillow, bomb limits) → EXIF orientation → RGB uint8 + input metadata;
+   │                    undecodable / truncated / oversized inputs stop here with an error code
    ▼
- [cv/preprocessing]     Canonical analysis image: long side = 1024 px (INTER_AREA), grayscale/HSV views
+ [ml.features: preprocessing]  Canonical analysis image: long side ≤ 1024 px (INTER_AREA, never upscaled)
    │
    ▼
- [cv/features]          Versioned feature vector (global + regional tile statistics)
+ [ml.features: families]       Versioned 60-feature vector (global + regional tile statistics)
    │
    ▼
  [ml/inference]         QualityModel.predict(features) → per-defect severity probabilities
@@ -65,7 +65,8 @@ and any external AI/vision API. See `ml-strategy.md` §2 for the precise defect 
 ```
 
 Each stage is a plain Python function or class with typed inputs and outputs. No stage imports FastAPI except
-`api/`. No stage except `db/` imports SQLAlchemy. `cv/` and `ml/` have no knowledge of HTTP or the database.
+`api/`. No stage except `db/` imports SQLAlchemy. `ml.features` and the model code have no knowledge of HTTP or
+the database.
 
 ---
 
@@ -82,11 +83,10 @@ PIXELIQ/
 │   │   ├── db/                   # SQLAlchemy engine/session, ORM models, repositories
 │   │   ├── schemas/              # Pydantic request/response models (API contract)
 │   │   ├── services/             # validation, analysis orchestration, decision, scoring, explanation
-│   │   ├── cv/                   # decoding, preprocessing, feature extraction (pure NumPy/OpenCV)
 │   │   ├── ml/                   # model interface, artifact loading, inference, OOD check
 │   │   └── main.py               # app factory + lifespan (model loaded once)
 │   └── tests/
-│       ├── unit/                 # cv features, decision logic, scoring, validation
+│       ├── unit/                 # decision logic, scoring, validation (features: ml/tests)
 │       ├── integration/          # API + DB with a test model artifact
 │       └── fixtures/             # tiny generated images (created by test code, not binaries where possible)
 ├── frontend/
@@ -102,11 +102,13 @@ PIXELIQ/
 │   ├── requirements.txt          # pinned dataset/ML dependencies (root .venv)
 │   ├── configs/                  # dataset.toml (implemented); training config (Phase 3)
 │   ├── data_engineering/         # Phase 1: acquisition, source loading, degradations, labelling,
-│   │                             #   splitting, generation, validation, statistics
+│   │                             #   splitting, generation, validation, statistics, strict decoder
+│   ├── features/                 # Phase 2: preprocessing, feature families, schema, extractor, table I/O
 │   ├── scripts/                  # acquire_commons, prepare_dataset, generate_degradations,
-│   │                             #   validate_dataset, dataset_report; later extract_features, train, evaluate
+│   │                             #   validate_dataset, dataset_report, extract_features, feature_report;
+│   │                             #   later train, evaluate
 │   ├── tests/                    # pytest, synthetic fixtures only
-│   ├── datasets/                 # (git-ignored) source/, prepared/, generated/<split>/, manifests/
+│   ├── datasets/                 # (git-ignored) source/, prepared/, generated/<split>/, manifests/, features/
 │   ├── artifacts/
 │   │   ├── runs/                 # (git-ignored) every training run
 │   │   └── release/              # the single selected model bundle (committed if small)
@@ -123,9 +125,9 @@ PIXELIQ/
 
 | Decision | Reason |
 |---|---|
-| Backend is an installable package (`src/pixeliq`), installed editable | `ml/scripts` import the **same** `pixeliq.cv` feature extractor used in serving. One implementation → no train/serve skew. |
+| Feature extraction lives in `ml/features` and the backend imports it | Training scripts and the API call the **same** extractor. One implementation → no train/serve skew (decision #13). |
 | `models/` from the starter layout is split into `db/` (ORM) and `ml/` (predictive model) | "models" is ambiguous in a project that has both. |
-| `ml/` at repo root holds dataset generation, training and evaluation only | Offline workflows are not part of the API runtime image. |
+| `ml/` at repo root holds dataset generation, feature extraction, training and evaluation | Only `ml/features` (and the decoder it uses) is needed at runtime; the other offline workflows stay out of the API image. |
 | No `notebooks/` directory | Every reported number must come from a script that can be re-run. Notebooks may be added later for exploration only. |
 | `frontend/src/features/*` instead of separate `pages/`, `hooks/` trees | Co-locates each feature's components, hooks and queries; fewer cross-tree imports. |
 | Configs are TOML | `tomllib` is in the standard library on 3.11; no YAML dependency. |
@@ -134,15 +136,17 @@ PIXELIQ/
 
 ## 4. Module responsibilities and interfaces
 
-### 4.1 `cv/` — measurements (deterministic)
+### 4.1 `ml.features` — measurements (deterministic)
 
-- `decoding.decode_image(data: bytes) -> DecodedImage` — returns RGB `uint8` array, original format, original
-  size, EXIF-orientation-corrected, plus `IntegrityReport` (e.g. `truncated=True`, `decoded_fraction`).
-- `preprocessing.to_analysis_image(img) -> AnalysisImage` — long side resized to 1024 px with `INTER_AREA`
-  (never upscaled; images smaller than 1024 are analysed at native size and the scale factor recorded).
-  The fixed working resolution matters: sharpness and noise statistics are scale-dependent.
-- `features.extract(analysis_image) -> FeatureVector` — ordered, named float vector plus
-  `FEATURE_SCHEMA_VERSION`. Grouped statistics are also exposed for the API.
+- `extract_features_from_bytes(data) / _from_file(path) / _from_array(array) -> ExtractionResult` —
+  either a complete, finite, ordered 60-feature vector plus separate input metadata (format, stored and
+  oriented size, EXIF orientation, alpha, analysis scale, schema version and fingerprint), or a stable error
+  code and no features. Nothing is imputed.
+- Decoding reuses `ml/data_engineering/image_validator.decode_image` (magic bytes, bomb limit, strict
+  truncation handling, EXIF, alpha over white, 16-bit), the same rules the dataset was built with.
+- Scale-dependent features use a canonical analysis image whose long side is at most 1024 px (`INTER_AREA`,
+  never upscaled; the scale is recorded). JPEG blocking is measured on the native-resolution pixel grid.
+- Full definitions, units and limitations: `docs/feature-extraction.md`.
 
 ### 4.2 `ml/` — predictions
 
@@ -197,10 +201,10 @@ Every finding carries a `source` field. The frontend renders sources differently
 
 | `source` | Produced by | Confidence | Example |
 |---|---|---|---|
-| `measurement` | `cv/features` | never | `laplacian_variance = 41.2` |
+| `measurement` | `ml.features` | never | `sharp_laplacian_var = 41.2` |
 | `ml_model` | `ml/` | calibrated probability | blur: moderate, confidence 0.87 |
 | `rule` | `services/decision` | never (`null`) | localized highlight clipping in 3 of 16 tiles |
-| `integrity` | `cv/decoding` | never (deterministic) | file truncated, 62 % decoded |
+| `integrity` | `ml.features` decoder | never (deterministic) | `decode_failed`: file truncated (no features produced) |
 | `aggregate` | `services/scoring` | never | quality score 64 → "Fair" |
 
 If the model is uncertain (low max probability, or input out of the training distribution) the response says so
@@ -281,3 +285,4 @@ Measured and reported in Phase 7 (`ml/reports/latency.md`), not assumed.
 | 10 | 2026-12-05 | Source images: Wikimedia Commons "Quality images" (open licences per file) | DIV2K, COCO, ImageNet | DIV2K is academic-only; COCO images are often not clean; ImageNet requires research registration. See `dataset-engineering.md` §1. |
 | 11 | 2026-12-05 | Group-aware split by photographer | split by source image | Commons authors often upload series of the same scene; per-image splits would leak scenes across partitions. |
 | 12 | 2026-12-05 | All generated samples stored in one lossless format | keep compressed samples as JPEG | A per-label container format would leak the compression label to any feature that reads file metadata. |
+| 13 | 2026-12-05 | Feature engine in `ml/features`, imported by the backend; backend package scaffolding moved to Phase 4 | `backend/src/pixeliq/cv` as planned in Phase 0 | Phase 2 was specified as a feature engine under `ml/`. One implementation shared by training and serving still holds; the backend image will include `ml/features` and the decoder it uses. |

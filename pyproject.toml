@@ -24,7 +24,7 @@ ignore = [
 python_version = "3.11"
 strict = true
 warn_unused_ignores = true
-files = ["ml/data_engineering"]
+files = ["ml/data_engineering", "ml/features", "ml/scripts/extract_features.py", "ml/scripts/feature_report.py"]
 
 [[tool.mypy.overrides]]
 module = ["cv2", "cv2.*"]

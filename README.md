@@ -7,10 +7,10 @@ underexposure, overexposure, noise, compression artifacts, and corruption or sev
 has a severity and a calibrated confidence, and is backed by image statistics. It also returns an overall
 quality score and a quality label. All inference runs locally. No external AI or vision APIs are used.
 
-> **Project status: Phase 1 — dataset engineering complete.** The reproducible dataset pipeline (source
-> acquisition, degradation generator, labelling, group-aware splitting, validation, reporting) is implemented
-> and tested. No feature extractor, trained model, API or UI exists yet. This README reports measured results
-> only once the phases that produce them are done.
+> **Project status: Phase 2 — CV feature extraction engine complete.** The reproducible dataset pipeline
+> (Phase 1) and a deterministic, versioned 60-feature extraction engine (Phase 2) are implemented and tested.
+> No trained model, API or UI exists yet. This README reports measured results only once the phases that
+> produce them are done.
 
 ---
 
@@ -41,6 +41,7 @@ upload → validation → safe decode → canonical 1024-px image → CV feature
 | [docs/implementation-roadmap.md](docs/implementation-roadmap.md) | Phases, time budget, exit criteria |
 | [docs/dataset-engineering.md](docs/dataset-engineering.md) | **Implemented** dataset pipeline: sources, licences, degradation algorithms, severity bands, labels, metadata, splits, leakage controls, reproduction |
 | [ml/reports/dataset_card.md](ml/reports/dataset_card.md) | Generated statistics of the current dataset build |
+| [docs/feature-extraction.md](docs/feature-extraction.md) | **Implemented** feature engine: preprocessing, every feature's definition and unit, schema/versioning, validation findings, limitations |
 | [docs/ml-strategy.md](docs/ml-strategy.md) | Features, candidate models, selection, calibration, confidence policy, scoring |
 | [docs/api-contract.md](docs/api-contract.md) | REST endpoints, response schema, error envelope |
 | [docs/quality-standards.md](docs/quality-standards.md) | Integrity rules, code standards, testing, definition of done |
@@ -102,7 +103,7 @@ Python 3.11, from the repository root (Windows PowerShell shown; use `.venv/bin/
 ```powershell
 py -3.11 -m venv .venv
 .venv\Scripts\python -m pip install -r ml/requirements.txt
-.venv\Scripts\python -m pytest            # dataset-pipeline tests (synthetic fixtures, no network)
+.venv\Scripts\python -m pytest            # dataset + feature-engine tests (synthetic fixtures, no network)
 ```
 
 Build the dataset (details and options in [docs/dataset-engineering.md §10](docs/dataset-engineering.md#10-reproduction-commands)):
@@ -113,6 +114,14 @@ Build the dataset (details and options in [docs/dataset-engineering.md §10](doc
 .venv\Scripts\python -m ml.scripts.generate_degradations
 .venv\Scripts\python -m ml.scripts.validate_dataset
 .venv\Scripts\python -m ml.scripts.dataset_report
+```
+
+Extract features for every sample and validate them on the train split (details in
+[docs/feature-extraction.md §6](docs/feature-extraction.md#6-running-extraction-and-tests)):
+
+```powershell
+.venv\Scripts\python -m ml.scripts.extract_features
+.venv\Scripts\python -m ml.scripts.feature_report --split train
 ```
 
 Generated data lives in `ml/datasets/` (git-ignored). Runtime configuration for the later application is
