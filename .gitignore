@@ -36,6 +36,8 @@ backend/data/
 *.db-shm
 
 # --- ML data and artifacts ---
+# Source images (third-party, licence-bound), prepared sources, generated samples and manifests.
+ml/datasets/
 ml/data/
 ml/artifacts/runs/
 # ml/artifacts/release/ is intentionally tracked (small, selected model bundle)

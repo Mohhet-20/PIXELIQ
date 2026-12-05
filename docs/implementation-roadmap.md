@@ -1,6 +1,6 @@
 # PIXELIQ — Implementation Roadmap
 
-Status: Phase 0 complete · Budget: 48 hours total
+Status: Phase 0 and Phase 1 (dataset engineering) complete · Budget: 48 hours total
 
 Every phase ends with explicit exit criteria. A phase is not complete until its checks pass and its docs are
 updated. Time estimates include tests.
@@ -8,10 +8,10 @@ updated. Time estimates include tests.
 | Phase | Scope | Est. | Depends on |
 |---|---|---|---|
 | 0 | Foundation: inspection, architecture, plans, repo config | 1.5 h | — |
-| 1 | Backend package + CV core (decoding, preprocessing, features) | 5 h | 0 |
-| 2 | Dataset pipeline (sources, degradation generator, splits, features) | 5 h | 1 |
+| 1 | Dataset engineering (sources, degradations, labels, splits, validation) — **done** | 5 h | 0 |
+| 2 | Backend package + CV core (decoding, preprocessing, features) + feature tables | 5 h | 1 |
 | 3 | Training, model selection, calibration, evaluation reports, model bundle | 6 h | 2 |
-| 4 | Inference, decision, scoring, explanation, persistence, REST API | 6 h | 3 (bundle), 1 |
+| 4 | Inference, decision, scoring, explanation, persistence, REST API | 6 h | 3 (bundle), 2 |
 | 5 | Frontend | 8 h | 4 (contract) |
 | 6 | Docker + Compose deployment | 3 h | 4, 5 |
 | 7 | Real-world evaluation, samples, docs, final verification | 5 h | all |
@@ -22,32 +22,33 @@ typed fixtures generated from real backend output.
 
 ---
 
-## Phase 1 — Backend package and CV core
+## Phase 1 — Dataset engineering (implemented)
 
-1. `backend/pyproject.toml` with runtime deps, `[ml]` and `[dev]` extras; `.venv` on Python 3.11; editable install.
+Scope changed from the original plan: dataset engineering was done first, as specified for Phase 1. The CV core moved to Phase 2.
+
+1. Source acquisition (Wikimedia Commons "Quality images", per-image open licences) and a generic local-directory ingestion interface with provenance sidecar.
+2. Validation, screening and de-duplication of sources; canonical 1024-px lossless copies.
+3. Group-aware (per photographer) source split before any variant exists.
+4. Deterministic degradation generator (blur, exposure, noise, compression, corruption; pairs; compound severe degradation) with effect verification.
+5. Rule-based labels: per-defect ordinal severity, multi-label presence, overall ACCEPTABLE / DEGRADED / DEFECTIVE.
+6. Manifests, automated validation (leakage, labels, parameters, files, balance) and a generated dataset card.
+
+Details: `docs/dataset-engineering.md`. Code: `ml/data_engineering/`, `ml/scripts/`, `ml/tests/`.
+
+**Exit:** tests, ruff and mypy green; real dataset generated; `validate_dataset` reports no failures; dataset card generated from real data.
+
+## Phase 2 — Backend package, CV core and feature tables
+
+1. `backend/pyproject.toml` with runtime deps and `[dev]` extras; editable install into the repository `.venv`.
 2. `core/settings.py` (pydantic-settings, `PIXELIQ_` prefix), `core/logging.py`, `core/errors.py`.
-3. `cv/decoding.py`: magic-byte sniff, bomb limits, EXIF transpose, RGB conversion, alpha flattening, 16-bit
-   handling, scoped truncated-decode with `IntegrityReport`.
-4. `cv/preprocessing.py`: canonical 1024-px analysis image.
-5. `cv/features.py`: full candidate feature set, named + versioned.
-6. `main.py` with lifespan and `GET /api/v1/health` (reports `model_loaded: false` honestly).
-7. Tests: synthetic arrays verifying each feature responds in the expected direction (more blur → lower
-   sharpness; brighter → higher mean, etc.); malformed-file tests (random bytes, truncated JPEG, PNG with
-   wrong extension, zero-byte, oversized dimensions header).
+3. `cv/decoding.py`: reuse the validated decoding rules from `ml/data_engineering/image_validator.py` (magic bytes, bomb limit, EXIF, alpha, 16-bit), plus a scoped truncated-decode `IntegrityReport` for uploads.
+4. `cv/preprocessing.py`: canonical 1024-px analysis image (same resizing as dataset preparation).
+5. `cv/features.py`: full candidate feature set, named and versioned. JPEG container metadata is excluded (it would leak labels on this dataset; see dataset-engineering §5.3).
+6. `ml/scripts/extract_features.py`: run the serving extractor over `samples.jsonl` → feature table keyed by `sample_id`.
+7. `main.py` with lifespan and `GET /api/v1/health` (reports `model_loaded: false` honestly).
+8. Tests: directional feature tests on synthetic arrays; malformed-file tests.
 
-**Exit:** `pytest` green; `ruff check` + `mypy` on `cv/` and `core/` clean; feature extraction < 300 ms at 1024 px.
-
-## Phase 2 — Dataset pipeline
-
-1. Licence review; `ml/scripts/acquire_sources.py` (download + checksum, no redistribution).
-2. Source screening + group split by source id.
-3. `ml/configs/degradations.toml`; `ml/scripts/generate_dataset.py` (deterministic per-sample RNG).
-4. Visual severity grid for band verification; adjust bands.
-5. `ml/scripts/extract_features.py` using `pixeliq.cv`.
-6. Dataset card generated.
-
-**Exit:** manifest + features regenerate identically from a clean run (hash compare); leakage test passes;
-label distribution reported.
+**Exit:** `pytest` green; ruff and mypy clean; feature extraction < 300 ms at 1024 px; feature table for every valid sample.
 
 ## Phase 3 — Training and evaluation
 

@@ -7,9 +7,10 @@ underexposure, overexposure, noise, compression artifacts, and corruption or sev
 has a severity and a calibrated confidence, and is backed by image statistics. It also returns an overall
 quality score and a quality label. All inference runs locally. No external AI or vision APIs are used.
 
-> **Project status: Phase 0 — foundation.** This repository currently contains the architecture and
-> engineering plan only. No application code, trained model or evaluation results exist yet. This README
-> will report real measured results once the later phases produce them.
+> **Project status: Phase 1 — dataset engineering complete.** The reproducible dataset pipeline (source
+> acquisition, degradation generator, labelling, group-aware splitting, validation, reporting) is implemented
+> and tested. No feature extractor, trained model, API or UI exists yet. This README reports measured results
+> only once the phases that produce them are done.
 
 ---
 
@@ -38,7 +39,8 @@ upload → validation → safe decode → canonical 1024-px image → CV feature
 |---|---|
 | [docs/architecture.md](docs/architecture.md) | Pipeline, modules, interfaces, security, deployment, decision log |
 | [docs/implementation-roadmap.md](docs/implementation-roadmap.md) | Phases, time budget, exit criteria |
-| [docs/dataset-strategy.md](docs/dataset-strategy.md) | Sources, degradation catalogue, reproducibility, leakage-free splits |
+| [docs/dataset-engineering.md](docs/dataset-engineering.md) | **Implemented** dataset pipeline: sources, licences, degradation algorithms, severity bands, labels, metadata, splits, leakage controls, reproduction |
+| [ml/reports/dataset_card.md](ml/reports/dataset_card.md) | Generated statistics of the current dataset build |
 | [docs/ml-strategy.md](docs/ml-strategy.md) | Features, candidate models, selection, calibration, confidence policy, scoring |
 | [docs/api-contract.md](docs/api-contract.md) | REST endpoints, response schema, error envelope |
 | [docs/quality-standards.md](docs/quality-standards.md) | Integrity rules, code standards, testing, definition of done |
@@ -95,15 +97,32 @@ package `pixeliq`), `frontend/` (React), `ml/` (dataset generation, training, ev
 
 ## Getting started
 
-Setup and run instructions will be added as each phase lands. Configuration is environment-based:
+Python 3.11, from the repository root (Windows PowerShell shown; use `.venv/bin/python` elsewhere):
 
-```bash
-cp .env.example .env
+```powershell
+py -3.11 -m venv .venv
+.venv\Scripts\python -m pip install -r ml/requirements.txt
+.venv\Scripts\python -m pytest            # dataset-pipeline tests (synthetic fixtures, no network)
 ```
+
+Build the dataset (details and options in [docs/dataset-engineering.md §10](docs/dataset-engineering.md#10-reproduction-commands)):
+
+```powershell
+.venv\Scripts\python -m ml.scripts.acquire_commons --from-metadata ml/source_lists/wikimedia_commons_qi.jsonl
+.venv\Scripts\python -m ml.scripts.prepare_dataset --source wikimedia_commons_qi=ml/datasets/source/wikimedia_commons_qi
+.venv\Scripts\python -m ml.scripts.generate_degradations
+.venv\Scripts\python -m ml.scripts.validate_dataset
+.venv\Scripts\python -m ml.scripts.dataset_report
+```
+
+Generated data lives in `ml/datasets/` (git-ignored). Runtime configuration for the later application is
+environment-based (`cp .env.example .env`).
 
 ## Limitations
 
-Synthetic degradations do not fully represent real camera defects. "Potential visual defects" are limited to
-regional exposure, sharpness and color measurements; PIXELIQ does not recognize semantic defects. See
-[docs/dataset-strategy.md §6](docs/dataset-strategy.md#6-limitations-to-be-repeated-in-the-readme) and
+Synthetic degradations do not fully represent real camera defects, and results on synthetic data are not
+evidence of real-world accuracy. Source photographs are skewed toward well-exposed, community-reviewed
+photography. "Potential visual defects" are limited to regional exposure, sharpness and color measurements;
+PIXELIQ does not recognize semantic defects. See
+[docs/dataset-engineering.md §11](docs/dataset-engineering.md#11-known-limitations) and
 [docs/ml-strategy.md §12](docs/ml-strategy.md#12-what-will-not-be-claimed).

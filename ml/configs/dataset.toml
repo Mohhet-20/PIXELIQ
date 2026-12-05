@@ -1,0 +1,206 @@
+# PIXELIQ dataset-engineering configuration.
+#
+# Every value here is part of the dataset fingerprint (config_sha256). Changing any value changes the
+# fingerprint, and the generator refuses to mix outputs from different fingerprints (see --force).
+# Severity bands are engineering definitions at the canonical analysis resolution; see
+# docs/dataset-engineering.md §5–6.
+
+[dataset]
+name = "pixeliq-synthetic"
+generator_version = "1.0.0"
+master_seed = 20261205
+# Long side of every prepared source and generated sample, in pixels. Must equal the inference
+# working resolution. Sources smaller than this are rejected (never upscaled).
+canonical_long_side = 1024
+# Lossless container for generated samples. All samples share one format so the container never
+# encodes the label (e.g. "only compressed samples are JPEG"). Allowed: "png", "webp" (lossless).
+output_format = "png"
+
+[sources]
+allowed_formats = ["JPEG", "PNG", "WEBP", "BMP", "TIFF"]
+max_image_pixels = 60000000
+max_file_bytes = 52428800
+
+[split]
+train = 0.70
+validation = 0.15
+test = 0.15
+
+[screening]
+# A source must be a plausible "clean" reference. Thresholds are measured on the canonical-size
+# grayscale image (0-255). They are inclusion criteria applied to all sources before splitting and
+# never use labels.
+min_short_side = 480
+max_aspect_ratio = 2.4
+min_mean_luminance = 60.0
+max_mean_luminance = 195.0
+# Fraction of pixels <= 2 (shadows) / >= 253 (highlights).
+max_shadow_clip_fraction = 0.05
+max_highlight_clip_fraction = 0.03
+# Maximum over a 4x4 tile grid of Laplacian variance: the sharpest region must be sharp.
+min_max_tile_sharpness = 150.0
+# Noise sigma estimated in the flattest 10% of 16x16 cells (Immerkaer operator); see
+# measurements.noise_sigma_flat. Visual inspection of the Commons build showed that every candidate above
+# 3.0 (up to 18) was frame-filling texture (foliage, grass, stone, soil), not sensor noise, so a strict
+# threshold would remove exactly the textured scenes a noise detector must learn not to flag. The primary
+# noise control is the Quality-images review; this value only guards against grossly noisy local sources.
+max_noise_sigma = 20.0
+reject_grayscale = true
+# Two sources whose 64-bit difference hashes differ in <= this many bits are near-duplicates.
+near_duplicate_hamming = 6
+
+[variants]
+# Severity levels sampled for single, corruption and pair variants (1 mild, 2 moderate, 3 severe).
+severity_levels = [1, 2, 3]
+# Variants generated per source, in this fixed order of variant_index.
+clean = 1
+benign = 1
+# One single-defect variant for each of: blur, underexposure, overexposure, noise, compression.
+single_per_defect = 1
+corruption = 1
+pairs = 2
+compound = 1
+# Plausible two-defect combinations (sampled uniformly).
+pair_candidates = [
+  ["underexposure", "noise"],
+  ["blur", "noise"],
+  ["noise", "compression"],
+  ["overexposure", "compression"],
+  ["blur", "underexposure"],
+  ["blur", "compression"],
+]
+# Compound ("severe degradation"): this many distinct photometric defects, each at one of these
+# severities. Labelled per component; it is NOT labelled as corruption.
+compound_defect_count = 3
+compound_severities = [2, 3]
+
+[benign]
+# "Clean but not identical" variant: changes that stay inside every defect's "none" band.
+exposure_stops_max = 0.3
+jpeg_quality = [88, 96]
+hflip_probability = 0.5
+
+# Relative weights of the operations used for each defect.
+[operations.blur]
+gaussian_blur = 1.0
+motion_blur = 1.0
+defocus_blur = 1.0
+
+[operations.underexposure]
+underexpose = 1.0
+
+[operations.overexposure]
+overexpose = 1.0
+
+[operations.noise]
+gaussian_noise = 2.0
+salt_pepper_noise = 1.0
+
+[operations.compression]
+jpeg_compression = 1.0
+
+[operations.corruption]
+jpeg_truncation = 1.0
+block_shuffle = 1.0
+band_loss = 1.0
+channel_dropout = 1.0
+
+# Severity bands. Each band is a half-open interval [low, high) of the band parameter.
+# Values between bands (e.g. 0.4 <= sigma < 1.0) are a deliberate dead zone: they are never
+# generated, so no sample sits on an ambiguous boundary between "none" and "mild".
+[bands.gaussian_blur]
+param = "sigma"
+dtype = "float"
+none = [0.0, 0.4]
+mild = [1.0, 1.8]
+moderate = [1.8, 3.5]
+severe = [3.5, 8.0]
+
+[bands.motion_blur]
+param = "length"
+dtype = "int"
+none = [0, 2]
+mild = [5, 9]
+moderate = [9, 17]
+severe = [17, 36]
+
+[bands.defocus_blur]
+param = "radius"
+dtype = "int"
+none = [0, 1]
+mild = [2, 3]
+moderate = [3, 6]
+severe = [6, 13]
+
+[bands.underexposure]
+# Exposure reduction in photographic stops (EV), applied in linear light.
+param = "stops"
+dtype = "float"
+none = [0.0, 0.31]
+mild = [0.7, 1.3]
+moderate = [1.3, 2.3]
+severe = [2.3, 4.0]
+
+[bands.overexposure]
+# Exposure increase in stops (EV), applied in linear light, clipped at white.
+param = "stops"
+dtype = "float"
+none = [0.0, 0.31]
+mild = [0.7, 1.3]
+moderate = [1.3, 2.0]
+severe = [2.0, 3.5]
+
+[bands.gaussian_noise]
+param = "sigma"
+dtype = "float"
+none = [0.0, 1.0]
+mild = [4.0, 8.0]
+moderate = [8.0, 16.0]
+severe = [16.0, 40.0]
+
+[bands.salt_pepper_noise]
+param = "density"
+dtype = "float"
+none = [0.0, 0.0002]
+mild = [0.002, 0.006]
+moderate = [0.006, 0.02]
+severe = [0.02, 0.08]
+
+[bands.jpeg_quality]
+param = "quality"
+dtype = "int"
+none = [88, 101]
+mild = [30, 46]
+moderate = [15, 30]
+severe = [3, 15]
+
+[bands.corruption_area]
+# Fraction of 8x8 cells visibly damaged, measured against the operation's input.
+param = "damaged_fraction"
+dtype = "float"
+none = [0.0, 0.005]
+mild = [0.02, 0.10]
+moderate = [0.10, 0.35]
+severe = [0.35, 1.01]
+# Upper limit for *sampling* target fractions (labels still use the bands above).
+sample_max = 0.8
+
+[verification]
+# Post-hoc checks that an operation had the intended measurable effect. A sample that fails is
+# skipped (recorded in skipped_samples.jsonl), never relabelled.
+blur_max_sharpness_ratio = 0.8
+underexposure_max_luminance_ratio = 0.85
+overexposure_min_luminance_gain = 8.0
+compression_max_psnr_db = 42.0
+noise_min_residual_ratio = 0.5
+corruption_cell_size = 8
+corruption_cell_threshold = 20.0
+
+[validation]
+# Warn when, within a split, the most frequent severity level of a defect (among mild/moderate/
+# severe) exceeds the least frequent by more than this ratio.
+max_severity_imbalance_ratio = 2.0
+# Warn when the overall-quality class ratio (max/min) within a split exceeds this.
+max_overall_imbalance_ratio = 4.0
+# Warn when an actual split fraction deviates from the configured one by more than this.
+max_split_deviation = 0.05

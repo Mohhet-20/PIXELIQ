@@ -26,7 +26,7 @@ Six independent **ordinal classification** heads, one per defect `d`:
 | `overexposure` | too bright, highlights clipped | generation parameters |
 | `noise` | sensor-like random noise | generation parameters |
 | `compression` | JPEG blocking/ringing | generation parameters |
-| `corruption` | data corruption or severe compound degradation | generation parameters |
+| `corruption` | structural data damage (truncation, scrambled blocks, lost bands/channels) — *not* strong blur/exposure/noise | measured damaged area of the generated sample |
 
 **"Potential visual defects"** — scoped precisely and *not* ML-predicted:
 
@@ -51,7 +51,7 @@ Computed by `pixeliq.cv.features` on the canonical 1024-px image; the extractor 
 | Histogram | luminance histogram entropy; skewness; mass in lowest/highest 10 % of bins |
 | Contrast | RMS contrast; Michelson contrast on p5/p95 |
 | Noise | Immerkær fast noise σ estimate; median-filter residual std in low-gradient (flat) regions; chroma residual std |
-| Compression | 8×8 blockiness ratio (boundary vs. interior differences, horizontal + vertical); JPEG quantization table estimate when the input is JPEG (metadata-derived, flagged as such) |
+| Compression | 8×8 blockiness ratio (boundary vs. interior differences, horizontal + vertical). Pixel-derived only: JPEG container metadata (e.g. quantisation tables) is excluded because all training samples are stored losslessly and such a feature would not transfer (see `dataset-engineering.md` §5.3) |
 | Color | HSV saturation mean/std; Hasselt–Süsstrunk colorfulness; gray-world channel deviation |
 | Corruption | fraction of constant rows/columns; longest identical-row run; fraction of uniform 16×16 blocks; inter-row discontinuity energy; channel correlation anomalies |
 | Regional | 4×4 tile statistics for brightness and sharpness: min, max, std |
@@ -136,6 +136,10 @@ and after.
   numbers.
 
 ## 10. Quality score and label (aggregate, rule-based, versioned)
+
+The dataset defines a ground-truth **overall class** per sample (ACCEPTABLE / DEGRADED / DEFECTIVE; rules in
+`dataset-engineering.md` §6). The quality label shown to users must be evaluated against that class: the score
+bands below are checked for agreement with it in Phase 3, and are adjusted if they disagree, on validation data only.
 
 For each head, expected normalized severity `s_d = Σ_k P(k) · k / 3 ∈ [0, 1]`.
 

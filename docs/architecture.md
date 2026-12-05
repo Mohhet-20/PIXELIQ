@@ -98,10 +98,15 @@ PIXELIQ/
 │       ├── services/             # typed API client
 │       ├── types/                # API types mirroring backend schemas
 │       └── styles/               # Tailwind entry, design tokens
-├── ml/
-│   ├── configs/                  # degradation + training configs (TOML, stdlib tomllib)
-│   ├── scripts/                  # acquire_sources, generate_dataset, extract_features, train, evaluate
-│   ├── data/                     # (git-ignored) sources/, generated/, features/
+├── ml/                           # run from the repo root: python -m ml.scripts.<name>
+│   ├── requirements.txt          # pinned dataset/ML dependencies (root .venv)
+│   ├── configs/                  # dataset.toml (implemented); training config (Phase 3)
+│   ├── data_engineering/         # Phase 1: acquisition, source loading, degradations, labelling,
+│   │                             #   splitting, generation, validation, statistics
+│   ├── scripts/                  # acquire_commons, prepare_dataset, generate_degradations,
+│   │                             #   validate_dataset, dataset_report; later extract_features, train, evaluate
+│   ├── tests/                    # pytest, synthetic fixtures only
+│   ├── datasets/                 # (git-ignored) source/, prepared/, generated/<split>/, manifests/
 │   ├── artifacts/
 │   │   ├── runs/                 # (git-ignored) every training run
 │   │   └── release/              # the single selected model bundle (committed if small)
@@ -271,3 +276,8 @@ Measured and reported in Phase 7 (`ml/reports/latency.md`), not assumed.
 | 5 | 2026-12-05 | Score is an engineered aggregation of ML outputs, not a learned regressor | train regressor on MOS | No ground-truth quality score exists for synthetic data; aggregation is transparent and validated against MOS if a licensed MOS dataset is used. |
 | 6 | 2026-12-05 | TypeScript 6.0.x, not 7.0 | 7.0.2 | `typescript-eslint` 8.74 supports TypeScript < 6.1. |
 | 7 | 2026-12-05 | SQLite + `create_all`, Alembic deferred | Alembic from day one | Single-node assessment deployment; schema frozen before first deploy. |
+| 8 | 2026-12-05 | Dataset engineering implemented first (Phase 1), CV core moved to Phase 2 | original order | Phase 1 specification. The image-decoding rules written for the dataset (`ml/data_engineering/image_validator.py`) are reused by the backend in Phase 2, so the rules stay the same. |
+| 9 | 2026-12-05 | One repository-root `.venv` | `backend/.venv` | Offline ML workflows and the backend share CV dependencies and must use identical library versions. |
+| 10 | 2026-12-05 | Source images: Wikimedia Commons "Quality images" (open licences per file) | DIV2K, COCO, ImageNet | DIV2K is academic-only; COCO images are often not clean; ImageNet requires research registration. See `dataset-engineering.md` §1. |
+| 11 | 2026-12-05 | Group-aware split by photographer | split by source image | Commons authors often upload series of the same scene; per-image splits would leak scenes across partitions. |
+| 12 | 2026-12-05 | All generated samples stored in one lossless format | keep compressed samples as JPEG | A per-label container format would leak the compression label to any feature that reads file metadata. |
