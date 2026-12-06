@@ -240,6 +240,7 @@ def latency_run(port: int, name: str, data: bytes, repeats: int, warmup: int) ->
         post(port, data, name)
     client, processing, stages = [], [], Counter[str]()
     stage_values: dict[str, list[float]] = {}
+    inference_and_decision: list[float] = []
     for _ in range(repeats):
         status, elapsed, payload = post(port, data, name)
         if status != 201:
@@ -249,6 +250,7 @@ def latency_run(port: int, name: str, data: bytes, repeats: int, warmup: int) ->
         for stage, value in payload["timings_ms"].items():
             stage_values.setdefault(stage, []).append(value)
             stages[stage] += 1
+        inference_and_decision.append(_inference_and_decision(payload))
     last = payload
     return {
         "image": name, "bytes": len(data), "width": last["image"]["width"], "height": last["image"]["height"],
@@ -257,7 +259,21 @@ def latency_run(port: int, name: str, data: bytes, repeats: int, warmup: int) ->
         "reliability": last["reliability"]["status"],
         "client_ms": summary(client), "server_processing_ms": summary(processing),
         "server_stage_median_ms": {stage: statistics.median(values) for stage, values in stage_values.items()},
+        "server_stage_p95_ms": {stage: float(np.percentile(values, 95)) for stage, values in stage_values.items()},
+        "inference_and_decision_ms": summary(inference_and_decision),
     }
+
+
+# Stages that produce explanations shown next to the result, not the result itself.
+EXPLANATION_STAGES = ("sensitivity", "regional")
+
+
+def _inference_and_decision(payload: dict[str, Any]) -> float:
+    """Server time minus feature extraction (``total``, which includes decoding) and the explanation stages:
+    the model call plus everything that turns its output into the result (reliability, agreement, evidence)."""
+    timings = payload["timings_ms"]
+    excluded = timings["total"] + sum(timings.get(stage, 0.0) for stage in EXPLANATION_STAGES)
+    return float(payload["processing_time_ms"] - excluded)
 
 
 def concurrency_run(port: int, data: bytes, clients: int, requests_per_client: int) -> dict[str, Any]:
@@ -325,7 +341,9 @@ def main() -> int:
                 row = latency_run(args.port, name, data, args.repeats, args.warmup)
                 report["latency"].append(row)
                 print(f"{name:<34} {row['bytes'] / 2**20:6.2f} MiB  client median {row['client_ms']['median']:7.1f} "
-                      f"p95 {row['client_ms']['p95']:7.1f} ms  stages {row['server_stage_median_ms']}")
+                      f"p95 {row['client_ms']['p95']:7.1f} ms  inference+decision median "
+                      f"{row['inference_and_decision_ms']['median']:5.1f} "
+                      f"p95 {row['inference_and_decision_ms']['p95']:5.1f} ms")
             reference_image = next(data for name, data in images if name == "generated_1024x768.png")
             report["concurrency"] = []
             for clients in (int(c) for c in args.concurrency.split(",")):
