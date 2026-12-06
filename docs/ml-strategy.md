@@ -144,6 +144,12 @@ and after.
 - **Out-of-distribution check**: per-feature 0.5–99.5 percentile ranges from the training set; if more than
   *k* features (chosen on validation) fall outside, `reliability.in_distribution = false` and the UI warns
   that results may be unreliable. Optional upgrade: IsolationForest on the feature space.
+  *As implemented (Phase 4):* `reliability.status` is `out_of_distribution` when **k or more** of the 60
+  features fall outside their training 0.5–99.5 % range. k = 10 is the smallest value that flags ≤ 1 % of the
+  validation split (observed 0.81 %). Input conditions can make the status `limited`. There is no per-head
+  `uncertain` flag; the presence probabilities, thresholds and disagreement notices are shown instead. The
+  rule is not a probability, and how well it catches wrong predictions has not been measured: no labelled
+  out-of-distribution set exists. IsolationForest was not built (`docs/architecture.md` §6, decision #24).
 - Measurements, rules, integrity results and the aggregate score never carry a confidence value.
 
 ## 9. Explainability
@@ -160,6 +166,11 @@ and after.
   numbers.
 
 ## 10. Quality score and label (aggregate, rule-based, versioned)
+
+> **Not implemented (Phase 4, `architecture.md` decision #19).** The weights below were never validated
+> against a ground-truth score, and Phase 3 trained a calibrated 3-class quality classifier instead. The
+> application reports that classifier's class and probabilities; there is no 0–100 score. The plan is kept
+> for the record.
 
 The dataset defines a ground-truth **overall class** per sample (ACCEPTABLE / DEGRADED / DEFECTIVE; rules in
 `dataset-engineering.md` §6). The quality label shown to users must be evaluated against that class: the score

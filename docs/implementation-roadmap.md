@@ -1,6 +1,6 @@
 # PIXELIQ — Implementation Roadmap
 
-Status: Phases 0–2 complete (foundation, dataset engineering, CV feature extraction engine) · Budget: 48 hours total
+Status: Phases 0–5 complete (Phase 5, the frontend, was built in Phase 4); Phase 6 (Docker) not started; Phase 7 (real-world evaluation) open. Requirement status: `docs/assessment-traceability.md` · Budget: 48 hours total
 
 Every phase ends with explicit exit criteria. A phase is not complete until its checks pass and its docs are
 updated. Time estimates include tests.
@@ -10,10 +10,10 @@ updated. Time estimates include tests.
 | 0 | Foundation: inspection, architecture, plans, repo config | 1.5 h | — |
 | 1 | Dataset engineering (sources, degradations, labels, splits, validation) — **done** | 5 h | 0 |
 | 2 | CV feature extraction engine (decoding, preprocessing, features, schema) + feature tables — **done** | 5 h | 1 |
-| 3 | Training, model selection, calibration, evaluation reports, model bundle | 6 h | 2 |
-| 4 | Backend package, inference, decision, scoring, explanation, persistence, REST API | 6 h | 3 (bundle), 2 |
-| 5 | Frontend | 8 h | 4 (contract) |
-| 6 | Docker + Compose deployment | 3 h | 4, 5 |
+| 3 | Training, model selection, calibration, evaluation reports, model bundle — **done** | 6 h | 2 |
+| 4 | Backend package, inference, persistence, REST API — **done**, together with the Phase 5 frontend | 6 h | 3 (bundle), 2 |
+| 5 | Frontend — **done in Phase 4** | 8 h | 4 (contract) |
+| 6 | Docker + Compose deployment — **not started** (Docker unavailable) | 3 h | 4, 5 |
 | 7 | Real-world evaluation, samples, docs, final verification | 5 h | all |
 | — | Buffer | 8.5 h | — |
 
@@ -78,7 +78,24 @@ Original plan:
 **Exit:** `python -m ml.scripts.train && python -m ml.scripts.evaluate` reproduces reported metrics;
 bundle loads via `pixeliq.ml.registry` with schema check.
 
-## Phase 4 — Inference service and API
+## Phase 4 — Inference service and API (implemented)
+
+Implemented on 2026-12-06 together with the frontend (Phase 5). As built: `docs/architecture.md`,
+`docs/api-contract.md`, `docs/development.md`; measurements: `docs/benchmark.md`. Deviations from the plan
+below, with reasons, are decisions #19–#29 in `docs/architecture.md` §10:
+
+- no `decision`, `scoring` or `explanation` services and no 0–100 score: presence, severity and quality are
+  separate model outputs; evidence and limitations come from the feature reference and the reports (#19, #23);
+- no regional rule-based defects (#22); no preview storage (#26);
+- `/health` and `/ready` at the root (#20);
+- the OOD check is a feature-range count rule built in `ml/reference/` from train and validation only (#24);
+- integration tests use the real frozen release, not a fixture bundle;
+- serving constraints: bounded admission, request limits and the OpenCV thread count are implemented (#27);
+  a running analysis has no time limit (it cannot be interrupted); several worker processes were **not**
+  set up or measured: one uvicorn worker is documented, and each extra worker would load its own model copy.
+
+Original plan:
+
 
 0. Backend package (moved from Phase 2): `backend/pyproject.toml`, `core/settings.py`, `core/logging.py`,
    `core/errors.py`, `main.py` with `GET /api/v1/health`; the service calls `ml.features` for decoding and
@@ -98,7 +115,16 @@ bundle loads via `pixeliq.ml.registry` with schema check.
 
 **Exit:** all endpoints pass integration tests; OpenAPI matches `api-contract.md`; p95 latency measured.
 
-## Phase 5 — Frontend
+## Phase 5 — Frontend (implemented in Phase 4)
+
+Built with React 19, Vite, TypeScript, Tailwind CSS 4, TanStack Query and React Router: Analyse, History,
+Saved analysis and Model pages; Vitest + Testing Library tests on real API fixtures; a browser smoke test
+(`frontend/scripts/browser-smoke.mjs`, headless Chrome or Edge over the DevTools protocol) instead of
+Playwright. No charts, score gauge or staged progress: the result has no score, and the upload shows a real
+elapsed time instead of invented stages (#19, #29).
+
+Original plan:
+
 
 1. Vite + React + TS + Tailwind scaffold; design tokens (type scale, neutral palette, one accent, severity colours).
 2. Typed API client + TanStack Query.
@@ -112,7 +138,13 @@ bundle loads via `pixeliq.ml.registry` with schema check.
 
 **Exit:** `npm run build`, `npm run lint`, `tsc --noEmit`, Vitest and Playwright smoke green.
 
-## Phase 6 — Deployment
+## Phase 6 — Deployment (not started)
+
+Docker is not installed on the development machine, so no container configuration could be built or tested
+(decision #28). The application runs as two processes (`docs/development.md` §4).
+
+Original plan:
+
 
 1. Backend Dockerfile (multi-stage, non-root, healthcheck).
 2. Frontend Dockerfile (build → Nginx with `/api` proxy, body-size limit, security headers).
@@ -121,7 +153,13 @@ bundle loads via `pixeliq.ml.registry` with schema check.
 
 **Exit:** clean-clone deployment works; documented in README.
 
-## Phase 7 — Evaluation, samples, documentation
+## Phase 7 — Evaluation, samples, documentation (partly done)
+
+Done in Phase 4: the latency and throughput benchmark (`docs/benchmark.md`) and the README. Open: a real-world
+labelled evaluation set, `sample_data/` with attribution, and the remaining traceability evidence.
+
+Original plan:
+
 
 1. Real-world labelled set; one-time evaluation; optional MOS correlation.
 2. `sample_data/images/` with attribution; generated degraded examples via the generator.

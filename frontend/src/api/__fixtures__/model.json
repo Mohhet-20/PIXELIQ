@@ -1,0 +1,105 @@
+{
+  "model_version": "pixeliq-hist_gradient_boosting-20261205-1201ad5d",
+  "created_at": "2026-12-05T20:02:52+00:00",
+  "model_sha256": "275dd294ccaf23cea633be7f288ea33a22b64f4a2c62b213981de835942030bb",
+  "feature_schema_version": "1.0.0",
+  "feature_fingerprint": "4954989d7cd119f98bcc97225db1578d7b57703289958afe0629d945cbcf1119",
+  "presence": {
+    "family": "hist_gradient_boosting",
+    "calibration": "isotonic",
+    "thresholds": {
+      "blur": 0.49109907120743035,
+      "compression": 0.4666666666666667,
+      "corruption": 0.3951612903225806,
+      "noise": 0.4464285714285714,
+      "overexposure": 0.5023809523809524,
+      "underexposure": 0.43939393939393934
+    },
+    "threshold_objective": "max F1 on train out-of-fold probabilities"
+  },
+  "severity": {
+    "family": "hist_gradient_boosting",
+    "approach": "multiclass",
+    "levels": [
+      "none",
+      "mild",
+      "moderate",
+      "severe"
+    ],
+    "calibrated": false,
+    "decision": "arg-max of the level distribution"
+  },
+  "quality": {
+    "family": "hist_gradient_boosting",
+    "calibration": "sigmoid",
+    "classes": [
+      "ACCEPTABLE",
+      "DEGRADED",
+      "DEFECTIVE"
+    ],
+    "decision": "arg-max of class probabilities"
+  },
+  "validation_summary": {
+    "defects": {
+      "macro_f1": 0.9415757474373522,
+      "mean_average_precision": 0.9743626514010498,
+      "mean_brier": 0.016742081394256817,
+      "mean_roc_auc": 0.9938015544742539,
+      "micro_f1": 0.9456427955133736,
+      "weighted_f1": 0.9455181022724057
+    },
+    "note": "validation took part in model, threshold-free family and calibration selection; these metrics are optimistic. The locked test evaluation is the unbiased estimate.",
+    "quality": {
+      "accuracy": 0.9029322548028311,
+      "brier": 0.14879077631252963,
+      "macro_f1": 0.9098745408743899,
+      "macro_roc_auc_ovr": 0.9750007180238932,
+      "weighted_f1": 0.9030878196845974
+    },
+    "severity": {
+      "mean_accuracy": 0.9440512301988541,
+      "mean_macro_f1": 0.8094020222475328,
+      "mean_macro_mae": 0.2551182779339789,
+      "mean_mae": 0.07751937984496124,
+      "mean_mae_when_present": 0.3361290110972248,
+      "mean_quadratic_weighted_kappa": 0.9182330288719305
+    }
+  },
+  "reliability_rule": {
+    "method": "count of features outside the train 0.5-99.5 percentile range; flagged when the count is at least k",
+    "k": 10,
+    "validation_flag_rate": 0.0081,
+    "k_selection": "smallest k with validation flag rate <= 0.01"
+  },
+  "training_conditions": {
+    "alpha_samples": 0,
+    "analysis_scale": {
+      "max": 1.0,
+      "min": 1.0
+    },
+    "aspect_ratio": {
+      "max": 2.107,
+      "min": 1.0
+    },
+    "formats": [
+      "PNG"
+    ],
+    "grayscale_samples": 5,
+    "long_side": {
+      "max": 1024,
+      "min": 1024
+    },
+    "multi_frame_samples": 0,
+    "samples": 4628,
+    "short_side": {
+      "max": 1024,
+      "min": 486
+    }
+  },
+  "notes": [
+    "The models were trained and evaluated on synthetic degradations of curated photographs. Accuracy on real-world images has not been established.",
+    "Presence and quality probabilities were calibrated on synthetic validation data. Severity scores are not calibrated: read them as a ranking of levels, not as probabilities.",
+    "Presence and severity come from separate models and can disagree. Both are shown unchanged.",
+    "The out-of-distribution status is a rule on training feature ranges, not a probability. Its ability to detect unsupported images has not been measured."
+  ]
+}

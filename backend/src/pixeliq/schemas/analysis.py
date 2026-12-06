@@ -1,0 +1,175 @@
+"""The analysis result: the response of ``POST /api/v1/analyze`` and ``GET /api/v1/analyses/{id}``.
+
+Every value says where it comes from (``source``):
+
+* ``measurement``: a Phase 2 feature computed from the pixels; deterministic, no confidence.
+* ``ml_model``: an output of the frozen model. Presence and quality probabilities are calibrated (on
+  synthetic validation data); severity probabilities are **not** calibrated and are labelled so.
+* ``reference``: a comparison with training-data statistics (ranges, percentiles); no confidence.
+
+Presence and severity come from independent models. Both are returned unchanged; ``agreement`` states
+whether they agree. Nothing is reconciled.
+"""
+
+from __future__ import annotations
+
+import datetime as dt
+from typing import Literal
+
+from pydantic import BaseModel, ConfigDict, Field
+
+DefectType = Literal["blur", "underexposure", "overexposure", "noise", "compression", "corruption"]
+SeverityLabel = Literal["none", "mild", "moderate", "severe"]
+QualityClass = Literal["ACCEPTABLE", "DEGRADED", "DEFECTIVE"]
+AgreementStatus = Literal["consistent_present", "consistent_absent", "presence_without_severity",
+                          "severity_without_presence"]
+
+
+class Schema(BaseModel):
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+
+class ImageInfo(Schema):
+    filename: str | None = Field(description="Sanitised display name supplied by the client; never used as a path")
+    format: str = Field(description="Format identified from the file signature (not the extension)")
+    file_size_bytes: int
+    sha256: str
+    width: int = Field(description="Width after EXIF orientation")
+    height: int
+    stored_width: int
+    stored_height: int
+    exif_orientation: int
+    analysis_width: int = Field(description="Width of the image the features were computed on (long side <= 1024)")
+    analysis_height: int
+    analysis_scale: float
+    has_alpha: bool
+    alpha_transparent_fraction: float
+    grayscale_content: bool
+    n_frames: int
+
+
+class QualityResult(Schema):
+    source: Literal["ml_model"] = "ml_model"
+    predicted_class: QualityClass
+    probabilities: dict[QualityClass, float]
+    calibrated: Literal[True] = True
+    calibration_method: str
+
+
+class PresenceResult(Schema):
+    source: Literal["ml_model"] = "ml_model"
+    probability: float = Field(description="Calibrated probability that the defect is present")
+    threshold: float = Field(description="Frozen decision threshold for this defect")
+    detected: bool = Field(description="probability >= threshold")
+    calibrated: Literal[True] = True
+    calibration_method: str
+
+
+class SeverityResult(Schema):
+    source: Literal["ml_model"] = "ml_model"
+    level: int = Field(ge=0, le=3)
+    label: SeverityLabel
+    probabilities: dict[SeverityLabel, float] = Field(
+        description="Model scores over the four levels; they sum to 1 but are NOT calibrated probabilities")
+    calibrated: Literal[False] = False
+
+
+class Agreement(Schema):
+    status: AgreementStatus
+    consistent: bool
+    message: str
+
+
+class ReferenceRange(Schema):
+    n: int
+    p05: float | None = None
+    p50: float | None = None
+    p95: float | None = None
+
+
+class EvidenceItem(Schema):
+    source: Literal["measurement"] = "measurement"
+    feature: str
+    family: str
+    unit: str
+    description: str
+    value: float
+    global_importance: float = Field(
+        description="Mean drop in validation average precision when this feature is permuted: how much the "
+                    "model relies on it for this defect overall. Not specific to this image.")
+    train_without_defect: ReferenceRange
+    train_with_defect: ReferenceRange
+
+
+class DefectResult(Schema):
+    type: DefectType
+    presence: PresenceResult
+    severity: SeverityResult
+    agreement: Agreement
+    evidence: list[EvidenceItem]
+    limitations: list[str]
+
+
+class FeatureValue(Schema):
+    source: Literal["measurement"] = "measurement"
+    name: str
+    family: str
+    unit: str
+    value: float
+    training_low: float = Field(description="0.5th percentile on the train split")
+    training_high: float = Field(description="99.5th percentile on the train split")
+    outside_training_range: bool
+
+
+class OutsideFeature(Schema):
+    name: str
+    value: float
+    low: float
+    high: float
+    direction: Literal["below", "above"]
+
+
+class ReliabilityCondition(Schema):
+    code: str
+    level: Literal["warning", "info"]
+    message: str
+
+
+class Reliability(Schema):
+    source: Literal["reference"] = "reference"
+    status: Literal["supported", "limited", "out_of_distribution"]
+    features_outside_training_range: list[OutsideFeature]
+    out_of_distribution_threshold: int = Field(description="Flagged when at least this many features are outside")
+    validation_flag_rate: float = Field(description="Share of validation images flagged by the same rule")
+    conditions: list[ReliabilityCondition]
+    notes: list[str]
+
+
+class ModelInfo(Schema):
+    version: str
+    model_sha256: str
+    feature_schema_version: str
+    feature_fingerprint: str
+    presence_model: str
+    severity_model: str
+    quality_model: str
+
+
+class AnalysisSummary(Schema):
+    detected_defects: list[DefectType]
+    disagreements: list[DefectType]
+
+
+class AnalysisResult(Schema):
+    id: str
+    created_at: dt.datetime
+    status: Literal["completed"] = "completed"
+    image: ImageInfo
+    quality: QualityResult
+    defects: list[DefectResult]
+    summary: AnalysisSummary
+    features: list[FeatureValue]
+    reliability: Reliability
+    model: ModelInfo
+    processing_time_ms: float
+    timings_ms: dict[str, float]

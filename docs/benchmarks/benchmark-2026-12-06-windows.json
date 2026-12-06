@@ -1,0 +1,683 @@
+{
+  "environment": {
+    "platform": "Windows-10-10.0.26200-SP0",
+    "machine": "AMD64",
+    "processor": "Intel64 Family 6 Model 170 Stepping 4, GenuineIntel",
+    "logical_cpus": 22,
+    "python": "3.11.9",
+    "numpy": "2.4.6",
+    "opencv": "4.14.0",
+    "pillow": "13.0.0",
+    "scikit_learn": "1.9.1",
+    "git_commit": "fc48467e0b15f0784298a798ceb7892aea615c4e"
+  },
+  "parameters": {
+    "repeats": 20,
+    "warmup": 3,
+    "port": 8765,
+    "seed": 20261206,
+    "images_dir": "bench-real",
+    "concurrency": "1,2,4,8",
+    "requests_per_client": 6,
+    "quick": false,
+    "out": "benchmark-2026-12-06-windows.json"
+  },
+  "load": {
+    "first_release_load_ms": 587.4681000132114,
+    "release_load_ms": {
+      "n": 5,
+      "min": 560.1210999302566,
+      "median": 581.1390997841954,
+      "p95": 615.1417000684887,
+      "max": 622.060100082308
+    },
+    "reference_load_ms": {
+      "n": 5,
+      "min": 0.5926000885665417,
+      "median": 0.797600019723177,
+      "p95": 0.8248400408774614,
+      "max": 0.8296000305563211
+    },
+    "note": "includes checksum verification of the model file; later loads hit the OS file cache"
+  },
+  "startup": {
+    "process_launch_to_ready_s": 3.1439473999198526,
+    "memory_mib": {
+      "current": 206.7265625,
+      "peak": 211.984375
+    }
+  },
+  "latency": [
+    {
+      "image": "generated_640x480.png",
+      "bytes": 373190,
+      "width": 640,
+      "height": 480,
+      "format": "PNG",
+      "analysed_at": "640x480",
+      "reliability": "limited",
+      "client_ms": {
+        "n": 20,
+        "min": 170.07189989089966,
+        "median": 185.62225007917732,
+        "p95": 201.98681999463588,
+        "max": 212.03629998490214
+      },
+      "server_processing_ms": {
+        "n": 20,
+        "min": 153.707,
+        "median": 166.27100000000002,
+        "p95": 178.42194999999998,
+        "max": 182.525
+      },
+      "server_stage_median_ms": {
+        "preprocess": 6.3685,
+        "sharpness": 29.392,
+        "exposure": 15.6485,
+        "contrast": 6.8665,
+        "noise": 20.0845,
+        "compression": 2.6855,
+        "corruption": 4.3420000000000005,
+        "color": 3.1005000000000003,
+        "total": 89.279,
+        "inference": 74.188
+      }
+    },
+    {
+      "image": "generated_640x480.jpeg",
+      "bytes": 79873,
+      "width": 640,
+      "height": 480,
+      "format": "JPEG",
+      "analysed_at": "640x480",
+      "reliability": "limited",
+      "client_ms": {
+        "n": 20,
+        "min": 164.17090012691915,
+        "median": 182.92185000609607,
+        "p95": 204.33074012398723,
+        "max": 226.92440007813275
+      },
+      "server_processing_ms": {
+        "n": 20,
+        "min": 157.989,
+        "median": 170.86599999999999,
+        "p95": 184.23715,
+        "max": 185.437
+      },
+      "server_stage_median_ms": {
+        "preprocess": 4.105,
+        "sharpness": 30.081,
+        "exposure": 15.801,
+        "contrast": 7.0504999999999995,
+        "noise": 21.67,
+        "compression": 2.8785,
+        "corruption": 4.823,
+        "color": 3.6399999999999997,
+        "total": 91.642,
+        "inference": 78.429
+      }
+    },
+    {
+      "image": "generated_1024x768.png",
+      "bytes": 970728,
+      "width": 1024,
+      "height": 768,
+      "format": "PNG",
+      "analysed_at": "1024x768",
+      "reliability": "supported",
+      "client_ms": {
+        "n": 20,
+        "min": 290.76899983920157,
+        "median": 314.85710002016276,
+        "p95": 329.3103201780468,
+        "max": 342.62399980798364
+      },
+      "server_processing_ms": {
+        "n": 20,
+        "min": 280.703,
+        "median": 294.554,
+        "p95": 306.7141,
+        "max": 307.02
+      },
+      "server_stage_median_ms": {
+        "preprocess": 14.998999999999999,
+        "sharpness": 73.448,
+        "exposure": 32.5015,
+        "contrast": 15.411,
+        "noise": 46.763999999999996,
+        "compression": 6.273,
+        "corruption": 11.5335,
+        "color": 8.291,
+        "total": 212.06799999999998,
+        "inference": 78.926
+      }
+    },
+    {
+      "image": "generated_1024x768.jpeg",
+      "bytes": 195953,
+      "width": 1024,
+      "height": 768,
+      "format": "JPEG",
+      "analysed_at": "1024x768",
+      "reliability": "supported",
+      "client_ms": {
+        "n": 20,
+        "min": 285.3031000122428,
+        "median": 309.36459999065846,
+        "p95": 325.1194801530801,
+        "max": 339.0746000222862
+      },
+      "server_processing_ms": {
+        "n": 20,
+        "min": 277.526,
+        "median": 296.33000000000004,
+        "p95": 316.1456,
+        "max": 318.0
+      },
+      "server_stage_median_ms": {
+        "preprocess": 9.721499999999999,
+        "sharpness": 73.607,
+        "exposure": 33.432,
+        "contrast": 15.376999999999999,
+        "noise": 47.5555,
+        "compression": 6.129,
+        "corruption": 11.6415,
+        "color": 8.214500000000001,
+        "total": 212.553,
+        "inference": 81.6325
+      }
+    },
+    {
+      "image": "generated_2048x1536.png",
+      "bytes": 3751400,
+      "width": 2048,
+      "height": 1536,
+      "format": "PNG",
+      "analysed_at": "1024x768",
+      "reliability": "supported",
+      "client_ms": {
+        "n": 20,
+        "min": 411.1942001618445,
+        "median": 431.4353500958532,
+        "p95": 450.7274101721123,
+        "max": 464.8617000784725
+      },
+      "server_processing_ms": {
+        "n": 20,
+        "min": 382.419,
+        "median": 394.3925,
+        "p95": 407.10185,
+        "max": 409.493
+      },
+      "server_stage_median_ms": {
+        "preprocess": 54.5675,
+        "sharpness": 63.587500000000006,
+        "exposure": 32.2755,
+        "contrast": 15.4775,
+        "noise": 46.471999999999994,
+        "compression": 61.286500000000004,
+        "corruption": 17.675,
+        "color": 8.612,
+        "total": 305.102,
+        "inference": 85.352
+      }
+    },
+    {
+      "image": "generated_2048x1536.jpeg",
+      "bytes": 718640,
+      "width": 2048,
+      "height": 1536,
+      "format": "JPEG",
+      "analysed_at": "1024x768",
+      "reliability": "supported",
+      "client_ms": {
+        "n": 20,
+        "min": 409.35009997338057,
+        "median": 432.3011999949813,
+        "p95": 461.51575504336506,
+        "max": 478.20260003209114
+      },
+      "server_processing_ms": {
+        "n": 20,
+        "min": 392.196,
+        "median": 407.7755,
+        "p95": 438.71535,
+        "max": 446.588
+      },
+      "server_stage_median_ms": {
+        "preprocess": 42.879000000000005,
+        "sharpness": 76.2,
+        "exposure": 33.2305,
+        "contrast": 15.6445,
+        "noise": 47.289,
+        "compression": 63.6195,
+        "corruption": 18.4715,
+        "color": 8.6095,
+        "total": 310.81100000000004,
+        "inference": 96.218
+      }
+    },
+    {
+      "image": "generated_4000x3000.png",
+      "bytes": 14161605,
+      "width": 4000,
+      "height": 3000,
+      "format": "PNG",
+      "analysed_at": "1024x768",
+      "reliability": "supported",
+      "client_ms": {
+        "n": 20,
+        "min": 638.6329000815749,
+        "median": 672.0017499756068,
+        "p95": 720.2571450849064,
+        "max": 734.7112998832017
+      },
+      "server_processing_ms": {
+        "n": 20,
+        "min": 559.114,
+        "median": 587.5945,
+        "p95": 644.23625,
+        "max": 649.39
+      },
+      "server_stage_median_ms": {
+        "preprocess": 201.1905,
+        "sharpness": 65.7565,
+        "exposure": 33.938500000000005,
+        "contrast": 16.176000000000002,
+        "noise": 45.7465,
+        "compression": 85.622,
+        "corruption": 18.3445,
+        "color": 8.859,
+        "total": 475.9685,
+        "inference": 98.2615
+      }
+    },
+    {
+      "image": "generated_4000x3000.jpeg",
+      "bytes": 2631321,
+      "width": 4000,
+      "height": 3000,
+      "format": "JPEG",
+      "analysed_at": "1024x768",
+      "reliability": "supported",
+      "client_ms": {
+        "n": 20,
+        "min": 524.3577000219375,
+        "median": 557.4741000309587,
+        "p95": 592.4408999388106,
+        "max": 629.6163001097739
+      },
+      "server_processing_ms": {
+        "n": 20,
+        "min": 501.542,
+        "median": 530.813,
+        "p95": 570.55005,
+        "max": 574.351
+      },
+      "server_stage_median_ms": {
+        "preprocess": 153.036,
+        "sharpness": 63.8405,
+        "exposure": 33.973,
+        "contrast": 16.105,
+        "noise": 46.099999999999994,
+        "compression": 84.09450000000001,
+        "corruption": 18.247500000000002,
+        "color": 8.9015,
+        "total": 428.17999999999995,
+        "inference": 99.486
+      }
+    },
+    {
+      "image": "dataset_test_blur.png",
+      "bytes": 1174669,
+      "width": 819,
+      "height": 1024,
+      "format": "PNG",
+      "analysed_at": "819x1024",
+      "reliability": "supported",
+      "client_ms": {
+        "n": 20,
+        "min": 364.4227001350373,
+        "median": 392.26914988830686,
+        "p95": 423.44294012291357,
+        "max": 426.4913001097739
+      },
+      "server_processing_ms": {
+        "n": 20,
+        "min": 345.941,
+        "median": 369.3545,
+        "p95": 406.11345,
+        "max": 406.901
+      },
+      "server_stage_median_ms": {
+        "preprocess": 30.3045,
+        "sharpness": 89.2415,
+        "exposure": 36.096000000000004,
+        "contrast": 17.391,
+        "noise": 53.493,
+        "compression": 7.1895,
+        "corruption": 12.55,
+        "color": 8.9375,
+        "total": 259.43,
+        "inference": 106.2115
+      }
+    },
+    {
+      "image": "dataset_test_clean.png",
+      "bytes": 1759156,
+      "width": 819,
+      "height": 1024,
+      "format": "PNG",
+      "analysed_at": "819x1024",
+      "reliability": "supported",
+      "client_ms": {
+        "n": 20,
+        "min": 384.5310998149216,
+        "median": 411.466300021857,
+        "p95": 448.40886011952534,
+        "max": 449.1129999514669
+      },
+      "server_processing_ms": {
+        "n": 20,
+        "min": 342.624,
+        "median": 383.2305,
+        "p95": 405.7189,
+        "max": 429.201
+      },
+      "server_stage_median_ms": {
+        "preprocess": 32.337,
+        "sharpness": 86.737,
+        "exposure": 36.8425,
+        "contrast": 17.8645,
+        "noise": 54.2735,
+        "compression": 7.027,
+        "corruption": 12.91,
+        "color": 9.363,
+        "total": 261.38300000000004,
+        "inference": 111.435
+      }
+    },
+    {
+      "image": "dataset_test_clean_q85.jpg",
+      "bytes": 315339,
+      "width": 819,
+      "height": 1024,
+      "format": "JPEG",
+      "analysed_at": "819x1024",
+      "reliability": "supported",
+      "client_ms": {
+        "n": 20,
+        "min": 364.96190004982054,
+        "median": 383.03965004161,
+        "p95": 410.87503999006003,
+        "max": 411.9112999178469
+      },
+      "server_processing_ms": {
+        "n": 20,
+        "min": 340.738,
+        "median": 364.079,
+        "p95": 396.1872,
+        "max": 397.198
+      },
+      "server_stage_median_ms": {
+        "preprocess": 12.4205,
+        "sharpness": 103.0875,
+        "exposure": 36.2505,
+        "contrast": 18.723,
+        "noise": 51.708,
+        "compression": 7.3505,
+        "corruption": 13.5055,
+        "color": 9.318999999999999,
+        "total": 260.89200000000005,
+        "inference": 107.4965
+      }
+    },
+    {
+      "image": "dataset_test_compression.png",
+      "bytes": 1191610,
+      "width": 819,
+      "height": 1024,
+      "format": "PNG",
+      "analysed_at": "819x1024",
+      "reliability": "supported",
+      "client_ms": {
+        "n": 20,
+        "min": 367.91060003452003,
+        "median": 394.53389996197075,
+        "p95": 421.6172148822807,
+        "max": 422.84110002219677
+      },
+      "server_processing_ms": {
+        "n": 20,
+        "min": 347.076,
+        "median": 369.831,
+        "p95": 394.5494,
+        "max": 402.062
+      },
+      "server_stage_median_ms": {
+        "preprocess": 28.2745,
+        "sharpness": 90.791,
+        "exposure": 36.5165,
+        "contrast": 17.6835,
+        "noise": 52.8125,
+        "compression": 7.0235,
+        "corruption": 13.2075,
+        "color": 8.9635,
+        "total": 260.022,
+        "inference": 106.53899999999999
+      }
+    },
+    {
+      "image": "dataset_test_corruption.png",
+      "bytes": 288862,
+      "width": 683,
+      "height": 1024,
+      "format": "PNG",
+      "analysed_at": "683x1024",
+      "reliability": "supported",
+      "client_ms": {
+        "n": 20,
+        "min": 301.27179995179176,
+        "median": 345.0761499116197,
+        "p95": 381.96599014336243,
+        "max": 384.1071000788361
+      },
+      "server_processing_ms": {
+        "n": 20,
+        "min": 291.766,
+        "median": 329.639,
+        "p95": 368.42725,
+        "max": 375.424
+      },
+      "server_stage_median_ms": {
+        "preprocess": 11.058,
+        "sharpness": 81.115,
+        "exposure": 32.2085,
+        "contrast": 14.928,
+        "noise": 44.9965,
+        "compression": 6.023,
+        "corruption": 10.810500000000001,
+        "color": 7.86,
+        "total": 212.0385,
+        "inference": 115.98400000000001
+      }
+    },
+    {
+      "image": "dataset_test_noise.png",
+      "bytes": 1510420,
+      "width": 1024,
+      "height": 683,
+      "format": "PNG",
+      "analysed_at": "1024x683",
+      "reliability": "supported",
+      "client_ms": {
+        "n": 20,
+        "min": 343.01229985430837,
+        "median": 371.127050020732,
+        "p95": 394.4748899899423,
+        "max": 411.30680008791387
+      },
+      "server_processing_ms": {
+        "n": 20,
+        "min": 321.372,
+        "median": 341.7405,
+        "p95": 355.90345,
+        "max": 355.988
+      },
+      "server_stage_median_ms": {
+        "preprocess": 20.444499999999998,
+        "sharpness": 85.69550000000001,
+        "exposure": 35.042,
+        "contrast": 16.119,
+        "noise": 49.906,
+        "compression": 6.383,
+        "corruption": 10.953,
+        "color": 8.299,
+        "total": 240.4965,
+        "inference": 100.439
+      }
+    },
+    {
+      "image": "dataset_test_overexposure.png",
+      "bytes": 1482588,
+      "width": 819,
+      "height": 1024,
+      "format": "PNG",
+      "analysed_at": "819x1024",
+      "reliability": "supported",
+      "client_ms": {
+        "n": 20,
+        "min": 376.2189999688417,
+        "median": 399.9168499140069,
+        "p95": 415.2861899230629,
+        "max": 436.14420015364885
+      },
+      "server_processing_ms": {
+        "n": 20,
+        "min": 350.697,
+        "median": 372.35249999999996,
+        "p95": 393.5378,
+        "max": 415.707
+      },
+      "server_stage_median_ms": {
+        "preprocess": 30.3855,
+        "sharpness": 92.737,
+        "exposure": 42.414500000000004,
+        "contrast": 19.5895,
+        "noise": 55.043,
+        "compression": 7.598000000000001,
+        "corruption": 13.595,
+        "color": 9.803,
+        "total": 274.6255,
+        "inference": 94.03
+      }
+    },
+    {
+      "image": "dataset_test_underexposure.png",
+      "bytes": 1430829,
+      "width": 819,
+      "height": 1024,
+      "format": "PNG",
+      "analysed_at": "819x1024",
+      "reliability": "supported",
+      "client_ms": {
+        "n": 20,
+        "min": 368.0847999639809,
+        "median": 393.1899999734014,
+        "p95": 412.0324050774798,
+        "max": 424.6865001041442
+      },
+      "server_processing_ms": {
+        "n": 20,
+        "min": 345.578,
+        "median": 368.632,
+        "p95": 389.4159,
+        "max": 392.815
+      },
+      "server_stage_median_ms": {
+        "preprocess": 31.0985,
+        "sharpness": 92.429,
+        "exposure": 39.05,
+        "contrast": 19.508,
+        "noise": 57.75,
+        "compression": 7.495,
+        "corruption": 13.315999999999999,
+        "color": 9.254999999999999,
+        "total": 276.4845,
+        "inference": 94.78649999999999
+      }
+    }
+  ],
+  "concurrency": [
+    {
+      "clients": 1,
+      "requests": 6,
+      "statuses": {
+        "201": 6
+      },
+      "wall_s": 2.1688539998140186,
+      "completed_per_s": 2.766437943962344,
+      "latency_ms_201": {
+        "n": 6,
+        "min": 350.36919987760484,
+        "median": 358.2750499481335,
+        "p95": 378.1546500395052,
+        "max": 384.2941001057625
+      }
+    },
+    {
+      "clients": 2,
+      "requests": 12,
+      "statuses": {
+        "201": 12
+      },
+      "wall_s": 3.5639286001678556,
+      "completed_per_s": 3.3670708216306067,
+      "latency_ms_201": {
+        "n": 12,
+        "min": 493.74409997835755,
+        "median": 593.6495999339968,
+        "p95": 651.0333949932829,
+        "max": 652.3154999595135
+      }
+    },
+    {
+      "clients": 4,
+      "requests": 24,
+      "statuses": {
+        "201": 24
+      },
+      "wall_s": 6.681939100148156,
+      "completed_per_s": 3.5917717357627303,
+      "latency_ms_201": {
+        "n": 24,
+        "min": 620.1299000531435,
+        "median": 1070.9128499729559,
+        "p95": 1209.926889964845,
+        "max": 1324.0767000243068
+      }
+    },
+    {
+      "clients": 8,
+      "requests": 48,
+      "statuses": {
+        "503": 12,
+        "201": 36
+      },
+      "wall_s": 10.27547030011192,
+      "completed_per_s": 3.503489275776301,
+      "latency_ms_201": {
+        "n": 36,
+        "min": 655.8395000174642,
+        "median": 1651.5280000166968,
+        "p95": 1896.3393250014633,
+        "max": 1992.1439001336694
+      }
+    }
+  ],
+  "memory_after_run_mib": {
+    "current": 261.80859375,
+    "peak": 449.26171875
+  }
+}

@@ -1,0 +1,4 @@
+dist
+node_modules
+src/api/openapi.json
+src/api/__fixtures__

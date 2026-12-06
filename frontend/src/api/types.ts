@@ -1,0 +1,215 @@
+// Types of the PIXELIQ API. They mirror the backend Pydantic schemas (backend/src/pixeliq/schemas/), whose
+// OpenAPI document is snapshotted in ./openapi.json; a backend test fails when that snapshot is stale.
+
+export const DEFECTS = [
+  "blur",
+  "underexposure",
+  "overexposure",
+  "noise",
+  "compression",
+  "corruption",
+] as const;
+export type DefectType = (typeof DEFECTS)[number];
+
+export const SEVERITY_LABELS = ["none", "mild", "moderate", "severe"] as const;
+export type SeverityLabel = (typeof SEVERITY_LABELS)[number];
+
+export const QUALITY_CLASSES = ["ACCEPTABLE", "DEGRADED", "DEFECTIVE"] as const;
+export type QualityClass = (typeof QUALITY_CLASSES)[number];
+
+export type ReliabilityStatus = "supported" | "limited" | "out_of_distribution";
+export type AgreementStatus =
+  "consistent_present" | "consistent_absent" | "presence_without_severity" | "severity_without_presence";
+
+export interface ImageInfo {
+  filename: string | null;
+  format: string;
+  file_size_bytes: number;
+  sha256: string;
+  width: number;
+  height: number;
+  stored_width: number;
+  stored_height: number;
+  exif_orientation: number;
+  analysis_width: number;
+  analysis_height: number;
+  analysis_scale: number;
+  has_alpha: boolean;
+  alpha_transparent_fraction: number;
+  grayscale_content: boolean;
+  n_frames: number;
+}
+
+export interface QualityResult {
+  source: "ml_model";
+  predicted_class: QualityClass;
+  probabilities: Record<QualityClass, number>;
+  calibrated: true;
+  calibration_method: string;
+}
+
+export interface PresenceResult {
+  source: "ml_model";
+  probability: number;
+  threshold: number;
+  detected: boolean;
+  calibrated: true;
+  calibration_method: string;
+}
+
+export interface SeverityResult {
+  source: "ml_model";
+  level: 0 | 1 | 2 | 3;
+  label: SeverityLabel;
+  probabilities: Record<SeverityLabel, number>;
+  calibrated: false;
+}
+
+export interface Agreement {
+  status: AgreementStatus;
+  consistent: boolean;
+  message: string;
+}
+
+export interface ReferenceRange {
+  n: number;
+  p05?: number | null;
+  p50?: number | null;
+  p95?: number | null;
+}
+
+export interface EvidenceItem {
+  source: "measurement";
+  feature: string;
+  family: string;
+  unit: string;
+  description: string;
+  value: number;
+  global_importance: number;
+  train_without_defect: ReferenceRange;
+  train_with_defect: ReferenceRange;
+}
+
+export interface DefectResult {
+  type: DefectType;
+  presence: PresenceResult;
+  severity: SeverityResult;
+  agreement: Agreement;
+  evidence: EvidenceItem[];
+  limitations: string[];
+}
+
+export interface FeatureValue {
+  source: "measurement";
+  name: string;
+  family: string;
+  unit: string;
+  value: number;
+  training_low: number;
+  training_high: number;
+  outside_training_range: boolean;
+}
+
+export interface OutsideFeature {
+  name: string;
+  value: number;
+  low: number;
+  high: number;
+  direction: "below" | "above";
+}
+
+export interface ReliabilityCondition {
+  code: string;
+  level: "warning" | "info";
+  message: string;
+}
+
+export interface Reliability {
+  source: "reference";
+  status: ReliabilityStatus;
+  features_outside_training_range: OutsideFeature[];
+  out_of_distribution_threshold: number;
+  validation_flag_rate: number;
+  conditions: ReliabilityCondition[];
+  notes: string[];
+}
+
+export interface ModelInfo {
+  version: string;
+  model_sha256: string;
+  feature_schema_version: string;
+  feature_fingerprint: string;
+  presence_model: string;
+  severity_model: string;
+  quality_model: string;
+}
+
+export interface AnalysisResult {
+  id: string;
+  created_at: string;
+  status: "completed";
+  image: ImageInfo;
+  quality: QualityResult;
+  defects: DefectResult[];
+  summary: { detected_defects: DefectType[]; disagreements: DefectType[] };
+  features: FeatureValue[];
+  reliability: Reliability;
+  model: ModelInfo;
+  processing_time_ms: number;
+  timings_ms: Record<string, number>;
+}
+
+export interface HistoryItem {
+  id: string;
+  created_at: string;
+  filename: string | null;
+  image_format: string;
+  width: number;
+  height: number;
+  quality_class: QualityClass;
+  quality_probability: number;
+  detected_defects: DefectType[];
+  disagreement_count: number;
+  reliability_status: ReliabilityStatus;
+  model_version: string;
+  processing_time_ms: number;
+}
+
+export interface HistoryPage {
+  items: HistoryItem[];
+  total: number;
+  limit: number;
+  offset: number;
+}
+
+export interface HistoryQuery {
+  limit: number;
+  offset: number;
+  quality_class?: QualityClass | undefined;
+  defect?: DefectType | undefined;
+  reliability?: ReliabilityStatus | undefined;
+}
+
+export interface ModelCard {
+  model_version: string;
+  created_at: string;
+  model_sha256: string;
+  feature_schema_version: string;
+  feature_fingerprint: string;
+  presence: {
+    family: string;
+    calibration: string;
+    thresholds: Record<DefectType, number>;
+    threshold_objective: string;
+  };
+  severity: { family: string; approach: string; levels: string[]; calibrated: false; decision: string };
+  quality: { family: string; calibration: string; classes: QualityClass[]; decision: string };
+  validation_summary: Record<string, unknown>;
+  reliability_rule: { method: string; k: number; validation_flag_rate: number; k_selection: string };
+  training_conditions: Record<string, unknown>;
+  notes: string[];
+}
+
+export interface ApiErrorBody {
+  error: { code: string; message: string; details: Record<string, unknown>; request_id: string };
+}

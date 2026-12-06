@@ -1,0 +1,31 @@
+# PIXELIQ backend (Phase 4). Python 3.11, installed into the repository-root virtual environment together with
+# ml/requirements.txt (the backend imports ml.features and ml.training.bundle):
+#   .venv\Scripts\python -m pip install -r ml/requirements.txt -r backend/requirements.txt
+# Direct dependencies:
+fastapi==0.165.2
+uvicorn==0.55.0
+python-multipart==0.0.34
+pydantic-settings==2.16.4
+sqlalchemy==2.1.10
+# Test client for the API tests (Starlette's TestClient):
+httpx2==2.18.0
+# Coverage measurement (docs/quality-standards.md §4):
+pytest-cov==7.1.0
+coverage==7.18.0
+# Resolved transitive dependencies (pinned so a clean install matches the tested environment):
+starlette==1.10.0
+pydantic==2.14.4
+pydantic_core==2.50.5
+annotated-types==0.8.0
+annotated-doc==0.0.7
+typing_extensions==4.16.0
+typing-inspection==0.4.5
+anyio==4.16.0
+idna==3.21
+h11==0.16.0
+click==8.5.1
+colorama==0.4.6
+httpcore2==2.18.0
+truststore==0.10.5
+opentelemetry-api==1.46.1
+python-dotenv==1.2.4

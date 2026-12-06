@@ -1,72 +1,60 @@
 # PIXELIQ — System Architecture
 
-Status: Phase 0 baseline · Last updated: 2026-12-05
+Status: Phase 4 implemented · Last updated: 2026-12-06
 
-This document is the architectural source of truth. Later phases implement it; deviations must be recorded in the
-"Decision log" at the bottom with a reason.
+This document describes the system as built. The Phase 0 plan is preserved in Git history; every deviation
+from it is recorded in the decision log (§10) with its reason.
 
 ---
 
 ## 1. Purpose and scope
 
-PIXELIQ accepts an uploaded image and returns an explained quality assessment:
+PIXELIQ accepts an uploaded image and returns a quality assessment produced locally by a frozen model:
 
-- Six **ML-predicted defect assessments** (blur, underexposure, overexposure, noise, compression artifacts,
-  corruption/severe degradation), each with an ordinal severity and a calibrated confidence.
-- **Integrity checks** on the file itself (decodability, truncation) — deterministic, no confidence value.
-- **Potential visual defects** from regional measurements (localized clipping, localized blur, color cast,
-  low contrast) — rule-based, explicitly labelled as such, no confidence value.
-- **Image statistics** that justify every finding.
-- An **overall quality score (0–100)** and **quality label**, computed by a documented, versioned aggregation of
-  the ML outputs.
+- **Six defect assessments**: blur, underexposure, overexposure, noise, compression artifacts, and
+  corruption or severe degradation. Each has two independent ML outputs: a **calibrated presence
+  probability** with a frozen decision threshold, and a **severity level** 0–3 with uncalibrated scores.
+- An **overall quality class** (ACCEPTABLE / DEGRADED / DEFECTIVE) from a separate, calibrated classifier.
+- A **presence/severity agreement status** per defect. When the two models disagree, both outputs are shown
+  unchanged and the disagreement is reported.
+- **Measurements**: the 60 deterministic image features, each with its training range, and per-defect
+  evidence (the head's most important features against the training distribution).
+- A **reliability status** (supported / limited / out of distribution) from a rule against the training data.
+- Stored history of results (never the images).
 
-Out of scope: semantic defect recognition (e.g., "scratch on a product", "face out of focus"), aesthetic judgement,
-and any external AI/vision API. See `ml-strategy.md` §2 for the precise defect scope.
+Out of scope: semantic defects ("scratch on a product", "face out of focus"), aesthetic judgement, any
+external AI or vision API, authentication. See `ml-strategy.md` §2 for the defect scope.
 
 ---
 
 ## 2. Processing pipeline
 
 ```
- Upload (multipart)
-   │
+ Browser (React)            drag-and-drop or file picker; client-side type and size check
+   │  multipart POST /api/v1/analyze
    ▼
- [api]        Request handling — size-capped streaming read, request id, error mapping
-   │
+ [api/middleware]           request id; body-size limit enforced while streaming (413)
    ▼
- [services/validation]  Magic-byte sniffing, size / dimension / pixel-count limits
-   │
+ [api/analyze]              admission gate (bounded running + waiting; 503 when full); size re-check
    ▼
- [ml.features: decode]  Strict decode (Pillow, bomb limits) → EXIF orientation → RGB uint8 + input metadata;
-   │                    undecodable / truncated / oversized inputs stop here with an error code
+ [ml.features]              strict decode (magic bytes, pixel limit from header, truncation = error,
+   │                        EXIF orientation, alpha over white) → canonical image (long side ≤ 1024 px)
+   │                        → 60 features + input metadata, or a stable error code (4xx)
    ▼
- [ml.features: preprocessing]  Canonical analysis image: long side ≤ 1024 px (INTER_AREA, never upscaled)
-   │
+ [pixeliq/ml/registry]      frozen bundle .predict(): 6 presence heads (+ calibrators, thresholds),
+   │                        6 severity heads, quality classifier (+ calibrator); non-finite output = 500
    ▼
- [ml.features: families]       Versioned 60-feature vector (global + regional tile statistics)
-   │
+ [pixeliq/ml/reliability]   training-range rule + input conditions → supported / limited / out_of_distribution
    ▼
- [ml/inference]         QualityModel.predict(features) → per-defect severity probabilities
-   │                    + per-prediction feature contributions + out-of-distribution check
+ [services/analysis]        agreement per defect, evidence and limitations, typed AnalysisResult
    ▼
- [services/decision]    Severity selection, confidence policy, uncertainty flags,
-   │                    rule-based potential defects, quality score + label
+ [db/repository]            one transaction: analyses row + six analysis_defects rows (rollback → 503)
    ▼
- [services/explanation] Human-readable explanation from contributions + statistics
-   │
-   ▼
- [db/repository]        Persist analysis, issues, statistics, model version, timing
-   │
-   ▼
- [api/schemas]          Pydantic response model → JSON
-   │
-   ▼
- Frontend               Upload → progress → score, issues, statistics charts, explanation, history
+ [api/schemas]              201 + Location; GET /api/v1/analyses[/{id}] read it back
 ```
 
-Each stage is a plain Python function or class with typed inputs and outputs. No stage imports FastAPI except
-`api/`. No stage except `db/` imports SQLAlchemy. `ml.features` and the model code have no knowledge of HTTP or
-the database.
+Only `api/` imports FastAPI and only `db/` imports SQLAlchemy. Feature extraction is the Phase 2 code in
+`ml/features`, imported unchanged, so training and serving use one implementation (decision #13).
 
 ---
 
@@ -75,200 +63,182 @@ the database.
 ```
 PIXELIQ/
 ├── backend/
-│   ├── pyproject.toml            # package metadata; deps; extras: [ml], [dev]
-│   ├── requirements.lock         # fully pinned runtime lock (generated)
+│   ├── requirements.txt           # pinned backend dependencies (install with ml/requirements.txt)
+│   ├── scripts/                   # export_frontend_contract.py, benchmark.py
 │   ├── src/pixeliq/
-│   │   ├── api/                  # FastAPI routers, dependencies, error handlers (HTTP only)
-│   │   ├── core/                 # settings (pydantic-settings), logging, errors, constants
-│   │   ├── db/                   # SQLAlchemy engine/session, ORM models, repositories
-│   │   ├── schemas/              # Pydantic request/response models (API contract)
-│   │   ├── services/             # validation, analysis orchestration, decision, scoring, explanation
-│   │   ├── ml/                   # model interface, artifact loading, inference, OOD check
-│   │   └── main.py               # app factory + lifespan (model loaded once)
-│   └── tests/
-│       ├── unit/                 # decision logic, scoring, validation (features: ml/tests)
-│       ├── integration/          # API + DB with a test model artifact
-│       └── fixtures/             # tiny generated images (created by test code, not binaries where possible)
+│   │   ├── main.py                # app factory + lifespan: verify and load model, open database
+│   │   ├── api/                   # routers (health, analyze, history), middleware, errors, dependencies
+│   │   ├── core/                  # settings, logging (request id), error types
+│   │   ├── db/                    # ORM models, engine/session, repository
+│   │   ├── ml/                    # release loader and verifier, feature reference and reliability rule
+│   │   ├── schemas/               # Pydantic response models (the API contract)
+│   │   └── services/              # analysis orchestration, admission gate, limitation texts
+│   └── tests/                     # pytest against the real frozen model
 ├── frontend/
+│   ├── scripts/browser-smoke.mjs  # headless-Chrome end-to-end smoke test (DevTools protocol)
 │   └── src/
-│       ├── app/                  # router, providers, layout shell
-│       ├── features/analysis/    # upload, progress, result views
-│       ├── features/history/     # history list and detail
-│       ├── components/ui/        # shared primitives (Button, Card, Badge, Meter…)
-│       ├── services/             # typed API client
-│       ├── types/                # API types mirroring backend schemas
-│       └── styles/               # Tailwind entry, design tokens
-├── ml/                           # run from the repo root: python -m ml.scripts.<name>
-│   ├── requirements.txt          # pinned dataset/ML dependencies (root .venv)
-│   ├── configs/                  # dataset.toml; training.toml (Phase 3)
-│   ├── data_engineering/         # Phase 1: acquisition, source loading, degradations, labelling,
-│   │                             #   splitting, generation, validation, statistics, strict decoder
-│   ├── features/                 # Phase 2: preprocessing, feature families, schema, extractor, table I/O
-│   ├── training/                 # Phase 3: targets, data checks, grouped CV, models, severity heads, selection,
-│   │                             #   calibration, metrics, explainability, bundle + test guard and ledger,
-│   │                             #   training-design audit, reports
-│   ├── scripts/                  # acquire_commons, prepare_dataset, generate_degradations,
-│   │                             #   validate_dataset, dataset_report, extract_features, feature_report,
-│   │                             #   train_models, freeze_model, evaluate_test, audit_training
-│   ├── tests/                    # pytest, synthetic fixtures only
-│   ├── datasets/                 # (git-ignored) source/, prepared/, generated/<split>/, manifests/, features/
-│   ├── artifacts/
-│   │   ├── runs/                 # (git-ignored) every training run
-│   │   └── release/              # the single selected model bundle (committed if small)
-│   └── reports/                  # committed evaluation reports generated by scripts
-├── sample_data/images/           # small, licence-clear demo images + ATTRIBUTION.md
+│       ├── app/                   # router, layout, query client
+│       ├── api/                   # typed client, React Query hooks, types, OpenAPI snapshot, fixtures
+│       ├── components/ui/         # Badge, Section, ProbabilityBar, loading/error/empty states
+│       ├── features/analysis/     # upload, result view, defect cards, reliability, features, detail page
+│       ├── features/history/      # history list with filters and pagination
+│       ├── features/model/        # model card page
+│       ├── lib/                   # formatting, colour tones, upload checks
+│       └── test/                  # Vitest setup and helpers
+├── ml/                            # Phases 1–3: dataset, features, training, evaluation (unchanged in Phase 4)
+│   ├── reference/                 # Phase 4: builds the feature reference from train/validation features
+│   └── artifacts/
+│       ├── release/               # frozen model bundle (committed)
+│       └── reference/             # feature_reference.json bound to the release (committed)
 ├── docs/
-├── scripts/                      # dev convenience scripts (setup, run, verify)
-├── docker-compose.yml
 ├── .env.example
 └── README.md
 ```
 
-### Structural decisions
+---
 
-| Decision | Reason |
-|---|---|
-| Feature extraction lives in `ml/features` and the backend imports it | Training scripts and the API call the **same** extractor. One implementation → no train/serve skew (decision #13). |
-| `models/` from the starter layout is split into `db/` (ORM) and `ml/` (predictive model) | "models" is ambiguous in a project that has both. |
-| `ml/` at repo root holds dataset generation, feature extraction, training and evaluation | Only `ml/features` (and the decoder it uses) is needed at runtime; the other offline workflows stay out of the API image. |
-| No `notebooks/` directory | Every reported number must come from a script that can be re-run. Notebooks may be added later for exploration only. |
-| `frontend/src/features/*` instead of separate `pages/`, `hooks/` trees | Co-locates each feature's components, hooks and queries; fewer cross-tree imports. |
-| Configs are TOML | `tomllib` is in the standard library on 3.11; no YAML dependency. |
+## 4. Module responsibilities
+
+### 4.1 `ml.features` — measurements (Phase 2, unchanged)
+
+`extract_features_from_bytes(data, PreprocessingConfig) -> ExtractionResult`: a complete, finite, ordered
+60-feature vector with input metadata, or a stable error code. Definitions: `docs/feature-extraction.md`.
+
+### 4.2 `pixeliq/ml` — the frozen release
+
+- `registry.load_release(dir)` verifies `freeze.json` (frozen, reproduction passed), the SHA-256 of
+  `model.joblib` and `metadata.json`, loads the bundle with the Phase 3 loader, and checks that run id, model
+  version, feature schema version and fingerprint agree with the bundle and the running extractor, and that
+  the six defects, thresholds, severity levels 0–3 and quality classes are present. Any failure raises
+  `ModelLoadError` and the server does not start.
+- `reliability.load_reference(path, release)` loads `feature_reference.json`, refuses one that belongs to a
+  different release (model SHA-256, version, fingerprint) or does not cover all 60 features and six defects,
+  and provides `assess(vector, metadata)` (§6).
+
+### 4.3 `services/`
+
+- `analysis.Analyzer.analyze(bytes, filename)`: extraction → inference → finite check → reliability →
+  `AnalysisResult`. Maps extractor error codes to API errors. Computes each defect's agreement status from
+  the two outputs without changing either.
+- `limits.AnalysisGate`: at most `max_concurrent` analyses run; at most `max_waiting` more wait up to
+  `queue_timeout_seconds`; anything else is refused at once with `SERVICE_BUSY`. No unbounded queue.
+- `limitations`: fixed per-defect limitation texts with figures from the evaluation reports.
+
+### 4.4 `db/`
+
+SQLAlchemy 2 with SQLite (WAL, foreign keys on). `analyses` keeps summary columns for listing and filtering
+plus the full result JSON; `analysis_defects` keeps one row per defect for filtering. A `pixeliq_schema` row
+records the schema version, and a mismatch stops start-up (decision #26). Details: `docs/development.md` §6.
+
+### 4.5 `api/`
+
+Thin routers. The analysis route is synchronous, so FastAPI runs it in its thread pool and the event loop
+stays free. The model, reference, database and gate are created once in the lifespan and injected as
+dependencies. Errors share one envelope with stable codes (`docs/api-contract.md` §7). OpenCV's thread count
+is set once at start-up.
+
+### 4.6 Frontend
+
+React 19, TypeScript, Vite, Tailwind CSS 4, TanStack Query, React Router. Screens: Analyse (upload, preview,
+result), History (filters, pagination; a table on wide screens, a card list on phones), Saved analysis,
+Model. The API types mirror the backend schemas, and the tests run against real API responses
+(`frontend/src/api/__fixtures__`). The UI does not compute predictions; it displays the response and labels
+each part by its source.
 
 ---
 
-## 4. Module responsibilities and interfaces
+## 5. Kinds of output
 
-### 4.1 `ml.features` — measurements (deterministic)
+Every part of a result carries its source, and the UI renders each source differently.
 
-- `extract_features_from_bytes(data) / _from_file(path) / _from_array(array) -> ExtractionResult` —
-  either a complete, finite, ordered 60-feature vector plus separate input metadata (format, stored and
-  oriented size, EXIF orientation, alpha, analysis scale, schema version and fingerprint), or a stable error
-  code and no features. Nothing is imputed.
-- Decoding reuses `ml/data_engineering/image_validator.decode_image` (magic bytes, bomb limit, strict
-  truncation handling, EXIF, alpha over white, 16-bit), the same rules the dataset was built with.
-- Scale-dependent features use a canonical analysis image whose long side is at most 1024 px (`INTER_AREA`,
-  never upscaled; the scale is recorded). JPEG blocking is measured on the native-resolution pixel grid.
-- Full definitions, units and limitations: `docs/feature-extraction.md`.
-
-### 4.2 `ml/` — predictions
-
-```python
-class QualityModel(Protocol):
-    metadata: ModelMetadata            # version, algorithm, feature schema version + hash, label schema, metrics
-    def predict(self, x: FeatureVector) -> ModelPrediction: ...
-    def contributions(self, x: FeatureVector) -> dict[str, dict[str, float]] | None: ...
-
-@dataclass
-class ModelPrediction:
-    per_defect: dict[DefectType, SeverityDistribution]   # P(none), P(mild), P(moderate), P(severe)
-    ood: OODReport                                       # in-distribution check against training feature ranges
-```
-
-- `ml/registry.py` loads a **model bundle** (`model.*`, `metadata.json`, `feature_ranges.json`, checksums).
-  Loading refuses a bundle whose feature schema version/hash differs from the running extractor.
-- Implementations: `SklearnBundleModel` (Random Forest, logistic regression, HistGradientBoosting) and
-  `XGBoostBundleModel`. Swapping the deployed model = replacing `ml/artifacts/release/`, no code change.
-
-### 4.3 `services/` — interpretation and orchestration
-
-- `validation` — upload limits and content sniffing (see §7).
-- `decision` — turns probabilities into severity + confidence under the confidence policy
-  (`ml-strategy.md` §8); computes rule-based potential defects from regional statistics.
-- `scoring` — versioned quality score and label (`SCORING_VERSION`).
-- `explanation` — composes the summary from the top feature contributions and the evidence statistics.
-- `analysis` — orchestrates the pipeline; the only service the API calls.
-
-### 4.4 `db/` — persistence
-
-- SQLAlchemy 2.x typed ORM, synchronous engine, SQLite with WAL mode; `DATABASE_URL` makes Postgres a
-  configuration change.
-- Tables (initial): `analyses` (one row per analysis, summary columns for filtering + full result JSON),
-  `analysis_issues` (one row per reported issue, queryable by type/severity).
-- Schema created at startup with `create_all`; Alembic deferred unless the schema changes after first
-  deployment (documented trade-off).
-
-### 4.5 `api/` — HTTP
-
-- Thin routers: parse → call `services.analysis` → map to schema. No CV/ML logic.
-- CPU-bound analysis runs in the thread pool (sync dependency / `run_in_threadpool`) so the event loop stays
-  responsive.
-- Model and DB engine are created once in the FastAPI `lifespan` and injected via dependencies; tests inject a
-  small fixture model.
-
----
-
-## 5. Distinguishing kinds of output
-
-Every finding carries a `source` field. The frontend renders sources differently.
-
-| `source` | Produced by | Confidence | Example |
+| Output | `source` | Confidence shown | Example |
 |---|---|---|---|
-| `measurement` | `ml.features` | never | `sharp_laplacian_var = 41.2` |
-| `ml_model` | `ml/` | calibrated probability | blur: moderate, confidence 0.87 |
-| `rule` | `services/decision` | never (`null`) | localized highlight clipping in 3 of 16 tiles |
-| `integrity` | `ml.features` decoder | never (deterministic) | `decode_failed`: file truncated (no features produced) |
-| `aggregate` | `services/scoring` | never | quality score 64 → "Fair" |
-
-If the model is uncertain (low max probability, or input out of the training distribution) the response says so
-in `reliability`, and the UI shows the finding as "uncertain" rather than hiding it or inflating it.
-
----
-
-## 6. Configuration
-
-All runtime configuration is environment-based via `pydantic-settings` with prefix `PIXELIQ_` (see
-`.env.example`). No secrets are needed for the core application; none are committed. Settings are validated
-at startup and the app refuses to start on invalid values.
+| Presence per defect | `ml_model` | calibrated probability + frozen threshold | blur 99.0 %, threshold 49.1 %, detected |
+| Severity per defect | `ml_model` | uncalibrated scores (`calibrated: false`), shown as a ranking | blur: severe |
+| Overall quality | `ml_model` | calibrated class probabilities | DEGRADED 67.6 % |
+| Agreement | derived rule | none | `severity_without_presence` |
+| Evidence and features | `measurement` | none (deterministic) | `sharp_gradient_p99 = 18.49` vs training p05–p95 |
+| Reliability | `reference` | none; a rule, not a probability | supported, 0 of 60 features outside range |
+| Rejection | error code | none | `IMAGE_DECODE_FAILED` (no result) |
 
 ---
 
-## 7. Security and reliability design
+## 6. Uncertainty and out-of-distribution handling
 
-| Threat / failure | Control |
-|---|---|
-| Oversized upload / memory exhaustion | Streaming read with hard byte cap (`PIXELIQ_MAX_UPLOAD_BYTES`, default 15 MiB) → 413. Nginx `client_max_body_size` mirrors it in Docker. |
-| Decompression bomb | `PIL.Image.MAX_IMAGE_PIXELS` set from config (default 50 MP); `DecompressionBombWarning` escalated to error → 422. Dimensions checked from header **before** full decode. |
-| Spoofed extension / content type | Format determined from magic bytes and Pillow's identified format; extension and `Content-Type` are ignored for decisions (logged only). Allow-list: JPEG, PNG, WebP, BMP. |
-| Malformed / hostile file | Decode inside try/except mapping every decoder error to 422 `IMAGE_DECODE_FAILED`; truncated files decoded under a scoped tolerant mode only to produce an integrity finding. Animated images: first frame only. |
-| Path traversal / overwrite | Client filename is never used as a path; stored only as sanitized display text (length-capped). Server-side names are UUID4. |
-| Stored payload execution | Original bytes are not stored. Optional preview is **re-encoded** (WebP, max 512 px, metadata stripped) into a dedicated directory outside any served code path; served with explicit `Content-Type` and `X-Content-Type-Options: nosniff`. |
-| SQL injection | ORM / bound parameters only; no string-built SQL. |
-| Untrusted model artifacts | `joblib`/pickle is code execution: bundles are only loaded from the configured local directory and verified against SHA-256 checksums in `metadata.json`. XGBoost models use the native JSON format. |
-| Cross-origin abuse | CORS allow-list from `PIXELIQ_CORS_ORIGINS`; same-origin via Nginx proxy in Docker. |
-| Information leakage | Error responses use stable codes and safe messages; stack traces only in logs; request id returned for correlation. |
-| Container hardening | Non-root user, slim base image, no build tools in runtime stage, read-only model directory. |
+The models were trained on 4,628 synthetic images: all PNG, RGB, long side 1024 px, short side 486–1024 px,
+aspect ratio up to 2.107, 5 grayscale, none with transparency or several frames. The reliability rule uses
+only this training data and the validation split:
 
-Rate limiting and authentication are out of scope for the assessment and are listed as production gaps in
-the README.
+1. **Feature ranges**: for each of the 60 features, the 0.5th–99.5th percentile on the training split.
+2. **Count rule**: an image is `out_of_distribution` when at least k features fall outside their ranges.
+   k = 10 is the smallest value whose flag rate on the validation split is ≤ 1 % (observed 0.81 %;
+   training 0.78 %). A single feature outside its range is common (16.8 % of validation images), so it is not
+   treated as a signal.
+3. **Input conditions** from the image metadata: `below_training_resolution`,
+   `aspect_ratio_outside_training`, `grayscale_image`, `transparency`, `multiple_frames` make the status
+   `limited`; `downscaled_for_analysis` and `webp_compression` are informational.
 
----
+This distinguishes four cases. Supported input gets `supported`. An unusual but valid image gets `limited` or
+`out_of_distribution`, with the reasons listed. Unsupported input (not an image, truncated, too small or too
+large) is rejected with an error and never produces a result. Low-quality but valid input is reported
+through the defect and quality outputs, normally with `supported` status, because degraded images are what
+the models were trained on.
 
-## 8. Deployment topology
-
-```
- browser ──► frontend container (Nginx: static SPA + reverse proxy /api) ──► backend container (Uvicorn/FastAPI)
-                                                                              │
-                                                                              ├── volume: pixeliq-data (SQLite DB, previews)
-                                                                              └── read-only: ml/artifacts/release (model bundle)
-```
-
-- `docker compose up --build` is the single deployment command.
-- Backend healthcheck: `GET /api/v1/health`. Frontend depends on backend being healthy.
-- Images: `python:3.11-slim` (backend), `node:24-alpine` build stage → `nginx:alpine` runtime (frontend).
+What the rule is not: it is not a probability, and its ability to catch images on which the models are wrong
+has not been measured. No labelled real-world or out-of-distribution set exists to measure it. Observed
+behaviour: uniform random noise and a flat grey image are flagged `out_of_distribution`; the dataset's test
+images, including severely degraded ones, are `supported`. The reference is rebuilt byte-for-byte by
+`ml.scripts.build_feature_reference`.
 
 ---
 
-## 9. Performance budget
+## 7. Security and reliability
 
-| Stage | Target (CPU, 12 MP JPEG) |
-|---|---|
-| Decode + resize | < 250 ms |
-| Feature extraction at 1024 px | < 300 ms |
-| Inference + decision | < 50 ms |
-| End-to-end p95 | < 1.5 s |
+| Threat or failure | Control | Evidence |
+|---|---|---|
+| Oversized upload | `PIXELIQ_MAX_UPLOAD_BYTES` (15 MiB): a declared `Content-Length` over the limit is refused before reading; chunked bodies are counted and cut off; the route re-checks the file size | Tests for both cases; e2e 16 MiB upload → 413 |
+| Decompression bomb | Pixel limit (50 MP) checked from the header before decoding; Pillow bomb warnings are errors | e2e: a PNG declaring 12000×12000 → 422 `IMAGE_TOO_LARGE_PIXELS` |
+| Malformed or hostile file | Strict decode; truncated data is an error, never guessed; every decoder error maps to a 4xx code | Tests; e2e truncated PNG → 422, random bytes → 415 |
+| Spoofed extension or MIME type | Format from magic bytes and the decoder only; allow-list JPEG/PNG/WebP/BMP | Test: PNG named `.jpg`; e2e text file named `.jpg` → 415, GIF → 415 |
+| Path traversal / overwrite | Client file names are only display text (sanitised, length-capped); nothing is written to disk from a request except the multipart spool, which Starlette deletes | Filename test; e2e: no temporary files left after 10 uploads |
+| Model tampering | Checksums verified at start-up; no API endpoint writes or replaces artifacts (only `POST /analyze` writes, and only to the database) | Five tamper tests refuse start-up; OpenAPI lists only GET routes besides `/analyze`; `PUT /api/v1/model` → 405 |
+| Untrusted pickle | The bundle is a joblib pickle: loaded only from the configured local directory after the checksum check | — |
+| Resource exhaustion | Admission gate (2 running + 4 waiting, 15 s wait), upload bytes read into memory only once a running slot is held, OpenCV 1 thread, image limits bound each analysis | e2e: 12 simultaneous uploads → 6 analysed, 6 refused with 503 in about 0.1 s; benchmark: 8 concurrent clients → 12 of 48 requests refused |
+| Partial writes | One transaction per analysis; failed write → rollback and 503; failed analysis → nothing written | Tests (atomic failure, DB failure); e2e: 6 refused requests left no rows |
+| SQL injection | ORM and bound parameters only | — |
+| Cross-origin abuse | CORS allow-list, no wildcard, GET/POST only | e2e: foreign origin gets no `Access-Control-Allow-Origin`, preflight 400 |
+| Information leakage | Stable error codes; stack traces only in logs; tests assert no traceback or path in error bodies | Tests |
+| Invalid input parameters | Pydantic validation (limit 1–100, offset ≤ 10⁶, enums, UUID ids) → 422 | Tests; e2e `limit=1000` → 422 |
 
-Measured and reported in Phase 7 (`ml/reports/latency.md`), not assumed.
+Not provided, and needed before exposure beyond a trusted network: authentication, rate limiting per client,
+TLS, security headers (CSP, `X-Content-Type-Options`), a connection limit in front of uvicorn
+(`--limit-concurrency` or a reverse proxy), and a time limit on a running analysis (CPU-bound library code
+cannot be interrupted; the image limits bound its duration instead). The system has not had an external
+security review.
+
+---
+
+## 8. Deployment
+
+As built, PIXELIQ runs as two processes on one machine: uvicorn serving the FastAPI app (one worker), and
+either the Vite dev server or any static web server for `frontend/dist`, with `/api` forwarded to the backend
+(`docs/development.md` §4). The SQLite file in `data/` holds the history.
+
+Intended production shape (from Phase 0, **not implemented**: Docker was not available to build or test it):
+a backend container with the model release mounted read-only and a volume for `data/`, and a static frontend
+behind a reverse proxy on the same origin. That reverse proxy should enforce the upload size limit itself (for example nginx
+`client_max_body_size` set to the backend limit plus 64 KiB). Otherwise an oversized upload can surface as
+502 rather than 413 (`docs/development.md` §8).
+
+---
+
+## 9. Performance
+
+Measured on one development machine (`docs/benchmark.md`): about 0.3–0.4 s per image of up to 1024 px and
+0.56–0.67 s for 12-megapixel images, end to end over HTTP; model release load about 0.6 s; process start to
+ready about 3.1 s; about 3.5 analyses per second with the default limits; peak memory 449 MiB in the
+benchmark run. The Phase 0 budget (inference + decision < 50 ms) is not met: inference alone takes about
+80–110 ms because every request runs 13 gradient-boosting models.
 
 ---
 
@@ -294,3 +264,14 @@ Measured and reported in Phase 7 (`ml/reports/latency.md`), not assumed.
 | 16 | 2026-12-06 | Six severity heads (0–3) beside the unchanged presence heads and quality classifier; multiclass and Frank & Hall ordinal decompositions compared, chosen on validation macro-averaged MAE | derive severity from presence probability | Decision #4. Severity is predicted from the features, never from a presence probability; presence and severity are separate outputs and may disagree (`model-training.md` §1). |
 | 17 | 2026-12-06 | Test-split use is recorded in an append-only ledger (`ml/reports/test_evaluations.jsonl`); a new model on a used split requires a declared extension, and reports are numbered, never overwritten | overwrite `test_evaluation.json` | The severity heads were evaluated on a test split already used for presence and quality. The ledger and the disclosure in every report keep that visible (`model-training.md` §7). |
 | 18 | 2026-12-06 | CV stays stratified on overall quality; HGB stays unweighted; final fit stays train-only | stratify on defect combination; class weights; refit on train+validation | Train-only audit (`ml/reports/training_audit.md`): the alternatives changed pooled out-of-fold AP by ≤ 0.003 and class weights cost ~5× training time; refitting would leave no held-out check of the frozen thresholds and calibrators. |
+| 19 | 2026-12-06 | Presence, severity and quality are separate outputs; no 0–100 score; no `decision` or `scoring` service | Engineered aggregation into a score (#5) | Aggregation weights would be invented without a ground-truth score. The trained quality classifier already gives a calibrated overall class. Severity is labelled `calibrated: false`. |
+| 20 | 2026-12-06 | `GET /health` (liveness) and `GET /ready` (model + database) at the root | `/api/v1/health` only | Supervisors probe them without knowing the API version; readiness must fail when the model or database is unusable. |
+| 21 | 2026-12-06 | Presence/severity disagreement is reported per defect, never reconciled | Override one head with the other | The heads are independent models; forcing agreement would hide model error. Both outputs are shown unchanged with an agreement status. |
+| 22 | 2026-12-06 | No rule-based regional "potential visual defects" | Threshold rules on regional statistics (Phase 0 §1) | No labelled data exists to choose or validate the thresholds; they would be invented. Requirement #7 is covered by the compression and corruption heads only. |
+| 23 | 2026-12-06 | Evidence = the head's top features by global validation permutation importance, with training percentiles without and with the defect; no per-prediction contributions | Per-prediction attributions (SHAP) | SHAP is not installed (#15); a global importance labelled as global is honest, a per-image attribution would need a method that was never validated. |
+| 24 | 2026-12-06 | Out-of-distribution rule: count of features outside the training 0.5–99.5 % range ≥ k, k chosen on validation (≤ 1 % flag rate), plus input conditions from the training data's properties | Distance-based detector, confidence thresholds | Built from train/validation only, reproducible, and explainable. Presented as a rule, not a probability; its detection ability is unmeasured (no OOD-labelled data). |
+| 25 | 2026-12-06 | Truncated or malformed files are rejected (422), not analysed under a tolerant decoder | Tolerant decode plus an integrity finding (Phase 0 §7) | Phase 2's extractor rejects them by design; analysing partially decoded pixels would produce predictions on invented content. |
+| 26 | 2026-12-06 | Images and previews are never stored; a schema-version row is checked at start-up instead of Alembic migrations | WebP previews; Alembic (#7) | Fewer stored-payload risks and no image retention. One schema version exists; the check prevents reading a database written by another version. |
+| 27 | 2026-12-06 | Bounded admission gate (2 running, 4 waiting, 15 s) with immediate 503 `SERVICE_BUSY`; OpenCV 1 thread | Unbounded thread-pool queueing | Feature extraction is CPU- and memory-heavy (Phase 2); an unbounded queue would grow latency and memory without limit. |
+| 28 | 2026-12-06 | No Docker deliverable | Dockerfiles + Compose (Phase 0 §8) | Docker is not installed on the development machine, so nothing could be built or tested; shipping untested container files was rejected. |
+| 29 | 2026-12-06 | No chart library or Playwright in the frontend; browser checks use a dependency-free DevTools-protocol script against installed Chrome/Edge | recharts, @playwright/test (Phase 0 stack) | The result view needs bars and tables only. Playwright would add a large dependency and a browser download; the script drives the real browser already installed. |

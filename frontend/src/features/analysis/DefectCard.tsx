@@ -1,0 +1,114 @@
+import type { DefectResult, SeverityLabel } from "../../api/types";
+import { SEVERITY_LABELS } from "../../api/types";
+import { Badge, type Tone } from "../../components/ui/Badge";
+import { ProbabilityBar } from "../../components/ui/ProbabilityBar";
+import { DEFECT_NAMES, SEVERITY_NAMES, percent } from "../../lib/format";
+import { EvidenceRange } from "./EvidenceRange";
+
+const SEVERITY_TONE: Record<SeverityLabel, Tone> = {
+  none: "neutral",
+  mild: "warn",
+  moderate: "alert",
+  severe: "alert",
+};
+const SEVERITY_BAR: Record<SeverityLabel, string> = {
+  none: "bg-sev-none",
+  mild: "bg-sev-mild",
+  moderate: "bg-sev-moderate",
+  severe: "bg-sev-severe",
+};
+
+export function DefectCard({ defect }: { defect: DefectResult }) {
+  const name = DEFECT_NAMES[defect.type];
+  const { presence, severity, agreement } = defect;
+  return (
+    <article
+      className={`flex flex-col rounded-xl border bg-surface ${agreement.consistent ? "border-line" : "border-warn/50"}`}
+      aria-label={name}
+      data-testid={`defect-${defect.type}`}
+    >
+      <header className="flex flex-wrap items-center justify-between gap-2 border-b border-line px-4 py-3">
+        <h3 className="text-sm font-semibold text-ink">{name}</h3>
+        <div className="flex flex-wrap gap-1.5">
+          <Badge tone={presence.detected ? "alert" : "ok"}>
+            {presence.detected ? "Detected" : "Not detected"}
+          </Badge>
+          <Badge tone={SEVERITY_TONE[severity.label]}>Severity: {SEVERITY_NAMES[severity.label]}</Badge>
+          {!agreement.consistent ? <Badge tone="warn">Models disagree</Badge> : null}
+        </div>
+      </header>
+
+      <div className="space-y-4 px-4 py-4">
+        <div>
+          <p className="mb-2 text-xs font-medium tracking-wide text-muted uppercase">
+            Presence · ML model, calibrated ({presence.calibration_method})
+          </p>
+          <ProbabilityBar
+            label="Probability"
+            value={presence.probability}
+            threshold={presence.threshold}
+            highlighted
+            colorClass={presence.detected ? "bg-alert" : "bg-ok"}
+          />
+          <p className="mt-1 text-xs text-muted">
+            Detected when the probability reaches the frozen threshold of {percent(presence.threshold)}.
+          </p>
+        </div>
+
+        <div>
+          <p className="mb-2 text-xs font-medium tracking-wide text-muted uppercase">
+            Severity · separate ML model, uncalibrated scores
+          </p>
+          <div className="space-y-1.5">
+            {SEVERITY_LABELS.map((label) => (
+              <ProbabilityBar
+                key={label}
+                label={SEVERITY_NAMES[label]}
+                value={severity.probabilities[label]}
+                highlighted={label === severity.label}
+                colorClass={SEVERITY_BAR[label]}
+              />
+            ))}
+          </div>
+          <p className="mt-1 text-xs text-muted">
+            The highest score is the predicted level. These scores are not calibrated probabilities.
+          </p>
+        </div>
+
+        {!agreement.consistent ? (
+          <div
+            role="note"
+            className="rounded-lg border border-warn/40 bg-warn-soft px-3 py-2 text-sm text-ink"
+          >
+            <p className="font-semibold text-warn">Presence and severity disagree</p>
+            <p className="mt-0.5">{agreement.message}</p>
+          </div>
+        ) : null}
+
+        <details className="group">
+          <summary className="cursor-pointer text-sm font-medium text-accent">
+            Measured evidence ({defect.evidence.length} feature{defect.evidence.length === 1 ? "" : "s"})
+          </summary>
+          <div className="mt-3 space-y-2">
+            <p className="text-xs text-muted">
+              Measurements of this image compared with the training data. The features are those the model
+              relied on most for this defect overall; the comparison is context, not proof of the defect.
+            </p>
+            {defect.evidence.map((item) => (
+              <EvidenceRange key={item.feature} item={item} defectName={name} />
+            ))}
+          </div>
+        </details>
+
+        <details>
+          <summary className="cursor-pointer text-sm font-medium text-accent">Known limitations</summary>
+          <ul className="mt-2 list-disc space-y-1 pl-5 text-xs text-muted">
+            {defect.limitations.map((text) => (
+              <li key={text}>{text}</li>
+            ))}
+          </ul>
+        </details>
+      </div>
+    </article>
+  );
+}

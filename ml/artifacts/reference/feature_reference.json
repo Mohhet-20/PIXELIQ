@@ -1,0 +1,829 @@
+{
+  "builder": "python -m ml.scripts.build_feature_reference",
+  "dataset": {
+    "features_csv_sha256": "d68aaabd5e54303cea64a2e0a72859a2c55fa31298369df2fa842fad7932608c",
+    "samples_manifest_sha256": "94e4409b8cfe6f1c09c53284d91035f0ef60342e44dd34a6b293f45b60d5d0ba",
+    "splits_read": [
+      "train",
+      "validation"
+    ],
+    "train_samples": 4628,
+    "validation_samples": 989
+  },
+  "evidence": {
+    "defects": {
+      "blur": {
+        "features": [
+          {
+            "description": "99th percentile of Sobel gradient magnitude.",
+            "family": "sharpness",
+            "name": "sharp_gradient_p99",
+            "train_with_defect": {
+              "n": 1129,
+              "p05": 5.0,
+              "p50": 18.4159,
+              "p95": 54.0335
+            },
+            "train_without_defect": {
+              "n": 3499,
+              "p05": 21.8888,
+              "p50": 52.6187,
+              "p95": 79.7214
+            },
+            "unit": "luma/px",
+            "validation_permutation_importance": 0.02761
+          },
+          {
+            "description": "Maximum Laplacian variance over a 4x4 grid of tiles.",
+            "family": "sharpness",
+            "name": "sharp_tile_max",
+            "train_with_defect": {
+              "n": 1129,
+              "p05": 1.15615,
+              "p50": 94.88,
+              "p95": 10641.4
+            },
+            "train_without_defect": {
+              "n": 3499,
+              "p05": 504.848,
+              "p50": 4624.38,
+              "p95": 19989.0
+            },
+            "unit": "luma^2",
+            "validation_permutation_importance": 0.02591
+          },
+          {
+            "description": "sharp_laplacian_var / (Laplacian variance of Y' area-downscaled by 2 + 1); falls when the finest scale has lost detail relative to the coarser scale.",
+            "family": "sharpness",
+            "name": "sharp_multiscale_ratio",
+            "train_with_defect": {
+              "n": 1129,
+              "p05": 0.107083,
+              "p50": 0.360313,
+              "p95": 5.03598
+            },
+            "train_without_defect": {
+              "n": 3499,
+              "p05": 0.462229,
+              "p50": 1.17631,
+              "p95": 3.22333
+            },
+            "unit": "ratio",
+            "validation_permutation_importance": 0.01274
+          },
+          {
+            "description": "Fraction of pixels whose Y' exceeds the maximum, or is below the minimum, of its 8 neighbours by more than 48 (isolated impulses).",
+            "family": "noise",
+            "name": "noise_impulse_fraction",
+            "train_with_defect": {
+              "n": 1129,
+              "p05": 0.0,
+              "p50": 0.0,
+              "p95": 0.0113333
+            },
+            "train_without_defect": {
+              "n": 3499,
+              "p05": 0.0,
+              "p50": 0.000111525,
+              "p95": 0.00629486
+            },
+            "unit": "fraction",
+            "validation_permutation_importance": 0.01187
+          }
+        ]
+      },
+      "compression": {
+        "features": [
+          {
+            "description": "Mean of the horizontal and vertical blockiness.",
+            "family": "compression",
+            "name": "compression_blockiness_mean",
+            "train_with_defect": {
+              "n": 1161,
+              "p05": 1.26221,
+              "p50": 1.92243,
+              "p95": 7.00268
+            },
+            "train_without_defect": {
+              "n": 3467,
+              "p05": 1.00495,
+              "p50": 1.05657,
+              "p95": 1.18353
+            },
+            "unit": "ratio",
+            "validation_permutation_importance": 0.15828
+          },
+          {
+            "description": "Mean of the flat-cell (p10) Immerkaer sigma of R'-Y' and B'-Y'.",
+            "family": "noise",
+            "name": "noise_chroma_sigma_flat",
+            "train_with_defect": {
+              "n": 1161,
+              "p05": 0.0,
+              "p50": 0.0,
+              "p95": 0.0524278
+            },
+            "train_without_defect": {
+              "n": 3467,
+              "p05": 0.0,
+              "p50": 0.17649,
+              "p95": 13.1192
+            },
+            "unit": "luma",
+            "validation_permutation_importance": 0.04155
+          }
+        ]
+      },
+      "corruption": {
+        "features": [
+          {
+            "description": "Max over R, G, B of the fraction of pixels with Y' >= 32 whose channel is <= 2.",
+            "family": "corruption",
+            "name": "corrupt_dead_channel_fraction",
+            "train_with_defect": {
+              "n": 414,
+              "p05": 0.0,
+              "p50": 0.001644,
+              "p95": 0.427097
+            },
+            "train_without_defect": {
+              "n": 4214,
+              "p05": 0.0,
+              "p50": 0.000243604,
+              "p95": 0.0444824
+            },
+            "unit": "fraction",
+            "validation_permutation_importance": 0.145
+          },
+          {
+            "description": "Longest run of consecutive uniform rows divided by the image height.",
+            "family": "corruption",
+            "name": "corrupt_longest_uniform_run",
+            "train_with_defect": {
+              "n": 414,
+              "p05": 0.0,
+              "p50": 0.0,
+              "p95": 0.538551
+            },
+            "train_without_defect": {
+              "n": 4214,
+              "p05": 0.0,
+              "p50": 0.0,
+              "p95": 0.031011
+            },
+            "unit": "fraction",
+            "validation_permutation_importance": 0.1352
+          },
+          {
+            "description": "max_r |a(r+1) - a(r)| / (median_r a(r) + 1), a(r) = mean |Y'(r, c+1) - Y'(r, c)| (abrupt change of within-row detail, e.g. a band of garbage data).",
+            "family": "corruption",
+            "name": "corrupt_row_activity_jump_ratio",
+            "train_with_defect": {
+              "n": 414,
+              "p05": 0.185871,
+              "p50": 0.56359,
+              "p95": 8.68622
+            },
+            "train_without_defect": {
+              "n": 4214,
+              "p05": 0.0543517,
+              "p50": 0.263103,
+              "p95": 1.02713
+            },
+            "unit": "ratio",
+            "validation_permutation_importance": 0.07889
+          },
+          {
+            "description": "(max over the 8 column phases of mean |horizontal neighbour difference| + 0.1) / (mean of the other 7 phases + 0.1): 8-px grid-boundary periodicity at vertical boundaries.",
+            "family": "compression",
+            "name": "compression_blockiness_h",
+            "train_with_defect": {
+              "n": 414,
+              "p05": 1.01457,
+              "p50": 1.11024,
+              "p95": 2.11756
+            },
+            "train_without_defect": {
+              "n": 4214,
+              "p05": 1.00472,
+              "p50": 1.09131,
+              "p95": 3.69116
+            },
+            "unit": "ratio",
+            "validation_permutation_importance": 0.07064
+          }
+        ]
+      },
+      "noise": {
+        "features": [
+          {
+            "description": "Mean of the flat-cell (p10) Immerkaer sigma of R'-Y' and B'-Y'.",
+            "family": "noise",
+            "name": "noise_chroma_sigma_flat",
+            "train_with_defect": {
+              "n": 1183,
+              "p05": 0.0,
+              "p50": 0.63606,
+              "p95": 23.8831
+            },
+            "train_without_defect": {
+              "n": 3445,
+              "p05": 0.0,
+              "p50": 0.0601403,
+              "p95": 0.366472
+            },
+            "unit": "luma",
+            "validation_permutation_importance": 0.30874
+          },
+          {
+            "description": "10th percentile over 16x16 cells of the per-cell Immerkaer sigma (flattest cells).",
+            "family": "noise",
+            "name": "noise_sigma_flat_p10",
+            "train_with_defect": {
+              "n": 1183,
+              "p05": 0.0234458,
+              "p50": 4.06901,
+              "p95": 18.4824
+            },
+            "train_without_defect": {
+              "n": 3445,
+              "p05": 0.0,
+              "p50": 0.196314,
+              "p95": 2.21744
+            },
+            "unit": "luma",
+            "validation_permutation_importance": 0.05852
+          },
+          {
+            "description": "Fraction of pixels whose Y' exceeds the maximum, or is below the minimum, of its 8 neighbours by more than 48 (isolated impulses).",
+            "family": "noise",
+            "name": "noise_impulse_fraction",
+            "train_with_defect": {
+              "n": 1183,
+              "p05": 0.0,
+              "p50": 0.000336993,
+              "p95": 0.0298476
+            },
+            "train_without_defect": {
+              "n": 3445,
+              "p05": 0.0,
+              "p50": 3.17891e-05,
+              "p95": 0.00180203
+            },
+            "unit": "fraction",
+            "validation_permutation_importance": 0.0529
+          }
+        ]
+      },
+      "overexposure": {
+        "features": [
+          {
+            "description": "Fraction of pixels with at least one channel >= 253.",
+            "family": "exposure",
+            "name": "exposure_highlight_clip_fraction",
+            "train_with_defect": {
+              "n": 702,
+              "p05": 0.0615536,
+              "p50": 0.426077,
+              "p95": 0.868299
+            },
+            "train_without_defect": {
+              "n": 3926,
+              "p05": 0.0,
+              "p50": 0.000694155,
+              "p95": 0.0581766
+            },
+            "unit": "fraction",
+            "validation_permutation_importance": 0.14018
+          }
+        ]
+      },
+      "underexposure": {
+        "features": [
+          {
+            "description": "Fraction of the 256 Y' levels that occur.",
+            "family": "exposure",
+            "name": "hist_occupied_fraction",
+            "train_with_defect": {
+              "n": 875,
+              "p05": 0.296875,
+              "p50": 0.5625,
+              "p95": 0.8125
+            },
+            "train_without_defect": {
+              "n": 3753,
+              "p05": 0.835938,
+              "p50": 0.992188,
+              "p95": 1.0
+            },
+            "unit": "fraction",
+            "validation_permutation_importance": 0.21567
+          }
+        ]
+      }
+    },
+    "importance_source": "ml/reports/model_selection.json: validation permutation importance (mean drop in average precision); global, not per image",
+    "max_features": 4,
+    "min_relative_importance": 0.1
+  },
+  "feature_fingerprint": "4954989d7cd119f98bcc97225db1578d7b57703289958afe0629d945cbcf1119",
+  "feature_ranges": {
+    "features": {
+      "color_cast": {
+        "high": 0.258027,
+        "low": 0.000989921,
+        "max": 0.379374,
+        "median": 0.0411758,
+        "min": 0.0
+      },
+      "color_colorfulness": {
+        "high": 120.296,
+        "low": 4.46095,
+        "max": 147.769,
+        "median": 41.2092,
+        "min": 0.0
+      },
+      "color_saturation_mean": {
+        "high": 0.785309,
+        "low": 0.0153106,
+        "max": 0.891942,
+        "median": 0.308289,
+        "min": 0.0
+      },
+      "color_saturation_std": {
+        "high": 0.41075,
+        "low": 0.0445837,
+        "max": 0.492822,
+        "median": 0.20045,
+        "min": 0.0
+      },
+      "compression_blockiness_h": {
+        "high": 9.55723,
+        "low": 1.00214,
+        "max": 49.6803,
+        "median": 1.09409,
+        "min": 1.00069
+      },
+      "compression_blockiness_mean": {
+        "high": 10.5693,
+        "low": 1.0029,
+        "max": 44.4123,
+        "median": 1.08036,
+        "min": 1.00105
+      },
+      "compression_blockiness_v": {
+        "high": 11.7375,
+        "low": 1.00236,
+        "max": 41.334,
+        "median": 1.06274,
+        "min": 1.00068
+      },
+      "contrast_local_mean": {
+        "high": 39.4232,
+        "low": 1.06204,
+        "max": 47.4004,
+        "median": 11.7698,
+        "min": 0.541791
+      },
+      "contrast_michelson_p05_p95": {
+        "high": 0.986608,
+        "low": 0.111271,
+        "max": 0.99543,
+        "median": 0.714374,
+        "min": 0.0
+      },
+      "contrast_range_p01_p99": {
+        "high": 255.0,
+        "low": 54.2759,
+        "max": 255.0,
+        "median": 201.949,
+        "min": 33.26
+      },
+      "contrast_range_p05_p95": {
+        "high": 235.234,
+        "low": 29.7788,
+        "max": 247.0,
+        "median": 160.108,
+        "min": 0.0
+      },
+      "contrast_rms": {
+        "high": 86.3382,
+        "low": 12.1388,
+        "max": 110.185,
+        "median": 50.2662,
+        "min": 7.36409
+      },
+      "corrupt_col_jump_ratio": {
+        "high": 16.4846,
+        "low": 0.60143,
+        "max": 63.9596,
+        "median": 2.33649,
+        "min": 0.199531
+      },
+      "corrupt_constant_block_fraction": {
+        "high": 0.947573,
+        "low": 0.0,
+        "max": 1.0,
+        "median": 0.129283,
+        "min": 0.0
+      },
+      "corrupt_constant_midtone_block_fraction": {
+        "high": 0.916501,
+        "low": 0.0,
+        "max": 0.994853,
+        "median": 0.0664506,
+        "min": 0.0
+      },
+      "corrupt_dead_channel_fraction": {
+        "high": 0.418605,
+        "low": 0.0,
+        "max": 0.70164,
+        "median": 0.000278962,
+        "min": 0.0
+      },
+      "corrupt_longest_uniform_run": {
+        "high": 0.541963,
+        "low": 0.0,
+        "max": 0.789165,
+        "median": 0.0,
+        "min": 0.0
+      },
+      "corrupt_row_activity_jump_ratio": {
+        "high": 8.37681,
+        "low": 0.0176633,
+        "max": 35.7214,
+        "median": 0.278878,
+        "min": 0.011034
+      },
+      "corrupt_row_jump_ratio": {
+        "high": 40.6842,
+        "low": 0.730811,
+        "max": 177.098,
+        "median": 2.37566,
+        "min": 0.300622
+      },
+      "corrupt_uniform_midtone_row_fraction": {
+        "high": 0.519445,
+        "low": 0.0,
+        "max": 0.789165,
+        "median": 0.0,
+        "min": 0.0
+      },
+      "corrupt_uniform_row_fraction": {
+        "high": 0.589729,
+        "low": 0.0,
+        "max": 0.789165,
+        "median": 0.0,
+        "min": 0.0
+      },
+      "exposure_highlight_clip_fraction": {
+        "high": 0.917632,
+        "low": 0.0,
+        "max": 0.989029,
+        "median": 0.00199551,
+        "min": 0.0
+      },
+      "exposure_key_ev": {
+        "high": 2.31344,
+        "low": -4.95447,
+        "max": 2.44943,
+        "median": -0.283676,
+        "min": -7.88116
+      },
+      "exposure_shadow_clip_fraction": {
+        "high": 0.110324,
+        "low": 0.0,
+        "max": 0.64421,
+        "median": 0.000112955,
+        "min": 0.0
+      },
+      "hist_entropy": {
+        "high": 7.88735,
+        "low": 2.06374,
+        "max": 7.9685,
+        "median": 7.14378,
+        "min": 0.248459
+      },
+      "hist_occupied_fraction": {
+        "high": 1.0,
+        "low": 0.281777,
+        "max": 1.0,
+        "median": 0.980469,
+        "min": 0.0117188
+      },
+      "hist_skewness": {
+        "high": 3.01511,
+        "low": -4.1655,
+        "max": 6.07064,
+        "median": -0.0732823,
+        "min": -13.9687
+      },
+      "lum_bright_fraction": {
+        "high": 0.912525,
+        "low": 0.0,
+        "max": 0.987911,
+        "median": 0.0132515,
+        "min": 0.0
+      },
+      "lum_dark_fraction": {
+        "high": 0.725827,
+        "low": 0.0,
+        "max": 0.965111,
+        "median": 0.0532663,
+        "min": 0.0
+      },
+      "lum_mean": {
+        "high": 243.537,
+        "low": 23.9187,
+        "max": 253.603,
+        "median": 120.5,
+        "min": 15.2423
+      },
+      "lum_median": {
+        "high": 255.0,
+        "low": 14.6732,
+        "max": 255.0,
+        "median": 120.703,
+        "min": 0.0
+      },
+      "lum_p01": {
+        "high": 128.0,
+        "low": 0.0,
+        "max": 211.116,
+        "median": 13.619,
+        "min": 0.0
+      },
+      "lum_p05": {
+        "high": 191.61,
+        "low": 0.040365,
+        "max": 255.0,
+        "median": 30.983,
+        "min": 0.0
+      },
+      "lum_p25": {
+        "high": 251.983,
+        "low": 4.23346,
+        "max": 255.0,
+        "median": 76.878,
+        "min": 0.0
+      },
+      "lum_p75": {
+        "high": 255.0,
+        "low": 32.3413,
+        "max": 255.0,
+        "median": 158.975,
+        "min": 19.654
+      },
+      "lum_p95": {
+        "high": 255.0,
+        "low": 52.7673,
+        "max": 255.0,
+        "median": 202.824,
+        "min": 28.029
+      },
+      "lum_p99": {
+        "high": 255.0,
+        "low": 63.0558,
+        "max": 255.0,
+        "median": 225.918,
+        "min": 45.445
+      },
+      "noise_chroma_sigma_flat": {
+        "high": 29.3093,
+        "low": 0.0,
+        "max": 33.8002,
+        "median": 0.0895523,
+        "min": 0.0
+      },
+      "noise_impulse_fraction": {
+        "high": 0.0387181,
+        "low": 0.0,
+        "max": 0.0551831,
+        "median": 5.21816e-05,
+        "min": 0.0
+      },
+      "noise_mad_residual": {
+        "high": 21.1314,
+        "low": 0.0,
+        "max": 33.5675,
+        "median": 8.14417e-06,
+        "min": 0.0
+      },
+      "noise_sigma_cells_p50": {
+        "high": 26.9961,
+        "low": 0.0,
+        "max": 45.864,
+        "median": 1.63877,
+        "min": 0.0
+      },
+      "noise_sigma_flat_p10": {
+        "high": 21.014,
+        "low": 0.0,
+        "max": 25.0706,
+        "median": 0.299418,
+        "min": 0.0
+      },
+      "noise_sigma_global": {
+        "high": 27.0106,
+        "low": 0.051495,
+        "max": 34.2656,
+        "median": 3.02966,
+        "min": 0.0140741
+      },
+      "region_highlight_clip_tile_max": {
+        "high": 1.0,
+        "low": 0.0,
+        "max": 1.0,
+        "median": 0.0100574,
+        "min": 0.0
+      },
+      "region_lum_tile_max": {
+        "high": 255.0,
+        "low": 38.2955,
+        "max": 255.0,
+        "median": 169.17,
+        "min": 25.8949
+      },
+      "region_lum_tile_min": {
+        "high": 219.048,
+        "low": 4.34112,
+        "max": 247.045,
+        "median": 68.4787,
+        "min": 0.0
+      },
+      "region_lum_tile_std": {
+        "high": 65.9759,
+        "low": 4.13628,
+        "max": 73.4563,
+        "median": 26.517,
+        "min": 1.53808
+      },
+      "region_shadow_clip_tile_max": {
+        "high": 0.517293,
+        "low": 0.0,
+        "max": 1.0,
+        "median": 0.000936586,
+        "min": 0.0
+      },
+      "sharp_edge_density": {
+        "high": 0.361925,
+        "low": 0.0,
+        "max": 0.369714,
+        "median": 0.105693,
+        "min": 0.0
+      },
+      "sharp_gradient_p50": {
+        "high": 18.6695,
+        "low": 0.0,
+        "max": 25.693,
+        "median": 3.01343,
+        "min": 0.0
+      },
+      "sharp_gradient_p90": {
+        "high": 54.4267,
+        "low": 0.452822,
+        "max": 65.4315,
+        "median": 17.3132,
+        "min": 0.0
+      },
+      "sharp_gradient_p99": {
+        "high": 91.7661,
+        "low": 3.50516,
+        "max": 112.712,
+        "median": 45.687,
+        "min": 1.51455
+      },
+      "sharp_hf_energy_ratio": {
+        "high": 0.575434,
+        "low": 1.02685e-05,
+        "max": 0.754523,
+        "median": 0.0376176,
+        "min": 4.39644e-06
+      },
+      "sharp_laplacian_var": {
+        "high": 28584.1,
+        "low": 0.595378,
+        "max": 43789.3,
+        "median": 1303.51,
+        "min": 0.244634
+      },
+      "sharp_laplacian_var_norm": {
+        "high": 13.9465,
+        "low": 0.000316146,
+        "max": 18.4453,
+        "median": 0.577851,
+        "min": 8.49404e-05
+      },
+      "sharp_multiscale_ratio": {
+        "high": 5.21848,
+        "low": 0.0987624,
+        "max": 5.74443,
+        "median": 1.02312,
+        "min": 0.0843958
+      },
+      "sharp_tenengrad_mean": {
+        "high": 917.848,
+        "low": 0.98665,
+        "max": 1433.47,
+        "median": 139.804,
+        "min": 0.230324
+      },
+      "sharp_tile_max": {
+        "high": 38929.4,
+        "low": 0.920723,
+        "max": 48985.7,
+        "median": 3258.05,
+        "min": 0.525802
+      },
+      "sharp_tile_median": {
+        "high": 28455.8,
+        "low": 0.546139,
+        "max": 43692.5,
+        "median": 1003.29,
+        "min": 0.0
+      },
+      "sharp_tile_min": {
+        "high": 24108.6,
+        "low": 0.0,
+        "max": 40337.9,
+        "median": 43.7448,
+        "min": 0.0
+      }
+    },
+    "quantiles": [
+      0.005,
+      0.995
+    ],
+    "source": "train split"
+  },
+  "feature_schema_version": "1.0.0",
+  "model_sha256": "275dd294ccaf23cea633be7f288ea33a22b64f4a2c62b213981de835942030bb",
+  "model_version": "pixeliq-hist_gradient_boosting-20261205-1201ad5d",
+  "ood_rule": {
+    "k": 10,
+    "k_selection": "smallest k with validation flag rate <= 0.01",
+    "method": "count of features outside the train 0.5-99.5 percentile range; flagged when the count is at least k",
+    "target_rate": 0.01,
+    "train_flag_rate": 0.0078,
+    "validation_flag_rate": 0.0081,
+    "validation_flag_rate_by_k": {
+      "1": 0.1678,
+      "10": 0.0081,
+      "11": 0.0071,
+      "12": 0.0051,
+      "13": 0.002,
+      "2": 0.1112,
+      "3": 0.0677,
+      "4": 0.0536,
+      "5": 0.0384,
+      "6": 0.0263,
+      "7": 0.0212,
+      "8": 0.0162,
+      "9": 0.0121
+    },
+    "validation_outside_count_distribution": {
+      "0": 823,
+      "1": 56,
+      "10": 1,
+      "11": 2,
+      "12": 3,
+      "13": 1,
+      "14": 1,
+      "2": 43,
+      "3": 14,
+      "4": 15,
+      "5": 12,
+      "6": 5,
+      "7": 5,
+      "8": 4,
+      "9": 4
+    },
+    "validation_samples": 989
+  },
+  "reference_format_version": "1.0",
+  "training_conditions": {
+    "alpha_samples": 0,
+    "analysis_scale": {
+      "max": 1.0,
+      "min": 1.0
+    },
+    "aspect_ratio": {
+      "max": 2.107,
+      "min": 1.0
+    },
+    "formats": [
+      "PNG"
+    ],
+    "grayscale_samples": 5,
+    "long_side": {
+      "max": 1024,
+      "min": 1024
+    },
+    "multi_frame_samples": 0,
+    "samples": 4628,
+    "short_side": {
+      "max": 1024,
+      "min": 486
+    }
+  }
+}

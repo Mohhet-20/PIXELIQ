@@ -26,6 +26,8 @@ frontend/dist/
 coverage/
 playwright-report/
 test-results/
+# browser smoke test screenshots (frontend/scripts/browser-smoke.mjs)
+smoke-output/
 
 # --- Runtime data (database, previews) ---
 /data/

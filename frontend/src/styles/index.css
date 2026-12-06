@@ -1,0 +1,48 @@
+@import "tailwindcss";
+
+/* PIXELIQ design tokens. One accent colour; status and severity colours are always paired with a text label
+   (colour is never the only signal). All foreground colours meet WCAG AA on the light surfaces they are used on. */
+@theme {
+  --font-sans: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "Cascadia Mono", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+
+  --color-canvas: #f4f5f7;
+  --color-surface: #ffffff;
+  --color-line: #dfe2e7;
+  --color-ink: #141a24;
+  --color-muted: #535c6b;
+  --color-faint: #8a93a2;
+
+  --color-accent: #1f4fd1;
+  --color-accent-soft: #e8eefc;
+
+  --color-ok: #17663a;
+  --color-ok-soft: #e6f4ec;
+  --color-warn: #8a4b0b;
+  --color-warn-soft: #fbf1e2;
+  --color-alert: #a3261f;
+  --color-alert-soft: #fbeae8;
+  --color-ood: #6a2a8a;
+  --color-ood-soft: #f3e9f8;
+
+  --color-sev-none: #5a6372;
+  --color-sev-mild: #8a6a00;
+  --color-sev-moderate: #b04a0c;
+  --color-sev-severe: #a3261f;
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+  }
+  body {
+    @apply bg-canvas text-ink font-sans antialiased;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-accent;
+  }
+}
+
+@utility tabular {
+  font-variant-numeric: tabular-nums;
+}

@@ -1,13 +1,18 @@
 # PIXELIQ — API Contract (v1)
 
-Status: Phase 0 design · Implemented in Phase 4
+Status: implemented (Phase 4) · Last updated: 2026-12-06
 
-Base path: `/api/v1`. JSON uses `snake_case`. Timestamps are ISO 8601 UTC. IDs are UUID4 strings.
-The FastAPI OpenAPI schema (`/api/v1/openapi.json`, docs at `/api/v1/docs`) is the machine-readable
-contract; this document is the design intent and must stay consistent with it.
+This document describes the API as implemented in `backend/src/pixeliq`. The machine-readable contract is the
+OpenAPI document served at `/api/v1/openapi.json` (interactive docs at `/api/v1/docs`). A snapshot of it is kept
+in `frontend/src/api/openapi.json`, and a backend test fails when the snapshot is out of date. The examples below
+are trimmed copies of real responses from the frozen model.
 
-Endpoints are added only when their underlying functionality works end-to-end. Until the model bundle exists,
-`POST /analyze` is not registered (rather than returning placeholder output).
+Conventions:
+
+- JSON, UTF-8. Times are ISO 8601 in UTC (`2026-12-06T04:43:39.319615Z`). Ids are UUID4.
+- Every response carries an `X-Request-ID` header. A client may send its own (`[A-Za-z0-9._-]{1,64}`);
+  anything else is replaced by a generated id. Errors repeat it as `error.request_id`.
+- No authentication. CORS allows only the origins in `PIXELIQ_CORS_ORIGINS` (methods GET and POST).
 
 ---
 
@@ -15,197 +20,239 @@ Endpoints are added only when their underlying functionality works end-to-end. U
 
 | Method | Path | Purpose | Success |
 |---|---|---|---|
-| GET | `/api/v1/health` | Liveness + readiness (DB reachable, model loaded) | 200 / 503 |
-| POST | `/api/v1/analyze` | Analyse one uploaded image | 201 |
-| GET | `/api/v1/analyses` | Paginated analysis history | 200 |
-| GET | `/api/v1/analyses/{analysis_id}` | Full stored analysis | 200 |
-| GET | `/api/v1/analyses/{analysis_id}/preview` | Re-encoded preview image (if stored) | 200 `image/webp` |
-| GET | `/api/v1/model` | Deployed model metadata and evaluation summary | 200 |
+| GET | `/health` | Liveness: the process answers | 200 |
+| GET | `/ready` | Readiness: model loaded and database reachable | 200, or 503 |
+| POST | `/api/v1/analyze` | Analyse one image and store the result | 201 + `Location` |
+| GET | `/api/v1/analyses` | Stored results, paginated and filterable | 200 |
+| GET | `/api/v1/analyses/{analysis_id}` | One stored result, in full | 200 |
+| GET | `/api/v1/model` | The deployed model release (model card) | 200 |
+| GET | `/api/v1/openapi.json`, `/api/v1/docs` | OpenAPI document and Swagger UI | 200 |
 
-Planned after the core workflow: `POST /api/v1/analyze/batch`, `DELETE /api/v1/analyses/{id}`.
+`/health` and `/ready` sit at the root, not under `/api/v1`, so that process supervisors can probe them
+without knowing the API version (decision #20).
 
 ---
 
-## 2. `GET /api/v1/health`
+## 2. `GET /health` and `GET /ready`
 
 ```json
-{
-  "status": "ok",                 // "ok" | "degraded"
-  "version": "0.1.0",
-  "database": "ok",               // "ok" | "unavailable"
-  "model_loaded": true,
-  "model_version": "pixeliq-xgboost-20261206-ab12cd3"
-}
+GET /health  →  200
+{"status": "ok", "version": "0.1.0"}
+
+GET /ready   →  200 (or 503 with "status": "not_ready" and the failing check marked)
+{"status": "ready", "version": "0.1.0",
+ "checks": {"model": "ok", "database": "ok"},
+ "model_version": "pixeliq-hist_gradient_boosting-20261205-1201ad5d",
+ "feature_fingerprint": "4954989d7cd119f98bcc97225db1578d7b57703289958afe0629d945cbcf1119"}
 ```
-Returns **503** with the same body (`status: "degraded"`) if the database or model is unavailable.
+
+The server does not start at all if the model release or feature reference fails verification (§9), so a
+running server with `checks.model = "unavailable"` does not occur in normal operation.
 
 ---
 
 ## 3. `POST /api/v1/analyze`
 
-Request: `multipart/form-data`, field `file` (required). Optional query `store_preview` (bool, default from config).
+Request: `multipart/form-data` with one file in the field `file`.
 
-Response **201**, `Location: /api/v1/analyses/{id}`. Shape below; values are **illustrative placeholders that
-show types, not real model output**.
+```bash
+curl -F "file=@photo.jpg" http://127.0.0.1:8000/api/v1/analyze
+```
+
+- Accepted formats, identified from the file contents (magic bytes and the decoder), never from the file name
+  or `Content-Type`: JPEG, PNG, WebP, BMP (configurable subset).
+- Limits (defaults; all configurable, see `docs/development.md` §3): 15 MiB per upload, 50 megapixels,
+  shortest side ≥ 64 px, aspect ratio ≤ 20. Truncated or malformed files are rejected; nothing is guessed.
+- The image is measured at its own size when its long side is ≤ 1024 px, otherwise downscaled to a 1024 px
+  long side (`image.analysis_scale`). EXIF orientation is applied. Transparency is composited over white.
+- On success: `201 Created`, `Location: /api/v1/analyses/{id}`, and the stored result. The upload itself is
+  not kept; only the result is stored.
+
+### 3.1 Response (trimmed: the real response has six defects and 60 features)
 
 ```json
 {
-  "id": "uuid",
-  "created_at": "2026-12-06T10:15:30Z",
+  "id": "43f74698-d8e2-4262-aa51-4c755043e990",
+  "created_at": "2026-12-06T04:43:39.319615Z",
   "status": "completed",
   "image": {
-    "filename": "string (sanitized display name)",
-    "format": "JPEG",
-    "width": 4032, "height": 3024,
-    "analysis_width": 1024, "analysis_height": 768,
-    "file_size_bytes": 0,
-    "sha256": "hex"
+    "filename": "blur.png", "format": "PNG", "file_size_bytes": 1174669,
+    "sha256": "a8819bbf8ff6e0bd760844b0289e6c3a616b30df9765cca674e73af6160a0ee1",
+    "width": 819, "height": 1024, "stored_width": 819, "stored_height": 1024, "exif_orientation": 1,
+    "analysis_width": 819, "analysis_height": 1024, "analysis_scale": 1.0,
+    "has_alpha": false, "alpha_transparent_fraction": 0.0, "grayscale_content": false, "n_frames": 1
   },
   "quality": {
-    "score": 0.0,                    // 0–100, one decimal
-    "label": "Excellent | Good | Fair | Poor | Unusable",
-    "scoring_version": "1"
+    "source": "ml_model", "predicted_class": "DEGRADED",
+    "probabilities": {"ACCEPTABLE": 0.0783, "DEGRADED": 0.6758, "DEFECTIVE": 0.2459},
+    "calibrated": true, "calibration_method": "sigmoid"
   },
-  "defects": [                       // always all six ML heads, detected or not
+  "defects": [
     {
-      "type": "blur",                // blur | underexposure | overexposure | noise | compression | corruption
-      "source": "ml_model",
-      "detected": true,
-      "severity": "moderate",        // none | mild | moderate | severe
-      "severity_index": 0.0,         // expected normalized severity 0–1
-      "confidence": 0.0,             // calibrated probability of the reported outcome
-      "uncertain": false,
-      "probabilities": { "none": 0.0, "mild": 0.0, "moderate": 0.0, "severe": 0.0 },
+      "type": "blur",
+      "presence": {
+        "source": "ml_model", "probability": 0.9902, "threshold": 0.4911, "detected": true,
+        "calibrated": true, "calibration_method": "isotonic"
+      },
+      "severity": {
+        "source": "ml_model", "level": 3, "label": "severe",
+        "probabilities": {"none": 0.0003, "mild": 0.0076, "moderate": 0.4823, "severe": 0.5098},
+        "calibrated": false
+      },
+      "agreement": {
+        "status": "consistent_present", "consistent": true,
+        "message": "The presence model and the severity model both indicate this defect."
+      },
       "evidence": [
-        { "feature": "laplacian_variance", "label": "Laplacian variance",
-          "value": 0.0, "reference_range": [0.0, 0.0], "deviation": "below" }
+        {
+          "source": "measurement", "feature": "sharp_gradient_p99", "family": "sharpness", "unit": "luma/px",
+          "description": "99th percentile of Sobel gradient magnitude.", "value": 18.4934,
+          "global_importance": 0.02761,
+          "train_without_defect": {"n": 3499, "p05": 21.8888, "p50": 52.6187, "p95": 79.7214},
+          "train_with_defect": {"n": 1129, "p05": 5.0, "p50": 18.4159, "p95": 54.0335}
+        }
       ],
-      "top_contributions": [         // null when the model type has no per-prediction attribution
-        { "feature": "laplacian_variance", "contribution": 0.0 }
-      ],
-      "explanation": "string"
+      "limitations": [
+        "Sharpness is measured globally: shallow depth of field, smooth subjects or deliberately soft images can read as blur."
+      ]
     }
   ],
-  "potential_defects": [             // rule-based; never carry confidence
+  "summary": {"detected_defects": ["blur"], "disagreements": []},
+  "features": [
     {
-      "type": "localized_highlight_clipping",   // | localized_shadow_clipping | possible_localized_blur | color_cast | low_contrast
-      "source": "rule",
-      "severity": "mild",
-      "confidence": null,
-      "regions": [ { "row": 0, "col": 2, "value": 0.0 } ],   // 4×4 grid cells
-      "explanation": "string"
+      "source": "measurement", "name": "sharp_laplacian_var", "family": "sharpness", "unit": "luma^2",
+      "value": 92.9004, "training_low": 0.595378, "training_high": 28584.1, "outside_training_range": false
     }
   ],
-  "integrity": {
-    "source": "integrity",
-    "decodable": true,
-    "truncated": false,
-    "decoded_fraction": 1.0,
-    "notes": []
-  },
-  "statistics": {                    // source: measurement — grouped for display
-    "sharpness":  { "laplacian_variance": 0.0, "tenengrad_mean": 0.0, "edge_density": 0.0 },
-    "exposure":   { "mean_luminance": 0.0, "p1": 0.0, "p99": 0.0,
-                    "underexposed_ratio": 0.0, "overexposed_ratio": 0.0 },
-    "contrast":   { "rms_contrast": 0.0, "dynamic_range": 0.0 },
-    "noise":      { "noise_sigma_estimate": 0.0 },
-    "compression":{ "blockiness": 0.0 },
-    "color":      { "saturation_mean": 0.0, "colorfulness": 0.0 },
-    "histogram":  { "luminance": [0, 0, "… 32 bins"], "entropy": 0.0 },
-    "regional":   { "brightness_grid": [[0.0]], "sharpness_grid": [[0.0]] }
-  },
-  "explanation": {
-    "summary": "string",
-    "key_factors": ["string"]
-  },
   "reliability": {
-    "in_distribution": true,
-    "out_of_range_features": [],
-    "notes": []
+    "source": "reference", "status": "supported", "features_outside_training_range": [],
+    "out_of_distribution_threshold": 10, "validation_flag_rate": 0.0081, "conditions": [],
+    "notes": ["The models were trained and evaluated on synthetic degradations of curated photographs. Accuracy on real-world images has not been established."]
   },
   "model": {
-    "version": "string",
-    "algorithm": "string",
-    "feature_schema_version": "string"
+    "version": "pixeliq-hist_gradient_boosting-20261205-1201ad5d",
+    "model_sha256": "275dd294ccaf23cea633be7f288ea33a22b64f4a2c62b213981de835942030bb",
+    "feature_schema_version": "1.0.0",
+    "feature_fingerprint": "4954989d7cd119f98bcc97225db1578d7b57703289958afe0629d945cbcf1119",
+    "presence_model": "hist_gradient_boosting (calibration: isotonic)",
+    "severity_model": "hist_gradient_boosting multiclass (uncalibrated)",
+    "quality_model": "hist_gradient_boosting (calibration: sigmoid)"
   },
-  "processing_time_ms": 0,
-  "preview_url": "/api/v1/analyses/{id}/preview"
+  "processing_time_ms": 469.968,
+  "timings_ms": {"preprocess": 17.9, "sharpness": 65.0, "exposure": 36.4, "contrast": 18.5, "noise": 55.7,
+                 "compression": 7.3, "corruption": 13.0, "color": 9.6, "total": 226.3, "inference": 242.1}
 }
 ```
 
-Rule: a top-level `issues` view is not duplicated in the payload; the UI derives "detected issues" as
-`defects[detected=true] ∪ potential_defects ∪ integrity problems`, ordered by severity.
+### 3.2 What each part means
+
+| Field | Source | Meaning |
+|---|---|---|
+| `quality` | ML: quality classifier | Overall class ACCEPTABLE / DEGRADED / DEFECTIVE with calibrated probabilities. A separate model, **not** computed from the defect results. There is no 0–100 score (decision #19). |
+| `defects[].presence` | ML: one presence head per defect | Calibrated probability that the defect is present; `detected` is `probability ≥ threshold` with the frozen per-defect threshold. |
+| `defects[].severity` | ML: one severity head per defect | Level 0–3 (`none`, `mild`, `moderate`, `severe`) = the highest score. The scores are **not calibrated** (`calibrated: false`): read them as a ranking of levels, not as probabilities. |
+| `defects[].agreement` | Rule on the two outputs above | `consistent_present` (detected and level ≥ 1), `consistent_absent` (not detected and level 0), `presence_without_severity` (detected, level 0), `severity_without_presence` (not detected, level ≥ 1). Neither output is changed to make them agree. |
+| `summary` | Derived | `detected_defects`: defects whose presence head fired. `disagreements`: defects whose agreement is not consistent. |
+| `defects[].evidence` | Measurements | The defect head's most important features (global validation permutation importance, at most four), the image's value, and the training distribution without and with the defect (5th/50th/95th percentiles). Global importance, **not** a per-image attribution. |
+| `defects[].limitations` | Fixed text | Known weaknesses of that head, with figures from the evaluation reports. |
+| `features` | Measurements | All 60 features with their training 0.5–99.5 % range. Deterministic; no confidence applies. |
+| `reliability` | Rule against the training data | See §3.3. |
+| `timings_ms` | Server | Feature-family timings, `total` extraction time and model `inference` time; `processing_time_ms` is the whole analysis. |
+
+### 3.3 Reliability (out-of-distribution rule)
+
+`reliability.status` is one of:
+
+| Status | Rule | What it means |
+|---|---|---|
+| `supported` | Fewer than `out_of_distribution_threshold` (k = 10) features outside their training 0.5–99.5 % range, and no warning condition | The measurements look like the training data. This does not guarantee a correct result. |
+| `limited` | A warning condition, fewer than k features outside | A valid image outside some training conditions: `below_training_resolution` (long side < 1024 px), `aspect_ratio_outside_training` (> 2.107), `grayscale_image`, `transparency`, `multiple_frames`. Results are shown but are less certain. |
+| `out_of_distribution` | k or more features outside the training range | The image is unlike the training data; treat the predictions as unreliable. |
+
+Info conditions (`downscaled_for_analysis`, `webp_compression`) do not change the status. k is the smallest
+value whose flag rate on the validation split is ≤ 1 % (observed 0.81 %). The status is a rule, not a
+probability, and its ability to detect harmful inputs has not been measured (see `docs/architecture.md` §6).
+
+Unsupported input is different from out-of-distribution input: a file the service cannot analyse is rejected
+with an error (§7) and produces no result.
 
 ---
 
 ## 4. `GET /api/v1/analyses`
 
-Query parameters:
+Query parameters (all optional):
 
-| Param | Type | Default | Constraints |
-|---|---|---|---|
-| `limit` | int | 20 | 1–100 |
-| `offset` | int | 0 | ≥ 0 |
-| `label` | string | — | one of the quality labels |
-| `defect` | string | — | defect type; returns analyses where it was detected |
-| `sort` | string | `-created_at` | `created_at`, `-created_at`, `score`, `-score` |
+| Parameter | Values | Default |
+|---|---|---|
+| `limit` | 1–100 | 20 |
+| `offset` | 0–1 000 000 | 0 |
+| `sort` | `-created_at` (newest first) or `created_at` | `-created_at` |
+| `quality_class` | `ACCEPTABLE`, `DEGRADED`, `DEFECTIVE` | — |
+| `defect` | a defect type: results where its presence head fired | — |
+| `reliability` | `supported`, `limited`, `out_of_distribution` | — |
+
+Ordering is by `(created_at, id)`, so pages are stable even when timestamps are equal. Invalid values give
+`422 VALIDATION_ERROR`.
 
 ```json
 {
   "items": [
     {
-      "id": "uuid", "created_at": "…", "filename": "…",
-      "quality_score": 0.0, "quality_label": "Fair",
-      "detected_defects": ["blur", "noise"],
-      "model_version": "…",
-      "preview_url": "…|null"
+      "id": "99756e6e-58c9-448a-b07b-2d16de84faba", "created_at": "2026-12-05T20:57:17.556867Z",
+      "filename": "small.png", "image_format": "PNG", "width": 320, "height": 240,
+      "quality_class": "DEFECTIVE", "quality_probability": 0.5002, "detected_defects": [],
+      "disagreement_count": 0, "reliability_status": "limited",
+      "model_version": "pixeliq-hist_gradient_boosting-20261205-1201ad5d", "processing_time_ms": 314.548
     }
   ],
-  "total": 0, "limit": 20, "offset": 0
+  "total": 4, "limit": 20, "offset": 0
 }
 ```
 
 ## 5. `GET /api/v1/analyses/{analysis_id}`
 
-Returns the stored analysis in exactly the `POST /analyze` response shape (the response is persisted verbatim
-alongside indexed summary columns). 404 if not found; 422 if the id is not a valid UUID.
+Returns the stored result exactly as `POST /analyze` returned it. An unknown id gives `404 NOT_FOUND`; a
+value that is not a UUID gives `422 VALIDATION_ERROR`.
 
 ## 6. `GET /api/v1/model`
 
-Model metadata from the bundle: version, algorithm, feature list, label schema, calibration method, validation
-and test metrics summary, training dataset summary. Lets the UI show a model card without hard-coded numbers.
+The deployed release, read from its metadata and feature reference: version, creation time, model SHA-256,
+feature schema and fingerprint; presence family, calibration and frozen thresholds; severity approach
+(`calibrated: false`); quality classifier; the validation summary (labelled optimistic, because validation
+took part in model selection); the reliability rule and its k; the training conditions; and general
+limitation notes.
 
 ---
 
 ## 7. Errors
 
-All errors share one envelope:
+Every error has the same envelope and never contains stack traces or server paths:
 
 ```json
-{
-  "error": {
-    "code": "UNSUPPORTED_MEDIA_TYPE",
-    "message": "Human-readable, safe to display.",
-    "details": { },
-    "request_id": "uuid"
-  }
-}
+{"error": {"code": "IMAGE_DECODE_FAILED",
+           "message": "The image could not be decoded. The file may be truncated or malformed.",
+           "details": {}, "request_id": "15633cd3-e01a-45de-9307-76f92e39c4b2"}}
 ```
 
-| HTTP | `code` | When |
-|---|---|---|
-| 400 | `MISSING_FILE` | no `file` part / empty upload |
-| 404 | `NOT_FOUND` | unknown analysis id / no preview |
-| 413 | `FILE_TOO_LARGE` | exceeds `PIXELIQ_MAX_UPLOAD_BYTES` (detected while streaming) |
-| 415 | `UNSUPPORTED_MEDIA_TYPE` | magic bytes not an allowed format (extension ignored) |
-| 422 | `IMAGE_DECODE_FAILED` | allowed format but undecodable |
-| 422 | `IMAGE_TOO_SMALL` / `IMAGE_TOO_LARGE_PIXELS` | dimension / decompression-bomb limits |
-| 422 | `VALIDATION_ERROR` | invalid query/path parameters (FastAPI validation, re-enveloped) |
-| 500 | `INTERNAL_ERROR` | unexpected; details only in logs |
-| 503 | `MODEL_UNAVAILABLE` / `DATABASE_UNAVAILABLE` | dependency not ready |
+| HTTP | `code` | When | `details` |
+|---|---|---|---|
+| 400 | `MISSING_FILE` | No multipart field `file` (or not multipart) | — |
+| 400 | `EMPTY_FILE` | Zero-byte upload | — |
+| 404 | `NOT_FOUND` | Unknown analysis id (a well-formed UUID) or unknown path | — |
+| 405 | `METHOD_NOT_ALLOWED` | Wrong method, e.g. `PUT /api/v1/model` | — |
+| 413 | `FILE_TOO_LARGE` | Upload over the byte limit (refused while streaming) | `max_upload_bytes` |
+| 415 | `UNSUPPORTED_MEDIA_TYPE` | Not a JPEG/PNG/WebP/BMP by content, or a format not allowed | `allowed_formats` |
+| 422 | `IMAGE_DECODE_FAILED` | Truncated or malformed image data | — |
+| 422 | `IMAGE_TOO_SMALL` | Shortest side below the minimum | `min_side` |
+| 422 | `IMAGE_TOO_LARGE_PIXELS` | More pixels than allowed (checked from the header) | `max_pixels` |
+| 422 | `UNSUPPORTED_DIMENSIONS` | Aspect ratio above the limit | `max_aspect_ratio` |
+| 422 | `IMAGE_NOT_MEASURABLE` | A feature could not be computed or was not finite | — |
+| 422 | `VALIDATION_ERROR` | Invalid query or path parameters, including an analysis id that is not a UUID | `problems` |
+| 500 | `INFERENCE_FAILED` | The model raised an error or returned non-finite values (nothing stored) | — |
+| 500 | `INTERNAL_ERROR` | Unexpected failure (logged with the request id) | — |
+| 503 | `SERVICE_BUSY` | All analysis slots and waiting places taken, or the wait timed out; `Retry-After: 5` | limits |
+| 503 | `DATABASE_UNAVAILABLE` | The result could not be stored (the transaction is rolled back; nothing is kept) | — |
+| 503 | `MODEL_UNAVAILABLE` | No model loaded | — |
 
-A request id (`X-Request-ID`, generated if absent) is returned on every response and logged.
-
-Note on partially decodable files: a truncated but partially decodable image is **analysed** (201) and reported
-through `integrity.truncated = true` and the `corruption` head, because a quality inspection tool should report
-that defect rather than reject the file.
+The frontend adds two client-side codes for failures that never reach the API: `NETWORK_ERROR` (no response)
+and `HTTP_ERROR` (a response without the envelope, e.g. from a proxy).

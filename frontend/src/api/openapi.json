@@ -1,0 +1,1519 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "PIXELIQ API",
+    "summary": "Image quality and defect analysis with a frozen, locally run model.",
+    "version": "0.1.0"
+  },
+  "paths": {
+    "/health": {
+      "get": {
+        "tags": [
+          "health"
+        ],
+        "summary": "Liveness: the process is serving requests",
+        "operationId": "health_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/ready": {
+      "get": {
+        "tags": [
+          "health"
+        ],
+        "summary": "Readiness: model and database are usable",
+        "operationId": "ready_ready_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReadinessResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "A dependency is not ready",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReadinessResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/analyze": {
+      "post": {
+        "tags": [
+          "analysis"
+        ],
+        "summary": "Analyse one image with the frozen model",
+        "operationId": "analyze_api_v1_analyze_post",
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_analyze_api_v1_analyze_post"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AnalysisResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Request Entity Too Large",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "Unsupported Media Type",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/analyses": {
+      "get": {
+        "tags": [
+          "history"
+        ],
+        "summary": "Stored analyses, newest first",
+        "operationId": "list_analyses_api_v1_analyses_get",
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "default": 20,
+              "title": "Limit"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 1000000,
+              "minimum": 0,
+              "default": 0,
+              "title": "Offset"
+            }
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "-created_at",
+                "created_at"
+              ],
+              "type": "string",
+              "default": "-created_at",
+              "title": "Sort"
+            }
+          },
+          {
+            "name": "quality_class",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "ACCEPTABLE",
+                    "DEGRADED",
+                    "DEFECTIVE"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Quality Class"
+            }
+          },
+          {
+            "name": "defect",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "blur",
+                    "underexposure",
+                    "overexposure",
+                    "noise",
+                    "compression",
+                    "corruption"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Only analyses where this defect was detected",
+              "title": "Defect"
+            },
+            "description": "Only analyses where this defect was detected"
+          },
+          {
+            "name": "reliability",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "supported",
+                    "limited",
+                    "out_of_distribution"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Reliability"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HistoryPage"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        }
+      }
+    },
+    "/api/v1/analyses/{analysis_id}": {
+      "get": {
+        "tags": [
+          "history"
+        ],
+        "summary": "One stored analysis, as returned",
+        "operationId": "get_analysis_api_v1_analyses__analysis_id__get",
+        "parameters": [
+          {
+            "name": "analysis_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Analysis Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AnalysisResult"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        }
+      }
+    },
+    "/api/v1/model": {
+      "get": {
+        "tags": [
+          "history"
+        ],
+        "summary": "The deployed model release",
+        "operationId": "model_card_api_v1_model_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ModelCard"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Agreement": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "consistent_present",
+              "consistent_absent",
+              "presence_without_severity",
+              "severity_without_presence"
+            ],
+            "title": "Status"
+          },
+          "consistent": {
+            "type": "boolean",
+            "title": "Consistent"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "status",
+          "consistent",
+          "message"
+        ],
+        "title": "Agreement"
+      },
+      "AnalysisResult": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          },
+          "status": {
+            "type": "string",
+            "const": "completed",
+            "title": "Status",
+            "default": "completed"
+          },
+          "image": {
+            "$ref": "#/components/schemas/ImageInfo"
+          },
+          "quality": {
+            "$ref": "#/components/schemas/QualityResult"
+          },
+          "defects": {
+            "items": {
+              "$ref": "#/components/schemas/DefectResult"
+            },
+            "type": "array",
+            "title": "Defects"
+          },
+          "summary": {
+            "$ref": "#/components/schemas/AnalysisSummary"
+          },
+          "features": {
+            "items": {
+              "$ref": "#/components/schemas/FeatureValue"
+            },
+            "type": "array",
+            "title": "Features"
+          },
+          "reliability": {
+            "$ref": "#/components/schemas/Reliability"
+          },
+          "model": {
+            "$ref": "#/components/schemas/ModelInfo"
+          },
+          "processing_time_ms": {
+            "type": "number",
+            "title": "Processing Time Ms"
+          },
+          "timings_ms": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "type": "object",
+            "title": "Timings Ms"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "created_at",
+          "image",
+          "quality",
+          "defects",
+          "summary",
+          "features",
+          "reliability",
+          "model",
+          "processing_time_ms",
+          "timings_ms"
+        ],
+        "title": "AnalysisResult"
+      },
+      "AnalysisSummary": {
+        "properties": {
+          "detected_defects": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "blur",
+                "underexposure",
+                "overexposure",
+                "noise",
+                "compression",
+                "corruption"
+              ]
+            },
+            "type": "array",
+            "title": "Detected Defects"
+          },
+          "disagreements": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "blur",
+                "underexposure",
+                "overexposure",
+                "noise",
+                "compression",
+                "corruption"
+              ]
+            },
+            "type": "array",
+            "title": "Disagreements"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "detected_defects",
+          "disagreements"
+        ],
+        "title": "AnalysisSummary"
+      },
+      "Body_analyze_api_v1_analyze_post": {
+        "properties": {
+          "file": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "binary",
+                "contentMediaType": "application/octet-stream"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "File",
+            "description": "The image (JPEG, PNG, WebP or BMP)"
+          }
+        },
+        "type": "object",
+        "title": "Body_analyze_api_v1_analyze_post"
+      },
+      "DefectResult": {
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "blur",
+              "underexposure",
+              "overexposure",
+              "noise",
+              "compression",
+              "corruption"
+            ],
+            "title": "Type"
+          },
+          "presence": {
+            "$ref": "#/components/schemas/PresenceResult"
+          },
+          "severity": {
+            "$ref": "#/components/schemas/SeverityResult"
+          },
+          "agreement": {
+            "$ref": "#/components/schemas/Agreement"
+          },
+          "evidence": {
+            "items": {
+              "$ref": "#/components/schemas/EvidenceItem"
+            },
+            "type": "array",
+            "title": "Evidence"
+          },
+          "limitations": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Limitations"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "type",
+          "presence",
+          "severity",
+          "agreement",
+          "evidence",
+          "limitations"
+        ],
+        "title": "DefectResult"
+      },
+      "ErrorBody": {
+        "properties": {
+          "code": {
+            "type": "string",
+            "title": "Code"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message"
+          },
+          "details": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Details"
+          },
+          "request_id": {
+            "type": "string",
+            "title": "Request Id"
+          }
+        },
+        "type": "object",
+        "required": [
+          "code",
+          "message",
+          "details",
+          "request_id"
+        ],
+        "title": "ErrorBody"
+      },
+      "ErrorResponse": {
+        "properties": {
+          "error": {
+            "$ref": "#/components/schemas/ErrorBody"
+          }
+        },
+        "type": "object",
+        "required": [
+          "error"
+        ],
+        "title": "ErrorResponse"
+      },
+      "EvidenceItem": {
+        "properties": {
+          "source": {
+            "type": "string",
+            "const": "measurement",
+            "title": "Source",
+            "default": "measurement"
+          },
+          "feature": {
+            "type": "string",
+            "title": "Feature"
+          },
+          "family": {
+            "type": "string",
+            "title": "Family"
+          },
+          "unit": {
+            "type": "string",
+            "title": "Unit"
+          },
+          "description": {
+            "type": "string",
+            "title": "Description"
+          },
+          "value": {
+            "type": "number",
+            "title": "Value"
+          },
+          "global_importance": {
+            "type": "number",
+            "title": "Global Importance",
+            "description": "Mean drop in validation average precision when this feature is permuted: how much the model relies on it for this defect overall. Not specific to this image."
+          },
+          "train_without_defect": {
+            "$ref": "#/components/schemas/ReferenceRange"
+          },
+          "train_with_defect": {
+            "$ref": "#/components/schemas/ReferenceRange"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "feature",
+          "family",
+          "unit",
+          "description",
+          "value",
+          "global_importance",
+          "train_without_defect",
+          "train_with_defect"
+        ],
+        "title": "EvidenceItem"
+      },
+      "FeatureValue": {
+        "properties": {
+          "source": {
+            "type": "string",
+            "const": "measurement",
+            "title": "Source",
+            "default": "measurement"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "family": {
+            "type": "string",
+            "title": "Family"
+          },
+          "unit": {
+            "type": "string",
+            "title": "Unit"
+          },
+          "value": {
+            "type": "number",
+            "title": "Value"
+          },
+          "training_low": {
+            "type": "number",
+            "title": "Training Low",
+            "description": "0.5th percentile on the train split"
+          },
+          "training_high": {
+            "type": "number",
+            "title": "Training High",
+            "description": "99.5th percentile on the train split"
+          },
+          "outside_training_range": {
+            "type": "boolean",
+            "title": "Outside Training Range"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "name",
+          "family",
+          "unit",
+          "value",
+          "training_low",
+          "training_high",
+          "outside_training_range"
+        ],
+        "title": "FeatureValue"
+      },
+      "HealthResponse": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "const": "ok",
+            "title": "Status"
+          },
+          "version": {
+            "type": "string",
+            "title": "Version"
+          }
+        },
+        "type": "object",
+        "required": [
+          "status",
+          "version"
+        ],
+        "title": "HealthResponse"
+      },
+      "HistoryItem": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          },
+          "filename": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Filename"
+          },
+          "image_format": {
+            "type": "string",
+            "title": "Image Format"
+          },
+          "width": {
+            "type": "integer",
+            "title": "Width"
+          },
+          "height": {
+            "type": "integer",
+            "title": "Height"
+          },
+          "quality_class": {
+            "type": "string",
+            "enum": [
+              "ACCEPTABLE",
+              "DEGRADED",
+              "DEFECTIVE"
+            ],
+            "title": "Quality Class"
+          },
+          "quality_probability": {
+            "type": "number",
+            "title": "Quality Probability"
+          },
+          "detected_defects": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "blur",
+                "underexposure",
+                "overexposure",
+                "noise",
+                "compression",
+                "corruption"
+              ]
+            },
+            "type": "array",
+            "title": "Detected Defects"
+          },
+          "disagreement_count": {
+            "type": "integer",
+            "title": "Disagreement Count"
+          },
+          "reliability_status": {
+            "type": "string",
+            "enum": [
+              "supported",
+              "limited",
+              "out_of_distribution"
+            ],
+            "title": "Reliability Status"
+          },
+          "model_version": {
+            "type": "string",
+            "title": "Model Version"
+          },
+          "processing_time_ms": {
+            "type": "number",
+            "title": "Processing Time Ms"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "created_at",
+          "filename",
+          "image_format",
+          "width",
+          "height",
+          "quality_class",
+          "quality_probability",
+          "detected_defects",
+          "disagreement_count",
+          "reliability_status",
+          "model_version",
+          "processing_time_ms"
+        ],
+        "title": "HistoryItem"
+      },
+      "HistoryPage": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/HistoryItem"
+            },
+            "type": "array",
+            "title": "Items"
+          },
+          "total": {
+            "type": "integer",
+            "title": "Total"
+          },
+          "limit": {
+            "type": "integer",
+            "title": "Limit"
+          },
+          "offset": {
+            "type": "integer",
+            "title": "Offset"
+          }
+        },
+        "type": "object",
+        "required": [
+          "items",
+          "total",
+          "limit",
+          "offset"
+        ],
+        "title": "HistoryPage"
+      },
+      "ImageInfo": {
+        "properties": {
+          "filename": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Filename",
+            "description": "Sanitised display name supplied by the client; never used as a path"
+          },
+          "format": {
+            "type": "string",
+            "title": "Format",
+            "description": "Format identified from the file signature (not the extension)"
+          },
+          "file_size_bytes": {
+            "type": "integer",
+            "title": "File Size Bytes"
+          },
+          "sha256": {
+            "type": "string",
+            "title": "Sha256"
+          },
+          "width": {
+            "type": "integer",
+            "title": "Width",
+            "description": "Width after EXIF orientation"
+          },
+          "height": {
+            "type": "integer",
+            "title": "Height"
+          },
+          "stored_width": {
+            "type": "integer",
+            "title": "Stored Width"
+          },
+          "stored_height": {
+            "type": "integer",
+            "title": "Stored Height"
+          },
+          "exif_orientation": {
+            "type": "integer",
+            "title": "Exif Orientation"
+          },
+          "analysis_width": {
+            "type": "integer",
+            "title": "Analysis Width",
+            "description": "Width of the image the features were computed on (long side <= 1024)"
+          },
+          "analysis_height": {
+            "type": "integer",
+            "title": "Analysis Height"
+          },
+          "analysis_scale": {
+            "type": "number",
+            "title": "Analysis Scale"
+          },
+          "has_alpha": {
+            "type": "boolean",
+            "title": "Has Alpha"
+          },
+          "alpha_transparent_fraction": {
+            "type": "number",
+            "title": "Alpha Transparent Fraction"
+          },
+          "grayscale_content": {
+            "type": "boolean",
+            "title": "Grayscale Content"
+          },
+          "n_frames": {
+            "type": "integer",
+            "title": "N Frames"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "filename",
+          "format",
+          "file_size_bytes",
+          "sha256",
+          "width",
+          "height",
+          "stored_width",
+          "stored_height",
+          "exif_orientation",
+          "analysis_width",
+          "analysis_height",
+          "analysis_scale",
+          "has_alpha",
+          "alpha_transparent_fraction",
+          "grayscale_content",
+          "n_frames"
+        ],
+        "title": "ImageInfo"
+      },
+      "ModelCard": {
+        "properties": {
+          "model_version": {
+            "type": "string",
+            "title": "Model Version"
+          },
+          "created_at": {
+            "type": "string",
+            "title": "Created At"
+          },
+          "model_sha256": {
+            "type": "string",
+            "title": "Model Sha256"
+          },
+          "feature_schema_version": {
+            "type": "string",
+            "title": "Feature Schema Version"
+          },
+          "feature_fingerprint": {
+            "type": "string",
+            "title": "Feature Fingerprint"
+          },
+          "presence": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Presence"
+          },
+          "severity": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Severity"
+          },
+          "quality": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Quality"
+          },
+          "validation_summary": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Validation Summary"
+          },
+          "reliability_rule": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Reliability Rule"
+          },
+          "training_conditions": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Training Conditions"
+          },
+          "notes": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Notes"
+          }
+        },
+        "type": "object",
+        "required": [
+          "model_version",
+          "created_at",
+          "model_sha256",
+          "feature_schema_version",
+          "feature_fingerprint",
+          "presence",
+          "severity",
+          "quality",
+          "validation_summary",
+          "reliability_rule",
+          "training_conditions",
+          "notes"
+        ],
+        "title": "ModelCard",
+        "description": "What the deployed release is, read from its metadata and feature reference (no hard-coded numbers)."
+      },
+      "ModelInfo": {
+        "properties": {
+          "version": {
+            "type": "string",
+            "title": "Version"
+          },
+          "model_sha256": {
+            "type": "string",
+            "title": "Model Sha256"
+          },
+          "feature_schema_version": {
+            "type": "string",
+            "title": "Feature Schema Version"
+          },
+          "feature_fingerprint": {
+            "type": "string",
+            "title": "Feature Fingerprint"
+          },
+          "presence_model": {
+            "type": "string",
+            "title": "Presence Model"
+          },
+          "severity_model": {
+            "type": "string",
+            "title": "Severity Model"
+          },
+          "quality_model": {
+            "type": "string",
+            "title": "Quality Model"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "version",
+          "model_sha256",
+          "feature_schema_version",
+          "feature_fingerprint",
+          "presence_model",
+          "severity_model",
+          "quality_model"
+        ],
+        "title": "ModelInfo"
+      },
+      "OutsideFeature": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "value": {
+            "type": "number",
+            "title": "Value"
+          },
+          "low": {
+            "type": "number",
+            "title": "Low"
+          },
+          "high": {
+            "type": "number",
+            "title": "High"
+          },
+          "direction": {
+            "type": "string",
+            "enum": [
+              "below",
+              "above"
+            ],
+            "title": "Direction"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "name",
+          "value",
+          "low",
+          "high",
+          "direction"
+        ],
+        "title": "OutsideFeature"
+      },
+      "PresenceResult": {
+        "properties": {
+          "source": {
+            "type": "string",
+            "const": "ml_model",
+            "title": "Source",
+            "default": "ml_model"
+          },
+          "probability": {
+            "type": "number",
+            "title": "Probability",
+            "description": "Calibrated probability that the defect is present"
+          },
+          "threshold": {
+            "type": "number",
+            "title": "Threshold",
+            "description": "Frozen decision threshold for this defect"
+          },
+          "detected": {
+            "type": "boolean",
+            "title": "Detected",
+            "description": "probability >= threshold"
+          },
+          "calibrated": {
+            "type": "boolean",
+            "const": true,
+            "title": "Calibrated",
+            "default": true
+          },
+          "calibration_method": {
+            "type": "string",
+            "title": "Calibration Method"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "probability",
+          "threshold",
+          "detected",
+          "calibration_method"
+        ],
+        "title": "PresenceResult"
+      },
+      "QualityResult": {
+        "properties": {
+          "source": {
+            "type": "string",
+            "const": "ml_model",
+            "title": "Source",
+            "default": "ml_model"
+          },
+          "predicted_class": {
+            "type": "string",
+            "enum": [
+              "ACCEPTABLE",
+              "DEGRADED",
+              "DEFECTIVE"
+            ],
+            "title": "Predicted Class"
+          },
+          "probabilities": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "propertyNames": {
+              "enum": [
+                "ACCEPTABLE",
+                "DEGRADED",
+                "DEFECTIVE"
+              ]
+            },
+            "type": "object",
+            "title": "Probabilities"
+          },
+          "calibrated": {
+            "type": "boolean",
+            "const": true,
+            "title": "Calibrated",
+            "default": true
+          },
+          "calibration_method": {
+            "type": "string",
+            "title": "Calibration Method"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "predicted_class",
+          "probabilities",
+          "calibration_method"
+        ],
+        "title": "QualityResult"
+      },
+      "ReadinessResponse": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ready",
+              "not_ready"
+            ],
+            "title": "Status"
+          },
+          "version": {
+            "type": "string",
+            "title": "Version"
+          },
+          "checks": {
+            "additionalProperties": {
+              "type": "string",
+              "enum": [
+                "ok",
+                "unavailable"
+              ]
+            },
+            "type": "object",
+            "title": "Checks"
+          },
+          "model_version": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Model Version"
+          },
+          "feature_fingerprint": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Feature Fingerprint"
+          }
+        },
+        "type": "object",
+        "required": [
+          "status",
+          "version",
+          "checks",
+          "model_version",
+          "feature_fingerprint"
+        ],
+        "title": "ReadinessResponse"
+      },
+      "ReferenceRange": {
+        "properties": {
+          "n": {
+            "type": "integer",
+            "title": "N"
+          },
+          "p05": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "P05"
+          },
+          "p50": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "P50"
+          },
+          "p95": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "P95"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "n"
+        ],
+        "title": "ReferenceRange"
+      },
+      "Reliability": {
+        "properties": {
+          "source": {
+            "type": "string",
+            "const": "reference",
+            "title": "Source",
+            "default": "reference"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "supported",
+              "limited",
+              "out_of_distribution"
+            ],
+            "title": "Status"
+          },
+          "features_outside_training_range": {
+            "items": {
+              "$ref": "#/components/schemas/OutsideFeature"
+            },
+            "type": "array",
+            "title": "Features Outside Training Range"
+          },
+          "out_of_distribution_threshold": {
+            "type": "integer",
+            "title": "Out Of Distribution Threshold",
+            "description": "Flagged when at least this many features are outside"
+          },
+          "validation_flag_rate": {
+            "type": "number",
+            "title": "Validation Flag Rate",
+            "description": "Share of validation images flagged by the same rule"
+          },
+          "conditions": {
+            "items": {
+              "$ref": "#/components/schemas/ReliabilityCondition"
+            },
+            "type": "array",
+            "title": "Conditions"
+          },
+          "notes": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Notes"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "status",
+          "features_outside_training_range",
+          "out_of_distribution_threshold",
+          "validation_flag_rate",
+          "conditions",
+          "notes"
+        ],
+        "title": "Reliability"
+      },
+      "ReliabilityCondition": {
+        "properties": {
+          "code": {
+            "type": "string",
+            "title": "Code"
+          },
+          "level": {
+            "type": "string",
+            "enum": [
+              "warning",
+              "info"
+            ],
+            "title": "Level"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "code",
+          "level",
+          "message"
+        ],
+        "title": "ReliabilityCondition"
+      },
+      "SeverityResult": {
+        "properties": {
+          "source": {
+            "type": "string",
+            "const": "ml_model",
+            "title": "Source",
+            "default": "ml_model"
+          },
+          "level": {
+            "type": "integer",
+            "maximum": 3.0,
+            "minimum": 0.0,
+            "title": "Level"
+          },
+          "label": {
+            "type": "string",
+            "enum": [
+              "none",
+              "mild",
+              "moderate",
+              "severe"
+            ],
+            "title": "Label"
+          },
+          "probabilities": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "propertyNames": {
+              "enum": [
+                "none",
+                "mild",
+                "moderate",
+                "severe"
+              ]
+            },
+            "type": "object",
+            "title": "Probabilities",
+            "description": "Model scores over the four levels; they sum to 1 but are NOT calibrated probabilities"
+          },
+          "calibrated": {
+            "type": "boolean",
+            "const": false,
+            "title": "Calibrated",
+            "default": false
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "level",
+          "label",
+          "probabilities"
+        ],
+        "title": "SeverityResult"
+      }
+    }
+  }
+}

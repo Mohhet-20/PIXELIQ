@@ -1,8 +1,10 @@
 # Repository-level tool configuration only (no package is built from the root).
-# Python packages: ml/ (offline workflows, run as `python -m ml.scripts.<name>` from the repo root).
+# Python packages: ml/ (offline workflows, run as `python -m ml.scripts.<name>` from the repo root) and
+# backend/src/pixeliq (the API service, which imports ml.features and ml.training.bundle).
 
 [tool.pytest.ini_options]
-testpaths = ["ml/tests"]
+testpaths = ["ml/tests", "backend/tests"]
+pythonpath = [".", "backend/src"]
 addopts = "-ra --strict-markers"
 
 [tool.ruff]
@@ -17,16 +19,26 @@ ignore = [
   "RUF001", "RUF002", "RUF003",  # typographic characters in docstrings/comments are intentional
 ]
 
+[tool.ruff.lint.isort]
+known-first-party = ["ml", "pixeliq"]
+
 [tool.ruff.lint.per-file-ignores]
 "ml/tests/*" = ["S", "N802"]
+"backend/tests/*" = ["S", "N802"]
+# Developer scripts start a fixed local server process and call http://127.0.0.1 only.
+"backend/scripts/*" = ["S603", "S607", "S310"]
 
 [tool.mypy]
 python_version = "3.11"
 strict = true
 warn_unused_ignores = true
-files = ["ml/data_engineering", "ml/features", "ml/training", "ml/scripts/extract_features.py",
+mypy_path = ["backend/src"]
+plugins = ["pydantic.mypy"]
+files = ["backend/src/pixeliq", "backend/tests", "ml/data_engineering", "ml/features", "ml/training",
+         "ml/scripts/extract_features.py",
          "ml/scripts/feature_report.py", "ml/scripts/train_models.py", "ml/scripts/freeze_model.py",
-         "ml/scripts/evaluate_test.py", "ml/scripts/audit_training.py"]
+         "ml/scripts/evaluate_test.py", "ml/scripts/audit_training.py", "ml/reference",
+         "ml/scripts/build_feature_reference.py", "backend/scripts"]
 
 [[tool.mypy.overrides]]
 module = ["cv2", "cv2.*", "sklearn", "sklearn.*", "joblib", "joblib.*", "scipy", "scipy.*"]
