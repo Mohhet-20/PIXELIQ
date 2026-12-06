@@ -113,6 +113,57 @@ Use `evaluation/real-world/annotations_template.csv`, one file per annotator (`a
 Two annotators are recommended. Each labels independently; their agreement (Cohen's kappa) is part of the
 result. Where they disagree on a defect, the image is left out of that defect's metrics and counted.
 
+With three or more annotators (up to five), labels are combined by strict majority: a defect counts as present
+when more than half of the annotators mark it, absent when more than half do not, and otherwise the image is a
+disagreement for that defect. With two annotators this is the rule above.
+
+### 4.1 Labelling with the local annotation tool
+
+`backend/scripts/annotate.py` shows one image at a time in the browser, from this computer only
+(`127.0.0.1`), and writes the labels to the annotator's CSV sheet after every save. It never loads the model and
+shows no prediction or score, so it keeps rule 2.
+
+```bash
+.venv/Scripts/python backend/scripts/annotate.py --images evaluation/real-world/images \
+    --annotator P1 --sheet evaluation/real-world/annotations_P1.csv
+# open http://127.0.0.1:8765 ; Ctrl+C stops the server; run it again later to continue where you stopped
+```
+
+- **One sheet per person, one person per session.** The second annotator runs the same command with their own
+  code and sheet (for example `P2` and `annotations_P2.csv`) and does not look at the first annotator's sheet.
+- **Nothing is pre-filled.** An image is saved only when all six defects and the overall quality have been
+  chosen. "No visible defects" sets all six to `none` in one click, which is still the annotator's decision.
+- **Existing sheets are safe.** The tool refuses any sheet in the original 13-column layout, including the
+  blank `annotations_A.csv` and `annotations_B.csv`, and any sheet written for another annotator; it never
+  changes them. Codes starting with `AI` are refused: the tool records human labels only.
+- Keys: ← and → move between images when the focus is outside the form; Ctrl+Enter saves and moves on.
+
+The tool's sheets add four columns after `notes`. The evaluation script accepts either layout.
+
+| Column | Values |
+|---|---|
+| `group` | where the image comes from: `phone`, `web`, `camera`, `screenshot` or `other` (results are also reported per group) |
+| `uncertain` | the labels the annotator was unsure of, separated by `;` (for example `blur;overall_quality`); results are also reported without them |
+| `localized_defect` | a defect, rated above `none`, that is confined to part of the image; empty otherwise |
+| `localized_tiles` | the tiles of the 4 × 4 grid where it is visible, numbered 0–15 row by row, separated by `;` |
+
+### 4.2 What you need to collect and label
+
+These steps need real photographs and real people. Nothing in the repository can replace them, and no label,
+result or accuracy figure has been produced for them.
+
+1. **Images.** At least 60 for a pilot, 200 or more for an evaluation (the shot list in §3), in
+   `evaluation/real-world/images/`, chosen without running PIXELIQ. Spread them over the four groups: phone
+   photographs, images saved from the web or messaging apps, camera photographs and, as a separate group,
+   screenshots (the model was not trained on screenshots; keep them so that the failure is measured, and report
+   them apart). Record the source and licence of each.
+2. **Two or three annotators** who have not seen PIXELIQ's output on these images. Each reads §4 (severity
+   guide) and labels every image with the tool, independently.
+3. **Localized defects.** Where a defect covers only part of an image, mark it and its tiles. These images are
+   the only real-world test of the regional maps and flags (`ml/reports/localization.md` is synthetic).
+4. **Check, then evaluate once** (§5). Optionally write the majority labels with `--consensus` to look at the
+   disagreements before evaluating.
+
 ## 5. Running the evaluation
 
 Run these from the repository root, in this order:
@@ -133,6 +184,17 @@ Run these from the repository root, in this order:
     --annotations evaluation/real-world/annotations_A.csv \
     --annotations evaluation/real-world/annotations_B.csv
 ```
+
+With sheets from the annotation tool, pass them the same way (`--annotations
+evaluation/real-world/annotations_P1.csv --annotations evaluation/real-world/annotations_P2.csv`); step 1 is then
+not needed. `--consensus evaluation/real-world/consensus.csv` writes the majority labels without running the
+model, and never overwrites a file.
+
+The report gives, per defect, precision, recall and F1 with 95 % intervals (Wilson; bootstrap over images for
+F1), the Brier score, ECE and a reliability table; for overall quality, the confusion matrix, per-class
+precision, recall and F1, macro F1, accuracy, Brier score and top-label ECE; then the same per image group, on
+the labels no annotator marked as uncertain, and, for localized defects, how often a regional flag or the
+related map's extreme tile falls in the marked tiles.
 
 With a single annotator, use `--init A` and one `--annotations` file. Kappa is then not reported. The script
 ignores hidden files and `Thumbs.db`, `desktop.ini` and `.DS_Store`.

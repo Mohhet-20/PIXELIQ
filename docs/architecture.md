@@ -222,6 +222,10 @@ TLS, security headers (CSP, `X-Content-Type-Options`), a connection limit in fro
 cannot be interrupted; the image limits bound its duration instead). The system has not had an external
 security review.
 
+The Docker deployment's nginx can limit analysis requests per client address (`PIXELIQ_RATE_LIMIT=on`;
+429 `RATE_LIMITED`). It is off by default, keyed on the address nginx sees, and therefore not a substitute
+for authentication ([deployment.md](deployment.md) §4).
+
 ---
 
 ## 8. Deployment

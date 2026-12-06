@@ -18,13 +18,35 @@ How to reproduce every artifact and report, what is pinned, and how to check tha
 
 | Artifact | Command | Needs | Time (this machine) |
 |---|---|---|---|
-| Dataset, features, model, feature reference | the eight commands in README "Rebuilding the model" | network for the photographs | hours |
+| Dataset, features, model, feature reference | the eight commands below ("Rebuilding the model") | network for the photographs | hours |
 | Regional reference and report | `python -m ml.scripts.build_regional_reference` | local dataset | ~1 min |
 | Failure gallery | `python backend/scripts/failure_gallery.py` | local dataset | ~1 min |
 | Stress test and reliability tables | `python backend/scripts/stress_test.py` | local dataset | ~8 min (6 workers) |
 | Sample predictions | `python backend/scripts/analyze_samples.py` | committed samples | seconds |
 | Frontend contract and fixtures | `python backend/scripts/export_frontend_contract.py` | committed model | seconds |
 | Real-world evaluation | `python backend/scripts/evaluate_real_world.py …` | labelled real images (none yet) | — |
+| Model-family experiment (ExtraTrees, Isolation Forest) | `python -m ml.scripts.model_family_experiment` | local dataset (train and validation only) | about 6 min |
+| Relative tile-flag experiment | `python backend/scripts/localization_relative_experiment.py` | local dataset (train and validation only) | about 12 min (6 workers) |
+| Readiness audit (motion-blur direction, saturation) | `python backend/scripts/readiness_probe.py` | local dataset (validation only) | about 5 min (6 workers) |
+
+**Rebuilding the model.** The application needs only the committed release in `ml/artifacts/release/`. To
+rebuild the dataset, features and model (details in [dataset-engineering.md](dataset-engineering.md) §10 and
+[model-training.md](model-training.md) §9):
+
+```powershell
+.venv\Scripts\python -m ml.scripts.acquire_commons --from-metadata ml/source_lists/wikimedia_commons_qi.jsonl
+.venv\Scripts\python -m ml.scripts.prepare_dataset --source wikimedia_commons_qi=ml/datasets/source/wikimedia_commons_qi
+.venv\Scripts\python -m ml.scripts.generate_degradations
+.venv\Scripts\python -m ml.scripts.validate_dataset
+.venv\Scripts\python -m ml.scripts.extract_features
+.venv\Scripts\python -m ml.scripts.train_models
+.venv\Scripts\python -m ml.scripts.freeze_model --run ml\artifacts\runs\<run_id>
+.venv\Scripts\python -m ml.scripts.build_feature_reference
+```
+
+Every use of the locked test split is recorded in `ml/reports/test_evaluations.jsonl`. The split has been used
+twice, so evaluating a new bundle (`ml.scripts.evaluate_test`) is refused unless a declared extension discloses
+the re-use ([model-training.md](model-training.md) §7).
 
 The generated dataset (`ml/datasets/`) is not committed. Reports built from it are committed. Tests that check
 them read only the committed files, so they run without the dataset:

@@ -1,0 +1,732 @@
+{
+  "builder": "python backend/scripts/localization_relative_experiment.py",
+  "selection_split": "train",
+  "evaluation_split": "validation",
+  "test_split_used": false,
+  "train_clean_images": 422,
+  "train_patches": 1688,
+  "validation_clean_images": 90,
+  "validation_patches": 1440,
+  "k_grid": [
+    1.0,
+    12.0,
+    0.25
+  ],
+  "budgets": [
+    0.05,
+    0.01
+  ],
+  "primary_budget": 0.05,
+  "adoption_margin": 0.15,
+  "rules": {
+    "blur": {
+      "map": "sharpness",
+      "direction": "low",
+      "log_scale": true,
+      "mad_floor": 0.25
+    },
+    "underexposure": {
+      "map": "brightness",
+      "direction": "low",
+      "log_scale": false,
+      "mad_floor": 4.0
+    },
+    "overexposure": {
+      "map": "brightness",
+      "direction": "high",
+      "log_scale": false,
+      "mad_floor": 4.0
+    },
+    "noise": {
+      "map": "noise",
+      "direction": "high",
+      "log_scale": true,
+      "mad_floor": 0.25
+    }
+  },
+  "defects": {
+    "blur": {
+      "existing": {
+        "n": 360,
+        "hit_rate": 0.1333,
+        "outside_flag_rate": 0.0,
+        "map_pointing": 0.975,
+        "clean_flag_rate": 0.0
+      },
+      "relative": {
+        "0.05": {
+          "k": 10.75,
+          "train_clean_flag_rate": 0.0474,
+          "train": {
+            "n": 422,
+            "hit_rate": 0.218,
+            "tile_recall": 0.1635,
+            "outside_flag_rate": 0.0166
+          },
+          "validation": {
+            "n": 360,
+            "hit_rate": 0.2889,
+            "tile_recall": 0.2367,
+            "outside_flag_rate": 0.0139,
+            "clean_flag_rate": 0.0333
+          },
+          "validation_by_condition": {
+            "moderate | 1 tile": {
+              "relative": {
+                "n": 90,
+                "hit_rate": 0.3333,
+                "tile_recall": 0.3333,
+                "outside_flag_rate": 0.0333
+              },
+              "existing": {
+                "n": 90,
+                "hit_rate": 0.0444,
+                "outside_flag_rate": 0.0,
+                "map_pointing": 0.9444
+              },
+              "chance_pointing": 0.0625
+            },
+            "moderate | 2x2 tiles": {
+              "relative": {
+                "n": 90,
+                "hit_rate": 0.2111,
+                "tile_recall": 0.1944,
+                "outside_flag_rate": 0.0
+              },
+              "existing": {
+                "n": 90,
+                "hit_rate": 0.1222,
+                "outside_flag_rate": 0.0,
+                "map_pointing": 0.9667
+              },
+              "chance_pointing": 0.25
+            },
+            "severe | 1 tile": {
+              "relative": {
+                "n": 90,
+                "hit_rate": 0.3889,
+                "tile_recall": 0.3889,
+                "outside_flag_rate": 0.0222
+              },
+              "existing": {
+                "n": 90,
+                "hit_rate": 0.1222,
+                "outside_flag_rate": 0.0,
+                "map_pointing": 0.9889
+              },
+              "chance_pointing": 0.0625
+            },
+            "severe | 2x2 tiles": {
+              "relative": {
+                "n": 90,
+                "hit_rate": 0.2222,
+                "tile_recall": 0.2167,
+                "outside_flag_rate": 0.0
+              },
+              "existing": {
+                "n": 90,
+                "hit_rate": 0.2444,
+                "outside_flag_rate": 0.0,
+                "map_pointing": 1.0
+              },
+              "chance_pointing": 0.25
+            }
+          }
+        },
+        "0.01": {
+          "k": 12.0,
+          "train_clean_flag_rate": 0.0308,
+          "train": {
+            "n": 422,
+            "hit_rate": 0.1801,
+            "tile_recall": 0.1308,
+            "outside_flag_rate": 0.0118
+          },
+          "validation": {
+            "n": 360,
+            "hit_rate": 0.2389,
+            "tile_recall": 0.1933,
+            "outside_flag_rate": 0.0111,
+            "clean_flag_rate": 0.0333
+          },
+          "validation_by_condition": {
+            "moderate | 1 tile": {
+              "relative": {
+                "n": 90,
+                "hit_rate": 0.2556,
+                "tile_recall": 0.2556,
+                "outside_flag_rate": 0.0222
+              },
+              "existing": {
+                "n": 90,
+                "hit_rate": 0.0444,
+                "outside_flag_rate": 0.0,
+                "map_pointing": 0.9444
+              },
+              "chance_pointing": 0.0625
+            },
+            "moderate | 2x2 tiles": {
+              "relative": {
+                "n": 90,
+                "hit_rate": 0.1778,
+                "tile_recall": 0.1556,
+                "outside_flag_rate": 0.0
+              },
+              "existing": {
+                "n": 90,
+                "hit_rate": 0.1222,
+                "outside_flag_rate": 0.0,
+                "map_pointing": 0.9667
+              },
+              "chance_pointing": 0.25
+            },
+            "severe | 1 tile": {
+              "relative": {
+                "n": 90,
+                "hit_rate": 0.3333,
+                "tile_recall": 0.3333,
+                "outside_flag_rate": 0.0222
+              },
+              "existing": {
+                "n": 90,
+                "hit_rate": 0.1222,
+                "outside_flag_rate": 0.0,
+                "map_pointing": 0.9889
+              },
+              "chance_pointing": 0.0625
+            },
+            "severe | 2x2 tiles": {
+              "relative": {
+                "n": 90,
+                "hit_rate": 0.1889,
+                "tile_recall": 0.1806,
+                "outside_flag_rate": 0.0
+              },
+              "existing": {
+                "n": 90,
+                "hit_rate": 0.2444,
+                "outside_flag_rate": 0.0,
+                "map_pointing": 1.0
+              },
+              "chance_pointing": 0.25
+            }
+          }
+        }
+      }
+    },
+    "underexposure": {
+      "existing": {
+        "n": 360,
+        "hit_rate": 0.0889,
+        "outside_flag_rate": 0.0,
+        "map_pointing": 0.8333,
+        "clean_flag_rate": 0.0
+      },
+      "relative": {
+        "0.05": {
+          "k": 5.0,
+          "train_clean_flag_rate": 0.0474,
+          "train": {
+            "n": 422,
+            "hit_rate": 0.1114,
+            "tile_recall": 0.0723,
+            "outside_flag_rate": 0.0166
+          },
+          "validation": {
+            "n": 360,
+            "hit_rate": 0.1056,
+            "tile_recall": 0.0778,
+            "outside_flag_rate": 0.0083,
+            "clean_flag_rate": 0.0333
+          },
+          "validation_by_condition": {
+            "moderate | 1 tile": {
+              "relative": {
+                "n": 90,
+                "hit_rate": 0.0889,
+                "tile_recall": 0.0889,
+                "outside_flag_rate": 0.0111
+              },
+              "existing": {
+                "n": 90,
+                "hit_rate": 0.0444,
+                "outside_flag_rate": 0.0,
+                "map_pointing": 0.6444
+              },
+              "chance_pointing": 0.0625
+            },
+            "moderate | 2x2 tiles": {
+              "relative": {
+                "n": 90,
+                "hit_rate": 0.0333,
+                "tile_recall": 0.0306,
+                "outside_flag_rate": 0.0111
+              },
+              "existing": {
+                "n": 90,
+                "hit_rate": 0.0556,
+                "outside_flag_rate": 0.0,
+                "map_pointing": 0.8778
+              },
+              "chance_pointing": 0.25
+            },
+            "severe | 1 tile": {
+              "relative": {
+                "n": 90,
+                "hit_rate": 0.1889,
+                "tile_recall": 0.1889,
+                "outside_flag_rate": 0.0111
+              },
+              "existing": {
+                "n": 90,
+                "hit_rate": 0.0889,
+                "outside_flag_rate": 0.0,
+                "map_pointing": 0.8556
+              },
+              "chance_pointing": 0.0625
+            },
+            "severe | 2x2 tiles": {
+              "relative": {
+                "n": 90,
+                "hit_rate": 0.1111,
+                "tile_recall": 0.0944,
+                "outside_flag_rate": 0.0
+              },
+              "existing": {
+                "n": 90,
+                "hit_rate": 0.1667,
+                "outside_flag_rate": 0.0,
+                "map_pointing": 0.9556
+              },
+              "chance_pointing": 0.25
+            }
+          }
+        },
+        "0.01": {
+          "k": 8.5,
+          "train_clean_flag_rate": 0.0095,
+          "train": {
+            "n": 422,
+            "hit_rate": 0.0261,
+            "tile_recall": 0.0185,
+            "outside_flag_rate": 0.0
+          },
+          "validation": {
+            "n": 360,
+            "hit_rate": 0.0389,
+            "tile_recall": 0.0322,
+            "outside_flag_rate": 0.0,
+            "clean_flag_rate": 0.0
+          },
+          "validation_by_condition": {
+            "moderate | 1 tile": {
+              "relative": {
+                "n": 90,
+                "hit_rate": 0.0444,
+                "tile_recall": 0.0444,
+                "outside_flag_rate": 0.0
+              },
+              "existing": {
+                "n": 90,
+                "hit_rate": 0.0444,
+                "outside_flag_rate": 0.0,
+                "map_pointing": 0.6444
+              },
+              "chance_pointing": 0.0625
+            },
+            "moderate | 2x2 tiles": {
+              "relative": {
+                "n": 90,
+                "hit_rate": 0.0111,
+                "tile_recall": 0.0111,
+                "outside_flag_rate": 0.0
+              },
+              "existing": {
+                "n": 90,
+                "hit_rate": 0.0556,
+                "outside_flag_rate": 0.0,
+                "map_pointing": 0.8778
+              },
+              "chance_pointing": 0.25
+            },
+            "severe | 1 tile": {
+              "relative": {
+                "n": 90,
+                "hit_rate": 0.0444,
+                "tile_recall": 0.0444,
+                "outside_flag_rate": 0.0
+              },
+              "existing": {
+                "n": 90,
+                "hit_rate": 0.0889,
+                "outside_flag_rate": 0.0,
+                "map_pointing": 0.8556
+              },
+              "chance_pointing": 0.0625
+            },
+            "severe | 2x2 tiles": {
+              "relative": {
+                "n": 90,
+                "hit_rate": 0.0556,
+                "tile_recall": 0.0472,
+                "outside_flag_rate": 0.0
+              },
+              "existing": {
+                "n": 90,
+                "hit_rate": 0.1667,
+                "outside_flag_rate": 0.0,
+                "map_pointing": 0.9556
+              },
+              "chance_pointing": 0.25
+            }
+          }
+        }
+      }
+    },
+    "overexposure": {
+      "existing": {
+        "n": 360,
+        "hit_rate": 0.2361,
+        "outside_flag_rate": 0.0,
+        "map_pointing": 0.8167,
+        "clean_flag_rate": 0.0
+      },
+      "relative": {
+        "0.05": {
+          "k": 6.0,
+          "train_clean_flag_rate": 0.0379,
+          "train": {
+            "n": 422,
+            "hit_rate": 0.1422,
+            "tile_recall": 0.0955,
+            "outside_flag_rate": 0.0118
+          },
+          "validation": {
+            "n": 360,
+            "hit_rate": 0.1139,
+            "tile_recall": 0.0756,
+            "outside_flag_rate": 0.0028,
+            "clean_flag_rate": 0.0111
+          },
+          "validation_by_condition": {
+            "moderate | 1 tile": {
+              "relative": {
+                "n": 90,
+                "hit_rate": 0.0778,
+                "tile_recall": 0.0778,
+                "outside_flag_rate": 0.0
+              },
+              "existing": {
+                "n": 90,
+                "hit_rate": 0.0889,
+                "outside_flag_rate": 0.0,
+                "map_pointing": 0.6111
+              },
+              "chance_pointing": 0.0625
+            },
+            "moderate | 2x2 tiles": {
+              "relative": {
+                "n": 90,
+                "hit_rate": 0.0556,
+                "tile_recall": 0.0278,
+                "outside_flag_rate": 0.0
+              },
+              "existing": {
+                "n": 90,
+                "hit_rate": 0.1889,
+                "outside_flag_rate": 0.0,
+                "map_pointing": 0.8444
+              },
+              "chance_pointing": 0.25
+            },
+            "severe | 1 tile": {
+              "relative": {
+                "n": 90,
+                "hit_rate": 0.2111,
+                "tile_recall": 0.2111,
+                "outside_flag_rate": 0.0111
+              },
+              "existing": {
+                "n": 90,
+                "hit_rate": 0.2444,
+                "outside_flag_rate": 0.0,
+                "map_pointing": 0.8556
+              },
+              "chance_pointing": 0.0625
+            },
+            "severe | 2x2 tiles": {
+              "relative": {
+                "n": 90,
+                "hit_rate": 0.1111,
+                "tile_recall": 0.0889,
+                "outside_flag_rate": 0.0
+              },
+              "existing": {
+                "n": 90,
+                "hit_rate": 0.4222,
+                "outside_flag_rate": 0.0,
+                "map_pointing": 0.9556
+              },
+              "chance_pointing": 0.25
+            }
+          }
+        },
+        "0.01": {
+          "k": 9.25,
+          "train_clean_flag_rate": 0.0071,
+          "train": {
+            "n": 422,
+            "hit_rate": 0.0592,
+            "tile_recall": 0.0434,
+            "outside_flag_rate": 0.0
+          },
+          "validation": {
+            "n": 360,
+            "hit_rate": 0.0528,
+            "tile_recall": 0.04,
+            "outside_flag_rate": 0.0,
+            "clean_flag_rate": 0.0
+          },
+          "validation_by_condition": {
+            "moderate | 1 tile": {
+              "relative": {
+                "n": 90,
+                "hit_rate": 0.0222,
+                "tile_recall": 0.0222,
+                "outside_flag_rate": 0.0
+              },
+              "existing": {
+                "n": 90,
+                "hit_rate": 0.0889,
+                "outside_flag_rate": 0.0,
+                "map_pointing": 0.6111
+              },
+              "chance_pointing": 0.0625
+            },
+            "moderate | 2x2 tiles": {
+              "relative": {
+                "n": 90,
+                "hit_rate": 0.0222,
+                "tile_recall": 0.0167,
+                "outside_flag_rate": 0.0
+              },
+              "existing": {
+                "n": 90,
+                "hit_rate": 0.1889,
+                "outside_flag_rate": 0.0,
+                "map_pointing": 0.8444
+              },
+              "chance_pointing": 0.25
+            },
+            "severe | 1 tile": {
+              "relative": {
+                "n": 90,
+                "hit_rate": 0.1111,
+                "tile_recall": 0.1111,
+                "outside_flag_rate": 0.0
+              },
+              "existing": {
+                "n": 90,
+                "hit_rate": 0.2444,
+                "outside_flag_rate": 0.0,
+                "map_pointing": 0.8556
+              },
+              "chance_pointing": 0.0625
+            },
+            "severe | 2x2 tiles": {
+              "relative": {
+                "n": 90,
+                "hit_rate": 0.0556,
+                "tile_recall": 0.05,
+                "outside_flag_rate": 0.0
+              },
+              "existing": {
+                "n": 90,
+                "hit_rate": 0.4222,
+                "outside_flag_rate": 0.0,
+                "map_pointing": 0.9556
+              },
+              "chance_pointing": 0.25
+            }
+          }
+        }
+      }
+    },
+    "noise": {
+      "existing": {
+        "n": 360,
+        "hit_rate": 0.0,
+        "outside_flag_rate": 0.0,
+        "map_pointing": 0.8639,
+        "clean_flag_rate": 0.0
+      },
+      "relative": {
+        "0.05": {
+          "k": 7.5,
+          "train_clean_flag_rate": 0.0498,
+          "train": {
+            "n": 422,
+            "hit_rate": 0.2536,
+            "tile_recall": 0.2277,
+            "outside_flag_rate": 0.019
+          },
+          "validation": {
+            "n": 360,
+            "hit_rate": 0.2889,
+            "tile_recall": 0.26,
+            "outside_flag_rate": 0.0444,
+            "clean_flag_rate": 0.0778
+          },
+          "validation_by_condition": {
+            "moderate | 1 tile": {
+              "relative": {
+                "n": 90,
+                "hit_rate": 0.1667,
+                "tile_recall": 0.1667,
+                "outside_flag_rate": 0.0667
+              },
+              "existing": {
+                "n": 90,
+                "hit_rate": 0.0,
+                "outside_flag_rate": 0.0,
+                "map_pointing": 0.7556
+              },
+              "chance_pointing": 0.0625
+            },
+            "moderate | 2x2 tiles": {
+              "relative": {
+                "n": 90,
+                "hit_rate": 0.1111,
+                "tile_recall": 0.0944,
+                "outside_flag_rate": 0.0111
+              },
+              "existing": {
+                "n": 90,
+                "hit_rate": 0.0,
+                "outside_flag_rate": 0.0,
+                "map_pointing": 0.8111
+              },
+              "chance_pointing": 0.25
+            },
+            "severe | 1 tile": {
+              "relative": {
+                "n": 90,
+                "hit_rate": 0.4667,
+                "tile_recall": 0.4667,
+                "outside_flag_rate": 0.0667
+              },
+              "existing": {
+                "n": 90,
+                "hit_rate": 0.0,
+                "outside_flag_rate": 0.0,
+                "map_pointing": 0.9444
+              },
+              "chance_pointing": 0.0625
+            },
+            "severe | 2x2 tiles": {
+              "relative": {
+                "n": 90,
+                "hit_rate": 0.4111,
+                "tile_recall": 0.3972,
+                "outside_flag_rate": 0.0333
+              },
+              "existing": {
+                "n": 90,
+                "hit_rate": 0.0,
+                "outside_flag_rate": 0.0,
+                "map_pointing": 0.9444
+              },
+              "chance_pointing": 0.25
+            }
+          }
+        },
+        "0.01": {
+          "k": 9.25,
+          "train_clean_flag_rate": 0.0095,
+          "train": {
+            "n": 422,
+            "hit_rate": 0.1185,
+            "tile_recall": 0.1115,
+            "outside_flag_rate": 0.0024
+          },
+          "validation": {
+            "n": 360,
+            "hit_rate": 0.1278,
+            "tile_recall": 0.1067,
+            "outside_flag_rate": 0.0,
+            "clean_flag_rate": 0.0
+          },
+          "validation_by_condition": {
+            "moderate | 1 tile": {
+              "relative": {
+                "n": 90,
+                "hit_rate": 0.0,
+                "tile_recall": 0.0,
+                "outside_flag_rate": 0.0
+              },
+              "existing": {
+                "n": 90,
+                "hit_rate": 0.0,
+                "outside_flag_rate": 0.0,
+                "map_pointing": 0.7556
+              },
+              "chance_pointing": 0.0625
+            },
+            "moderate | 2x2 tiles": {
+              "relative": {
+                "n": 90,
+                "hit_rate": 0.0222,
+                "tile_recall": 0.0056,
+                "outside_flag_rate": 0.0
+              },
+              "existing": {
+                "n": 90,
+                "hit_rate": 0.0,
+                "outside_flag_rate": 0.0,
+                "map_pointing": 0.8111
+              },
+              "chance_pointing": 0.25
+            },
+            "severe | 1 tile": {
+              "relative": {
+                "n": 90,
+                "hit_rate": 0.2556,
+                "tile_recall": 0.2556,
+                "outside_flag_rate": 0.0
+              },
+              "existing": {
+                "n": 90,
+                "hit_rate": 0.0,
+                "outside_flag_rate": 0.0,
+                "map_pointing": 0.9444
+              },
+              "chance_pointing": 0.0625
+            },
+            "severe | 2x2 tiles": {
+              "relative": {
+                "n": 90,
+                "hit_rate": 0.2333,
+                "tile_recall": 0.1972,
+                "outside_flag_rate": 0.0
+              },
+              "existing": {
+                "n": 90,
+                "hit_rate": 0.0,
+                "outside_flag_rate": 0.0,
+                "map_pointing": 0.9444
+              },
+              "chance_pointing": 0.25
+            }
+          }
+        }
+      }
+    }
+  },
+  "hit_rate_gain_at_primary_budget": {
+    "blur": 0.1556,
+    "underexposure": 0.0167,
+    "overexposure": -0.1222,
+    "noise": 0.2889
+  },
+  "adoption_rule_met": false
+}

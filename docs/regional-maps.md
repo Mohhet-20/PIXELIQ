@@ -80,6 +80,24 @@ corruption-only validation variants, whose damaged tiles are known from the clea
   appear (no false placements in this test) but miss most local defects. Neither is a learned detector, and
   the evidence is synthetic: real local defects (a smudge, a blown window) were not measured.
 
+## 3b. Experiment: flags relative to the rest of the image (`ml/reports/localization_relative.md`)
+
+An alternative was tested and **not adopted**. It flags a tile that is more than *k* robust standard deviations
+from the image's other 15 tiles, with *k* chosen on train images only so that at most 5 % of clean train
+images get a flag, and was evaluated once on the same validation patches as §3a. The adoption rule, fixed
+before the run, needed at least 15 points more hits for every defect with at most 5 % clean false flags.
+
+| Defect | Deployed flags: hit / clean false flags | Relative flags: hit / clean false flags |
+|---|---|---|
+| blur | 13 % / 0 % | 29 % / 3 % |
+| underexposure | 9 % / 0 % | 11 % / 3 % |
+| overexposure | 24 % / 0 % | 11 % / 1 % |
+| noise | 0 % / 0 % | 29 % / 8 % |
+
+Relative flags help with blur and noise but are worse for overexposure, barely change underexposure, and the
+noise rule exceeds the false-flag budget on validation (8 %). The deployed flags stay unchanged. Neither kind of
+flag comes close to map pointing (82–98 % of patches), which needs no threshold; the UI already shades the maps.
+
 ## 4. How the result and the UI present them
 
 - `regions.source` is `"measurement"`. Each flag gives the rule, tile, value and threshold. `regions.notes`

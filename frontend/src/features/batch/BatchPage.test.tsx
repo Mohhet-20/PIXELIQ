@@ -40,6 +40,7 @@ describe("BatchPage", () => {
     const failed = BATCH.items[1];
     expect(rows[1]).toHaveTextContent("Failed");
     expect(rows[1]).toHaveTextContent(failed?.error?.code ?? "missing");
+    expect(rows[1]).toHaveTextContent(/Accepted formats: JPEG, PNG, WEBP, BMP\./);
     const first = BATCH.items[0]?.result;
     expect(within(rows[0] as HTMLElement).getByRole("link", { name: "Open result" })).toHaveAttribute(
       "href",
@@ -80,6 +81,27 @@ describe("BatchPage", () => {
     expect(await screen.findByRole("alert")).toHaveTextContent(
       "The upload exceeds the maximum allowed size.",
     );
+  });
+
+  it("shows the server's batch size limit when the request is too large", async () => {
+    const user = userEvent.setup();
+    mockFetch(() =>
+      jsonResponse(
+        {
+          error: {
+            code: "FILE_TOO_LARGE",
+            message: "The upload exceeds the maximum allowed size.",
+            details: { max_batch_bytes: 20 * 1024 * 1024 },
+            request_id: "r2",
+          },
+        },
+        413,
+      ),
+    );
+    renderAt(<BatchPage />);
+    await user.upload(screen.getByLabelText(/choose images/i), [imageFile("a.png")]);
+    await user.click(screen.getByRole("button", { name: "Analyse 1 image" }));
+    expect(await screen.findByRole("alert")).toHaveTextContent("A batch can be at most 20.00 MiB in total.");
   });
 });
 

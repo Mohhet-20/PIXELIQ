@@ -29,7 +29,7 @@ cd ..
 ```
 
 The dataset (`ml/datasets/`, git-ignored) is **not** needed to run or test the application. It is only needed
-to retrain or re-evaluate the model (README, "Rebuilding the model").
+to retrain or re-evaluate the model ([reproducibility.md](reproducibility.md), "Rebuilding the model").
 
 ## 3. Configuration
 

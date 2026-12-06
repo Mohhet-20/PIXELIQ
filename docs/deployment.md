@@ -81,6 +81,8 @@ Compose reads an optional `.env` file next to `compose.yaml` (see the "Docker Co
 | `PIXELIQ_PROXY_MAX_BODY` | `15424k` | nginx body limit |
 | `PIXELIQ_MAX_BATCH_FILES` / `PIXELIQ_MAX_BATCH_BYTES` | `10` / `52428800` | Batch limits (`docs/api-contract.md` §3.4). If you change the byte limit, set `PIXELIQ_PROXY_MAX_BATCH_BODY` to it + 64 KiB, in KiB. |
 | `PIXELIQ_PROXY_MAX_BATCH_BODY` | `51264k` | nginx body limit for `/api/v1/analyze/batch` (read timeout 600 s) |
+| `PIXELIQ_RATE_LIMIT` | `off` | `on` limits each client address on `POST /api/v1/analyze` and `/analyze/batch`; excess requests get `429` with code `RATE_LIMITED` and `Retry-After: 60`. Behind another proxy, or with Docker's userland proxy, every client can appear as one address, so the limit is shared. |
+| `PIXELIQ_RATE_LIMIT_RPM` / `PIXELIQ_RATE_LIMIT_BURST` | `30` / `10` | Requests a minute per address, and how many may arrive at once above that rate. Used only when the limit is on. |
 | `PIXELIQ_MAX_CONCURRENT_ANALYSES` / `PIXELIQ_MAX_WAITING_ANALYSES` | `2` / `4` | Admission gate |
 
 The image sets `PIXELIQ_ENV=production`, `PIXELIQ_DATABASE_URL=sqlite:////app/data/pixeliq.db`,

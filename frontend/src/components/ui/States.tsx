@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 
 import { ApiError } from "../../api/client";
+import { limitText } from "../../lib/limits";
 
 export function Spinner({ label }: { label: string }) {
   return (
@@ -17,6 +18,7 @@ export function Spinner({ label }: { label: string }) {
 export function ErrorNotice({ error, title = "Something went wrong" }: { error: unknown; title?: string }) {
   const apiError = error instanceof ApiError ? error : null;
   const message = apiError?.message ?? (error instanceof Error ? error.message : "Unknown error.");
+  const limit = limitText(apiError?.details);
   return (
     <div
       role="alert"
@@ -24,6 +26,7 @@ export function ErrorNotice({ error, title = "Something went wrong" }: { error: 
     >
       <p className="font-semibold">{title}</p>
       <p className="mt-1 text-ink">{message}</p>
+      {limit ? <p className="mt-1 text-ink">{limit}</p> : null}
       {apiError ? (
         <p className="mt-1 text-xs text-muted">
           Code <span className="font-mono">{apiError.code}</span>

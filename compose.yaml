@@ -54,6 +54,10 @@ services:
       PIXELIQ_PROXY_MAX_BODY: ${PIXELIQ_PROXY_MAX_BODY:-15424k}
       # Keep equal to the backend batch limit + 64 KiB (50 MiB + 64 KiB by default).
       PIXELIQ_PROXY_MAX_BATCH_BODY: ${PIXELIQ_PROXY_MAX_BATCH_BODY:-51264k}
+      # Optional per-client limit on analysis requests (off by default; docs/deployment.md).
+      PIXELIQ_RATE_LIMIT: ${PIXELIQ_RATE_LIMIT:-off}
+      PIXELIQ_RATE_LIMIT_RPM: ${PIXELIQ_RATE_LIMIT_RPM:-30}
+      PIXELIQ_RATE_LIMIT_BURST: ${PIXELIQ_RATE_LIMIT_BURST:-10}
     ports:
       - "${PIXELIQ_HTTP_BIND:-127.0.0.1}:${PIXELIQ_HTTP_PORT:-8080}:8080"
     security_opt:

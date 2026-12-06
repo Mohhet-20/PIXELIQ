@@ -14,6 +14,7 @@ COPY nginx/default.conf.template /etc/nginx/templates/default.conf.template
 COPY --from=build /app/dist /usr/share/nginx/html
 ENV PIXELIQ_BACKEND_URL=http://backend:8000 \
     PIXELIQ_PROXY_MAX_BODY=15424k     PIXELIQ_PROXY_MAX_BATCH_BODY=51264k \
+    PIXELIQ_RATE_LIMIT=off PIXELIQ_RATE_LIMIT_RPM=30 PIXELIQ_RATE_LIMIT_BURST=10 \
     NGINX_ENVSUBST_FILTER=^PIXELIQ_
 EXPOSE 8080
 HEALTHCHECK --interval=10s --timeout=3s --start-period=5s --retries=3 \

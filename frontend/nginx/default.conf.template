@@ -1,4 +1,14 @@
 # Rendered at container start (envsubst, PIXELIQ_* variables only). Serves the built UI and forwards the API.
+
+# Optional per-client rate limit on the two analysis endpoints, off by default (PIXELIQ_RATE_LIMIT=off).
+# With "on", each client address may start PIXELIQ_RATE_LIMIT_RPM analysis requests a minute, plus a burst of
+# PIXELIQ_RATE_LIMIT_BURST. With "off" the key is empty, and nginx does not count requests with an empty key.
+map "${PIXELIQ_RATE_LIMIT}" $pixeliq_rate_key {
+    on      $binary_remote_addr;
+    default "";
+}
+limit_req_zone $pixeliq_rate_key zone=pixeliq_analyze:10m rate=${PIXELIQ_RATE_LIMIT_RPM}r/m;
+
 server {
     listen 8080;
     server_name _;
@@ -16,6 +26,14 @@ server {
         add_header X-Request-ID $request_id always;
         return 413 '{"error":{"code":"FILE_TOO_LARGE","message":"The upload exceeds the maximum allowed size.","details":{},"request_id":"$request_id"}}';
     }
+    limit_req_status 429;
+    error_page 429 = @rate_limited;
+    location @rate_limited {
+        default_type application/json;
+        add_header X-Request-ID $request_id always;
+        add_header Retry-After 60 always;
+        return 429 '{"error":{"code":"RATE_LIMITED","message":"Too many analysis requests from this address. Wait a minute and try again.","details":{},"request_id":"$request_id"}}';
+    }
 
     add_header X-Content-Type-Options "nosniff" always;
     add_header X-Frame-Options "DENY" always;
@@ -31,6 +49,7 @@ server {
     # Batch uploads: the backend's batch limit plus the same multipart allowance. Files are analysed one after
     # another, so the response can take longer than a single analysis.
     location = /api/v1/analyze/batch {
+        limit_req zone=pixeliq_analyze burst=${PIXELIQ_RATE_LIMIT_BURST} nodelay;
         client_max_body_size ${PIXELIQ_PROXY_MAX_BATCH_BODY};
         proxy_pass ${PIXELIQ_BACKEND_URL};
         proxy_http_version 1.1;
@@ -39,6 +58,18 @@ server {
         proxy_set_header X-Forwarded-Proto $scheme;
         proxy_set_header X-Request-ID $request_id;
         proxy_read_timeout 600s;
+    }
+
+    # Single analyses: the same as the general API location below, plus the optional rate limit.
+    location = /api/v1/analyze {
+        limit_req zone=pixeliq_analyze burst=${PIXELIQ_RATE_LIMIT_BURST} nodelay;
+        proxy_pass ${PIXELIQ_BACKEND_URL};
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_set_header X-Request-ID $request_id;
+        proxy_read_timeout 120s;
     }
 
     location ~ ^/(api/|health$|ready$) {

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import re
 from pathlib import Path
 
@@ -52,6 +53,35 @@ def test_proxy_body_limit_matches_the_backend_limit() -> None:
     assert f"PIXELIQ_PROXY_MAX_BATCH_BODY={batch_kib}k" in dockerfile
     assert "client_max_body_size ${PIXELIQ_PROXY_MAX_BATCH_BODY};" in template
     assert "proxy_request_buffering on;" in template
+
+
+def test_rate_limit_is_optional_off_by_default_and_answers_with_the_error_envelope() -> None:
+    compose = (ROOT / "compose.yaml").read_text(encoding="utf-8")
+    dockerfile = (ROOT / "frontend/Dockerfile").read_text(encoding="utf-8")
+    template = (ROOT / "frontend/nginx/default.conf.template").read_text(encoding="utf-8")
+    assert "PIXELIQ_RATE_LIMIT: ${PIXELIQ_RATE_LIMIT:-off}" in compose
+    assert "PIXELIQ_RATE_LIMIT=off" in dockerfile
+    for name in ("PIXELIQ_RATE_LIMIT_RPM", "PIXELIQ_RATE_LIMIT_BURST"):
+        assert f"{name}: ${{{name}:-" in compose and f"{name}=" in dockerfile
+    # Only the literal value "on" produces a key; anything else leaves it empty, which nginx does not count.
+    rate_map = re.search(r'map "\$\{PIXELIQ_RATE_LIMIT\}" \$pixeliq_rate_key \{(.*?)\}', template, re.S)
+    assert rate_map is not None
+    assert re.findall(r"^\s*(\S+)\s+(\S+);", rate_map.group(1), re.M) == [
+        ("on", "$binary_remote_addr"), ("default", '""')]
+    # Applied to the two analysis endpoints only: history, model card and health are never limited.
+    limited = re.findall(r"location (= \S+) \{\n\s*limit_req zone=pixeliq_analyze", template)
+    assert limited == ["= /api/v1/analyze/batch", "= /api/v1/analyze"]
+    assert template.count("limit_req zone=") == 2
+    assert "limit_req_status 429;" in template
+    body = re.search(r"return 429 '(.*)';", template)
+    assert body is not None
+    envelope = json.loads(body.group(1).replace("$request_id", "r1"))
+    assert envelope["error"]["code"] == "RATE_LIMITED" and envelope["error"]["details"] == {}
+    # The dedicated single-analysis location forwards exactly like the general API location.
+    single = template.split("location = /api/v1/analyze {", 1)[1].split("\n    }", 1)[0]
+    general = template.split("location ~ ^/(api/|health$|ready$) {", 1)[1].split("\n    }", 1)[0]
+    assert [line.strip() for line in single.strip().splitlines()[1:]] == [
+        line.strip() for line in general.strip().splitlines()]
 
 
 def test_model_artifacts_are_mounted_read_only_not_baked_in() -> None:

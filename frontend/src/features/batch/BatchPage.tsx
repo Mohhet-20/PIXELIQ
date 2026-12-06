@@ -10,12 +10,14 @@ import { PageHeader } from "../../components/ui/PageHeader";
 import { Section } from "../../components/ui/Section";
 import { ErrorNotice, Spinner } from "../../components/ui/States";
 import { DEFECT_NAMES, QUALITY_NAMES, RELIABILITY_NAMES, bytes, qualityScore } from "../../lib/format";
+import { limitText } from "../../lib/limits";
 import { QUALITY_TONE, RELIABILITY_TONE } from "../../lib/tones";
 import { ACCEPTED_TYPES, MAX_BATCH_BYTES, MAX_BATCH_FILES, checkBatch, checkFile } from "../../lib/upload";
 
 function ResultRow({ item }: { item: BatchItem }) {
   const name = item.filename ?? `File ${String(item.index + 1)}`;
   if (item.status === "failed" || !item.result) {
+    const limit = limitText(item.error?.details);
     return (
       <tr className="border-t border-line align-top" data-testid="batch-row">
         <td className="py-2 pr-3 text-ink">{name}</td>
@@ -23,7 +25,7 @@ function ResultRow({ item }: { item: BatchItem }) {
           <Badge tone="alert">Failed</Badge>
         </td>
         <td className="py-2 pr-3 text-ink" colSpan={4}>
-          {item.error?.message ?? "This file was not analysed."}{" "}
+          {item.error?.message ?? "This file was not analysed."} {limit ? <>{limit} </> : null}
           <span className="font-mono text-xs text-muted">{item.error?.code}</span>
         </td>
       </tr>

@@ -44,7 +44,7 @@ is missing, and the missing part is named; **NOT MET**.
 | 9 | Appropriate metrics | precision, recall, F1, ROC-AUC, AP, Brier, ECE, confusion matrices, QW κ | `test_evaluation_2.md` | PASS | — |
 | 9 | Failure cases, limitations, incorrect or uncertain predictions | failure gallery, thumbnails, limitations sections | `ml/reports/failure_gallery.md`, `docs/failure-examples.md`, `docs/model-card.md` | PASS | — |
 | 10 | Explainability | evidence features with training ranges, per-image sensitivity, global importance, regional maps | `docs/explanations.md`; `test_sensitivity.py` | PASS | sensitivity is a model response, not a causal attribution |
-| 11 | Runnable outside the development environment | Docker Compose | Docker runs 1–8, five of them from clean clones (`docs/benchmarks/docker-verification.md`) | PASS | verified on Docker Engine in WSL2 only |
+| 11 | Runnable outside the development environment | Docker Compose | Docker runs 1–9, six of them from fresh clones (`docs/benchmarks/docker-verification.md`) | PASS | verified on Docker Engine in WSL2 only |
 | 11 | Setup and deployment instructions | README, `docs/deployment.md`, `docs/development.md` | — | PASS | — |
 | 11 | Docker | `backend/Dockerfile`, `frontend/Dockerfile`, `compose.yaml` | smoke test 22/22 | PASS | — |
 | 11 | Frontend and backend communicate when deployed | nginx proxies `/api/` | smoke and browser checks through nginx | PASS | — |
@@ -52,12 +52,12 @@ is missing, and the missing part is named; **NOT MET**.
 | 11 | Health / status endpoint | `GET /health`, `GET /ready` | Docker health checks; smoke | PASS | — |
 | 11 | How the model is loaded and inference performed | `docs/deployment.md` §3, `docs/development.md` §5, README *How it works* | integrity checks at start-up (`test_api_lifecycle.py`) | PASS | — |
 | 11 | Deployed URL if deployed online | not deployed online (local Compose is acceptable) | — | PASS (n/a) | — |
-| 12 | Complete source; README; database setup; API docs or examples; results and explanation; sample images; Docker config | repository; README *Results*, *API examples*, *Database*; `samples/` | — | PASS | — |
+| 12 | Complete source; README; database setup; API docs or examples; results and explanation; sample images; Docker config | repository; README *Quick start* (run, API examples) and *Results*; database setup in `docs/development.md` §6; `samples/`; reviewer guide `docs/reviewer-guide.md` | — | PASS | — |
 | 13 | Batch image analysis | `POST /api/v1/analyze/batch`, Batch page | `test_api_batch.py`; smoke | PASS | synchronous, 10 files |
 | 13 | Quality heatmaps or localisation | 4 × 4 regional measurement maps with flags, shown over the image | `ml/reports/localization.md`: on synthetic local patches the related map's extreme tile is in the patch in 61–100 % of images (chance 6–25 %); flags hit 0–42 %, with no flags outside the patch | PASS | synthetic local defects only; flags have low recall; no rule for compression or corruption |
 | 13 | Confidence calibration or uncertainty | isotonic/sigmoid calibration; reliability rule | ECE 0.005–0.019 on test; `docs/calibration-and-reliability.md`; JPEG-gap condition `ml/reports/jpeg_reliability.md`, `test_jpeg_reliability.py` | PASS | calibration holds on the synthetic distribution; JPEGs at quality 46–87 (never trained) are marked `limited` (#38) |
 | 13 | Model versioning | model version, SHA-256, schema fingerprint in every result; start-up integrity checks | `/ready`, `test_api_lifecycle.py` | PASS | — |
-| 13 | Automated backend and frontend tests | pytest (489 tests, 89 % line coverage), Vitest (49) | `scripts/verify.sh` | PASS | — |
+| 13 | Automated backend and frontend tests | pytest (508 tests, 88 % line coverage), Vitest (54) | `scripts/verify.sh` | PASS | — |
 | 13 | Performance for simultaneous requests | bounded admission (2 running, 4 waiting, 503 + Retry-After), OpenMP thread limit | `docs/benchmark.md` §0, §3.3 | PASS | measured on one machine |
 | 13 | CI/CD workflow | `.github/workflows/ci.yml` (verify script, then Docker smoke test) | the script passes locally | PARTIAL | **never run on GitHub Actions** (no remote); no deployment stage |
 | 13 | Monitoring or logging | JSON logs with request ids, `GET /metrics` | `test_observability.py`; smoke | PASS | in-memory metrics |

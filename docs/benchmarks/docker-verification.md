@@ -219,6 +219,26 @@ backend, model or feature change) and rebuilt with the layer cache (19 s).
   (`down -v`); the `pixeliq-data` volume was not touched.
 - Laptop on battery. The main stack was left running.
 
+## Run 9: limit messages and optional rate limiting, uncommitted working tree on 443637f (2026-12-07)
+
+A fresh clone of 443637f in WSL with the working tree's changes copied in (frontend limit messages, optional
+nginx rate limit, annotation tooling, experiments and documentation; no backend, model or feature change).
+Separate Compose project (`pixeliq-e`, port 8081, images tagged `check-e`), new volume.
+
+- `scripts/docker-smoke.sh`: **22 passed, 0 failed**.
+- Rate limit **off** (default): 15 rapid `POST /api/v1/analyze` all returned 201.
+- Rate limit **on** (`PIXELIQ_RATE_LIMIT=on`, 6 a minute, burst 2), frontend container recreated: 6 rapid
+  analyses returned 201, 201, 201, 429, 429, 429; a batch request while limited returned 429 with
+  `Content-Type: application/json`, `Retry-After: 60`, an `X-Request-ID` and the error envelope with code
+  `RATE_LIMITED`; 8 history requests, `/ready` and the UI page returned 200; one analysis after 11 s returned
+  201. The rendered configuration contained the `map`, `limit_req_zone` (6r/m) and two `limit_req` lines.
+- A 32 × 32 PNG returned `422 IMAGE_TOO_SMALL` with `details.min_side = 64`, single and in a batch: the values
+  the new frontend message shows.
+- Browser check with the limit off (`01_clean.png`, `02_blur.png`, `05_noise.png`, a truncated PNG): **27 of
+  27**, no console errors. A first attempt finished its checks but stopped before writing its summary, when
+  Windows refused to delete the temporary browser profile; the second attempt completed.
+- The project, its volume and its images were then removed; the main stack and `pixeliq-data` were not touched.
+
 ## Not verified
 
 - Docker Desktop, macOS and native Linux hosts.

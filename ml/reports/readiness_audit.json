@@ -1,0 +1,465 @@
+{
+  "builder": "python backend/scripts/readiness_probe.py",
+  "split": "validation",
+  "test_split_used": false,
+  "human_labelled": false,
+  "sources": 90,
+  "training_angle_range_deg": [
+    0,
+    180
+  ],
+  "training_mild_motion_length_px": [
+    5,
+    9
+  ],
+  "conditions": {
+    "clean": {
+      "n": 90,
+      "blur": 0.0111,
+      "blur_ci": [
+        0.002,
+        0.0603
+      ],
+      "corruption": 0.0778,
+      "corruption_ci": [
+        0.0382,
+        0.1519
+      ],
+      "any_defect": 0.0889,
+      "any_defect_ci": [
+        0.0457,
+        0.1657
+      ],
+      "acceptable": 0.9333,
+      "acceptable_ci": [
+        0.8621,
+        0.9691
+      ],
+      "not_supported": 0.0,
+      "not_supported_ci": [
+        0.0,
+        0.0409
+      ]
+    },
+    "motion 5 px, 0 deg": {
+      "n": 90,
+      "blur": 0.4556,
+      "blur_ci": [
+        0.3566,
+        0.5582
+      ],
+      "corruption": 0.0556,
+      "corruption_ci": [
+        0.024,
+        0.1235
+      ],
+      "any_defect": 0.5222,
+      "any_defect_ci": [
+        0.4202,
+        0.6224
+      ],
+      "acceptable": 0.2,
+      "acceptable_ci": [
+        0.1304,
+        0.2941
+      ],
+      "not_supported": 0.0,
+      "not_supported_ci": [
+        0.0,
+        0.0409
+      ]
+    },
+    "motion 5 px, 45 deg": {
+      "n": 90,
+      "blur": 0.8889,
+      "blur_ci": [
+        0.8074,
+        0.9385
+      ],
+      "corruption": 0.0444,
+      "corruption_ci": [
+        0.0174,
+        0.1088
+      ],
+      "any_defect": 0.9111,
+      "any_defect_ci": [
+        0.8343,
+        0.9543
+      ],
+      "acceptable": 0.1111,
+      "acceptable_ci": [
+        0.0615,
+        0.1926
+      ],
+      "not_supported": 0.0,
+      "not_supported_ci": [
+        0.0,
+        0.0409
+      ]
+    },
+    "motion 5 px, 90 deg": {
+      "n": 90,
+      "blur": 0.4444,
+      "blur_ci": [
+        0.3462,
+        0.5473
+      ],
+      "corruption": 0.0222,
+      "corruption_ci": [
+        0.0061,
+        0.0774
+      ],
+      "any_defect": 0.4778,
+      "any_defect_ci": [
+        0.3776,
+        0.5798
+      ],
+      "acceptable": 0.2556,
+      "acceptable_ci": [
+        0.1767,
+        0.3544
+      ],
+      "not_supported": 0.0,
+      "not_supported_ci": [
+        0.0,
+        0.0409
+      ]
+    },
+    "motion 9 px, 0 deg": {
+      "n": 90,
+      "blur": 0.6444,
+      "blur_ci": [
+        0.5415,
+        0.7356
+      ],
+      "corruption": 0.0556,
+      "corruption_ci": [
+        0.024,
+        0.1235
+      ],
+      "any_defect": 0.7111,
+      "any_defect_ci": [
+        0.6104,
+        0.7946
+      ],
+      "acceptable": 0.0222,
+      "acceptable_ci": [
+        0.0061,
+        0.0774
+      ],
+      "not_supported": 0.0,
+      "not_supported_ci": [
+        0.0,
+        0.0409
+      ]
+    },
+    "motion 9 px, 45 deg": {
+      "n": 90,
+      "blur": 0.9889,
+      "blur_ci": [
+        0.9397,
+        0.998
+      ],
+      "corruption": 0.0,
+      "corruption_ci": [
+        0.0,
+        0.0409
+      ],
+      "any_defect": 1.0,
+      "any_defect_ci": [
+        0.9591,
+        1.0
+      ],
+      "acceptable": 0.0,
+      "acceptable_ci": [
+        0.0,
+        0.0409
+      ],
+      "not_supported": 0.0,
+      "not_supported_ci": [
+        0.0,
+        0.0409
+      ]
+    },
+    "motion 9 px, 90 deg": {
+      "n": 90,
+      "blur": 0.6889,
+      "blur_ci": [
+        0.5872,
+        0.7751
+      ],
+      "corruption": 0.0111,
+      "corruption_ci": [
+        0.002,
+        0.0603
+      ],
+      "any_defect": 0.7111,
+      "any_defect_ci": [
+        0.6104,
+        0.7946
+      ],
+      "acceptable": 0.0556,
+      "acceptable_ci": [
+        0.024,
+        0.1235
+      ],
+      "not_supported": 0.0,
+      "not_supported_ci": [
+        0.0,
+        0.0409
+      ]
+    },
+    "motion 15 px, 0 deg": {
+      "n": 90,
+      "blur": 0.8333,
+      "blur_ci": [
+        0.7431,
+        0.8963
+      ],
+      "corruption": 0.0444,
+      "corruption_ci": [
+        0.0174,
+        0.1088
+      ],
+      "any_defect": 0.8556,
+      "any_defect_ci": [
+        0.7684,
+        0.9136
+      ],
+      "acceptable": 0.0,
+      "acceptable_ci": [
+        0.0,
+        0.0409
+      ],
+      "not_supported": 0.0,
+      "not_supported_ci": [
+        0.0,
+        0.0409
+      ]
+    },
+    "motion 15 px, 45 deg": {
+      "n": 90,
+      "blur": 1.0,
+      "blur_ci": [
+        0.9591,
+        1.0
+      ],
+      "corruption": 0.0,
+      "corruption_ci": [
+        0.0,
+        0.0409
+      ],
+      "any_defect": 1.0,
+      "any_defect_ci": [
+        0.9591,
+        1.0
+      ],
+      "acceptable": 0.0,
+      "acceptable_ci": [
+        0.0,
+        0.0409
+      ],
+      "not_supported": 0.0,
+      "not_supported_ci": [
+        0.0,
+        0.0409
+      ]
+    },
+    "motion 15 px, 90 deg": {
+      "n": 90,
+      "blur": 0.7889,
+      "blur_ci": [
+        0.6937,
+        0.8605
+      ],
+      "corruption": 0.0,
+      "corruption_ci": [
+        0.0,
+        0.0409
+      ],
+      "any_defect": 0.8,
+      "any_defect_ci": [
+        0.7059,
+        0.8696
+      ],
+      "acceptable": 0.0,
+      "acceptable_ci": [
+        0.0,
+        0.0409
+      ],
+      "not_supported": 0.0,
+      "not_supported_ci": [
+        0.0,
+        0.0409
+      ]
+    },
+    "motion 25 px, 0 deg": {
+      "n": 90,
+      "blur": 0.9111,
+      "blur_ci": [
+        0.8343,
+        0.9543
+      ],
+      "corruption": 0.0333,
+      "corruption_ci": [
+        0.0114,
+        0.0935
+      ],
+      "any_defect": 0.9222,
+      "any_defect_ci": [
+        0.8481,
+        0.9618
+      ],
+      "acceptable": 0.0,
+      "acceptable_ci": [
+        0.0,
+        0.0409
+      ],
+      "not_supported": 0.0,
+      "not_supported_ci": [
+        0.0,
+        0.0409
+      ]
+    },
+    "motion 25 px, 45 deg": {
+      "n": 90,
+      "blur": 1.0,
+      "blur_ci": [
+        0.9591,
+        1.0
+      ],
+      "corruption": 0.0,
+      "corruption_ci": [
+        0.0,
+        0.0409
+      ],
+      "any_defect": 1.0,
+      "any_defect_ci": [
+        0.9591,
+        1.0
+      ],
+      "acceptable": 0.0,
+      "acceptable_ci": [
+        0.0,
+        0.0409
+      ],
+      "not_supported": 0.0,
+      "not_supported_ci": [
+        0.0,
+        0.0409
+      ]
+    },
+    "motion 25 px, 90 deg": {
+      "n": 90,
+      "blur": 0.8222,
+      "blur_ci": [
+        0.7306,
+        0.8875
+      ],
+      "corruption": 0.0,
+      "corruption_ci": [
+        0.0,
+        0.0409
+      ],
+      "any_defect": 0.8333,
+      "any_defect_ci": [
+        0.7431,
+        0.8963
+      ],
+      "acceptable": 0.0,
+      "acceptable_ci": [
+        0.0,
+        0.0409
+      ],
+      "not_supported": 0.0,
+      "not_supported_ci": [
+        0.0,
+        0.0409
+      ]
+    },
+    "saturation x1.4": {
+      "n": 90,
+      "blur": 0.0111,
+      "blur_ci": [
+        0.002,
+        0.0603
+      ],
+      "corruption": 0.2778,
+      "corruption_ci": [
+        0.1958,
+        0.378
+      ],
+      "any_defect": 0.2889,
+      "any_defect_ci": [
+        0.2054,
+        0.3896
+      ],
+      "acceptable": 0.6,
+      "acceptable_ci": [
+        0.4967,
+        0.6951
+      ],
+      "not_supported": 0.0,
+      "not_supported_ci": [
+        0.0,
+        0.0409
+      ]
+    },
+    "saturation x1.8": {
+      "n": 90,
+      "blur": 0.0,
+      "blur_ci": [
+        0.0,
+        0.0409
+      ],
+      "corruption": 0.5889,
+      "corruption_ci": [
+        0.4856,
+        0.6849
+      ],
+      "any_defect": 0.6,
+      "any_defect_ci": [
+        0.4967,
+        0.6951
+      ],
+      "acceptable": 0.3556,
+      "acceptable_ci": [
+        0.2644,
+        0.4585
+      ],
+      "not_supported": 0.0,
+      "not_supported_ci": [
+        0.0,
+        0.0409
+      ]
+    },
+    "saturation x2.5": {
+      "n": 90,
+      "blur": 0.0,
+      "blur_ci": [
+        0.0,
+        0.0409
+      ],
+      "corruption": 0.8111,
+      "corruption_ci": [
+        0.7182,
+        0.8786
+      ],
+      "any_defect": 0.8333,
+      "any_defect_ci": [
+        0.7431,
+        0.8963
+      ],
+      "acceptable": 0.0889,
+      "acceptable_ci": [
+        0.0457,
+        0.1657
+      ],
+      "not_supported": 0.0,
+      "not_supported_ci": [
+        0.0,
+        0.0409
+      ]
+    }
+  }
+}
