@@ -94,7 +94,11 @@ Where the model is weak, and how that was checked:
 - **Distribution shift**: degradation strengths and types never generated in training
   ([ml/reports/stress_test.md](ml/reports/stress_test.md)). JPEG quality 70–60, typical of messaging apps,
   is flagged as compression in 34–77 % of clean images; the corruption head fires on 8 % of clean images.
-- **Real photographs**: see the status note above; nothing here is human-validated.
+- **Real photographs** (no labels; [ml/reports/real_world_inference.md](ml/reports/real_world_inference.md)):
+  the service handled all 58 phone photographs, and lossless PNG/WebP copies and EXIF-rotated copies gave
+  identical predictions. All 58 are WhatsApp JPEGs of quality ≈ 75, inside the never-labelled 46–87 gap, and
+  19 are flagged as compression; 3 are flagged as corrupted, none with a visible corruption artefact
+  ([docs/real-world-evaluation.md](docs/real-world-evaluation.md) §8). Nothing here is human-validated.
 
 ## Run with Docker
 
@@ -228,7 +232,7 @@ Every item of the original brief, with its evidence: [docs/assessment-traceabili
 | [docs/model-card.md](docs/model-card.md) | Intended use, data, evaluation results and limitations of the frozen model |
 | [docs/deployment.md](docs/deployment.md) | Docker Compose: containers, configuration, data, logs and metrics, verification |
 | [docs/reproducibility.md](docs/reproducibility.md) | What is pinned, how to regenerate each artifact and report, `scripts/verify.sh`, CI |
-| [docs/real-world-evaluation.md](docs/real-world-evaluation.md) | Protocol, annotation template and script for a real-world evaluation (not yet performed: 58 photos await human labels; §7 has an exploratory AI-label check) |
+| [docs/real-world-evaluation.md](docs/real-world-evaluation.md) | Protocol, annotation template and script for a real-world evaluation (not yet performed: 58 photos await human labels; §7 has an exploratory AI-label check; §8 the production run on them) |
 | [docs/calibration-and-reliability.md](docs/calibration-and-reliability.md) | What is calibrated, reliability tables, distribution-shift stress test and the limits of the out-of-distribution rule |
 | [docs/explanations.md](docs/explanations.md) | Evidence, per-image sensitivity and the validation failure gallery |
 | [docs/regional-maps.md](docs/regional-maps.md) | Regional measurement maps, "unusual region" thresholds and how often they fire |

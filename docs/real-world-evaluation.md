@@ -19,6 +19,8 @@ as an informal pilot.
   synthetically distorted copies, which this protocol excludes.
 - **AI-generated labels (exploratory only).** Because no human annotator was available, an AI model
   labelled the 58 photographs in a separate file. That is not the evaluation this protocol describes; see §7.
+- **Production run without labels.** The service was run on all 58 photographs with controlled variants
+  (formats, orientation, re-encoding); behaviour and findings, not accuracy, in §8.
 
 ## 1. Goal
 
@@ -209,3 +211,51 @@ warning on any of them.
 **What it suggests, with those caveats.** Agreement on mild, naturally occurring defects is far lower than on
 the synthetic test split, the model is more sensitive than the AI labeller to compression in re-encoded JPEGs,
 and the reliability rule did not flag these images. Only a human-labelled run can confirm or refute this.
+
+## 8. Production inference run on the 58 photographs (no labels needed)
+
+`python backend/scripts/real_world_inference.py` (2026-12-06) posts every photograph to a real uvicorn server,
+reads each result back from the history and compares it with variants of the same photograph whose effect is
+known in advance. Aggregates: [`ml/reports/real_world_inference.md`](../ml/reports/real_world_inference.md);
+per-image results stay in the git-ignored `evaluation/real-world/results_inference/`. It uses no labels, so it
+measures how the service behaves on these files, **not** how accurate it is.
+
+**Service behaviour: no defect found.** All 58 were accepted and analysed; reported dimensions matched the files;
+the history returned exactly the uploaded result for all 58. The files carry no EXIF at all (WhatsApp removes
+it), so orientation was tested on a variant: the same pixels stored rotated by 90° with EXIF orientation 6 gave
+the identical prediction (largest probability change 0) and the correct displayed size for all 58. Lossless
+PNG and lossless WebP copies of the decoded pixels also gave identical predictions.
+
+**What the model says.** ACCEPTABLE 23, DEGRADED 30, DEFECTIVE 5; no defect detected on 35; compression 19,
+blur 8, corruption 3, underexposure 2, overexposure 1, noise 0; reliability `supported` on all 58.
+
+**Compression is extrapolated on every photograph.** All 58 files have the same quantisation tables, an
+estimated JPEG quality of 75 (IJG table fit). The generator never labels qualities 46–87 (`ml/configs/dataset.toml`),
+so this is exactly the gap the stress test probes, where the compression head moves from mostly absent (q80)
+to mostly present (q60) (`ml/reports/stress_test.md`). On these photographs its probability is spread across
+the whole range (deciles 0.00 … 1.00), and 19 cross the threshold. Those 19 decisions are not wrong or right
+by any label: they reflect an encoding quality the model was not trained to judge. The controlled re-encodes
+behave as expected: at quality 40 and 20 (inside the training's mild and moderate bands) compression is
+detected on 58 of 58; at quality 95 every decision equals the original's, because re-encoding at a higher
+quality does not remove the existing blocking.
+
+**Corruption detections.** Three photographs are flagged as corrupted: two camera photographs of screens
+(moiré, a dark cinema surround) and one ordinary well-lit photograph of food. On inspection (by the assistant,
+not a ground truth) none shows band loss, shuffled blocks, a dropped channel or truncation. The screen photos
+are content outside the training data that the reliability rule does not catch; the food photograph is a plain
+false positive.
+
+**Latency depends on the laptop's power state.** On the first run, server processing was about 350 ms per
+photograph (1280 px long side); later runs, with the laptop on battery, took about 1 s, including 150 repeated
+requests for one image with no upward drift (so no slowdown with request count). The figures in
+`docs/benchmark.md` were measured separately and are not replaced by these.
+
+**Possible improvements (not implemented; each needs a decision first).**
+- *Report the JPEG quality gap without touching the model:* estimate the upload's JPEG quality from its
+  quantisation tables and add a reliability condition when it lies in 46–87. Service-level only (no model,
+  feature or threshold change); validate on the stress-test JPEG conditions and on these 58 files.
+- *Label the gap:* give qualities 46–87 a defined label and retrain. This changes the dataset definition,
+  invalidates the frozen model's test evidence and needs a new, untouched test split; it should only follow
+  a human decision on where "compression" begins, ideally informed by human labels of real photographs.
+- *Screens and moiré:* add camera-photographed screens to the reference data used by the reliability rule, so
+  such images are reported as out of distribution rather than corrupted.

@@ -5,3 +5,4 @@ annotations*.csv
 results/
 source_manifest.csv
 results_ai_exploratory/
+results_inference/
