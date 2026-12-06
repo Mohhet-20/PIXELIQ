@@ -48,6 +48,8 @@ The integrity steps fail if:
 - the feature engine or golden vectors differ from the Phase 2 commit `8ec1edc`.
 
 `.github/workflows/ci.yml` runs the same script, then the Docker Compose smoke test (`docs/deployment.md` §6).
+**It has not run on GitHub Actions**, because the repository has not been pushed to a remote; only the
+script and the smoke test have been run locally.
 
 ## 4. Docker
 
