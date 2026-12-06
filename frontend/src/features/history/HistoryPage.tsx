@@ -5,6 +5,8 @@ import { useHistory } from "../../api/queries";
 import type { DefectType, QualityClass, ReliabilityStatus } from "../../api/types";
 import { DEFECTS, QUALITY_CLASSES } from "../../api/types";
 import { Badge } from "../../components/ui/Badge";
+import { BUTTON } from "../../components/ui/button";
+import { PageHeader } from "../../components/ui/PageHeader";
 import { EmptyState, ErrorNotice, Spinner } from "../../components/ui/States";
 import {
   DEFECT_NAMES,
@@ -33,7 +35,7 @@ function Select<T extends string>({
     <label className="flex flex-col gap-1 text-xs text-muted">
       {label}
       <select
-        className="rounded-lg border border-line bg-surface px-2 py-1.5 text-sm text-ink"
+        className="min-w-40 rounded-lg border border-line bg-surface px-2.5 py-1.5 text-sm text-ink shadow-xs"
         value={value ?? ""}
         onChange={(event) => {
           onChange(event.target.value === "" ? undefined : (event.target.value as T));
@@ -64,14 +66,15 @@ export function HistoryPage() {
 
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className="text-2xl font-semibold tracking-tight text-ink">History</h1>
-        <p className="mt-2 text-sm text-muted">
-          Stored results, newest first. Images are not stored, only their measurements and predictions.
-        </p>
-      </div>
+      <PageHeader title="History">
+        Stored results, newest first. Images are not stored, only their measurements and predictions.
+      </PageHeader>
 
-      <div className="flex flex-wrap items-end gap-4">
+      <div
+        role="group"
+        aria-label="Filters"
+        className="flex flex-wrap items-end gap-4 rounded-xl border border-line bg-surface px-4 py-3 shadow-xs"
+      >
         <Select
           label="Quality class"
           value={qualityClass}
@@ -122,7 +125,10 @@ export function HistoryPage() {
       {page && page.items.length > 0 ? (
         <ul aria-label="Stored analyses" className="space-y-3 sm:hidden">
           {page.items.map((item) => (
-            <li key={item.id} className="rounded-xl border border-line bg-surface px-4 py-3 text-sm">
+            <li
+              key={item.id}
+              className="rounded-xl border border-line bg-surface px-4 py-3 text-sm shadow-xs"
+            >
               <Link to={`/analyses/${item.id}`} className="font-medium text-accent hover:underline">
                 {dateTime(item.created_at)}
               </Link>
@@ -154,9 +160,9 @@ export function HistoryPage() {
       ) : null}
 
       {page && page.items.length > 0 ? (
-        <div className="hidden overflow-x-auto rounded-xl border border-line bg-surface sm:block">
+        <div className="hidden overflow-x-auto rounded-xl border border-line bg-surface shadow-xs sm:block">
           <table className="w-full min-w-[48rem] text-left text-sm">
-            <thead className="border-b border-line text-xs text-muted">
+            <thead className="border-b border-line bg-canvas/60 text-xs text-muted">
               <tr>
                 <th className="px-4 py-2 font-medium">Analysed</th>
                 <th className="px-4 py-2 font-medium">File</th>
@@ -220,7 +226,7 @@ export function HistoryPage() {
           <div className="flex gap-2">
             <button
               type="button"
-              className="rounded-lg border border-line bg-surface px-3 py-1.5 disabled:opacity-50"
+              className={BUTTON.secondary}
               disabled={offset === 0 || query.isFetching}
               onClick={() => {
                 setOffset(Math.max(0, offset - PAGE_SIZE));
@@ -230,7 +236,7 @@ export function HistoryPage() {
             </button>
             <button
               type="button"
-              className="rounded-lg border border-line bg-surface px-3 py-1.5 disabled:opacity-50"
+              className={BUTTON.secondary}
               disabled={last >= page.total || query.isFetching}
               onClick={() => {
                 setOffset(offset + PAGE_SIZE);

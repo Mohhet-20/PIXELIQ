@@ -14,6 +14,7 @@
   --color-faint: #8a93a2;
 
   --color-accent: #1f4fd1;
+  --color-accent-strong: #1a42b0;
   --color-accent-soft: #e8eefc;
 
   --color-ok: #17663a;
@@ -37,6 +38,7 @@
   }
   body {
     @apply bg-canvas text-ink font-sans antialiased;
+    text-rendering: optimizeLegibility;
   }
   :focus-visible {
     @apply outline-2 outline-offset-2 outline-accent;

@@ -16,7 +16,8 @@ describe("ModelPage", () => {
 
     expect(await screen.findByText(CARD.model_version)).toBeInTheDocument();
     expect(fetchMock.mock.calls[0]?.[0]).toBe("/api/v1/model");
-    expect(screen.getByText(/\), not calibrated;/)).toBeInTheDocument(); // the severity row, not the notes
+    // the severity row, not the notes
+    expect(screen.getByText(new RegExp(`${CARD.severity.approach}, not calibrated;`))).toBeInTheDocument();
     // Frozen thresholds, rendered from the API values (blur 0.4911 -> 49.1%).
     expect(screen.getByText("49.1%")).toBeInTheDocument();
     // Validation figures are labelled as optimistic, and come from the API rather than the page.
@@ -57,14 +58,14 @@ describe("ModelPage", () => {
     expect(presence).toHaveTextContent(CARD.presence.threshold_objective);
 
     const severity = value("Severity heads");
-    expect(severity).toHaveTextContent(
-      `${CARD.severity.family} (${CARD.severity.approach}), not calibrated;`,
-    );
+    expect(severity).toHaveTextContent(CARD.severity.family);
+    expect(severity).toHaveTextContent(`${CARD.severity.approach}, not calibrated;`);
     expect(severity).toHaveTextContent(CARD.severity.decision);
     expect(severity).not.toHaveTextContent(/calibrated \(/); // severity never claims a calibrator
 
     const quality = value("Quality classifier");
-    expect(quality).toHaveTextContent(`${CARD.quality.family}, calibrated (${CARD.quality.calibration})`);
+    expect(quality).toHaveTextContent(CARD.quality.family);
+    expect(quality).toHaveTextContent(`, calibrated (${CARD.quality.calibration})`);
 
     expect(
       screen.getByText(new RegExp(`flags ${percent(CARD.reliability_rule.validation_flag_rate)}`)),

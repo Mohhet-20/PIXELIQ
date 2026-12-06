@@ -25,7 +25,7 @@ export function DefectCard({ defect, caution }: { defect: DefectResult; caution?
   const { presence, severity, agreement } = defect;
   return (
     <article
-      className={`flex flex-col rounded-xl border bg-surface ${agreement.consistent ? "border-line" : "border-warn/50"}`}
+      className={`flex flex-col rounded-xl border bg-surface shadow-xs ${agreement.consistent ? "border-line" : "border-warn/50"}`}
       aria-label={name}
       data-testid={`defect-${defect.type}`}
     >

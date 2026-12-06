@@ -1,8 +1,9 @@
 import { useModelCard } from "../../api/queries";
 import { DEFECTS } from "../../api/types";
+import { PageHeader } from "../../components/ui/PageHeader";
 import { Section } from "../../components/ui/Section";
 import { ErrorNotice, Spinner } from "../../components/ui/States";
-import { DEFECT_NAMES, percent, shortHash } from "../../lib/format";
+import { DEFECT_NAMES, dateTime, modelFamily, percent, sentenceCase, shortHash } from "../../lib/format";
 
 function Row({ label, children }: { label: string; children: React.ReactNode }) {
   return (
@@ -10,6 +11,18 @@ function Row({ label, children }: { label: string; children: React.ReactNode }) 
       <dt className="text-sm text-muted">{label}</dt>
       <dd className="text-sm text-ink">{children}</dd>
     </div>
+  );
+}
+
+/** A readable model family with its scikit-learn identifier, so the page still shows exactly what is deployed. */
+function Family({ id }: { id: string }) {
+  const name = modelFamily(id);
+  return name === id ? (
+    <span className="font-mono text-xs">{id}</span>
+  ) : (
+    <>
+      {name} (<span className="font-mono text-xs">{id}</span>)
+    </>
   );
 }
 
@@ -24,13 +37,10 @@ export function ModelPage() {
   const query = useModelCard();
   return (
     <div className="space-y-6">
-      <div className="max-w-3xl">
-        <h1 className="text-2xl font-semibold tracking-tight text-ink">Model</h1>
-        <p className="mt-2 text-sm text-muted">
-          Read from the deployed release's metadata and feature reference. Test results and their history are
-          in the repository reports (ml/reports/test_evaluation.md and test_evaluation_2.md).
-        </p>
-      </div>
+      <PageHeader title="Model">
+        The release this server runs, read from its metadata and feature reference. Test-split results are in
+        the repository reports (<span className="font-mono text-xs">ml/reports/test_evaluation_2.md</span>).
+      </PageHeader>
       {query.isPending ? <Spinner label="Loading model information…" /> : null}
       {query.isError ? <ErrorNotice error={query.error} title="Model information is unavailable" /> : null}
       {query.isSuccess ? (
@@ -40,7 +50,7 @@ export function ModelPage() {
               <Row label="Version">
                 <span className="font-mono text-xs">{query.data.model_version}</span>
               </Row>
-              <Row label="Trained">{query.data.created_at}</Row>
+              <Row label="Trained">{dateTime(query.data.created_at)}</Row>
               <Row label="Model SHA-256">
                 <span className="font-mono text-xs">{shortHash(query.data.model_sha256, 24)}…</span>
               </Row>
@@ -49,15 +59,15 @@ export function ModelPage() {
                 <span className="font-mono text-xs">{shortHash(query.data.feature_fingerprint, 24)}…</span>
               </Row>
               <Row label="Presence heads">
-                {query.data.presence.family}, calibrated ({query.data.presence.calibration}); thresholds
-                chosen by {query.data.presence.threshold_objective} on training cross-validation
+                <Family id={query.data.presence.family} />, calibrated ({query.data.presence.calibration});
+                thresholds chosen by {query.data.presence.threshold_objective}
               </Row>
               <Row label="Severity heads">
-                {query.data.severity.family} ({query.data.severity.approach}), not calibrated;{" "}
+                <Family id={query.data.severity.family} />, {query.data.severity.approach}, not calibrated;{" "}
                 {query.data.severity.decision}
               </Row>
               <Row label="Quality classifier">
-                {query.data.quality.family}, calibrated ({query.data.quality.calibration})
+                <Family id={query.data.quality.family} />, calibrated ({query.data.quality.calibration})
               </Row>
             </dl>
           </Section>
@@ -90,7 +100,7 @@ export function ModelPage() {
           </Section>
 
           <Section title="Reliability rule" source="Built from the train and validation splits only.">
-            <p className="text-sm text-ink">{query.data.reliability_rule.method}.</p>
+            <p className="text-sm text-ink">{sentenceCase(query.data.reliability_rule.method)}.</p>
             <p className="mt-1 text-sm text-muted">
               k = {query.data.reliability_rule.k} ({query.data.reliability_rule.k_selection}); flags{" "}
               {percent(query.data.reliability_rule.validation_flag_rate)} of validation images.

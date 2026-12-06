@@ -2,6 +2,7 @@ import { Link, useParams } from "react-router";
 
 import { ApiError } from "../../api/client";
 import { useAnalysis } from "../../api/queries";
+import { PageHeader } from "../../components/ui/PageHeader";
 import { EmptyState, ErrorNotice, Spinner } from "../../components/ui/States";
 import { AnalysisView } from "./AnalysisView";
 
@@ -11,8 +12,10 @@ export function AnalysisDetailPage() {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <h1 className="text-2xl font-semibold tracking-tight text-ink">Saved analysis</h1>
+      <div className="flex flex-wrap items-start justify-between gap-2">
+        <PageHeader title="Saved analysis">
+          The stored measurements and predictions of an earlier analysis.
+        </PageHeader>
         <Link to="/history" className="text-sm font-medium text-accent hover:underline">
           ← Back to history
         </Link>

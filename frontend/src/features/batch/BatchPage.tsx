@@ -4,6 +4,9 @@ import { Link } from "react-router";
 import { useAnalyzeBatch } from "../../api/queries";
 import type { BatchItem } from "../../api/types";
 import { Badge } from "../../components/ui/Badge";
+import { BUTTON } from "../../components/ui/button";
+import { Icon } from "../../components/ui/Icon";
+import { PageHeader } from "../../components/ui/PageHeader";
 import { Section } from "../../components/ui/Section";
 import { ErrorNotice, Spinner } from "../../components/ui/States";
 import { DEFECT_NAMES, QUALITY_NAMES, RELIABILITY_NAMES, bytes, qualityScore } from "../../lib/format";
@@ -67,20 +70,20 @@ export function BatchPage() {
 
   return (
     <div className="space-y-8">
-      <div className="max-w-3xl">
-        <h1 className="text-2xl font-semibold tracking-tight text-ink">Analyse several images</h1>
-        <p className="mt-2 text-sm text-muted">
-          Up to {MAX_BATCH_FILES} images ({bytes(MAX_BATCH_BYTES)} in total). The server analyses them one
-          after another with the same model as a single upload and stores each result in the history. A file
-          that cannot be analysed is reported on its own row; the others are still analysed.
-        </p>
-      </div>
+      <PageHeader title="Analyse several images">
+        Up to {MAX_BATCH_FILES} images ({bytes(MAX_BATCH_BYTES)} in total). Each image is analysed with the
+        same model as a single upload and stored in the history. A file that cannot be analysed is reported on
+        its own row; the others are still analysed.
+      </PageHeader>
 
       <div className="max-w-3xl space-y-4">
         <label
           htmlFor={inputId}
-          className="flex min-h-32 cursor-pointer flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed border-line bg-surface px-6 py-6 text-center hover:border-accent/60"
+          className="flex min-h-32 cursor-pointer flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed border-line bg-surface px-6 py-6 text-center transition-colors hover:border-accent/60"
         >
+          <span className="mb-1 flex h-10 w-10 items-center justify-center rounded-full bg-accent-soft text-accent">
+            <Icon name="upload" />
+          </span>
           <span className="text-sm font-semibold text-ink">Choose images</span>
           <span className="text-xs text-muted">JPEG, PNG, WebP or BMP · checked again by the server</span>
           <input
@@ -99,9 +102,12 @@ export function BatchPage() {
         </label>
 
         {files.length > 0 ? (
-          <ul className="space-y-1 text-sm" aria-label="Chosen files">
+          <ul
+            className="divide-y divide-line rounded-xl border border-line bg-surface text-sm shadow-xs"
+            aria-label="Chosen files"
+          >
             {files.map((file, index) => (
-              <li key={`${file.name}-${String(index)}`} className="flex flex-wrap gap-2">
+              <li key={`${file.name}-${String(index)}`} className="flex flex-wrap gap-x-3 gap-y-1 px-4 py-2">
                 <span className="text-ink">{file.name}</span>
                 <span className="tabular text-muted">{bytes(file.size)}</span>
                 {problems[index] ? (
@@ -123,7 +129,7 @@ export function BatchPage() {
           onClick={() => {
             batch.mutate(files);
           }}
-          className="rounded-lg bg-accent px-4 py-2 text-sm font-semibold text-white disabled:cursor-not-allowed disabled:opacity-50"
+          className={BUTTON.primary}
         >
           Analyse {files.length > 0 ? `${String(files.length)} ` : ""}
           {files.length === 1 ? "image" : "images"}

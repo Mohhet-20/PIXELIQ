@@ -9,6 +9,16 @@ export const DEFECT_NAMES: Record<DefectType, string> = {
   corruption: "Corruption / severe degradation",
 };
 
+/** One line per defect, describing what the training data contained for it (ml/data_engineering). */
+export const DEFECT_DESCRIPTIONS: Record<DefectType, string> = {
+  blur: "Lost fine detail: defocus, camera shake or motion.",
+  underexposure: "Too dark, with shadow detail lost.",
+  overexposure: "Too bright, with highlights clipped.",
+  noise: "Random grain, as from low light or high ISO.",
+  compression: "JPEG blocking and ringing from strong compression.",
+  corruption: "Damaged data: missing bands, shuffled blocks, a dropped channel, a truncated file.",
+};
+
 export const QUALITY_NAMES: Record<QualityClass, string> = {
   ACCEPTABLE: "Acceptable",
   DEGRADED: "Degraded",
@@ -28,13 +38,13 @@ export const RELIABILITY_NAMES: Record<ReliabilityStatus, string> = {
   out_of_distribution: "Out of distribution",
 };
 
-/** A probability as a percentage. Values that would round to 0 or 100 without being exactly 0 or 1 are shown as
- * "<0.1%" or ">99.9%", so a small probability is never presented as an exact zero. */
 /** The 0–100 quality score, rounded to a whole number for display. */
 export function qualityScore(value: number): string {
   return `${Math.round(value)}`;
 }
 
+/** A probability as a percentage. Values that would round to 0 or 100 without being exactly 0 or 1 are shown as
+ * "<0.1%" or ">99.9%", so a small probability is never presented as an exact zero. */
 export function percent(value: number, digits = 1): string {
   const step = 10 ** -digits;
   const scaled = value * 100;
@@ -78,4 +88,18 @@ export function pointChange(change: number): string {
   const points = change * 100;
   if (Math.abs(points) < 0.05) return "no change";
   return `${points > 0 ? "+" : "−"}${Math.abs(points).toFixed(1)} pp`;
+}
+
+const MODEL_FAMILIES: Record<string, string> = {
+  hist_gradient_boosting: "Histogram gradient boosting",
+};
+
+/** A readable name for a scikit-learn model family identifier; unknown identifiers are shown unchanged. */
+export function modelFamily(id: string): string {
+  return MODEL_FAMILIES[id] ?? id;
+}
+
+/** The text with its first letter in upper case (for sentences that come from machine-readable metadata). */
+export function sentenceCase(text: string): string {
+  return text.charAt(0).toUpperCase() + text.slice(1);
 }

@@ -1,5 +1,7 @@
 import { type QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, NavLink, Outlet, Route, Routes } from "react-router";
+import { BrowserRouter, Link, NavLink, Outlet, Route, Routes } from "react-router";
+
+import { EmptyState } from "../components/ui/States";
 
 import { AnalysisDetailPage } from "../features/analysis/AnalysisDetailPage";
 import { AnalyzePage } from "../features/analysis/AnalyzePage";
@@ -24,9 +26,9 @@ export function Layout() {
       >
         Skip to content
       </a>
-      <header className="border-b border-line bg-surface">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 py-3 sm:px-6">
-          <NavLink to="/" className="flex items-center gap-2" aria-label="PIXELIQ home">
+      <header className="sticky top-0 z-10 border-b border-line bg-surface/95 backdrop-blur-sm">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 py-3 sm:px-6">
+          <NavLink to="/" className="flex items-center gap-2.5" aria-label="PIXELIQ home">
             <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true">
               <rect x="1" y="1" width="9" height="9" rx="2" className="fill-accent" />
               <rect x="12" y="1" width="9" height="9" rx="2" className="fill-accent/45" />
@@ -34,6 +36,9 @@ export function Layout() {
               <rect x="12" y="12" width="9" height="9" rx="2" className="fill-ink" />
             </svg>
             <span className="text-base font-semibold tracking-tight text-ink">PIXELIQ</span>
+            <span className="hidden border-l border-line pl-2.5 text-sm text-muted md:inline">
+              Image quality analysis
+            </span>
           </NavLink>
           <nav aria-label="Main">
             <ul className="flex gap-1">
@@ -59,11 +64,26 @@ export function Layout() {
       <main id="main" className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
         <Outlet />
       </main>
-      <footer className="mx-auto max-w-7xl px-4 pb-8 text-xs text-muted sm:px-6">
-        Results come from models trained on synthetic degradations; real-world accuracy has not been
-        established.
+      <footer className="mx-auto max-w-7xl border-t border-line px-4 py-6 text-xs leading-5 text-muted sm:px-6">
+        <p>
+          Results come from models trained on synthetic degradations; real-world accuracy has not been
+          established.
+        </p>
+        <p className="mt-1">
+          Analysis runs on this server with a frozen model. No image is sent to an external service.
+        </p>
       </footer>
     </div>
+  );
+}
+
+function NotFound() {
+  return (
+    <EmptyState title="This page does not exist">
+      <Link to="/" className="font-medium text-accent hover:underline">
+        Analyse an image
+      </Link>
+    </EmptyState>
   );
 }
 
@@ -76,7 +96,7 @@ export function AppRoutes() {
         <Route path="history" element={<HistoryPage />} />
         <Route path="analyses/:id" element={<AnalysisDetailPage />} />
         <Route path="model" element={<ModelPage />} />
-        <Route path="*" element={<p className="text-sm text-muted">This page does not exist.</p>} />
+        <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>
   );

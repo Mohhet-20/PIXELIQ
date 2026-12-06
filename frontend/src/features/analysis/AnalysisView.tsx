@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Link } from "react-router";
 
 import type { AnalysisResult, QualityClass } from "../../api/types";
@@ -60,6 +61,9 @@ interface AnalysisViewProps {
 export function AnalysisView({ result, previewUrl = null, showPermalink = false }: AnalysisViewProps) {
   const { image, quality, reliability, summary } = result;
   const detected = summary.detected_defects.map((d) => DEFECT_NAMES[d]);
+  // The preview URL the browser could not draw; compared with the current URL, so a new upload starts clean.
+  const [failedUrl, setFailedUrl] = useState<string | null>(null);
+  const previewFailed = previewUrl !== null && failedUrl === previewUrl;
   return (
     <div className="space-y-6" data-testid="analysis-view">
       <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)]">
@@ -74,12 +78,19 @@ export function AnalysisView({ result, previewUrl = null, showPermalink = false 
             ) : null
           }
         >
-          {previewUrl ? (
+          {previewUrl && !previewFailed ? (
             <img
               src={previewUrl}
               alt={image.filename ? `Analysed image ${image.filename}` : "Analysed image"}
               className="mb-4 max-h-56 w-full rounded-lg bg-canvas object-contain"
+              onError={() => {
+                setFailedUrl(previewUrl);
+              }}
             />
+          ) : previewUrl ? (
+            <p className="mb-4 rounded-lg bg-canvas px-3 py-2 text-xs text-muted">
+              This browser cannot display the image; the analysis below was made by the server.
+            </p>
           ) : (
             <p className="mb-4 rounded-lg bg-canvas px-3 py-2 text-xs text-muted">
               The image itself is not stored; this record keeps the measurements and predictions only.
@@ -109,23 +120,23 @@ export function AnalysisView({ result, previewUrl = null, showPermalink = false 
           title="Overall quality"
           source={`Separate ML classifier, calibrated (${quality.calibration_method}). Not derived from the defect results.`}
         >
-          <div className="mb-4 flex items-baseline gap-2" aria-label="Quality score">
-            <span className="tabular text-3xl font-semibold text-ink">{qualityScore(quality.score)}</span>
-            <span className="text-sm text-muted">/ 100 quality score</span>
+          <div className="flex flex-wrap items-end justify-between gap-3">
+            <div className="flex items-baseline gap-2" aria-label="Quality score">
+              <span className="tabular text-4xl font-semibold tracking-tight text-ink">
+                {qualityScore(quality.score)}
+              </span>
+              <span className="text-sm text-muted">/ 100 quality score</span>
+            </div>
+            <div className="flex flex-wrap items-center gap-2">
+              <Badge tone={QUALITY_TONE[quality.predicted_class]}>
+                {QUALITY_NAMES[quality.predicted_class]}
+              </Badge>
+              <Badge tone={RELIABILITY_TONE[reliability.status]}>
+                {RELIABILITY_NAMES[reliability.status]}
+              </Badge>
+            </div>
           </div>
-          <p className="mb-4 text-xs text-muted">
-            The score is the classifier's expected quality class on a 0–100 scale: 100 × P(acceptable) + 50 ×
-            P(degraded) + 0 × P(defective). The 50 is a chosen equal spacing of the three classes, not a
-            measured value. P(acceptable) is {percent(quality.probabilities.ACCEPTABLE)}. It is a model
-            output, calibrated on synthetic validation data, not a human rating of perceived quality.
-          </p>
-          <div className="flex flex-wrap items-center gap-3">
-            <Badge tone={QUALITY_TONE[quality.predicted_class]}>
-              {QUALITY_NAMES[quality.predicted_class]}
-            </Badge>
-            <Badge tone={RELIABILITY_TONE[reliability.status]}>{RELIABILITY_NAMES[reliability.status]}</Badge>
-          </div>
-          <div className="mt-4 space-y-1.5">
+          <div className="mt-5 space-y-1.5">
             {QUALITY_CLASSES.map((cls) => (
               <ProbabilityBar
                 key={cls}
@@ -147,6 +158,12 @@ export function AnalysisView({ result, previewUrl = null, showPermalink = false 
               problem none of the presence models detects.
             </p>
           ) : null}
+          <p className="mt-4 border-t border-line pt-3 text-xs leading-5 text-muted">
+            The score is the classifier's expected quality class on a 0–100 scale: 100 × P(acceptable) + 50 ×
+            P(degraded) + 0 × P(defective). The 50 is a chosen equal spacing of the three classes, not a
+            measured value. P(acceptable) is {percent(quality.probabilities.ACCEPTABLE)}. It is a model
+            output, calibrated on synthetic validation data, not a human rating of perceived quality.
+          </p>
         </Section>
       </div>
 
@@ -163,7 +180,12 @@ export function AnalysisView({ result, previewUrl = null, showPermalink = false 
       ) : null}
 
       <section aria-label="Defects">
-        <h2 className="mb-3 text-sm font-semibold text-ink">Defect predictions</h2>
+        <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
+          <h2 className="text-sm font-semibold text-ink">Defect predictions</h2>
+          <p className="text-xs text-muted">
+            {detected.length} of {result.defects.length} detected · presence is calibrated, severity is not
+          </p>
+        </div>
         <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
           {result.defects.map((defect) => (
             <DefectCard key={defect.type} defect={defect} caution={cautionFor(defect.type, result)} />

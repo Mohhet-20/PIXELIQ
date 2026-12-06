@@ -1,7 +1,10 @@
 import { useEffect, useState } from "react";
 
 import { useAnalyzeImage } from "../../api/queries";
+import { DEFECTS } from "../../api/types";
+import { PageHeader } from "../../components/ui/PageHeader";
 import { ErrorNotice, Spinner } from "../../components/ui/States";
+import { DEFECT_DESCRIPTIONS, DEFECT_NAMES } from "../../lib/format";
 import { AnalysisView } from "./AnalysisView";
 import { UploadPanel } from "./UploadPanel";
 
@@ -20,6 +23,33 @@ function useElapsedSeconds(active: boolean, startedAt: number): number {
   return Math.max(0, Math.floor((now - startedAt) / 1000));
 }
 
+/** What the models look for and how a result is produced: orientation for a first visit, next to the upload. */
+function AboutPanel() {
+  return (
+    <aside
+      aria-label="What PIXELIQ checks"
+      className="rounded-xl border border-line bg-surface px-5 py-4 text-sm shadow-xs"
+    >
+      <h2 className="font-semibold text-ink">What PIXELIQ checks</h2>
+      <dl className="mt-3 space-y-2.5">
+        {DEFECTS.map((defect) => (
+          <div key={defect}>
+            <dt className="font-medium text-ink">{DEFECT_NAMES[defect]}</dt>
+            <dd className="text-xs leading-5 text-muted">{DEFECT_DESCRIPTIONS[defect]}</dd>
+          </div>
+        ))}
+      </dl>
+      <h2 className="mt-5 font-semibold text-ink">How a result is produced</h2>
+      <ol className="mt-2 list-decimal space-y-1 pl-5 text-xs leading-5 text-muted">
+        <li>The file is checked and decoded, and the image is scaled to at most 1024 px.</li>
+        <li>60 measurements cover sharpness, exposure, contrast, noise, compression and data damage.</li>
+        <li>Frozen models give each defect's probability and severity, and an overall quality class.</li>
+        <li>The measurements are compared with the training data to say how far to trust the result.</li>
+      </ol>
+    </aside>
+  );
+}
+
 export function AnalyzePage() {
   const analyze = useAnalyzeImage();
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
@@ -35,28 +65,27 @@ export function AnalyzePage() {
 
   return (
     <div className="space-y-8">
-      <div className="max-w-3xl">
-        <h1 className="text-2xl font-semibold tracking-tight text-ink">Analyse an image</h1>
-        <p className="mt-2 text-sm text-muted">
-          PIXELIQ measures 60 statistics of the pixels and runs a frozen model trained on synthetic
-          degradations: blur, exposure, noise, compression artifacts and corruption. It does not recognise
-          objects or judge aesthetics. Everything runs on this server; the image is not stored.
-        </p>
-      </div>
+      <PageHeader title="Analyse an image">
+        PIXELIQ checks an image for six technical defects and rates its overall quality. It does not recognise
+        objects or judge aesthetics. Everything runs on this server; the image is not stored.
+      </PageHeader>
 
-      <div className="max-w-3xl space-y-4">
-        <UploadPanel
-          busy={analyze.isPending}
-          onAnalyze={(file) => {
-            setStartedAt(Date.now());
-            setPreviewUrl(URL.createObjectURL(file));
-            analyze.mutate(file);
-          }}
-        />
-        {analyze.isPending ? <Spinner label={`Uploading and analysing… ${elapsed} s`} /> : null}
-        {analyze.isError ? (
-          <ErrorNotice error={analyze.error} title="The image could not be analysed" />
-        ) : null}
+      <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_20rem]">
+        <div className="space-y-4">
+          <UploadPanel
+            busy={analyze.isPending}
+            onAnalyze={(file) => {
+              setStartedAt(Date.now());
+              setPreviewUrl(URL.createObjectURL(file));
+              analyze.mutate(file);
+            }}
+          />
+          {analyze.isPending ? <Spinner label={`Uploading and analysing… ${elapsed} s`} /> : null}
+          {analyze.isError ? (
+            <ErrorNotice error={analyze.error} title="The image could not be analysed" />
+          ) : null}
+        </div>
+        <AboutPanel />
       </div>
 
       {analyze.isSuccess ? (
