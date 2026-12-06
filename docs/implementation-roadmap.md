@@ -168,7 +168,8 @@ Done:
 - the final traceability status.
 
 Open: the real-world evaluation. The protocol, template and script are ready (`docs/real-world-evaluation.md`),
-but no labelled real images exist, and labels are not invented.
+and 58 real photographs are collected, but no person has labelled them, and labels are not invented. An
+exploratory check against AI-generated labels is reported separately (§7 there); it does not close this item.
 
 Original plan:
 
@@ -186,4 +187,4 @@ Original plan:
 ## Stretch goals (only after Phase 7 exit)
 
 Batch analysis endpoint (done: `POST /api/v1/analyze/batch` and the Batch page, decision #33); small CNN
-comparison; IsolationForest OOD; Alembic migrations; CI workflow (written: `.github/workflows/ci.yml`, decision #35; not yet run on GitHub, because the repository has no remote).
+comparison (not done); IsolationForest OOD (not done); Alembic migrations (not done); CI workflow (written: `.github/workflows/ci.yml`, decision #35; not yet run on GitHub, because the repository has no remote).

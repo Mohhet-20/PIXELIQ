@@ -20,7 +20,9 @@ be browsed in a history. All inference runs on the server; no external AI or vis
 > On the **synthetic** test split, the released defect presence heads reach macro F1 0.947 and the quality
 > classifier macro F1 0.914; the severity heads reach a mean quadratic-weighted κ of 0.928 on a test split that
 > had already been used once ([docs/model-training.md](docs/model-training.md) §7). **These figures do not
-> establish real-world accuracy.** No real-world evaluation set exists yet.
+> establish real-world accuracy.** 58 real phone photographs have been collected but not yet labelled by people;
+> an exploratory check against AI-generated labels exists and is not a substitute
+> ([docs/real-world-evaluation.md](docs/real-world-evaluation.md) §7).
 
 ---
 
@@ -132,7 +134,7 @@ engine. `.github/workflows/ci.yml` runs the same script, then the Docker smoke t
 | [docs/model-card.md](docs/model-card.md) | Intended use, data, evaluation results and limitations of the frozen model |
 | [docs/deployment.md](docs/deployment.md) | Docker Compose: containers, configuration, data, logs and metrics, verification |
 | [docs/reproducibility.md](docs/reproducibility.md) | What is pinned, how to regenerate each artifact and report, `scripts/verify.sh`, CI |
-| [docs/real-world-evaluation.md](docs/real-world-evaluation.md) | Protocol, annotation template and script for a real-world evaluation (not yet performed: no labelled real images) |
+| [docs/real-world-evaluation.md](docs/real-world-evaluation.md) | Protocol, annotation template and script for a real-world evaluation (not yet performed: 58 photos await human labels; §7 has an exploratory AI-label check) |
 | [docs/calibration-and-reliability.md](docs/calibration-and-reliability.md) | What is calibrated, reliability tables, distribution-shift stress test and the limits of the out-of-distribution rule |
 | [docs/explanations.md](docs/explanations.md) | Evidence, per-image sensitivity and the validation failure gallery |
 | [docs/regional-maps.md](docs/regional-maps.md) | Regional measurement maps, "unusual region" thresholds and how often they fire |

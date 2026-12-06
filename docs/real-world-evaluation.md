@@ -17,6 +17,8 @@ as an informal pilot.
 - **Not used:** two downloaded datasets were not used. The images.cv "nature" export contained no images. The
   LIVE IQA Release 2 archive is password-protected, and apart from 29 reference images it consists of
   synthetically distorted copies, which this protocol excludes.
+- **AI-generated labels (exploratory only).** Because no human annotator was available, an AI model
+  labelled the 58 photographs in a separate file. That is not the evaluation this protocol describes; see §7.
 
 ## 1. Goal
 
@@ -155,3 +157,51 @@ annotations. Those tests are not an evaluation.
 - Check whether `limited` or `out_of_distribution` images are the ones with errors. The stress test suggests the
   rule will miss many real-world shifts.
 - With 20 positives, a recall of 0.80 (16 of 20) has an exact 95 % interval of about 0.56–0.94. State the counts.
+
+## 7. Exploratory check with AI-generated labels (not a human evaluation)
+
+**This is not the real-world evaluation, and its figures are not human-validated accuracy.** The official status
+above is unchanged: the 58 photographs still await human labels (sheets `annotations_A.csv` and
+`annotations_B.csv`, untouched and blank).
+
+**What was done (2026-12-06).**
+- An AI model, recorded under an annotator code beginning with `AI-`, viewed all 58 photographs and labelled them
+  with the schema and severity guide of §4 in `evaluation/real-world/annotations_AI.csv` (git-ignored like the
+  other sheets; SHA-256 `f84340983b5df9bfba8b9f27729290e2abb6b381811e322adf8634f4eb4d0a21`). Every row's
+  note says the label is AI-generated, and ambiguous cases carry an explanation of the uncertainty.
+- The labels were written before PIXELIQ was run on any of these images, without looking at its output.
+- No image was excluded: every photograph could be judged, though several labels are marked uncertain.
+- The script was then run with `--label-origin ai`. That option titles the report as exploratory, records
+  `"label_origin": "ai"` and `"human_validated": false` in the JSON, writes to
+  `evaluation/real-world/results_ai_exploratory/` (git-ignored), refuses to write to the human results folder,
+  and refuses annotator codes starting with "AI" when the origin is human.
+
+**AI labels.** 51 ACCEPTABLE, 7 DEGRADED, 0 DEFECTIVE. Defects marked present (mild or worse): blur 11,
+underexposure 5, overexposure 6, noise 5, compression 1, corruption 1.
+
+**Agreement of the frozen model with the AI labels** (58 images, all analysed, all `supported`):
+
+| Defect | AI positives | TP | FP | FN | Precision | Recall | F1 |
+|---|---|---|---|---|---|---|---|
+| blur | 11 | 5 | 3 | 6 | 0.625 | 0.455 | 0.526 |
+| underexposure | 5 | 1 | 1 | 4 | 0.500 | 0.200 | 0.286 |
+| overexposure | 6 | 0 | 1 | 6 | 0.000 | 0.000 | 0.000 |
+| noise | 5 | 0 | 0 | 5 | — | 0.000 | 0.000 |
+| compression | 1 | 1 | 18 | 0 | 0.053 | 1.000 | 0.100 |
+| corruption | 1 | 0 | 3 | 1 | 0.000 | 0.000 | 0.000 |
+
+Overall-quality agreement 0.483 (28 of 58). Every image was `supported`, so the reliability status gave no
+warning on any of them.
+
+**Limitations; read before using any number above.**
+- One AI annotator: no inter-annotator agreement, and no check that the AI's judgement matches people's.
+- The AI labels are mostly mild and few: 1–11 positives per defect. Intervals are very wide (for example 0 of 6
+  overexposure positives has an exact 95 % recall interval of 0–0.46).
+- Every photograph went through WhatsApp's JPEG re-encoding. The AI judged compression at normal viewing size
+  (§4) and marked it once; the model flags 19 images. That is a disagreement about where "compression" begins,
+  not evidence that either is right.
+- The set is 58 photographs from one phone, below the 60-image pilot size, with few clear defects.
+
+**What it suggests, with those caveats.** Agreement on mild, naturally occurring defects is far lower than on
+the synthetic test split, the model is more sensitive than the AI labeller to compression in re-encoded JPEGs,
+and the reliability rule did not flag these images. Only a human-labelled run can confirm or refute this.
