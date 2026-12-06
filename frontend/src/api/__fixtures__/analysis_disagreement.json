@@ -1,6 +1,6 @@
 {
-  "id": "7e88a829-86b7-4b45-9e92-26e8f498c770",
-  "created_at": "2026-12-06T07:00:13.730520Z",
+  "id": "a7cadcc3-b481-4f50-8e14-aa5b1380222a",
+  "created_at": "2026-12-06T07:18:41.439936Z",
   "status": "completed",
   "image": {
     "filename": "scene.png",
@@ -1528,18 +1528,18 @@
     "severity_model": "hist_gradient_boosting multiclass (uncalibrated)",
     "quality_model": "hist_gradient_boosting (calibration: sigmoid)"
   },
-  "processing_time_ms": 442.229,
+  "processing_time_ms": 471.036,
   "timings_ms": {
-    "preprocess": 16.653,
-    "sharpness": 80.727,
-    "exposure": 46.524,
-    "contrast": 19.453,
-    "noise": 71.858,
-    "compression": 7.973,
-    "corruption": 13.075,
-    "color": 15.505,
-    "total": 276.623,
-    "inference": 132.85,
-    "regional": 31.385
+    "preprocess": 15.106,
+    "sharpness": 62.254,
+    "exposure": 30.426,
+    "contrast": 15.596,
+    "noise": 56.233,
+    "compression": 10.451,
+    "corruption": 16.45,
+    "color": 11.624,
+    "total": 221.422,
+    "inference": 204.8,
+    "regional": 43.025
   }
 }

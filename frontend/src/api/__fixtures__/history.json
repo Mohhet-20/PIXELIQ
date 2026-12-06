@@ -1,8 +1,8 @@
 {
   "items": [
     {
-      "id": "d4a3d146-6eb8-4074-9b25-f231210eac4c",
-      "created_at": "2026-12-06T07:00:14.951191Z",
+      "id": "9d756fbd-7cb5-42d9-8d66-3650dfd4f7a2",
+      "created_at": "2026-12-06T07:18:42.917551Z",
       "filename": "small.png",
       "image_format": "PNG",
       "width": 320,
@@ -14,11 +14,11 @@
       "disagreement_count": 0,
       "reliability_status": "limited",
       "model_version": "pixeliq-hist_gradient_boosting-20261205-1201ad5d",
-      "processing_time_ms": 173.78
+      "processing_time_ms": 206.733
     },
     {
-      "id": "ad4b6f35-99d1-40a0-af0a-092827097674",
-      "created_at": "2026-12-06T07:00:14.762699Z",
+      "id": "19bb4b7b-82c0-4b97-9e7f-3ddb4590af5a",
+      "created_at": "2026-12-06T07:18:42.691984Z",
       "filename": "noise.png",
       "image_format": "PNG",
       "width": 1024,
@@ -32,11 +32,11 @@
       "disagreement_count": 0,
       "reliability_status": "out_of_distribution",
       "model_version": "pixeliq-hist_gradient_boosting-20261205-1201ad5d",
-      "processing_time_ms": 542.292
+      "processing_time_ms": 616.065
     },
     {
-      "id": "e9cbaeed-334a-4cdc-93ec-b74dc60b1adf",
-      "created_at": "2026-12-06T07:00:14.198216Z",
+      "id": "8a8ab136-e90d-4660-9c23-0c9fea2b40ab",
+      "created_at": "2026-12-06T07:18:42.047159Z",
       "filename": "scene_q30.jpg",
       "image_format": "JPEG",
       "width": 1024,
@@ -51,11 +51,11 @@
       "disagreement_count": 0,
       "reliability_status": "supported",
       "model_version": "pixeliq-hist_gradient_boosting-20261205-1201ad5d",
-      "processing_time_ms": 450.292
+      "processing_time_ms": 588.663
     },
     {
-      "id": "7e88a829-86b7-4b45-9e92-26e8f498c770",
-      "created_at": "2026-12-06T07:00:13.730520Z",
+      "id": "a7cadcc3-b481-4f50-8e14-aa5b1380222a",
+      "created_at": "2026-12-06T07:18:41.439936Z",
       "filename": "scene.png",
       "image_format": "PNG",
       "width": 1024,
@@ -67,7 +67,7 @@
       "disagreement_count": 1,
       "reliability_status": "supported",
       "model_version": "pixeliq-hist_gradient_boosting-20261205-1201ad5d",
-      "processing_time_ms": 442.229
+      "processing_time_ms": 471.036
     }
   ],
   "total": 4,

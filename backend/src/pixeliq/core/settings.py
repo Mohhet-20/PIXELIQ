@@ -38,6 +38,9 @@ class Settings(BaseSettings):
 
     # Upload validation (the extractor enforces the same limits while decoding)
     max_upload_bytes: int = Field(default=15 * 1024 * 1024, ge=1024, le=50 * 1024 * 1024)
+    # Batch analysis: files per request and their combined size (each file also obeys max_upload_bytes)
+    max_batch_files: int = Field(default=10, ge=1, le=100)
+    max_batch_bytes: int = Field(default=50 * 1024 * 1024, ge=1024, le=500 * 1024 * 1024)
     max_image_pixels: int = Field(default=50_000_000, ge=4096, le=100_000_000)
     min_image_side: int = Field(default=64, ge=16, le=ANALYSIS_LONG_SIDE)
     max_aspect_ratio: float = Field(default=20.0, ge=1.0, le=100.0)

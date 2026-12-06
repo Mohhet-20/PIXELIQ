@@ -56,7 +56,8 @@ docker compose down -v             # stop and delete the history volume
   version and fingerprint, and the reference's model binding. If any check fails, the backend refuses to start
   and stays unhealthy, and `frontend` does not start.
 - **Upload limit.** nginx refuses bodies over `PIXELIQ_PROXY_MAX_BODY` (default `15424k`, the backend's 15 MiB
-  plus its 64 KiB multipart allowance) with the API's JSON `FILE_TOO_LARGE` envelope. It buffers request
+  plus its 64 KiB multipart allowance) with the API's JSON `FILE_TOO_LARGE` envelope. The batch route has its own
+  limit, `PIXELIQ_PROXY_MAX_BATCH_BODY` (default `51264k`). It buffers request
   bodies, so the backend never closes a connection mid-upload; otherwise the response would be 502
   (`docs/development.md` §8).
 - **Request ids.** nginx sends `X-Request-ID` (its `$request_id`). The backend logs it and returns it in the
@@ -77,6 +78,8 @@ Compose reads an optional `.env` file next to `compose.yaml` (see the "Docker Co
 | `PIXELIQ_LOG_LEVEL` | `INFO` | Backend log level |
 | `PIXELIQ_MAX_UPLOAD_BYTES` | `15728640` | Backend upload limit. If you change it, set `PIXELIQ_PROXY_MAX_BODY` to the limit + 64 KiB, in KiB, and rebuild the frontend with `VITE_MAX_UPLOAD_BYTES` equal to the limit. |
 | `PIXELIQ_PROXY_MAX_BODY` | `15424k` | nginx body limit |
+| `PIXELIQ_MAX_BATCH_FILES` / `PIXELIQ_MAX_BATCH_BYTES` | `10` / `52428800` | Batch limits (`docs/api-contract.md` §3.4). If you change the byte limit, set `PIXELIQ_PROXY_MAX_BATCH_BODY` to it + 64 KiB, in KiB. |
+| `PIXELIQ_PROXY_MAX_BATCH_BODY` | `51264k` | nginx body limit for `/api/v1/analyze/batch` (read timeout 600 s) |
 | `PIXELIQ_MAX_CONCURRENT_ANALYSES` / `PIXELIQ_MAX_WAITING_ANALYSES` | `2` / `4` | Admission gate |
 
 The image sets `PIXELIQ_ENV=production`, `PIXELIQ_DATABASE_URL=sqlite:////app/data/pixeliq.db`,
@@ -102,6 +105,8 @@ The image sets `PIXELIQ_ENV=production`, `PIXELIQ_DATABASE_URL=sqlite:////app/da
 - an upload, its retrieval and history;
 - the invalid-file 415 and the oversized-upload 413 (from nginx, as JSON);
 - an unknown id (404);
+- a batch of two valid images and one invalid file (200; two stored, one item `UNSUPPORTED_MEDIA_TYPE`) and an
+  oversized batch (413 from nginx, as JSON);
 - after `docker compose restart`, that the result and the history total survived.
 
 Recorded runs, with the exact commands and output, are in `docs/benchmarks/docker-verification.md`.

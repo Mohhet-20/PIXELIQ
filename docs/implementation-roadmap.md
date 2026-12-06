@@ -175,4 +175,5 @@ Original plan:
 
 ## Stretch goals (only after Phase 7 exit)
 
-Batch analysis endpoint; small CNN comparison; IsolationForest OOD; Alembic migrations; CI workflow.
+Batch analysis endpoint (done: `POST /api/v1/analyze/batch` and the Batch page, decision #33); small CNN
+comparison; IsolationForest OOD; Alembic migrations; CI workflow.

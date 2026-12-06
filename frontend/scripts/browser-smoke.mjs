@@ -308,6 +308,33 @@ async function run() {
     await screenshot("desktop-upload-error");
   }
 
+  // Batch page: every valid and invalid file in one request, one row each.
+  await open("/batch");
+  {
+    const { root } = await cdp.send("DOM.getDocument");
+    const { nodeId } = await cdp.send("DOM.querySelector", {
+      nodeId: root.nodeId,
+      selector: "input[type=file]",
+    });
+    const batchFiles = [...options.valid, ...options.invalid];
+    await cdp.send("DOM.setFileInputFiles", { nodeId, files: batchFiles });
+    await evaluate(
+      `[...document.querySelectorAll("button")].find((b) => b.textContent.trim().startsWith("Analyse "))?.click()`,
+    );
+    await waitFor(`document.querySelector("[aria-label='Batch results']")`, "batch results");
+    const rows = await evaluate(
+      `[...document.querySelectorAll("[data-testid=batch-row]")].map((r) => r.textContent)`,
+    );
+    const failedRows = rows.filter((text) => text.includes("Failed")).length;
+    check(
+      "batch page: one row per file, invalid files reported as failed",
+      rows.length === batchFiles.length && failedRows === options.invalid.length,
+      `${rows.length} rows, ${failedRows} failed`,
+    );
+    await audit("batch (desktop)");
+    await screenshot("desktop-batch");
+  }
+
   await open("/history");
   await waitFor("document.querySelector('table') || document.querySelector('[role=alert]')", "history table");
   const rows = await evaluate("document.querySelectorAll('tbody tr').length");

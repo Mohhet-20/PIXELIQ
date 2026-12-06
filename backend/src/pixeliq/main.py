@@ -86,5 +86,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                        allow_headers=["Content-Type", "X-Request-ID"], expose_headers=["X-Request-ID", "Location"])
     app.add_middleware(UploadLimitMiddleware, paths=(f"{API_PREFIX}/analyze",),
                        max_upload_bytes=settings.max_upload_bytes, overhead_bytes=MULTIPART_OVERHEAD_BYTES)
+    app.add_middleware(UploadLimitMiddleware, paths=(f"{API_PREFIX}/analyze/batch",),
+                       max_upload_bytes=settings.max_batch_bytes, overhead_bytes=MULTIPART_OVERHEAD_BYTES,
+                       limit_name="max_batch_bytes")
     app.add_middleware(RequestIdMiddleware)
     return app

@@ -3,12 +3,14 @@ import { BrowserRouter, NavLink, Outlet, Route, Routes } from "react-router";
 
 import { AnalysisDetailPage } from "../features/analysis/AnalysisDetailPage";
 import { AnalyzePage } from "../features/analysis/AnalyzePage";
+import { BatchPage } from "../features/batch/BatchPage";
 import { HistoryPage } from "../features/history/HistoryPage";
 import { ModelPage } from "../features/model/ModelPage";
 import { createQueryClient } from "./queryClient";
 
 const NAV = [
   { to: "/", label: "Analyse", end: true },
+  { to: "/batch", label: "Batch", end: false },
   { to: "/history", label: "History", end: false },
   { to: "/model", label: "Model", end: false },
 ];
@@ -70,6 +72,7 @@ export function AppRoutes() {
     <Routes>
       <Route element={<Layout />}>
         <Route index element={<AnalyzePage />} />
+        <Route path="batch" element={<BatchPage />} />
         <Route path="history" element={<HistoryPage />} />
         <Route path="analyses/:id" element={<AnalysisDetailPage />} />
         <Route path="model" element={<ModelPage />} />

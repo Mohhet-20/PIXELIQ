@@ -1,4 +1,11 @@
-import type { AnalysisResult, ApiErrorBody, HistoryPage, HistoryQuery, ModelCard } from "./types";
+import type {
+  AnalysisResult,
+  ApiErrorBody,
+  BatchResult,
+  HistoryPage,
+  HistoryQuery,
+  ModelCard,
+} from "./types";
 
 export const API_BASE_URL: string = import.meta.env.VITE_API_BASE_URL ?? "/api/v1";
 
@@ -74,6 +81,12 @@ export function analyzeImage(file: File, signal?: AbortSignal): Promise<Analysis
   const form = new FormData();
   form.append("file", file, file.name);
   return request<AnalysisResult>("/analyze", { method: "POST", body: form, signal });
+}
+
+export function analyzeBatch(files: File[], signal?: AbortSignal): Promise<BatchResult> {
+  const form = new FormData();
+  for (const file of files) form.append("files", file, file.name);
+  return request<BatchResult>("/analyze/batch", { method: "POST", body: form, signal });
 }
 
 export function getAnalysis(id: string, signal?: AbortSignal): Promise<AnalysisResult> {

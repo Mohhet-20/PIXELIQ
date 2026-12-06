@@ -7,7 +7,8 @@ Writes, under ``frontend/src/api/``:
 * ``openapi.json``: the OpenAPI document of the running application (a backend test fails when it is stale);
 * ``__fixtures__/analysis*.json`` and ``history.json``: responses of the real frozen model on images generated
   in code (``backend/tests/images.py``), recorded through the real API with a temporary database. The frontend
-  tests render these; no prediction in them is hand-written.
+  tests render these; no prediction in them is hand-written;
+* ``__fixtures__/batch_mixed.json``: a batch of two valid images and one invalid file, recorded the same way.
 
 Run from the repository root.
 """
@@ -58,7 +59,8 @@ def main() -> int:
     with tempfile.TemporaryDirectory() as folder:
         settings = Settings(_env_file=None, database_url=f"sqlite:///{(Path(folder) / 'export.db').as_posix()}",
                             model_dir=ROOT / "ml/artifacts/release",
-                            reference_path=ROOT / "ml/artifacts/reference/feature_reference.json")
+                            reference_path=ROOT / "ml/artifacts/reference/feature_reference.json",
+                            regional_reference_path=ROOT / "ml/artifacts/reference/regional_reference.json")
         with TestClient(create_app(settings)) as client:
             for name, (filename, data) in examples.items():
                 response = client.post("/api/v1/analyze", files={"file": (filename, data, "application/octet-stream")})
@@ -66,6 +68,12 @@ def main() -> int:
                 _write(API_DIR / "__fixtures__" / name, response.json())
             _write(API_DIR / "__fixtures__" / "history.json", client.get("/api/v1/analyses").json())
             _write(API_DIR / "__fixtures__" / "model.json", client.get("/api/v1/model").json())
+            batch = [("small.png", encode(small)), ("notes.txt", b"not an image"),
+                     ("scene_q30.jpg", encode(scene(seed=3), "JPEG", quality=30))]
+            response = client.post("/api/v1/analyze/batch",
+                                   files=[("files", (name, data, "application/octet-stream")) for name, data in batch])
+            response.raise_for_status()
+            _write(API_DIR / "__fixtures__" / "batch_mixed.json", response.json())
     print(f"[export] wrote {API_DIR / 'openapi.json'} and fixtures in {API_DIR / '__fixtures__'}")
     return 0
 

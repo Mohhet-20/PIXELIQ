@@ -1,6 +1,6 @@
 {
-  "id": "e9cbaeed-334a-4cdc-93ec-b74dc60b1adf",
-  "created_at": "2026-12-06T07:00:14.198216Z",
+  "id": "8a8ab136-e90d-4660-9c23-0c9fea2b40ab",
+  "created_at": "2026-12-06T07:18:42.047159Z",
   "status": "completed",
   "image": {
     "filename": "scene_q30.jpg",
@@ -1529,18 +1529,18 @@
     "severity_model": "hist_gradient_boosting multiclass (uncalibrated)",
     "quality_model": "hist_gradient_boosting (calibration: sigmoid)"
   },
-  "processing_time_ms": 450.292,
+  "processing_time_ms": 588.663,
   "timings_ms": {
-    "preprocess": 6.445,
-    "sharpness": 107.624,
-    "exposure": 53.27,
-    "contrast": 23.832,
-    "noise": 59.271,
-    "compression": 8.167,
-    "corruption": 14.452,
-    "color": 10.706,
-    "total": 287.532,
-    "inference": 128.819,
-    "regional": 32.571
+    "preprocess": 9.789,
+    "sharpness": 131.087,
+    "exposure": 45.232,
+    "contrast": 21.284,
+    "noise": 93.396,
+    "compression": 9.886,
+    "corruption": 13.068,
+    "color": 9.393,
+    "total": 336.635,
+    "inference": 207.928,
+    "regional": 42.383
   }
 }

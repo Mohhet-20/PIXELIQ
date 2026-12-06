@@ -3,6 +3,8 @@
 interface ImportMetaEnv {
   readonly VITE_API_BASE_URL?: string;
   readonly VITE_MAX_UPLOAD_BYTES?: string;
+  readonly VITE_MAX_BATCH_FILES?: string;
+  readonly VITE_MAX_BATCH_BYTES?: string;
 }
 
 interface ImportMeta {

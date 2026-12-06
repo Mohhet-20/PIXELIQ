@@ -23,6 +23,7 @@ Conventions:
 | GET | `/health` | Liveness: the process answers | 200 |
 | GET | `/ready` | Readiness: model loaded and database reachable | 200, or 503 |
 | POST | `/api/v1/analyze` | Analyse one image and store the result | 201 + `Location` |
+| POST | `/api/v1/analyze/batch` | Analyse several images; each file succeeds or fails on its own (§3.4) | 200 |
 | GET | `/api/v1/analyses` | Stored results, paginated and filterable | 200 |
 | GET | `/api/v1/analyses/{analysis_id}` | One stored result, in full | 200 |
 | GET | `/api/v1/model` | The deployed model release (model card) | 200 |
@@ -180,6 +181,36 @@ probability, and its ability to detect harmful inputs has not been measured (see
 Unsupported input is different from out-of-distribution input: a file the service cannot analyse is rejected
 with an error (§7) and produces no result.
 
+### 3.4 `POST /api/v1/analyze/batch`
+
+Multipart field `files`, repeated (at most `PIXELIQ_MAX_BATCH_FILES`, default 10; the whole body at most
+`PIXELIQ_MAX_BATCH_BYTES`, default 50 MiB, plus the 64 KiB multipart allowance). Each file must also be within
+`PIXELIQ_MAX_UPLOAD_BYTES`.
+
+```bash
+curl -F "files=@a.png" -F "files=@b.jpg" -F "files=@notes.txt" http://127.0.0.1:8000/api/v1/analyze/batch
+```
+
+```json
+{"total": 3, "completed": 2, "failed": 1,
+ "items": [
+   {"index": 0, "filename": "a.png", "status": "completed", "result": {"id": "…", "…": "same as POST /analyze"}, "error": null},
+   {"index": 1, "filename": "b.jpg", "status": "completed", "result": {"…": "…"}, "error": null},
+   {"index": 2, "filename": "notes.txt", "status": "failed", "result": null,
+    "error": {"code": "UNSUPPORTED_MEDIA_TYPE", "message": "The file is not a supported image. …", "details": {"allowed_formats": ["JPEG", "PNG", "WEBP", "BMP"]}}}
+ ]}
+```
+
+- Files are analysed **one after another**, in upload order, by the same code as `POST /analyze`. Each file
+  takes one slot of the admission gate (§7 `SERVICE_BUSY`), so a batch never holds more than one slot and the
+  concurrency limits apply unchanged. A file that waits too long fails with `SERVICE_BUSY`; the batch goes on.
+- Each completed file is stored in its own transaction and appears in the history like a single upload. A
+  file whose storage fails reports `DATABASE_UNAVAILABLE`; the others are unaffected.
+- Item errors use the codes of §7. Unexpected failures report `INTERNAL_ERROR`; their details go to the log.
+- Request-level errors: `400 MISSING_FILE` (no `files`), `400 TOO_MANY_FILES` (`details`:
+  `max_batch_files`, `received`), `413 FILE_TOO_LARGE` for the whole body (`details`: `max_batch_bytes`).
+- The response is 200 even when every file failed: read `completed` and `failed`.
+
 ---
 
 ## 4. `GET /api/v1/analyses`
@@ -243,9 +274,10 @@ Every error has the same envelope and never contains stack traces or server path
 |---|---|---|---|
 | 400 | `MISSING_FILE` | No multipart field `file` (or not multipart) | — |
 | 400 | `EMPTY_FILE` | Zero-byte upload | — |
+| 400 | `TOO_MANY_FILES` | Batch with more than `PIXELIQ_MAX_BATCH_FILES` files | `max_batch_files`, `received` |
 | 404 | `NOT_FOUND` | Unknown analysis id (a well-formed UUID) or unknown path | — |
 | 405 | `METHOD_NOT_ALLOWED` | Wrong method, e.g. `PUT /api/v1/model` | — |
-| 413 | `FILE_TOO_LARGE` | Upload over the byte limit (refused while streaming) | `max_upload_bytes` |
+| 413 | `FILE_TOO_LARGE` | Upload over the byte limit (refused while streaming); for a batch, the whole body over the batch limit | `max_upload_bytes` or `max_batch_bytes` |
 | 415 | `UNSUPPORTED_MEDIA_TYPE` | Not a JPEG/PNG/WebP/BMP by content, or a format not allowed | `allowed_formats` |
 | 422 | `IMAGE_DECODE_FAILED` | Truncated or malformed image data | — |
 | 422 | `IMAGE_TOO_SMALL` | Shortest side below the minimum | `min_side` |

@@ -39,6 +39,8 @@ upload → size and format checks → strict decode → canonical image (long si
   with a "models disagree" notice and neither is changed. Severity scores are labelled as uncalibrated.
   Measurements carry no confidence. The reliability status is a rule against the training data, not a
   probability. Each defect lists its known limitations.
+- **Batch analysis**: up to 10 images per request (`POST /api/v1/analyze/batch` and the Batch page). Each file
+  is analysed and stored on its own, and a failed file does not stop the others.
 - **Regional maps**: per-tile sharpness, brightness, clipping and noise on a 4 × 4 grid, shaded over the image,
   with tiles beyond clean-training thresholds marked "unusual". Measurements only, not a learned localisation
   ([docs/regional-maps.md](docs/regional-maps.md)).

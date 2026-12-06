@@ -216,6 +216,22 @@ export interface AnalysisResult {
   timings_ms: Record<string, number>;
 }
 
+export interface BatchItem {
+  index: number;
+  filename: string | null;
+  status: "completed" | "failed";
+  result: AnalysisResult | null;
+  error: { code: string; message: string; details: Record<string, unknown> } | null;
+}
+
+/** Response of POST /api/v1/analyze/batch: one item per file, in upload order. */
+export interface BatchResult {
+  total: number;
+  completed: number;
+  failed: number;
+  items: BatchItem[];
+}
+
 export interface HistoryItem {
   id: string;
   created_at: string;

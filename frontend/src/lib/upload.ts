@@ -19,3 +19,27 @@ export function checkFile(file: File, maxBytes = MAX_UPLOAD_BYTES): string | nul
   if (file.size > maxBytes) return `The file is ${bytes(file.size)}; the limit is ${bytes(maxBytes)}.`;
   return null;
 }
+
+/** Mirror the server's default PIXELIQ_MAX_BATCH_FILES / PIXELIQ_MAX_BATCH_BYTES (VITE_ variables override). */
+export const MAX_BATCH_FILES: number = (() => {
+  const configured = Number(import.meta.env.VITE_MAX_BATCH_FILES);
+  return Number.isInteger(configured) && configured > 0 ? configured : 10;
+})();
+export const MAX_BATCH_BYTES: number = (() => {
+  const configured = Number(import.meta.env.VITE_MAX_BATCH_BYTES);
+  return Number.isFinite(configured) && configured > 0 ? configured : 50 * 1024 * 1024;
+})();
+
+/** Problems with the selection as a whole; per-file problems come from `checkFile`. */
+export function checkBatch(
+  files: File[],
+  maxFiles = MAX_BATCH_FILES,
+  maxBytes = MAX_BATCH_BYTES,
+): string | null {
+  if (files.length === 0) return "Choose at least one image.";
+  if (files.length > maxFiles)
+    return `${String(files.length)} files chosen; a batch can contain at most ${String(maxFiles)}.`;
+  const total = files.reduce((sum, file) => sum + file.size, 0);
+  if (total > maxBytes) return `The files total ${bytes(total)}; a batch can be at most ${bytes(maxBytes)}.`;
+  return null;
+}

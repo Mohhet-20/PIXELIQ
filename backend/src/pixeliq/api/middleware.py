@@ -63,15 +63,17 @@ class UploadLimitMiddleware:
     the multipart envelope; the route re-checks the file size itself. Errors report the configured upload limit.
     """
 
-    def __init__(self, app: ASGIApp, *, paths: tuple[str, ...], max_upload_bytes: int, overhead_bytes: int) -> None:
+    def __init__(self, app: ASGIApp, *, paths: tuple[str, ...], max_upload_bytes: int, overhead_bytes: int,
+                 limit_name: str = "max_upload_bytes") -> None:
         self.app = app
         self.paths = paths
         self.max_upload_bytes = max_upload_bytes
         self.max_body_bytes = max_upload_bytes + overhead_bytes
+        self.limit_name = limit_name
 
     def _too_large(self) -> Any:
         return error_response(413, "FILE_TOO_LARGE", "The upload exceeds the maximum allowed size.",
-                              {"max_upload_bytes": self.max_upload_bytes})
+                              {self.limit_name: self.max_upload_bytes})
 
     async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
         if scope["type"] != "http" or scope.get("path") not in self.paths:

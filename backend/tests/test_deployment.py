@@ -47,6 +47,10 @@ def test_proxy_body_limit_matches_the_backend_limit() -> None:
     assert f"PIXELIQ_PROXY_MAX_BODY={allowance_kib}k" in dockerfile
     template = (ROOT / "frontend/nginx/default.conf.template").read_text(encoding="utf-8")
     assert "client_max_body_size ${PIXELIQ_PROXY_MAX_BODY};" in template
+    batch_kib = (Settings(_env_file=None).max_batch_bytes + MULTIPART_OVERHEAD_BYTES) // 1024
+    assert f"PIXELIQ_PROXY_MAX_BATCH_BODY:-{batch_kib}k" in compose
+    assert f"PIXELIQ_PROXY_MAX_BATCH_BODY={batch_kib}k" in dockerfile
+    assert "client_max_body_size ${PIXELIQ_PROXY_MAX_BATCH_BODY};" in template
     assert "proxy_request_buffering on;" in template
 
 

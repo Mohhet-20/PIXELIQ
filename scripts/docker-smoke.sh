@@ -54,6 +54,18 @@ check "17 MB upload refused by nginx: 413 FILE_TOO_LARGE (not 502)"   test "$cod
 code=$(curl -s -o /dev/null -w '%{http_code}' "$BASE/api/v1/analyses/00000000-0000-0000-0000-000000000000")
 check "unknown analysis id -> 404" test "$code" = 404
 
+before_batch=$(curl -s "$BASE/api/v1/analyses" | python3 -c "import json,sys; print(json.load(sys.stdin)['total'])")
+code=$(curl -s -o "$WORK/batch.json" -w '%{http_code}' -F "files=@samples/images/01_clean.png" \
+  -F "files=@samples/invalid/not_an_image.jpg" -F "files=@samples/images/05_noise.png" "$BASE/api/v1/analyze/batch")
+check "batch of 2 valid + 1 invalid -> 200 with 2 completed, 1 failed (415 code on the invalid item)" \
+  test "$code $(json "$WORK/batch.json" "(d['completed'], d['failed'], d['items'][1]['error']['code'])")" = "200 (2, 1, 'UNSUPPORTED_MEDIA_TYPE')"
+check "batch results stored: history grew by two" \
+  test "$(curl -s "$BASE/api/v1/analyses" | python3 -c "import json,sys; print(json.load(sys.stdin)['total'])")" = "$((before_batch + 2))"
+head -c 54000000 /dev/zero > "$WORK/huge-batch.png"
+code=$(curl -s -o "$WORK/huge-batch.json" -w '%{http_code}' -F "files=@$WORK/huge-batch.png" "$BASE/api/v1/analyze/batch")
+check "54 MB batch refused by nginx: 413 FILE_TOO_LARGE" test "$code $(json "$WORK/huge-batch.json" "d['error']['code']")" = "413 FILE_TOO_LARGE"
+after=$(curl -s "$BASE/api/v1/analyses" | python3 -c "import json,sys; print(json.load(sys.stdin)['total'])")
+
 echo "--- restarting the containers"
 docker compose restart >/dev/null 2>&1
 check "ready again after restart" wait_ready

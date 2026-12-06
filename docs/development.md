@@ -46,6 +46,8 @@ value stops the server with a message.
 | `PIXELIQ_REFERENCE_PATH` | `ml/artifacts/reference/feature_reference.json` | Feature reference for evidence and the reliability rule (§5). |
 | `PIXELIQ_REGIONAL_REFERENCE_PATH` | `ml/artifacts/reference/regional_reference.json` | Clean-training thresholds for the regional "unusual region" flags (`docs/regional-maps.md`). |
 | `PIXELIQ_MAX_UPLOAD_BYTES` | `15728640` (15 MiB) | Upload limit, 1 KiB to 50 MiB. Bodies are refused while streaming. |
+| `PIXELIQ_MAX_BATCH_FILES` | `10` | Files per batch request, 1 to 100. |
+| `PIXELIQ_MAX_BATCH_BYTES` | `52428800` (50 MiB) | Combined size of a batch request, 1 KiB to 500 MiB; each file must also be within the upload limit. |
 | `PIXELIQ_MAX_IMAGE_PIXELS` | `50000000` | Pixel limit, checked from the image header before decoding. |
 | `PIXELIQ_MIN_IMAGE_SIDE` | `64` | Smallest accepted side (16 to 1024). |
 | `PIXELIQ_MAX_ASPECT_RATIO` | `20` | Largest accepted long-to-short side ratio. |
@@ -224,7 +226,8 @@ answers such requests itself with the same 413 `FILE_TOO_LARGE` envelope instead
 `VITE_MAX_UPLOAD_BYTES` (default 15 MiB). It reads and discards the rest of the body first. Answering early
 and closing the connection made the client lose the response in one of the verification runs. Smaller bodies are forwarded, and the backend applies its full
 checks; a file just over the limit within the allowance receives the backend's own 413 through the proxy.
-Keep `VITE_MAX_UPLOAD_BYTES` equal to `PIXELIQ_MAX_UPLOAD_BYTES`.
+Keep `VITE_MAX_UPLOAD_BYTES` equal to `PIXELIQ_MAX_UPLOAD_BYTES`, and `VITE_MAX_BATCH_FILES` /
+`VITE_MAX_BATCH_BYTES` equal to the batch limits (they only drive the client-side pre-checks).
 
 The same applies to any production reverse proxy. Let it enforce the body limit itself and buffer request
 bodies, so that the backend never closes a connection mid-upload. For nginx, for example:

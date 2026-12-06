@@ -1,6 +1,6 @@
 {
-  "id": "ad4b6f35-99d1-40a0-af0a-092827097674",
-  "created_at": "2026-12-06T07:00:14.762699Z",
+  "id": "19bb4b7b-82c0-4b97-9e7f-3ddb4590af5a",
+  "created_at": "2026-12-06T07:18:42.691984Z",
   "status": "completed",
   "image": {
     "filename": "noise.png",
@@ -1800,18 +1800,18 @@
     "severity_model": "hist_gradient_boosting multiclass (uncalibrated)",
     "quality_model": "hist_gradient_boosting (calibration: sigmoid)"
   },
-  "processing_time_ms": 542.292,
+  "processing_time_ms": 616.065,
   "timings_ms": {
-    "preprocess": 18.738,
-    "sharpness": 117.727,
-    "exposure": 41.861,
-    "contrast": 20.835,
-    "noise": 67.065,
-    "compression": 8.201,
-    "corruption": 15.801,
-    "color": 10.624,
-    "total": 304.335,
-    "inference": 200.944,
-    "regional": 34.3
+    "preprocess": 21.108,
+    "sharpness": 141.949,
+    "exposure": 51.553,
+    "contrast": 20.867,
+    "noise": 85.283,
+    "compression": 11.284,
+    "corruption": 26.573,
+    "color": 23.051,
+    "total": 386.785,
+    "inference": 184.448,
+    "regional": 41.565
   }
 }

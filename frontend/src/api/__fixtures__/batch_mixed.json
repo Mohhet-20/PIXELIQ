@@ -1,0 +1,3132 @@
+{
+  "total": 3,
+  "completed": 2,
+  "failed": 1,
+  "items": [
+    {
+      "index": 0,
+      "filename": "small.png",
+      "status": "completed",
+      "result": {
+        "id": "ea1eaf8c-c7ec-4395-bf7c-73629085aa29",
+        "created_at": "2026-12-06T07:18:43.341711Z",
+        "status": "completed",
+        "image": {
+          "filename": "small.png",
+          "format": "PNG",
+          "file_size_bytes": 94161,
+          "sha256": "7b2a96b3655f2ca5be6ff9de3da4dccd63ad52980f635946eaeb86c98fa02423",
+          "width": 320,
+          "height": 240,
+          "stored_width": 320,
+          "stored_height": 240,
+          "exif_orientation": 1,
+          "analysis_width": 320,
+          "analysis_height": 240,
+          "analysis_scale": 1.0,
+          "has_alpha": false,
+          "alpha_transparent_fraction": 0.0,
+          "grayscale_content": false,
+          "n_frames": 1
+        },
+        "quality": {
+          "source": "ml_model",
+          "predicted_class": "DEFECTIVE",
+          "probabilities": {
+            "ACCEPTABLE": 0.20359561357774614,
+            "DEGRADED": 0.2962290402592199,
+            "DEFECTIVE": 0.5001753461630339
+          },
+          "calibrated": true,
+          "calibration_method": "sigmoid",
+          "score": 20.359561357774613,
+          "score_definition": "100 x the calibrated probability of the ACCEPTABLE quality class. A model output on a 0-100 scale, calibrated on synthetic validation data; not a human perceptual quality rating."
+        },
+        "defects": [
+          {
+            "type": "blur",
+            "presence": {
+              "source": "ml_model",
+              "probability": 0.015384615384615385,
+              "threshold": 0.49109907120743035,
+              "detected": false,
+              "calibrated": true,
+              "calibration_method": "isotonic"
+            },
+            "severity": {
+              "source": "ml_model",
+              "level": 0,
+              "label": "none",
+              "probabilities": {
+                "none": 0.9988789580965799,
+                "mild": 0.00015951038093139108,
+                "moderate": 0.0006192596488729904,
+                "severe": 0.0003422718736157197
+              },
+              "calibrated": false
+            },
+            "agreement": {
+              "status": "consistent_absent",
+              "consistent": true,
+              "message": "Neither the presence model nor the severity model indicates this defect."
+            },
+            "evidence": [
+              {
+                "source": "measurement",
+                "feature": "sharp_gradient_p99",
+                "family": "sharpness",
+                "unit": "luma/px",
+                "description": "99th percentile of Sobel gradient magnitude.",
+                "value": 31.09627457602825,
+                "global_importance": 0.02761,
+                "train_without_defect": {
+                  "n": 3499,
+                  "p05": 21.8888,
+                  "p50": 52.6187,
+                  "p95": 79.7214
+                },
+                "train_with_defect": {
+                  "n": 1129,
+                  "p05": 5.0,
+                  "p50": 18.4159,
+                  "p95": 54.0335
+                }
+              },
+              {
+                "source": "measurement",
+                "feature": "sharp_tile_max",
+                "family": "sharpness",
+                "unit": "luma^2",
+                "description": "Maximum Laplacian variance over a 4x4 grid of tiles.",
+                "value": 405.59220444333334,
+                "global_importance": 0.02591,
+                "train_without_defect": {
+                  "n": 3499,
+                  "p05": 504.848,
+                  "p50": 4624.38,
+                  "p95": 19989.0
+                },
+                "train_with_defect": {
+                  "n": 1129,
+                  "p05": 1.15615,
+                  "p50": 94.88,
+                  "p95": 10641.4
+                }
+              },
+              {
+                "source": "measurement",
+                "feature": "sharp_multiscale_ratio",
+                "family": "sharpness",
+                "unit": "ratio",
+                "description": "sharp_laplacian_var / (Laplacian variance of Y' area-downscaled by 2 + 1); falls when the finest scale has lost detail relative to the coarser scale.",
+                "value": 0.46062946660538606,
+                "global_importance": 0.01274,
+                "train_without_defect": {
+                  "n": 3499,
+                  "p05": 0.462229,
+                  "p50": 1.17631,
+                  "p95": 3.22333
+                },
+                "train_with_defect": {
+                  "n": 1129,
+                  "p05": 0.107083,
+                  "p50": 0.360313,
+                  "p95": 5.03598
+                }
+              },
+              {
+                "source": "measurement",
+                "feature": "noise_impulse_fraction",
+                "family": "noise",
+                "unit": "fraction",
+                "description": "Fraction of pixels whose Y' exceeds the maximum, or is below the minimum, of its 8 neighbours by more than 48 (isolated impulses).",
+                "value": 0.0,
+                "global_importance": 0.01187,
+                "train_without_defect": {
+                  "n": 3499,
+                  "p05": 0.0,
+                  "p50": 0.000111525,
+                  "p95": 0.00629486
+                },
+                "train_with_defect": {
+                  "n": 1129,
+                  "p05": 0.0,
+                  "p50": 0.0,
+                  "p95": 0.0113333
+                }
+              }
+            ],
+            "limitations": [
+              "Sharpness is measured globally: shallow depth of field, smooth subjects or deliberately soft images can read as blur.",
+              "On the synthetic test split, motion blur was detected less often (recall 0.86) than Gaussian or defocus blur (1.00).",
+              "Blur severity is weak: moderate blur was recognised as moderate in 36 % of test cases."
+            ]
+          },
+          {
+            "type": "underexposure",
+            "presence": {
+              "source": "ml_model",
+              "probability": 0.030612244897959183,
+              "threshold": 0.43939393939393934,
+              "detected": false,
+              "calibrated": true,
+              "calibration_method": "isotonic"
+            },
+            "severity": {
+              "source": "ml_model",
+              "level": 0,
+              "label": "none",
+              "probabilities": {
+                "none": 0.9999906184460133,
+                "mild": 4.558609375500494e-06,
+                "moderate": 4.819801400156635e-06,
+                "severe": 3.1432111162555866e-09
+              },
+              "calibrated": false
+            },
+            "agreement": {
+              "status": "consistent_absent",
+              "consistent": true,
+              "message": "Neither the presence model nor the severity model indicates this defect."
+            },
+            "evidence": [
+              {
+                "source": "measurement",
+                "feature": "hist_occupied_fraction",
+                "family": "exposure",
+                "unit": "fraction",
+                "description": "Fraction of the 256 Y' levels that occur.",
+                "value": 0.5078125,
+                "global_importance": 0.21567,
+                "train_without_defect": {
+                  "n": 3753,
+                  "p05": 0.835938,
+                  "p50": 0.992188,
+                  "p95": 1.0
+                },
+                "train_with_defect": {
+                  "n": 875,
+                  "p05": 0.296875,
+                  "p50": 0.5625,
+                  "p95": 0.8125
+                }
+              }
+            ],
+            "limitations": [
+              "Training photographs were screened to be well exposed; intentionally dark (low-key) photographs are likely to be flagged."
+            ]
+          },
+          {
+            "type": "overexposure",
+            "presence": {
+              "source": "ml_model",
+              "probability": 0.0,
+              "threshold": 0.5023809523809524,
+              "detected": false,
+              "calibrated": true,
+              "calibration_method": "isotonic"
+            },
+            "severity": {
+              "source": "ml_model",
+              "level": 0,
+              "label": "none",
+              "probabilities": {
+                "none": 0.999999932651707,
+                "mild": 6.640653134751473e-08,
+                "moderate": 4.985397934285576e-10,
+                "severe": 4.4322178587813053e-10
+              },
+              "calibrated": false
+            },
+            "agreement": {
+              "status": "consistent_absent",
+              "consistent": true,
+              "message": "Neither the presence model nor the severity model indicates this defect."
+            },
+            "evidence": [
+              {
+                "source": "measurement",
+                "feature": "exposure_highlight_clip_fraction",
+                "family": "exposure",
+                "unit": "fraction",
+                "description": "Fraction of pixels with at least one channel >= 253.",
+                "value": 0.0,
+                "global_importance": 0.14018,
+                "train_without_defect": {
+                  "n": 3926,
+                  "p05": 0.0,
+                  "p50": 0.000694155,
+                  "p95": 0.0581766
+                },
+                "train_with_defect": {
+                  "n": 702,
+                  "p05": 0.0615536,
+                  "p50": 0.426077,
+                  "p95": 0.868299
+                }
+              }
+            ],
+            "limitations": [
+              "Training photographs were screened to be well exposed; intentionally bright (high-key) photographs are likely to be flagged. The head fired on 7 % of benign test images.",
+              "Overexposure severity is weak for mild and moderate levels (test F1 0.49 and 0.44)."
+            ]
+          },
+          {
+            "type": "noise",
+            "presence": {
+              "source": "ml_model",
+              "probability": 0.0,
+              "threshold": 0.4464285714285714,
+              "detected": false,
+              "calibrated": true,
+              "calibration_method": "isotonic"
+            },
+            "severity": {
+              "source": "ml_model",
+              "level": 0,
+              "label": "none",
+              "probabilities": {
+                "none": 0.999999571768527,
+                "mild": 6.092623496261098e-08,
+                "moderate": 3.670070636025277e-07,
+                "severe": 2.981743236468163e-10
+              },
+              "calibrated": false
+            },
+            "agreement": {
+              "status": "consistent_absent",
+              "consistent": true,
+              "message": "Neither the presence model nor the severity model indicates this defect."
+            },
+            "evidence": [
+              {
+                "source": "measurement",
+                "feature": "noise_chroma_sigma_flat",
+                "family": "noise",
+                "unit": "luma",
+                "description": "Mean of the flat-cell (p10) Immerkaer sigma of R'-Y' and B'-Y'.",
+                "value": 0.23326632134213127,
+                "global_importance": 0.30874,
+                "train_without_defect": {
+                  "n": 3445,
+                  "p05": 0.0,
+                  "p50": 0.0601403,
+                  "p95": 0.366472
+                },
+                "train_with_defect": {
+                  "n": 1183,
+                  "p05": 0.0,
+                  "p50": 0.63606,
+                  "p95": 23.8831
+                }
+              },
+              {
+                "source": "measurement",
+                "feature": "noise_sigma_flat_p10",
+                "family": "noise",
+                "unit": "luma",
+                "description": "10th percentile over 16x16 cells of the per-cell Immerkaer sigma (flattest cells).",
+                "value": 0.4478217886385623,
+                "global_importance": 0.05852,
+                "train_without_defect": {
+                  "n": 3445,
+                  "p05": 0.0,
+                  "p50": 0.196314,
+                  "p95": 2.21744
+                },
+                "train_with_defect": {
+                  "n": 1183,
+                  "p05": 0.0234458,
+                  "p50": 4.06901,
+                  "p95": 18.4824
+                }
+              },
+              {
+                "source": "measurement",
+                "feature": "noise_impulse_fraction",
+                "family": "noise",
+                "unit": "fraction",
+                "description": "Fraction of pixels whose Y' exceeds the maximum, or is below the minimum, of its 8 neighbours by more than 48 (isolated impulses).",
+                "value": 0.0,
+                "global_importance": 0.0529,
+                "train_without_defect": {
+                  "n": 3445,
+                  "p05": 0.0,
+                  "p50": 3.17891e-05,
+                  "p95": 0.00180203
+                },
+                "train_with_defect": {
+                  "n": 1183,
+                  "p05": 0.0,
+                  "p50": 0.000336993,
+                  "p95": 0.0298476
+                }
+              }
+            ],
+            "limitations": [
+              "Noise is estimated in flat areas; fine texture can raise the estimate.",
+              "The noise head fired on 11 % of JPEG-compressed test images that had no added noise."
+            ]
+          },
+          {
+            "type": "compression",
+            "presence": {
+              "source": "ml_model",
+              "probability": 0.0,
+              "threshold": 0.4666666666666667,
+              "detected": false,
+              "calibrated": true,
+              "calibration_method": "isotonic"
+            },
+            "severity": {
+              "source": "ml_model",
+              "level": 0,
+              "label": "none",
+              "probabilities": {
+                "none": 0.9999999949480984,
+                "mild": 5.0518066376424055e-09,
+                "moderate": 8.769962143041879e-14,
+                "severe": 7.16210181768849e-15
+              },
+              "calibrated": false
+            },
+            "agreement": {
+              "status": "consistent_absent",
+              "consistent": true,
+              "message": "Neither the presence model nor the severity model indicates this defect."
+            },
+            "evidence": [
+              {
+                "source": "measurement",
+                "feature": "compression_blockiness_mean",
+                "family": "compression",
+                "unit": "ratio",
+                "description": "Mean of the horizontal and vertical blockiness.",
+                "value": 1.1860556038053491,
+                "global_importance": 0.15828,
+                "train_without_defect": {
+                  "n": 3467,
+                  "p05": 1.00495,
+                  "p50": 1.05657,
+                  "p95": 1.18353
+                },
+                "train_with_defect": {
+                  "n": 1161,
+                  "p05": 1.26221,
+                  "p50": 1.92243,
+                  "p95": 7.00268
+                }
+              },
+              {
+                "source": "measurement",
+                "feature": "noise_chroma_sigma_flat",
+                "family": "noise",
+                "unit": "luma",
+                "description": "Mean of the flat-cell (p10) Immerkaer sigma of R'-Y' and B'-Y'.",
+                "value": 0.23326632134213127,
+                "global_importance": 0.04155,
+                "train_without_defect": {
+                  "n": 3467,
+                  "p05": 0.0,
+                  "p50": 0.17649,
+                  "p95": 13.1192
+                },
+                "train_with_defect": {
+                  "n": 1161,
+                  "p05": 0.0,
+                  "p50": 0.0,
+                  "p95": 0.0524278
+                }
+              }
+            ],
+            "limitations": [
+              "Blockiness measures structure on an 8-pixel grid; it is evidence of block artifacts, not proof that the file was JPEG-compressed.",
+              "Training covered JPEG quality 3-45 (compressed) and 88 or above (labelled none); qualities 46-87 never occurred, so behaviour on moderate compression is unknown."
+            ]
+          },
+          {
+            "type": "corruption",
+            "presence": {
+              "source": "ml_model",
+              "probability": 0.0958904109589041,
+              "threshold": 0.3951612903225806,
+              "detected": false,
+              "calibrated": true,
+              "calibration_method": "isotonic"
+            },
+            "severity": {
+              "source": "ml_model",
+              "level": 0,
+              "label": "none",
+              "probabilities": {
+                "none": 0.9924736924829229,
+                "mild": 0.007346310519246806,
+                "moderate": 0.00016844977038300903,
+                "severe": 1.1547227447318654e-05
+              },
+              "calibrated": false
+            },
+            "agreement": {
+              "status": "consistent_absent",
+              "consistent": true,
+              "message": "Neither the presence model nor the severity model indicates this defect."
+            },
+            "evidence": [
+              {
+                "source": "measurement",
+                "feature": "corrupt_dead_channel_fraction",
+                "family": "corruption",
+                "unit": "fraction",
+                "description": "Max over R, G, B of the fraction of pixels with Y' >= 32 whose channel is <= 2.",
+                "value": 0.0,
+                "global_importance": 0.145,
+                "train_without_defect": {
+                  "n": 4214,
+                  "p05": 0.0,
+                  "p50": 0.000243604,
+                  "p95": 0.0444824
+                },
+                "train_with_defect": {
+                  "n": 414,
+                  "p05": 0.0,
+                  "p50": 0.001644,
+                  "p95": 0.427097
+                }
+              },
+              {
+                "source": "measurement",
+                "feature": "corrupt_longest_uniform_run",
+                "family": "corruption",
+                "unit": "fraction",
+                "description": "Longest run of consecutive uniform rows divided by the image height.",
+                "value": 0.0,
+                "global_importance": 0.1352,
+                "train_without_defect": {
+                  "n": 4214,
+                  "p05": 0.0,
+                  "p50": 0.0,
+                  "p95": 0.031011
+                },
+                "train_with_defect": {
+                  "n": 414,
+                  "p05": 0.0,
+                  "p50": 0.0,
+                  "p95": 0.538551
+                }
+              },
+              {
+                "source": "measurement",
+                "feature": "corrupt_row_activity_jump_ratio",
+                "family": "corruption",
+                "unit": "ratio",
+                "description": "max_r |a(r+1) - a(r)| / (median_r a(r) + 1), a(r) = mean |Y'(r, c+1) - Y'(r, c)| (abrupt change of within-row detail, e.g. a band of garbage data).",
+                "value": 0.2545184285863622,
+                "global_importance": 0.07889,
+                "train_without_defect": {
+                  "n": 4214,
+                  "p05": 0.0543517,
+                  "p50": 0.263103,
+                  "p95": 1.02713
+                },
+                "train_with_defect": {
+                  "n": 414,
+                  "p05": 0.185871,
+                  "p50": 0.56359,
+                  "p95": 8.68622
+                }
+              },
+              {
+                "source": "measurement",
+                "feature": "compression_blockiness_h",
+                "family": "compression",
+                "unit": "ratio",
+                "description": "(max over the 8 column phases of mean |horizontal neighbour difference| + 0.1) / (mean of the other 7 phases + 0.1): 8-px grid-boundary periodicity at vertical boundaries.",
+                "value": 1.0715119793059908,
+                "global_importance": 0.07064,
+                "train_without_defect": {
+                  "n": 4214,
+                  "p05": 1.00472,
+                  "p50": 1.09131,
+                  "p95": 3.69116
+                },
+                "train_with_defect": {
+                  "n": 414,
+                  "p05": 1.01457,
+                  "p50": 1.11024,
+                  "p95": 2.11756
+                }
+              }
+            ],
+            "limitations": [
+              "Corruption measurements react to natural content such as smooth skies, water, horizons and facades. The head fired on 2 % of clean test images and 8 % of clean validation images.",
+              "Block-shuffle damage was the hardest case (test recall 0.68)."
+            ]
+          }
+        ],
+        "summary": {
+          "detected_defects": [],
+          "disagreements": []
+        },
+        "features": [
+          {
+            "source": "measurement",
+            "name": "sharp_laplacian_var",
+            "family": "sharpness",
+            "unit": "luma^2",
+            "value": 104.7558765259896,
+            "training_low": 0.595378,
+            "training_high": 28584.1,
+            "outside_training_range": false
+          },
+          {
+            "source": "measurement",
+            "name": "sharp_laplacian_var_norm",
+            "family": "sharpness",
+            "unit": "ratio",
+            "value": 0.14345559893617263,
+            "training_low": 0.000316146,
+            "training_high": 13.9465,
+            "outside_training_range": false
+          },
+          {
+            "source": "measurement",
+            "name": "sharp_tenengrad_mean",
+            "family": "sharpness",
+            "unit": "(luma/px)^2",
+            "value": 34.290045153416344,
+            "training_low": 0.98665,
+            "training_high": 917.848,
+            "outside_training_range": false
+          },
+          {
+            "source": "measurement",
+            "name": "sharp_gradient_p50",
+            "family": "sharpness",
+            "unit": "luma/px",
+            "value": 2.2109168382391915,
+            "training_low": 0.0,
+            "training_high": 18.6695,
+            "outside_training_range": false
+          },
+          {
+            "source": "measurement",
+            "name": "sharp_gradient_p90",
+            "family": "sharpness",
+            "unit": "luma/px",
+            "value": 4.588140257644559,
+            "training_low": 0.452822,
+            "training_high": 54.4267,
+            "outside_training_range": false
+          },
+          {
+            "source": "measurement",
+            "name": "sharp_gradient_p99",
+            "family": "sharpness",
+            "unit": "luma/px",
+            "value": 31.09627457602825,
+            "training_low": 3.50516,
+            "training_high": 91.7661,
+            "outside_training_range": false
+          },
+          {
+            "source": "measurement",
+            "name": "sharp_edge_density",
+            "family": "sharpness",
+            "unit": "fraction",
+            "value": 0.015794270833333332,
+            "training_low": 0.0,
+            "training_high": 0.361925,
+            "outside_training_range": false
+          },
+          {
+            "source": "measurement",
+            "name": "sharp_hf_energy_ratio",
+            "family": "sharpness",
+            "unit": "fraction",
+            "value": 0.010568476392542655,
+            "training_low": 1.02685e-05,
+            "training_high": 0.575434,
+            "outside_training_range": false
+          },
+          {
+            "source": "measurement",
+            "name": "sharp_multiscale_ratio",
+            "family": "sharpness",
+            "unit": "ratio",
+            "value": 0.46062946660538606,
+            "training_low": 0.0987624,
+            "training_high": 5.21848,
+            "outside_training_range": false
+          },
+          {
+            "source": "measurement",
+            "name": "sharp_tile_max",
+            "family": "sharpness",
+            "unit": "luma^2",
+            "value": 405.59220444333334,
+            "training_low": 0.920723,
+            "training_high": 38929.4,
+            "outside_training_range": false
+          },
+          {
+            "source": "measurement",
+            "name": "sharp_tile_median",
+            "family": "sharpness",
+            "unit": "luma^2",
+            "value": 74.27393649520835,
+            "training_low": 0.546139,
+            "training_high": 28455.8,
+            "outside_training_range": false
+          },
+          {
+            "source": "measurement",
+            "name": "sharp_tile_min",
+            "family": "sharpness",
+            "unit": "luma^2",
+            "value": 41.94306312125,
+            "training_low": 0.0,
+            "training_high": 24108.6,
+            "outside_training_range": false
+          },
+          {
+            "source": "measurement",
+            "name": "lum_mean",
+            "family": "exposure",
+            "unit": "luma",
+            "value": 117.5704683203125,
+            "training_low": 23.9187,
+            "training_high": 243.537,
+            "outside_training_range": false
+          },
+          {
+            "source": "measurement",
+            "name": "lum_median",
+            "family": "exposure",
+            "unit": "luma",
+            "value": 116.4375,
+            "training_low": 14.6732,
+            "training_high": 255.0,
+            "outside_training_range": false
+          },
+          {
+            "source": "measurement",
+            "name": "lum_p01",
+            "family": "exposure",
+            "unit": "luma",
+            "value": 63.11297,
+            "training_low": 0.0,
+            "training_high": 128.0,
+            "outside_training_range": false
+          },
+          {
+            "source": "measurement",
+            "name": "lum_p05",
+            "family": "exposure",
+            "unit": "luma",
+            "value": 74.60485,
+            "training_low": 0.040365,
+            "training_high": 191.61,
+            "outside_training_range": false
+          },
+          {
+            "source": "measurement",
+            "name": "lum_p25",
+            "family": "exposure",
+            "unit": "luma",
+            "value": 98.03275,
+            "training_low": 4.23346,
+            "training_high": 251.983,
+            "outside_training_range": false
+          },
+          {
+            "source": "measurement",
+            "name": "lum_p75",
+            "family": "exposure",
+            "unit": "luma",
+            "value": 137.432,
+            "training_low": 32.3413,
+            "training_high": 255.0,
+            "outside_training_range": false
+          },
+          {
+            "source": "measurement",
+            "name": "lum_p95",
+            "family": "exposure",
+            "unit": "luma",
+            "value": 160.098,
+            "training_low": 52.7673,
+            "training_high": 255.0,
+            "outside_training_range": false
+          },
+          {
+            "source": "measurement",
+            "name": "lum_p99",
+            "family": "exposure",
+            "unit": "luma",
+            "value": 192.222,
+            "training_low": 63.0558,
+            "training_high": 255.0,
+            "outside_training_range": false
+          },
+          {
+            "source": "measurement",
+            "name": "lum_dark_fraction",
+            "family": "exposure",
+            "unit": "fraction",
+            "value": 0.0,
+            "training_low": 0.0,
+            "training_high": 0.725827,
+            "outside_training_range": false
+          },
+          {
+            "source": "measurement",
+            "name": "lum_bright_fraction",
+            "family": "exposure",
+            "unit": "fraction",
+            "value": 0.0,
+            "training_low": 0.0,
+            "training_high": 0.912525,
+            "outside_training_range": false
+          },
+          {
+            "source": "measurement",
+            "name": "exposure_shadow_clip_fraction",
+            "family": "exposure",
+            "unit": "fraction",
+            "value": 0.0,
+            "training_low": 0.0,
+            "training_high": 0.110324,
+            "outside_training_range": false
+          },
+          {
+            "source": "measurement",
+            "name": "exposure_highlight_clip_fraction",
+            "family": "exposure",
+            "unit": "fraction",
+            "value": 0.0,
+            "training_low": 0.0,
+            "training_high": 0.917632,
+            "outside_training_range": false
+          },
+          {
+            "source": "measurement",
+            "name": "exposure_key_ev",
+            "family": "exposure",
+            "unit": "EV",
+            "value": -0.004414757765248855,
+            "training_low": -4.95447,
+            "training_high": 2.31344,
+            "outside_training_range": false
+          },
+          {
+            "source": "measurement",
+            "name": "hist_entropy",
+            "family": "exposure",
+            "unit": "bits",
+            "value": 6.616661573608777,
+            "training_low": 2.06374,
+            "training_high": 7.88735,
+            "outside_training_range": false
+          },
+          {
+            "source": "measurement",
+            "name": "hist_skewness",
+            "family": "exposure",
+            "unit": "dimensionless",
+            "value": 0.16129808772536153,
+            "training_low": -4.1655,
+            "training_high": 3.01511,
+            "outside_training_range": false
+          },
+          {
+            "source": "measurement",
+            "name": "hist_occupied_fraction",
+            "family": "exposure",
+            "unit": "fraction",
+            "value": 0.5078125,
+            "training_low": 0.281777,
+            "training_high": 1.0,
+            "outside_training_range": false
+          },
+          {
+            "source": "measurement",
+            "name": "region_lum_tile_min",
+            "family": "exposure",
+            "unit": "luma",
+            "value": 102.35885104166667,
+            "training_low": 4.34112,
+            "training_high": 219.048,
+            "outside_training_range": false
+          },
+          {
+            "source": "measurement",
+            "name": "region_lum_tile_max",
+            "family": "exposure",
+            "unit": "luma",
+            "value": 136.84499666666665,
+            "training_low": 38.2955,
+            "training_high": 255.0,
+            "outside_training_range": false
+          },
+          {
+            "source": "measurement",
+            "name": "region_lum_tile_std",
+            "family": "exposure",
+            "unit": "luma",
+            "value": 9.922052163105766,
+            "training_low": 4.13628,
+            "training_high": 65.9759,
+            "outside_training_range": false
+          },
+          {
+            "source": "measurement",
+            "name": "region_highlight_clip_tile_max",
+            "family": "exposure",
+            "unit": "fraction",
+            "value": 0.0,
+            "training_low": 0.0,
+            "training_high": 1.0,
+            "outside_training_range": false
+          },
+          {
+            "source": "measurement",
+            "name": "region_shadow_clip_tile_max",
+            "family": "exposure",
+            "unit": "fraction",
+            "value": 0.0,
+            "training_low": 0.0,
+            "training_high": 0.517293,
+            "outside_training_range": false
+          },
+          {
+            "source": "measurement",
+            "name": "contrast_rms",
+            "family": "contrast",
+            "unit": "luma",
+            "value": 27.004296935920614,
+            "training_low": 12.1388,
+            "training_high": 86.3382,
+            "outside_training_range": false
+          },
+          {
+            "source": "measurement",
+            "name": "contrast_range_p05_p95",
+            "family": "contrast",
+            "unit": "luma",
+            "value": 85.49315000000001,
+            "training_low": 29.7788,
+            "training_high": 235.234,
+            "outside_training_range": false
+          },
+          {
+            "source": "measurement",
+            "name": "contrast_range_p01_p99",
+            "family": "contrast",
+            "unit": "luma",
+            "value": 129.10903000000002,
+            "training_low": 54.2759,
+            "training_high": 255.0,
+            "outside_training_range": false
+          },
+          {
+            "source": "measurement",
+            "name": "contrast_michelson_p05_p95",
+            "family": "contrast",
+            "unit": "ratio",
+            "value": 0.36271580933365893,
+            "training_low": 0.111271,
+            "training_high": 0.986608,
+            "outside_training_range": false
+          },
+          {
+            "source": "measurement",
+            "name": "contrast_local_mean",
+            "family": "contrast",
+            "unit": "luma",
+            "value": 5.411108403734001,
+            "training_low": 1.06204,
+            "training_high": 39.4232,
+            "outside_training_range": false
+          },
+          {
+            "source": "measurement",
+            "name": "noise_sigma_global",
+            "family": "noise",
+            "unit": "luma",
+            "value": 0.7313777857984617,
+            "training_low": 0.051495,
+            "training_high": 27.0106,
+            "outside_training_range": false
+          },
+          {
+            "source": "measurement",
+            "name": "noise_sigma_flat_p10",
+            "family": "noise",
+            "unit": "luma",
+            "value": 0.4478217886385623,
+            "training_low": 0.0,
+            "training_high": 21.014,
+            "outside_training_range": false
+          },
+          {
+            "source": "measurement",
+            "name": "noise_sigma_cells_p50",
+            "family": "noise",
+            "unit": "luma",
+            "value": 0.7886291538321071,
+            "training_low": 0.0,
+            "training_high": 26.9961,
+            "outside_training_range": false
+          },
+          {
+            "source": "measurement",
+            "name": "noise_mad_residual",
+            "family": "noise",
+            "unit": "luma",
+            "value": 0.33803239279173625,
+            "training_low": 0.0,
+            "training_high": 21.1314,
+            "outside_training_range": false
+          },
+          {
+            "source": "measurement",
+            "name": "noise_impulse_fraction",
+            "family": "noise",
+            "unit": "fraction",
+            "value": 0.0,
+            "training_low": 0.0,
+            "training_high": 0.0387181,
+            "outside_training_range": false
+          },
+          {
+            "source": "measurement",
+            "name": "noise_chroma_sigma_flat",
+            "family": "noise",
+            "unit": "luma",
+            "value": 0.23326632134213127,
+            "training_low": 0.0,
+            "training_high": 29.3093,
+            "outside_training_range": false
+          },
+          {
+            "source": "measurement",
+            "name": "compression_blockiness_h",
+            "family": "compression",
+            "unit": "ratio",
+            "value": 1.0715119793059908,
+            "training_low": 1.00214,
+            "training_high": 9.55723,
+            "outside_training_range": false
+          },
+          {
+            "source": "measurement",
+            "name": "compression_blockiness_v",
+            "family": "compression",
+            "unit": "ratio",
+            "value": 1.3005992283047074,
+            "training_low": 1.00236,
+            "training_high": 11.7375,
+            "outside_training_range": false
+          },
+          {
+            "source": "measurement",
+            "name": "compression_blockiness_mean",
+            "family": "compression",
+            "unit": "ratio",
+            "value": 1.1860556038053491,
+            "training_low": 1.0029,
+            "training_high": 10.5693,
+            "outside_training_range": false
+          },
+          {
+            "source": "measurement",
+            "name": "corrupt_uniform_row_fraction",
+            "family": "corruption",
+            "unit": "fraction",
+            "value": 0.0,
+            "training_low": 0.0,
+            "training_high": 0.589729,
+            "outside_training_range": false
+          },
+          {
+            "source": "measurement",
+            "name": "corrupt_uniform_midtone_row_fraction",
+            "family": "corruption",
+            "unit": "fraction",
+            "value": 0.0,
+            "training_low": 0.0,
+            "training_high": 0.519445,
+            "outside_training_range": false
+          },
+          {
+            "source": "measurement",
+            "name": "corrupt_longest_uniform_run",
+            "family": "corruption",
+            "unit": "fraction",
+            "value": 0.0,
+            "training_low": 0.0,
+            "training_high": 0.541963,
+            "outside_training_range": false
+          },
+          {
+            "source": "measurement",
+            "name": "corrupt_constant_block_fraction",
+            "family": "corruption",
+            "unit": "fraction",
+            "value": 0.049166666666666664,
+            "training_low": 0.0,
+            "training_high": 0.947573,
+            "outside_training_range": false
+          },
+          {
+            "source": "measurement",
+            "name": "corrupt_constant_midtone_block_fraction",
+            "family": "corruption",
+            "unit": "fraction",
+            "value": 0.049166666666666664,
+            "training_low": 0.0,
+            "training_high": 0.916501,
+            "outside_training_range": false
+          },
+          {
+            "source": "measurement",
+            "name": "corrupt_row_jump_ratio",
+            "family": "corruption",
+            "unit": "ratio",
+            "value": 3.9559776797647705,
+            "training_low": 0.730811,
+            "training_high": 40.6842,
+            "outside_training_range": false
+          },
+          {
+            "source": "measurement",
+            "name": "corrupt_col_jump_ratio",
+            "family": "corruption",
+            "unit": "ratio",
+            "value": 3.934841949092138,
+            "training_low": 0.60143,
+            "training_high": 16.4846,
+            "outside_training_range": false
+          },
+          {
+            "source": "measurement",
+            "name": "corrupt_row_activity_jump_ratio",
+            "family": "corruption",
+            "unit": "ratio",
+            "value": 0.2545184285863622,
+            "training_low": 0.0176633,
+            "training_high": 8.37681,
+            "outside_training_range": false
+          },
+          {
+            "source": "measurement",
+            "name": "corrupt_dead_channel_fraction",
+            "family": "corruption",
+            "unit": "fraction",
+            "value": 0.0,
+            "training_low": 0.0,
+            "training_high": 0.418605,
+            "outside_training_range": false
+          },
+          {
+            "source": "measurement",
+            "name": "color_saturation_mean",
+            "family": "color",
+            "unit": "fraction",
+            "value": 0.4403400224673203,
+            "training_low": 0.0153106,
+            "training_high": 0.785309,
+            "outside_training_range": false
+          },
+          {
+            "source": "measurement",
+            "name": "color_saturation_std",
+            "family": "color",
+            "unit": "fraction",
+            "value": 0.18947927199839731,
+            "training_low": 0.0445837,
+            "training_high": 0.41075,
+            "outside_training_range": false
+          },
+          {
+            "source": "measurement",
+            "name": "color_colorfulness",
+            "family": "color",
+            "unit": "luma",
+            "value": 81.12195915334115,
+            "training_low": 4.46095,
+            "training_high": 120.296,
+            "outside_training_range": false
+          },
+          {
+            "source": "measurement",
+            "name": "color_cast",
+            "family": "color",
+            "unit": "ratio",
+            "value": 0.03155213753146227,
+            "training_low": 0.000989921,
+            "training_high": 0.258027,
+            "outside_training_range": false
+          }
+        ],
+        "reliability": {
+          "source": "reference",
+          "status": "limited",
+          "features_outside_training_range": [],
+          "out_of_distribution_threshold": 10,
+          "validation_flag_rate": 0.0081,
+          "conditions": [
+            {
+              "code": "below_training_resolution",
+              "level": "warning",
+              "message": "The image is 320 px on its long side; every training image was 1024 px. It was measured at its own, smaller scale, so sharpness, noise and texture statistics are not directly comparable with training."
+            }
+          ],
+          "notes": [
+            "The models were trained and evaluated on synthetic degradations of curated photographs. Accuracy on real-world images has not been established.",
+            "Presence and quality probabilities were calibrated on synthetic validation data. Severity scores are not calibrated: read them as a ranking of levels, not as probabilities.",
+            "Presence and severity come from separate models and can disagree. Both are shown unchanged.",
+            "The out-of-distribution status is a rule on training feature ranges, not a probability. Its ability to detect unsupported images has not been measured."
+          ]
+        },
+        "regions": {
+          "source": "measurement",
+          "grid": 4,
+          "analysis_width": 320,
+          "analysis_height": 240,
+          "tiles": [
+            [
+              0,
+              0,
+              80,
+              60
+            ],
+            [
+              80,
+              0,
+              160,
+              60
+            ],
+            [
+              160,
+              0,
+              240,
+              60
+            ],
+            [
+              240,
+              0,
+              320,
+              60
+            ],
+            [
+              0,
+              60,
+              80,
+              120
+            ],
+            [
+              80,
+              60,
+              160,
+              120
+            ],
+            [
+              160,
+              60,
+              240,
+              120
+            ],
+            [
+              240,
+              60,
+              320,
+              120
+            ],
+            [
+              0,
+              120,
+              80,
+              180
+            ],
+            [
+              80,
+              120,
+              160,
+              180
+            ],
+            [
+              160,
+              120,
+              240,
+              180
+            ],
+            [
+              240,
+              120,
+              320,
+              180
+            ],
+            [
+              0,
+              180,
+              80,
+              240
+            ],
+            [
+              80,
+              180,
+              160,
+              240
+            ],
+            [
+              160,
+              180,
+              240,
+              240
+            ],
+            [
+              240,
+              180,
+              320,
+              240
+            ]
+          ],
+          "maps": [
+            {
+              "name": "sharpness",
+              "unit": "luma\u00b2",
+              "description": "Laplacian variance of Y' in the tile (high-frequency detail).",
+              "feature_link": "min / median / max over tiles = sharp_tile_min / sharp_tile_median / sharp_tile_max",
+              "values": [
+                58.92946398250001,
+                405.59220444333334,
+                47.08879195333332,
+                44.20979931041666,
+                78.96384522083333,
+                201.68733340625005,
+                41.94306312125,
+                44.46600856083334,
+                177.0441585195834,
+                85.42828844666668,
+                74.17342232666668,
+                42.75229595833334,
+                128.308846025,
+                74.37445066375001,
+                79.19661580708333,
+                63.191588842083355
+              ],
+              "clean_train_tiles": {
+                "p01": 1.57348,
+                "p05": 5.41641,
+                "p50": 1445.47,
+                "p95": 9399.75,
+                "p99": 15318.6
+              }
+            },
+            {
+              "name": "brightness",
+              "unit": "luma",
+              "description": "Mean Y' (0-255) of the tile.",
+              "feature_link": "min / max / std over tiles = region_lum_tile_min / region_lum_tile_max / region_lum_tile_std",
+              "values": [
+                128.05550541666665,
+                120.46385145833332,
+                109.37092229166667,
+                111.96032479166666,
+                126.069495,
+                106.85215125,
+                110.74164708333332,
+                113.73284625000001,
+                131.65049291666665,
+                109.65144750000002,
+                127.82798083333333,
+                121.60278958333332,
+                136.84499666666665,
+                106.42026729166666,
+                117.52392375000001,
+                102.35885104166667
+              ],
+              "clean_train_tiles": {
+                "p01": 29.8905,
+                "p05": 54.9788,
+                "p50": 119.833,
+                "p95": 192.867,
+                "p99": 220.702
+              }
+            },
+            {
+              "name": "highlight_clip",
+              "unit": "fraction",
+              "description": "Fraction of the tile's pixels with at least one channel >= 253.",
+              "feature_link": "max over tiles = region_highlight_clip_tile_max",
+              "values": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "clean_train_tiles": {
+                "p01": 0.0,
+                "p05": 0.0,
+                "p50": 0.0,
+                "p95": 0.0560605,
+                "p99": 0.409054
+              }
+            },
+            {
+              "name": "shadow_clip",
+              "unit": "fraction",
+              "description": "Fraction of the tile's pixels whose R, G and B are all <= 2.",
+              "feature_link": "max over tiles = region_shadow_clip_tile_max",
+              "values": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "clean_train_tiles": {
+                "p01": 0.0,
+                "p05": 0.0,
+                "p50": 0.0,
+                "p95": 0.00309214,
+                "p99": 0.028479
+              }
+            },
+            {
+              "name": "noise",
+              "unit": "luma",
+              "description": "Noise estimate in the tile's flattest areas: 10th percentile of the Immerkaer sigma over its 16x16 cells (as noise_sigma_flat_p10, but per tile).",
+              "feature_link": "per-tile version of noise_sigma_flat_p10 (not an aggregate of it)",
+              "values": [
+                0.2782215407848292,
+                0.16433526772936607,
+                0.6791252372666803,
+                0.6254812706942915,
+                0.42832337026647155,
+                0.47212049807174006,
+                0.7250841687668719,
+                0.7680966697007587,
+                0.25166254131794324,
+                0.48865706423872574,
+                0.557041669623783,
+                0.7214147978843813,
+                0.011673772590979981,
+                0.6247676323189687,
+                0.631676036925086,
+                0.2624663376503259
+              ],
+              "clean_train_tiles": {
+                "p01": 0.0161482,
+                "p05": 0.109907,
+                "p50": 0.707222,
+                "p95": 9.36366,
+                "p99": 15.9959
+              }
+            }
+          ],
+          "rules": [
+            {
+              "name": "low_detail",
+              "map": "sharpness",
+              "direction": "low",
+              "label": "Very little fine detail in this region",
+              "related_defects": [
+                "blur"
+              ],
+              "threshold": 0.609278,
+              "train_clean_flag_rate": 0.0095,
+              "clean_validation_flag_rate": 0.0056
+            },
+            {
+              "name": "dark_region",
+              "map": "brightness",
+              "direction": "low",
+              "label": "Region much darker than in clean training images",
+              "related_defects": [
+                "underexposure"
+              ],
+              "threshold": 13.5663,
+              "train_clean_flag_rate": 0.0095,
+              "clean_validation_flag_rate": 0.0
+            },
+            {
+              "name": "bright_region",
+              "map": "brightness",
+              "direction": "high",
+              "label": "Region much brighter than in clean training images",
+              "related_defects": [
+                "overexposure"
+              ],
+              "threshold": 245.433,
+              "train_clean_flag_rate": 0.0095,
+              "clean_validation_flag_rate": 0.0056
+            },
+            {
+              "name": "clipped_highlights",
+              "map": "highlight_clip",
+              "direction": "high",
+              "label": "Large share of clipped highlights in this region",
+              "related_defects": [
+                "overexposure"
+              ],
+              "threshold": 0.972679,
+              "train_clean_flag_rate": 0.0095,
+              "clean_validation_flag_rate": 0.0278
+            },
+            {
+              "name": "crushed_shadows",
+              "map": "shadow_clip",
+              "direction": "high",
+              "label": "Large share of crushed (pure black) shadows in this region",
+              "related_defects": [
+                "underexposure"
+              ],
+              "threshold": 0.115303,
+              "train_clean_flag_rate": 0.0095,
+              "clean_validation_flag_rate": 0.0
+            },
+            {
+              "name": "noisy_region",
+              "map": "noise",
+              "direction": "high",
+              "label": "Noise estimate in this region's flat areas is unusually high",
+              "related_defects": [
+                "noise"
+              ],
+              "threshold": 22.8768,
+              "train_clean_flag_rate": 0.0095,
+              "clean_validation_flag_rate": 0.0
+            }
+          ],
+          "flags": [],
+          "train_clean_any_flag_rate": 0.045,
+          "clean_validation_any_flag_rate": 0.0333,
+          "notes": [
+            "Regional maps are measurements of the image, computed per tile of a 4x4 grid. They are not inputs to the model and do not change any prediction.",
+            "A flagged tile has a measurement more extreme than in 99 % of clean training images. It is not a detected defect: a dark doorway or a white sky can be flagged, and a defective region may not be.",
+            "The model was trained on whole-image degradations; how well these maps localise a defect has not been measured."
+          ]
+        },
+        "model": {
+          "version": "pixeliq-hist_gradient_boosting-20261205-1201ad5d",
+          "model_sha256": "275dd294ccaf23cea633be7f288ea33a22b64f4a2c62b213981de835942030bb",
+          "feature_schema_version": "1.0.0",
+          "feature_fingerprint": "4954989d7cd119f98bcc97225db1578d7b57703289958afe0629d945cbcf1119",
+          "presence_model": "hist_gradient_boosting (calibration: isotonic)",
+          "severity_model": "hist_gradient_boosting multiclass (uncalibrated)",
+          "quality_model": "hist_gradient_boosting (calibration: sigmoid)"
+        },
+        "processing_time_ms": 200.163,
+        "timings_ms": {
+          "preprocess": 4.189,
+          "sharpness": 3.816,
+          "exposure": 5.712,
+          "contrast": 1.319,
+          "noise": 6.53,
+          "compression": 0.476,
+          "corruption": 1.64,
+          "color": 0.874,
+          "total": 26.04,
+          "inference": 165.63,
+          "regional": 6.699
+        }
+      },
+      "error": null
+    },
+    {
+      "index": 1,
+      "filename": "notes.txt",
+      "status": "failed",
+      "result": null,
+      "error": {
+        "code": "UNSUPPORTED_MEDIA_TYPE",
+        "message": "The file is not a supported image. The format is identified from the file contents, not its name.",
+        "details": {
+          "allowed_formats": [
+            "JPEG",
+            "PNG",
+            "WEBP",
+            "BMP"
+          ]
+        }
+      }
+    },
+    {
+      "index": 2,
+      "filename": "scene_q30.jpg",
+      "status": "completed",
+      "result": {
+        "id": "b604d4b4-3c6e-49de-85d9-8ff761eab8c3",
+        "created_at": "2026-12-06T07:18:43.932535Z",
+        "status": "completed",
+        "image": {
+          "filename": "scene_q30.jpg",
+          "format": "JPEG",
+          "file_size_bytes": 27280,
+          "sha256": "747f42ce1a9b6cdd170717f7264a86efab5169d0b09fe461c37e93f20fca9cc8",
+          "width": 1024,
+          "height": 768,
+          "stored_width": 1024,
+          "stored_height": 768,
+          "exif_orientation": 1,
+          "analysis_width": 1024,
+          "analysis_height": 768,
+          "analysis_scale": 1.0,
+          "has_alpha": false,
+          "alpha_transparent_fraction": 0.0,
+          "grayscale_content": false,
+          "n_frames": 1
+        },
+        "quality": {
+          "source": "ml_model",
+          "predicted_class": "DEFECTIVE",
+          "probabilities": {
+            "ACCEPTABLE": 0.00396318448726836,
+            "DEGRADED": 0.027101318087921725,
+            "DEFECTIVE": 0.9689354974248099
+          },
+          "calibrated": true,
+          "calibration_method": "sigmoid",
+          "score": 0.396318448726836,
+          "score_definition": "100 x the calibrated probability of the ACCEPTABLE quality class. A model output on a 0-100 scale, calibrated on synthetic validation data; not a human perceptual quality rating."
+        },
+        "defects": [
+          {
+            "type": "blur",
+            "presence": {
+              "source": "ml_model",
+              "probability": 0.6470588235294118,
+              "threshold": 0.49109907120743035,
+              "detected": true,
+              "calibrated": true,
+              "calibration_method": "isotonic"
+            },
+            "severity": {
+              "source": "ml_model",
+              "level": 3,
+              "label": "severe",
+              "probabilities": {
+                "none": 0.13092572786987508,
+                "mild": 7.155893936655466e-05,
+                "moderate": 0.01867023308396064,
+                "severe": 0.8503324801067977
+              },
+              "calibrated": false
+            },
+            "agreement": {
+              "status": "consistent_present",
+              "consistent": true,
+              "message": "The presence model and the severity model both indicate this defect."
+            },
+            "evidence": [
+              {
+                "source": "measurement",
+                "feature": "sharp_gradient_p99",
+                "family": "sharpness",
+                "unit": "luma/px",
+                "description": "99th percentile of Sobel gradient magnitude.",
+                "value": 10.304000000000002,
+                "global_importance": 0.02761,
+                "train_without_defect": {
+                  "n": 3499,
+                  "p05": 21.8888,
+                  "p50": 52.6187,
+                  "p95": 79.7214
+                },
+                "train_with_defect": {
+                  "n": 1129,
+                  "p05": 5.0,
+                  "p50": 18.4159,
+                  "p95": 54.0335
+                }
+              },
+              {
+                "source": "measurement",
+                "feature": "sharp_tile_max",
+                "family": "sharpness",
+                "unit": "luma^2",
+                "description": "Maximum Laplacian variance over a 4x4 grid of tiles.",
+                "value": 127.385290116333,
+                "global_importance": 0.02591,
+                "train_without_defect": {
+                  "n": 3499,
+                  "p05": 504.848,
+                  "p50": 4624.38,
+                  "p95": 19989.0
+                },
+                "train_with_defect": {
+                  "n": 1129,
+                  "p05": 1.15615,
+                  "p50": 94.88,
+                  "p95": 10641.4
+                }
+              },
+              {
+                "source": "measurement",
+                "feature": "sharp_multiscale_ratio",
+                "family": "sharpness",
+                "unit": "ratio",
+                "description": "sharp_laplacian_var / (Laplacian variance of Y' area-downscaled by 2 + 1); falls when the finest scale has lost detail relative to the coarser scale.",
+                "value": 0.5035117035591835,
+                "global_importance": 0.01274,
+                "train_without_defect": {
+                  "n": 3499,
+                  "p05": 0.462229,
+                  "p50": 1.17631,
+                  "p95": 3.22333
+                },
+                "train_with_defect": {
+                  "n": 1129,
+                  "p05": 0.107083,
+                  "p50": 0.360313,
+                  "p95": 5.03598
+                }
+              },
+              {
+                "source": "measurement",
+                "feature": "noise_impulse_fraction",
+                "family": "noise",
+                "unit": "fraction",
+                "description": "Fraction of pixels whose Y' exceeds the maximum, or is below the minimum, of its 8 neighbours by more than 48 (isolated impulses).",
+                "value": 0.0,
+                "global_importance": 0.01187,
+                "train_without_defect": {
+                  "n": 3499,
+                  "p05": 0.0,
+                  "p50": 0.000111525,
+                  "p95": 0.00629486
+                },
+                "train_with_defect": {
+                  "n": 1129,
+                  "p05": 0.0,
+                  "p50": 0.0,
+                  "p95": 0.0113333
+                }
+              }
+            ],
+            "limitations": [
+              "Sharpness is measured globally: shallow depth of field, smooth subjects or deliberately soft images can read as blur.",
+              "On the synthetic test split, motion blur was detected less often (recall 0.86) than Gaussian or defocus blur (1.00).",
+              "Blur severity is weak: moderate blur was recognised as moderate in 36 % of test cases."
+            ]
+          },
+          {
+            "type": "underexposure",
+            "presence": {
+              "source": "ml_model",
+              "probability": 0.0,
+              "threshold": 0.43939393939393934,
+              "detected": false,
+              "calibrated": true,
+              "calibration_method": "isotonic"
+            },
+            "severity": {
+              "source": "ml_model",
+              "level": 0,
+              "label": "none",
+              "probabilities": {
+                "none": 0.9999998136149223,
+                "mild": 7.301361142813521e-08,
+                "moderate": 1.1324145398725634e-07,
+                "severe": 1.3001209882414184e-10
+              },
+              "calibrated": false
+            },
+            "agreement": {
+              "status": "consistent_absent",
+              "consistent": true,
+              "message": "Neither the presence model nor the severity model indicates this defect."
+            },
+            "evidence": [
+              {
+                "source": "measurement",
+                "feature": "hist_occupied_fraction",
+                "family": "exposure",
+                "unit": "fraction",
+                "description": "Fraction of the 256 Y' levels that occur.",
+                "value": 0.62109375,
+                "global_importance": 0.21567,
+                "train_without_defect": {
+                  "n": 3753,
+                  "p05": 0.835938,
+                  "p50": 0.992188,
+                  "p95": 1.0
+                },
+                "train_with_defect": {
+                  "n": 875,
+                  "p05": 0.296875,
+                  "p50": 0.5625,
+                  "p95": 0.8125
+                }
+              }
+            ],
+            "limitations": [
+              "Training photographs were screened to be well exposed; intentionally dark (low-key) photographs are likely to be flagged."
+            ]
+          },
+          {
+            "type": "overexposure",
+            "presence": {
+              "source": "ml_model",
+              "probability": 0.0,
+              "threshold": 0.5023809523809524,
+              "detected": false,
+              "calibrated": true,
+              "calibration_method": "isotonic"
+            },
+            "severity": {
+              "source": "ml_model",
+              "level": 0,
+              "label": "none",
+              "probabilities": {
+                "none": 0.9999999989127766,
+                "mild": 8.283855296769809e-10,
+                "moderate": 1.287209084655616e-10,
+                "severe": 1.301171068485801e-10
+              },
+              "calibrated": false
+            },
+            "agreement": {
+              "status": "consistent_absent",
+              "consistent": true,
+              "message": "Neither the presence model nor the severity model indicates this defect."
+            },
+            "evidence": [
+              {
+                "source": "measurement",
+                "feature": "exposure_highlight_clip_fraction",
+                "family": "exposure",
+                "unit": "fraction",
+                "description": "Fraction of pixels with at least one channel >= 253.",
+                "value": 0.000217437744140625,
+                "global_importance": 0.14018,
+                "train_without_defect": {
+                  "n": 3926,
+                  "p05": 0.0,
+                  "p50": 0.000694155,
+                  "p95": 0.0581766
+                },
+                "train_with_defect": {
+                  "n": 702,
+                  "p05": 0.0615536,
+                  "p50": 0.426077,
+                  "p95": 0.868299
+                }
+              }
+            ],
+            "limitations": [
+              "Training photographs were screened to be well exposed; intentionally bright (high-key) photographs are likely to be flagged. The head fired on 7 % of benign test images.",
+              "Overexposure severity is weak for mild and moderate levels (test F1 0.49 and 0.44)."
+            ]
+          },
+          {
+            "type": "noise",
+            "presence": {
+              "source": "ml_model",
+              "probability": 0.10344827586206896,
+              "threshold": 0.4464285714285714,
+              "detected": false,
+              "calibrated": true,
+              "calibration_method": "isotonic"
+            },
+            "severity": {
+              "source": "ml_model",
+              "level": 0,
+              "label": "none",
+              "probabilities": {
+                "none": 0.9999903027649951,
+                "mild": 2.029930144294236e-07,
+                "moderate": 9.38075330598235e-06,
+                "severe": 1.1348868466231385e-07
+              },
+              "calibrated": false
+            },
+            "agreement": {
+              "status": "consistent_absent",
+              "consistent": true,
+              "message": "Neither the presence model nor the severity model indicates this defect."
+            },
+            "evidence": [
+              {
+                "source": "measurement",
+                "feature": "noise_chroma_sigma_flat",
+                "family": "noise",
+                "unit": "luma",
+                "description": "Mean of the flat-cell (p10) Immerkaer sigma of R'-Y' and B'-Y'.",
+                "value": 0.004839171541972692,
+                "global_importance": 0.30874,
+                "train_without_defect": {
+                  "n": 3445,
+                  "p05": 0.0,
+                  "p50": 0.0601403,
+                  "p95": 0.366472
+                },
+                "train_with_defect": {
+                  "n": 1183,
+                  "p05": 0.0,
+                  "p50": 0.63606,
+                  "p95": 23.8831
+                }
+              },
+              {
+                "source": "measurement",
+                "feature": "noise_sigma_flat_p10",
+                "family": "noise",
+                "unit": "luma",
+                "description": "10th percentile over 16x16 cells of the per-cell Immerkaer sigma (flattest cells).",
+                "value": 0.07185912508526343,
+                "global_importance": 0.05852,
+                "train_without_defect": {
+                  "n": 3445,
+                  "p05": 0.0,
+                  "p50": 0.196314,
+                  "p95": 2.21744
+                },
+                "train_with_defect": {
+                  "n": 1183,
+                  "p05": 0.0234458,
+                  "p50": 4.06901,
+                  "p95": 18.4824
+                }
+              },
+              {
+                "source": "measurement",
+                "feature": "noise_impulse_fraction",
+                "family": "noise",
+                "unit": "fraction",
+                "description": "Fraction of pixels whose Y' exceeds the maximum, or is below the minimum, of its 8 neighbours by more than 48 (isolated impulses).",
+                "value": 0.0,
+                "global_importance": 0.0529,
+                "train_without_defect": {
+                  "n": 3445,
+                  "p05": 0.0,
+                  "p50": 3.17891e-05,
+                  "p95": 0.00180203
+                },
+                "train_with_defect": {
+                  "n": 1183,
+                  "p05": 0.0,
+                  "p50": 0.000336993,
+                  "p95": 0.0298476
+                }
+              }
+            ],
+            "limitations": [
+              "Noise is estimated in flat areas; fine texture can raise the estimate.",
+              "The noise head fired on 11 % of JPEG-compressed test images that had no added noise."
+            ]
+          },
+          {
+            "type": "compression",
+            "presence": {
+              "source": "ml_model",
+              "probability": 1.0,
+              "threshold": 0.4666666666666667,
+              "detected": true,
+              "calibrated": true,
+              "calibration_method": "isotonic"
+            },
+            "severity": {
+              "source": "ml_model",
+              "level": 2,
+              "label": "moderate",
+              "probabilities": {
+                "none": 0.027564549463994552,
+                "mild": 0.1279630606106865,
+                "moderate": 0.8284315025744879,
+                "severe": 0.01604088735083099
+              },
+              "calibrated": false
+            },
+            "agreement": {
+              "status": "consistent_present",
+              "consistent": true,
+              "message": "The presence model and the severity model both indicate this defect."
+            },
+            "evidence": [
+              {
+                "source": "measurement",
+                "feature": "compression_blockiness_mean",
+                "family": "compression",
+                "unit": "ratio",
+                "description": "Mean of the horizontal and vertical blockiness.",
+                "value": 3.1876995595432716,
+                "global_importance": 0.15828,
+                "train_without_defect": {
+                  "n": 3467,
+                  "p05": 1.00495,
+                  "p50": 1.05657,
+                  "p95": 1.18353
+                },
+                "train_with_defect": {
+                  "n": 1161,
+                  "p05": 1.26221,
+                  "p50": 1.92243,
+                  "p95": 7.00268
+                }
+              },
+              {
+                "source": "measurement",
+                "feature": "noise_chroma_sigma_flat",
+                "family": "noise",
+                "unit": "luma",
+                "description": "Mean of the flat-cell (p10) Immerkaer sigma of R'-Y' and B'-Y'.",
+                "value": 0.004839171541972692,
+                "global_importance": 0.04155,
+                "train_without_defect": {
+                  "n": 3467,
+                  "p05": 0.0,
+                  "p50": 0.17649,
+                  "p95": 13.1192
+                },
+                "train_with_defect": {
+                  "n": 1161,
+                  "p05": 0.0,
+                  "p50": 0.0,
+                  "p95": 0.0524278
+                }
+              }
+            ],
+            "limitations": [
+              "Blockiness measures structure on an 8-pixel grid; it is evidence of block artifacts, not proof that the file was JPEG-compressed.",
+              "Training covered JPEG quality 3-45 (compressed) and 88 or above (labelled none); qualities 46-87 never occurred, so behaviour on moderate compression is unknown."
+            ]
+          },
+          {
+            "type": "corruption",
+            "presence": {
+              "source": "ml_model",
+              "probability": 0.0,
+              "threshold": 0.3951612903225806,
+              "detected": false,
+              "calibrated": true,
+              "calibration_method": "isotonic"
+            },
+            "severity": {
+              "source": "ml_model",
+              "level": 0,
+              "label": "none",
+              "probabilities": {
+                "none": 0.9999998613191224,
+                "mild": 1.9380298821303922e-08,
+                "moderate": 8.633435027698701e-08,
+                "severe": 3.29662281999239e-08
+              },
+              "calibrated": false
+            },
+            "agreement": {
+              "status": "consistent_absent",
+              "consistent": true,
+              "message": "Neither the presence model nor the severity model indicates this defect."
+            },
+            "evidence": [
+              {
+                "source": "measurement",
+                "feature": "corrupt_dead_channel_fraction",
+                "family": "corruption",
+                "unit": "fraction",
+                "description": "Max over R, G, B of the fraction of pixels with Y' >= 32 whose channel is <= 2.",
+                "value": 0.00019073486328125,
+                "global_importance": 0.145,
+                "train_without_defect": {
+                  "n": 4214,
+                  "p05": 0.0,
+                  "p50": 0.000243604,
+                  "p95": 0.0444824
+                },
+                "train_with_defect": {
+                  "n": 414,
+                  "p05": 0.0,
+                  "p50": 0.001644,
+                  "p95": 0.427097
+                }
+              },
+              {
+                "source": "measurement",
+                "feature": "corrupt_longest_uniform_run",
+                "family": "corruption",
+                "unit": "fraction",
+                "description": "Longest run of consecutive uniform rows divided by the image height.",
+                "value": 0.0,
+                "global_importance": 0.1352,
+                "train_without_defect": {
+                  "n": 4214,
+                  "p05": 0.0,
+                  "p50": 0.0,
+                  "p95": 0.031011
+                },
+                "train_with_defect": {
+                  "n": 414,
+                  "p05": 0.0,
+                  "p50": 0.0,
+                  "p95": 0.538551
+                }
+              },
+              {
+                "source": "measurement",
+                "feature": "corrupt_row_activity_jump_ratio",
+                "family": "corruption",
+                "unit": "ratio",
+                "description": "max_r |a(r+1) - a(r)| / (median_r a(r) + 1), a(r) = mean |Y'(r, c+1) - Y'(r, c)| (abrupt change of within-row detail, e.g. a band of garbage data).",
+                "value": 0.13101106314942987,
+                "global_importance": 0.07889,
+                "train_without_defect": {
+                  "n": 4214,
+                  "p05": 0.0543517,
+                  "p50": 0.263103,
+                  "p95": 1.02713
+                },
+                "train_with_defect": {
+                  "n": 414,
+                  "p05": 0.185871,
+                  "p50": 0.56359,
+                  "p95": 8.68622
+                }
+              },
+              {
+                "source": "measurement",
+                "feature": "compression_blockiness_h",
+                "family": "compression",
+                "unit": "ratio",
+                "description": "(max over the 8 column phases of mean |horizontal neighbour difference| + 0.1) / (mean of the other 7 phases + 0.1): 8-px grid-boundary periodicity at vertical boundaries.",
+                "value": 2.885894400281688,
+                "global_importance": 0.07064,
+                "train_without_defect": {
+                  "n": 4214,
+                  "p05": 1.00472,
+                  "p50": 1.09131,
+                  "p95": 3.69116
+                },
+                "train_with_defect": {
+                  "n": 414,
+                  "p05": 1.01457,
+                  "p50": 1.11024,
+                  "p95": 2.11756
+                }
+              }
+            ],
+            "limitations": [
+              "Corruption measurements react to natural content such as smooth skies, water, horizons and facades. The head fired on 2 % of clean test images and 8 % of clean validation images.",
+              "Block-shuffle damage was the hardest case (test recall 0.68)."
+            ]
+          }
+        ],
+        "summary": {
+          "detected_defects": [
+            "blur",
+            "compression"
+          ],
+          "disagreements": []
+        },
+        "features": [
+          {
+            "source": "measurement",
+            "name": "sharp_laplacian_var",
+            "family": "sharpness",
+            "unit": "luma^2",
+            "value": 34.7817422230835,
+            "training_low": 0.595378,
+            "training_high": 28584.1,
+            "outside_training_range": false
+          },
+          {
+            "source": "measurement",
+            "name": "sharp_laplacian_var_norm",
+            "family": "sharpness",
+            "unit": "ratio",
+            "value": 0.04561814643957852,
+            "training_low": 0.000316146,
+            "training_high": 13.9465,
+            "outside_training_range": false
+          },
+          {
+            "source": "measurement",
+            "name": "sharp_tenengrad_mean",
+            "family": "sharpness",
+            "unit": "(luma/px)^2",
+            "value": 9.735563639834721,
+            "training_low": 0.98665,
+            "training_high": 917.848,
+            "outside_training_range": false
+          },
+          {
+            "source": "measurement",
+            "name": "sharp_gradient_p50",
+            "family": "sharpness",
+            "unit": "luma/px",
+            "value": 1.35428572613453,
+            "training_low": 0.0,
+            "training_high": 18.6695,
+            "outside_training_range": false
+          },
+          {
+            "source": "measurement",
+            "name": "sharp_gradient_p90",
+            "family": "sharpness",
+            "unit": "luma/px",
+            "value": 3.131099746763759,
+            "training_low": 0.452822,
+            "training_high": 54.4267,
+            "outside_training_range": false
+          },
+          {
+            "source": "measurement",
+            "name": "sharp_gradient_p99",
+            "family": "sharpness",
+            "unit": "luma/px",
+            "value": 10.304000000000002,
+            "training_low": 3.50516,
+            "training_high": 91.7661,
+            "outside_training_range": false
+          },
+          {
+            "source": "measurement",
+            "name": "sharp_edge_density",
+            "family": "sharpness",
+            "unit": "fraction",
+            "value": 0.004955291748046875,
+            "training_low": 0.0,
+            "training_high": 0.361925,
+            "outside_training_range": false
+          },
+          {
+            "source": "measurement",
+            "name": "sharp_hf_energy_ratio",
+            "family": "sharpness",
+            "unit": "fraction",
+            "value": 0.00323751122724523,
+            "training_low": 1.02685e-05,
+            "training_high": 0.575434,
+            "outside_training_range": false
+          },
+          {
+            "source": "measurement",
+            "name": "sharp_multiscale_ratio",
+            "family": "sharpness",
+            "unit": "ratio",
+            "value": 0.5035117035591835,
+            "training_low": 0.0987624,
+            "training_high": 5.21848,
+            "outside_training_range": false
+          },
+          {
+            "source": "measurement",
+            "name": "sharp_tile_max",
+            "family": "sharpness",
+            "unit": "luma^2",
+            "value": 127.385290116333,
+            "training_low": 0.920723,
+            "training_high": 38929.4,
+            "outside_training_range": false
+          },
+          {
+            "source": "measurement",
+            "name": "sharp_tile_median",
+            "family": "sharpness",
+            "unit": "luma^2",
+            "value": 22.562992340291345,
+            "training_low": 0.546139,
+            "training_high": 28455.8,
+            "outside_training_range": false
+          },
+          {
+            "source": "measurement",
+            "name": "sharp_tile_min",
+            "family": "sharpness",
+            "unit": "luma^2",
+            "value": 12.466151230265298,
+            "training_low": 0.0,
+            "training_high": 24108.6,
+            "outside_training_range": false
+          },
+          {
+            "source": "measurement",
+            "name": "lum_mean",
+            "family": "exposure",
+            "unit": "luma",
+            "value": 113.41115185292563,
+            "training_low": 23.9187,
+            "training_high": 243.537,
+            "outside_training_range": false
+          },
+          {
+            "source": "measurement",
+            "name": "lum_median",
+            "family": "exposure",
+            "unit": "luma",
+            "value": 113.305,
+            "training_low": 14.6732,
+            "training_high": 255.0,
+            "outside_training_range": false
+          },
+          {
+            "source": "measurement",
+            "name": "lum_p01",
+            "family": "exposure",
+            "unit": "luma",
+            "value": 61.189,
+            "training_low": 0.0,
+            "training_high": 128.0,
+            "outside_training_range": false
+          },
+          {
+            "source": "measurement",
+            "name": "lum_p05",
+            "family": "exposure",
+            "unit": "luma",
+            "value": 69.049,
+            "training_low": 0.040365,
+            "training_high": 191.61,
+            "outside_training_range": false
+          },
+          {
+            "source": "measurement",
+            "name": "lum_p25",
+            "family": "exposure",
+            "unit": "luma",
+            "value": 93.115,
+            "training_low": 4.23346,
+            "training_high": 251.983,
+            "outside_training_range": false
+          },
+          {
+            "source": "measurement",
+            "name": "lum_p75",
+            "family": "exposure",
+            "unit": "luma",
+            "value": 133.849,
+            "training_low": 32.3413,
+            "training_high": 255.0,
+            "outside_training_range": false
+          },
+          {
+            "source": "measurement",
+            "name": "lum_p95",
+            "family": "exposure",
+            "unit": "luma",
+            "value": 158.014,
+            "training_low": 52.7673,
+            "training_high": 255.0,
+            "outside_training_range": false
+          },
+          {
+            "source": "measurement",
+            "name": "lum_p99",
+            "family": "exposure",
+            "unit": "luma",
+            "value": 172.244,
+            "training_low": 63.0558,
+            "training_high": 255.0,
+            "outside_training_range": false
+          },
+          {
+            "source": "measurement",
+            "name": "lum_dark_fraction",
+            "family": "exposure",
+            "unit": "fraction",
+            "value": 0.0,
+            "training_low": 0.0,
+            "training_high": 0.725827,
+            "outside_training_range": false
+          },
+          {
+            "source": "measurement",
+            "name": "lum_bright_fraction",
+            "family": "exposure",
+            "unit": "fraction",
+            "value": 0.0,
+            "training_low": 0.0,
+            "training_high": 0.912525,
+            "outside_training_range": false
+          },
+          {
+            "source": "measurement",
+            "name": "exposure_shadow_clip_fraction",
+            "family": "exposure",
+            "unit": "fraction",
+            "value": 0.0,
+            "training_low": 0.0,
+            "training_high": 0.110324,
+            "outside_training_range": false
+          },
+          {
+            "source": "measurement",
+            "name": "exposure_highlight_clip_fraction",
+            "family": "exposure",
+            "unit": "fraction",
+            "value": 0.000217437744140625,
+            "training_low": 0.0,
+            "training_high": 0.917632,
+            "outside_training_range": false
+          },
+          {
+            "source": "measurement",
+            "name": "exposure_key_ev",
+            "family": "exposure",
+            "unit": "EV",
+            "value": -0.11372225982487419,
+            "training_low": -4.95447,
+            "training_high": 2.31344,
+            "outside_training_range": false
+          },
+          {
+            "source": "measurement",
+            "name": "hist_entropy",
+            "family": "exposure",
+            "unit": "bits",
+            "value": 6.574891523645592,
+            "training_low": 2.06374,
+            "training_high": 7.88735,
+            "outside_training_range": false
+          },
+          {
+            "source": "measurement",
+            "name": "hist_skewness",
+            "family": "exposure",
+            "unit": "dimensionless",
+            "value": 0.12742221622461586,
+            "training_low": -4.1655,
+            "training_high": 3.01511,
+            "outside_training_range": false
+          },
+          {
+            "source": "measurement",
+            "name": "hist_occupied_fraction",
+            "family": "exposure",
+            "unit": "fraction",
+            "value": 0.62109375,
+            "training_low": 0.281777,
+            "training_high": 1.0,
+            "outside_training_range": false
+          },
+          {
+            "source": "measurement",
+            "name": "region_lum_tile_min",
+            "family": "exposure",
+            "unit": "luma",
+            "value": 91.0135946451823,
+            "training_low": 4.34112,
+            "training_high": 219.048,
+            "outside_training_range": false
+          },
+          {
+            "source": "measurement",
+            "name": "region_lum_tile_max",
+            "family": "exposure",
+            "unit": "luma",
+            "value": 134.17602294921875,
+            "training_low": 38.2955,
+            "training_high": 255.0,
+            "outside_training_range": false
+          },
+          {
+            "source": "measurement",
+            "name": "region_lum_tile_std",
+            "family": "exposure",
+            "unit": "luma",
+            "value": 11.993153245129779,
+            "training_low": 4.13628,
+            "training_high": 65.9759,
+            "outside_training_range": false
+          },
+          {
+            "source": "measurement",
+            "name": "region_highlight_clip_tile_max",
+            "family": "exposure",
+            "unit": "fraction",
+            "value": 0.00152587890625,
+            "training_low": 0.0,
+            "training_high": 1.0,
+            "outside_training_range": false
+          },
+          {
+            "source": "measurement",
+            "name": "region_shadow_clip_tile_max",
+            "family": "exposure",
+            "unit": "fraction",
+            "value": 0.0,
+            "training_low": 0.0,
+            "training_high": 0.517293,
+            "outside_training_range": false
+          },
+          {
+            "source": "measurement",
+            "name": "contrast_rms",
+            "family": "contrast",
+            "unit": "luma",
+            "value": 27.59445755278938,
+            "training_low": 12.1388,
+            "training_high": 86.3382,
+            "outside_training_range": false
+          },
+          {
+            "source": "measurement",
+            "name": "contrast_range_p05_p95",
+            "family": "contrast",
+            "unit": "luma",
+            "value": 88.965,
+            "training_low": 29.7788,
+            "training_high": 235.234,
+            "outside_training_range": false
+          },
+          {
+            "source": "measurement",
+            "name": "contrast_range_p01_p99",
+            "family": "contrast",
+            "unit": "luma",
+            "value": 111.055,
+            "training_low": 54.2759,
+            "training_high": 255.0,
+            "outside_training_range": false
+          },
+          {
+            "source": "measurement",
+            "name": "contrast_michelson_p05_p95",
+            "family": "contrast",
+            "unit": "ratio",
+            "value": 0.39008958051064835,
+            "training_low": 0.111271,
+            "training_high": 0.986608,
+            "outside_training_range": false
+          },
+          {
+            "source": "measurement",
+            "name": "contrast_local_mean",
+            "family": "contrast",
+            "unit": "luma",
+            "value": 3.027921425784259,
+            "training_low": 1.06204,
+            "training_high": 39.4232,
+            "outside_training_range": false
+          },
+          {
+            "source": "measurement",
+            "name": "noise_sigma_global",
+            "family": "noise",
+            "unit": "luma",
+            "value": 0.20126268303745312,
+            "training_low": 0.051495,
+            "training_high": 27.0106,
+            "outside_training_range": false
+          },
+          {
+            "source": "measurement",
+            "name": "noise_sigma_flat_p10",
+            "family": "noise",
+            "unit": "luma",
+            "value": 0.07185912508526343,
+            "training_low": 0.0,
+            "training_high": 21.014,
+            "outside_training_range": false
+          },
+          {
+            "source": "measurement",
+            "name": "noise_sigma_cells_p50",
+            "family": "noise",
+            "unit": "luma",
+            "value": 0.19504946049889937,
+            "training_low": 0.0,
+            "training_high": 26.9961,
+            "outside_training_range": false
+          },
+          {
+            "source": "measurement",
+            "name": "noise_mad_residual",
+            "family": "noise",
+            "unit": "luma",
+            "value": 4.11732789206809e-06,
+            "training_low": 0.0,
+            "training_high": 21.1314,
+            "outside_training_range": false
+          },
+          {
+            "source": "measurement",
+            "name": "noise_impulse_fraction",
+            "family": "noise",
+            "unit": "fraction",
+            "value": 0.0,
+            "training_low": 0.0,
+            "training_high": 0.0387181,
+            "outside_training_range": false
+          },
+          {
+            "source": "measurement",
+            "name": "noise_chroma_sigma_flat",
+            "family": "noise",
+            "unit": "luma",
+            "value": 0.004839171541972692,
+            "training_low": 0.0,
+            "training_high": 29.3093,
+            "outside_training_range": false
+          },
+          {
+            "source": "measurement",
+            "name": "compression_blockiness_h",
+            "family": "compression",
+            "unit": "ratio",
+            "value": 2.885894400281688,
+            "training_low": 1.00214,
+            "training_high": 9.55723,
+            "outside_training_range": false
+          },
+          {
+            "source": "measurement",
+            "name": "compression_blockiness_v",
+            "family": "compression",
+            "unit": "ratio",
+            "value": 3.4895047188048554,
+            "training_low": 1.00236,
+            "training_high": 11.7375,
+            "outside_training_range": false
+          },
+          {
+            "source": "measurement",
+            "name": "compression_blockiness_mean",
+            "family": "compression",
+            "unit": "ratio",
+            "value": 3.1876995595432716,
+            "training_low": 1.0029,
+            "training_high": 10.5693,
+            "outside_training_range": false
+          },
+          {
+            "source": "measurement",
+            "name": "corrupt_uniform_row_fraction",
+            "family": "corruption",
+            "unit": "fraction",
+            "value": 0.0,
+            "training_low": 0.0,
+            "training_high": 0.589729,
+            "outside_training_range": false
+          },
+          {
+            "source": "measurement",
+            "name": "corrupt_uniform_midtone_row_fraction",
+            "family": "corruption",
+            "unit": "fraction",
+            "value": 0.0,
+            "training_low": 0.0,
+            "training_high": 0.519445,
+            "outside_training_range": false
+          },
+          {
+            "source": "measurement",
+            "name": "corrupt_longest_uniform_run",
+            "family": "corruption",
+            "unit": "fraction",
+            "value": 0.0,
+            "training_low": 0.0,
+            "training_high": 0.541963,
+            "outside_training_range": false
+          },
+          {
+            "source": "measurement",
+            "name": "corrupt_constant_block_fraction",
+            "family": "corruption",
+            "unit": "fraction",
+            "value": 0.260498046875,
+            "training_low": 0.0,
+            "training_high": 0.947573,
+            "outside_training_range": false
+          },
+          {
+            "source": "measurement",
+            "name": "corrupt_constant_midtone_block_fraction",
+            "family": "corruption",
+            "unit": "fraction",
+            "value": 0.260498046875,
+            "training_low": 0.0,
+            "training_high": 0.916501,
+            "outside_training_range": false
+          },
+          {
+            "source": "measurement",
+            "name": "corrupt_row_jump_ratio",
+            "family": "corruption",
+            "unit": "ratio",
+            "value": 4.680246526804277,
+            "training_low": 0.730811,
+            "training_high": 40.6842,
+            "outside_training_range": false
+          },
+          {
+            "source": "measurement",
+            "name": "corrupt_col_jump_ratio",
+            "family": "corruption",
+            "unit": "ratio",
+            "value": 5.15606277056277,
+            "training_low": 0.60143,
+            "training_high": 16.4846,
+            "outside_training_range": false
+          },
+          {
+            "source": "measurement",
+            "name": "corrupt_row_activity_jump_ratio",
+            "family": "corruption",
+            "unit": "ratio",
+            "value": 0.13101106314942987,
+            "training_low": 0.0176633,
+            "training_high": 8.37681,
+            "outside_training_range": false
+          },
+          {
+            "source": "measurement",
+            "name": "corrupt_dead_channel_fraction",
+            "family": "corruption",
+            "unit": "fraction",
+            "value": 0.00019073486328125,
+            "training_low": 0.0,
+            "training_high": 0.418605,
+            "outside_training_range": false
+          },
+          {
+            "source": "measurement",
+            "name": "color_saturation_mean",
+            "family": "color",
+            "unit": "fraction",
+            "value": 0.4598142636367698,
+            "training_low": 0.0153106,
+            "training_high": 0.785309,
+            "outside_training_range": false
+          },
+          {
+            "source": "measurement",
+            "name": "color_saturation_std",
+            "family": "color",
+            "unit": "fraction",
+            "value": 0.19255999634927648,
+            "training_low": 0.0445837,
+            "training_high": 0.41075,
+            "outside_training_range": false
+          },
+          {
+            "source": "measurement",
+            "name": "color_colorfulness",
+            "family": "color",
+            "unit": "luma",
+            "value": 83.65425752632756,
+            "training_low": 4.46095,
+            "training_high": 120.296,
+            "outside_training_range": false
+          },
+          {
+            "source": "measurement",
+            "name": "color_cast",
+            "family": "color",
+            "unit": "ratio",
+            "value": 0.04019797510163843,
+            "training_low": 0.000989921,
+            "training_high": 0.258027,
+            "outside_training_range": false
+          }
+        ],
+        "reliability": {
+          "source": "reference",
+          "status": "supported",
+          "features_outside_training_range": [],
+          "out_of_distribution_threshold": 10,
+          "validation_flag_rate": 0.0081,
+          "conditions": [],
+          "notes": [
+            "The models were trained and evaluated on synthetic degradations of curated photographs. Accuracy on real-world images has not been established.",
+            "Presence and quality probabilities were calibrated on synthetic validation data. Severity scores are not calibrated: read them as a ranking of levels, not as probabilities.",
+            "Presence and severity come from separate models and can disagree. Both are shown unchanged.",
+            "The out-of-distribution status is a rule on training feature ranges, not a probability. Its ability to detect unsupported images has not been measured."
+          ]
+        },
+        "regions": {
+          "source": "measurement",
+          "grid": 4,
+          "analysis_width": 1024,
+          "analysis_height": 768,
+          "tiles": [
+            [
+              0,
+              0,
+              256,
+              192
+            ],
+            [
+              256,
+              0,
+              512,
+              192
+            ],
+            [
+              512,
+              0,
+              768,
+              192
+            ],
+            [
+              768,
+              0,
+              1024,
+              192
+            ],
+            [
+              0,
+              192,
+              256,
+              384
+            ],
+            [
+              256,
+              192,
+              512,
+              384
+            ],
+            [
+              512,
+              192,
+              768,
+              384
+            ],
+            [
+              768,
+              192,
+              1024,
+              384
+            ],
+            [
+              0,
+              384,
+              256,
+              576
+            ],
+            [
+              256,
+              384,
+              512,
+              576
+            ],
+            [
+              512,
+              384,
+              768,
+              576
+            ],
+            [
+              768,
+              384,
+              1024,
+              576
+            ],
+            [
+              0,
+              576,
+              256,
+              768
+            ],
+            [
+              256,
+              576,
+              512,
+              768
+            ],
+            [
+              512,
+              576,
+              768,
+              768
+            ],
+            [
+              768,
+              576,
+              1024,
+              768
+            ]
+          ],
+          "maps": [
+            {
+              "name": "sharpness",
+              "unit": "luma\u00b2",
+              "description": "Laplacian variance of Y' in the tile (high-frequency detail).",
+              "feature_link": "min / median / max over tiles = sharp_tile_min / sharp_tile_median / sharp_tile_max",
+              "values": [
+                33.09581799161784,
+                79.01173963712566,
+                38.94025744112141,
+                45.235292097086585,
+                18.881648465942384,
+                12.466151230265298,
+                21.791018804728196,
+                44.12436155944824,
+                23.334965875854493,
+                14.679040054036458,
+                127.385290116333,
+                19.89657100085449,
+                14.442489271077472,
+                14.31022536381022,
+                17.818764127685544,
+                27.223089213745116
+              ],
+              "clean_train_tiles": {
+                "p01": 1.57348,
+                "p05": 5.41641,
+                "p50": 1445.47,
+                "p95": 9399.75,
+                "p99": 15318.6
+              }
+            },
+            {
+              "name": "brightness",
+              "unit": "luma",
+              "description": "Mean Y' (0-255) of the tile.",
+              "feature_link": "min / max / std over tiles = region_lum_tile_min / region_lum_tile_max / region_lum_tile_std",
+              "values": [
+                125.9036871541341,
+                91.60066554768882,
+                105.54222123209634,
+                104.63485146077475,
+                124.85554506429037,
+                91.0135946451823,
+                111.5681605834961,
+                115.23931616210938,
+                125.38295003255207,
+                105.05739501953126,
+                134.17602294921875,
+                122.39454435221354,
+                118.42496468098959,
+                104.58767970784504,
+                121.34868593343099,
+                112.8481451212565
+              ],
+              "clean_train_tiles": {
+                "p01": 29.8905,
+                "p05": 54.9788,
+                "p50": 119.833,
+                "p95": 192.867,
+                "p99": 220.702
+              }
+            },
+            {
+              "name": "highlight_clip",
+              "unit": "fraction",
+              "description": "Fraction of the tile's pixels with at least one channel >= 253.",
+              "feature_link": "max over tiles = region_highlight_clip_tile_max",
+              "values": [
+                0.0,
+                0.0006306966145833334,
+                0.00067138671875,
+                0.00152587890625,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0006510416666666666,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "clean_train_tiles": {
+                "p01": 0.0,
+                "p05": 0.0,
+                "p50": 0.0,
+                "p95": 0.0560605,
+                "p99": 0.409054
+              }
+            },
+            {
+              "name": "shadow_clip",
+              "unit": "fraction",
+              "description": "Fraction of the tile's pixels whose R, G and B are all <= 2.",
+              "feature_link": "max over tiles = region_shadow_clip_tile_max",
+              "values": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "clean_train_tiles": {
+                "p01": 0.0,
+                "p05": 0.0,
+                "p50": 0.0,
+                "p95": 0.00309214,
+                "p99": 0.028479
+              }
+            },
+            {
+              "name": "noise",
+              "unit": "luma",
+              "description": "Noise estimate in the tile's flattest areas: 10th percentile of the Immerkaer sigma over its 16x16 cells (as noise_sigma_flat_p10, but per tile).",
+              "feature_link": "per-tile version of noise_sigma_flat_p10 (not an aggregate of it)",
+              "values": [
+                0.0998764077723385,
+                0.03754393885817773,
+                0.11590585497035231,
+                0.06500791925585596,
+                0.0785462414140103,
+                0.0007798127090054507,
+                0.0928820010112266,
+                0.04784037143367098,
+                0.09634681079070706,
+                0.03405636380237565,
+                0.05396912652272722,
+                0.10365152703516639,
+                0.07519493163225223,
+                0.0012569859560773733,
+                0.07558128856195241,
+                0.10050918453893211
+              ],
+              "clean_train_tiles": {
+                "p01": 0.0161482,
+                "p05": 0.109907,
+                "p50": 0.707222,
+                "p95": 9.36366,
+                "p99": 15.9959
+              }
+            }
+          ],
+          "rules": [
+            {
+              "name": "low_detail",
+              "map": "sharpness",
+              "direction": "low",
+              "label": "Very little fine detail in this region",
+              "related_defects": [
+                "blur"
+              ],
+              "threshold": 0.609278,
+              "train_clean_flag_rate": 0.0095,
+              "clean_validation_flag_rate": 0.0056
+            },
+            {
+              "name": "dark_region",
+              "map": "brightness",
+              "direction": "low",
+              "label": "Region much darker than in clean training images",
+              "related_defects": [
+                "underexposure"
+              ],
+              "threshold": 13.5663,
+              "train_clean_flag_rate": 0.0095,
+              "clean_validation_flag_rate": 0.0
+            },
+            {
+              "name": "bright_region",
+              "map": "brightness",
+              "direction": "high",
+              "label": "Region much brighter than in clean training images",
+              "related_defects": [
+                "overexposure"
+              ],
+              "threshold": 245.433,
+              "train_clean_flag_rate": 0.0095,
+              "clean_validation_flag_rate": 0.0056
+            },
+            {
+              "name": "clipped_highlights",
+              "map": "highlight_clip",
+              "direction": "high",
+              "label": "Large share of clipped highlights in this region",
+              "related_defects": [
+                "overexposure"
+              ],
+              "threshold": 0.972679,
+              "train_clean_flag_rate": 0.0095,
+              "clean_validation_flag_rate": 0.0278
+            },
+            {
+              "name": "crushed_shadows",
+              "map": "shadow_clip",
+              "direction": "high",
+              "label": "Large share of crushed (pure black) shadows in this region",
+              "related_defects": [
+                "underexposure"
+              ],
+              "threshold": 0.115303,
+              "train_clean_flag_rate": 0.0095,
+              "clean_validation_flag_rate": 0.0
+            },
+            {
+              "name": "noisy_region",
+              "map": "noise",
+              "direction": "high",
+              "label": "Noise estimate in this region's flat areas is unusually high",
+              "related_defects": [
+                "noise"
+              ],
+              "threshold": 22.8768,
+              "train_clean_flag_rate": 0.0095,
+              "clean_validation_flag_rate": 0.0
+            }
+          ],
+          "flags": [],
+          "train_clean_any_flag_rate": 0.045,
+          "clean_validation_any_flag_rate": 0.0333,
+          "notes": [
+            "Regional maps are measurements of the image, computed per tile of a 4x4 grid. They are not inputs to the model and do not change any prediction.",
+            "A flagged tile has a measurement more extreme than in 99 % of clean training images. It is not a detected defect: a dark doorway or a white sky can be flagged, and a defective region may not be.",
+            "The model was trained on whole-image degradations; how well these maps localise a defect has not been measured."
+          ]
+        },
+        "model": {
+          "version": "pixeliq-hist_gradient_boosting-20261205-1201ad5d",
+          "model_sha256": "275dd294ccaf23cea633be7f288ea33a22b64f4a2c62b213981de835942030bb",
+          "feature_schema_version": "1.0.0",
+          "feature_fingerprint": "4954989d7cd119f98bcc97225db1578d7b57703289958afe0629d945cbcf1119",
+          "presence_model": "hist_gradient_boosting (calibration: isotonic)",
+          "severity_model": "hist_gradient_boosting multiclass (uncalibrated)",
+          "quality_model": "hist_gradient_boosting (calibration: sigmoid)"
+        },
+        "processing_time_ms": 586.294,
+        "timings_ms": {
+          "preprocess": 10.489,
+          "sharpness": 131.886,
+          "exposure": 68.663,
+          "contrast": 40.385,
+          "noise": 79.575,
+          "compression": 9.292,
+          "corruption": 14.656,
+          "color": 11.424,
+          "total": 376.374,
+          "inference": 168.627,
+          "regional": 39.902
+        }
+      },
+      "error": null
+    }
+  ]
+}

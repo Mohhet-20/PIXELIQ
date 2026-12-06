@@ -1,7 +1,7 @@
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
-import { analyzeImage, getAnalysis, getModelCard, listAnalyses } from "./client";
-import type { AnalysisResult, HistoryQuery } from "./types";
+import { analyzeBatch, analyzeImage, getAnalysis, getModelCard, listAnalyses } from "./client";
+import type { AnalysisResult, BatchResult, HistoryQuery } from "./types";
 
 export const queryKeys = {
   analysis: (id: string) => ["analysis", id] as const,
@@ -39,6 +39,19 @@ export function useAnalyzeImage() {
     mutationFn: (file: File) => analyzeImage(file),
     onSuccess: (result: AnalysisResult) => {
       client.setQueryData(queryKeys.analysis(result.id), result);
+      void client.invalidateQueries({ queryKey: ["history"] });
+    },
+  });
+}
+
+export function useAnalyzeBatch() {
+  const client = useQueryClient();
+  return useMutation({
+    mutationFn: (files: File[]) => analyzeBatch(files),
+    onSuccess: (batch: BatchResult) => {
+      for (const item of batch.items) {
+        if (item.result) client.setQueryData(queryKeys.analysis(item.result.id), item.result);
+      }
       void client.invalidateQueries({ queryKey: ["history"] });
     },
   });
