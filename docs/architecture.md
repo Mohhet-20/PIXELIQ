@@ -244,11 +244,16 @@ Not provided: TLS, authentication, multiple hosts, an image registry.
 
 ## 9. Performance
 
-Measured on one development machine (`docs/benchmark.md`): about 0.3–0.4 s per image of up to 1024 px and
-0.56–0.67 s for 12-megapixel images, end to end over HTTP; model release load about 0.6 s; process start to
-ready about 3.1 s; about 3.5 analyses per second with the default limits; peak memory 449 MiB in the
-benchmark run. The Phase 0 budget (inference + decision < 50 ms) is not met: inference alone takes about
-80–110 ms because every request runs 13 gradient-boosting models.
+Final measurement on one development machine, on mains power (`docs/benchmark.md` §0):
+- end to end over HTTP: about 0.27–0.30 s per sample image and 0.51 s median (0.55 s p95) for a 12-megapixel
+  JPEG;
+- model inference about 41 ms;
+- about 4.6 analyses per second with the default limits;
+- peak memory 438 MiB.
+
+Inference was 246 ms before the OpenMP thread limit (#36). In the Docker deployment, a 12 MP JPEG measured
+41.4 ms median and 43.9 ms p95 for inference + decision, over 30 requests on mains power. Every stage of the
+Phase 0 budget was therefore within its limit in these runs, on this single machine.
 
 ---
 
@@ -291,3 +296,4 @@ benchmark run. The Phase 0 budget (inference + decision < 50 ms) is not met: inf
 | 33 | 2026-12-06 | Synchronous batch endpoint: files analysed sequentially, each through the existing admission gate and stored in its own transaction; per-file outcome, HTTP 200 | Background jobs with a queue and polling; analysing the files in parallel; all-or-nothing storage | Reuses the single-image path unchanged and keeps the concurrency limits meaningful (a batch holds at most one slot). With 10 files of typical size a batch finishes in seconds, so a job system would add state without need. Per-file results match how users read a batch: one bad file must not discard nine good results. |
 | 34 | 2026-12-06 | Per-image explanation by controlled perturbation of each head's evidence features (to the training no-defect median), plus a validation failure gallery | SHAP / TreeSHAP values; LIME; per-image explanations over all 60 features | Uses only the frozen bundle's public probability call, so it explains exactly the deployed model without new dependencies or artifacts. Limited to the evidence features already shown, so the UI stays readable. Wording and limits (correlated features, unrealistic vectors, baseline choice) are stated next to every table (`docs/explanations.md`). |
 | 35 | 2026-12-06 | Observability without new dependencies: JSON log lines with request ids, in-process counters at `GET /metrics` (internal, not proxied); one verification script shared by developers and GitHub Actions | Prometheus client and exporter; OpenTelemetry; separate CI-only commands | The service is a single process on one host; JSON logs and a small JSON snapshot cover debugging and capacity questions without another moving part. Keeping metrics off the public proxy avoids disclosing load and versions. One script means CI cannot check less than a developer does, and it includes the frozen-artifact integrity checks. |
+| 36 | 2026-12-06 | Limit OpenMP to one thread around model calls (`PIXELIQ_INFERENCE_THREADS`, default 1) | scikit-learn's default (one thread per logical CPU); retraining smaller models; batching requests | A single-row prediction through 13 models spent most of its time starting OpenMP threads. The limit changes scheduling only: outputs are identical on every sample image (tested), and the frozen model is untouched. Inference fell from 246 ms to 45 ms (median, in-process A/B), and concurrent analyses no longer oversubscribe the CPU. |

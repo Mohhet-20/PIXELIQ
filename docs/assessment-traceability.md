@@ -75,7 +75,7 @@ Their recorded runs are in `docs/benchmarks/docker-verification.md`.
 | — | Batch analysis | `POST /api/v1/analyze/batch`, `BatchPage.tsx` | API tests; Docker and browser smoke | `test_api_batch.py`, `BatchPage.test.tsx` | Synchronous, at most 10 files by default | Met |
 | — | Observability | JSON logs with request ids, `GET /metrics` (`core/logging.py`, `core/metrics.py`) | `test_observability.py`; Docker smoke checks | `deployment.md` §6 | In-memory metrics, one process. No alerting | Met |
 | — | No external AI/vision APIs | all inference in-process from local artifacts | Dependency review; backend container with `--network none` analysed a sample (201) | `docs/benchmarks/docker-verification.md` Run 3 | Checked for the analysis path; not every endpoint was exercised offline | Met |
-| — | Latency budget (< 50 ms inference + decision, Phase 0) | — | Benchmark | `docs/benchmark.md` | About 79 ms in Phase 4; sensitivity (~32 ms) and regional maps were added since | Not met |
+| — | Latency budget (Phase 0, 12 MP JPEG) | OpenMP thread limit around inference (#36) | `backend/scripts/benchmark.py` (Windows); `scripts/docker_latency.py` (Docker); in-process A/B | `docs/benchmark.md` §0, `docs/benchmarks/docker-latency-2026-12-06.txt` | One machine, single runs of 20–30 requests. Windows: decode 131 ms, extraction 269 ms and end-to-end p95 554 ms. Docker: inference + decision 41.4 ms median and 43.9 ms p95. Not measured on other hardware | Met (on this machine) |
 | — | Test coverage ≥ 85 % lines | — | `verify.sh` (pytest-cov) | `quality-standards.md` §4; 90 % lines over `pixeliq` and `ml` combined (this run, scripts included) | — | Met |
 
 ## Cross-cutting constraint

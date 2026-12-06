@@ -108,6 +108,34 @@ Same environment as above. The clone was made inside WSL from the local reposito
 - `docker compose down` removed the containers and the network. The named volume was kept, because it is
   shared with the working-tree stack (project name `pixeliq`). The clone was deleted afterwards.
 
+## Run 4: final submission check, clean clone of 18abd2b (2026-12-06)
+
+This run adds the inference thread limit (#36) and the final benchmark changes. Same procedure as Run 3,
+with a clean clone, no local changes and the model SHA-256 `275dd294…30bb`.
+
+- `docker compose build --no-cache --pull` took 838 s (the power state during the build was not recorded). Both containers came
+  up healthy. Image sizes: backend 896 MB, frontend 82.1 MB.
+- `scripts/docker-smoke.sh`: **22 passed, 0 failed**.
+- Offline: the backend started with `--network none` had only the `lo` interface, and the analysis returned
+  201.
+- **Latency in the container** (`scripts/docker_latency.py`, 30 requests after 3 warm-up requests, mains
+  power; raw output in [`docker-latency-2026-12-06.txt`](docker-latency-2026-12-06.txt)):
+
+  | Image | Server processing median / p95 | Decode median | Inference median / p95 | Inference + decision median / p95 |
+  |---|---|---|---|---|
+  | `samples/images/02_blur.png` | 181 / 202 ms | 16.6 ms | 37.9 / 42.7 ms | 39.1 / 44.8 ms |
+  | generated 4000×3000 JPEG (12 MP) | 316 / 328 ms | 107.5 ms | 39.5 / 42.1 ms | 41.4 / 43.9 ms |
+
+  In Run 3, before the thread limit, the history showed 1.0–1.6 s of server time per analysis in this
+  container.
+- The WSL VM shut down between two steps while idle, and the containers restarted with it. The first latency
+  attempt got 502 from nginx while the backend was starting. It was rerun after `/ready` returned 200 and the
+  history was intact. A keep-alive process held the VM up for the rest of the run.
+- Browser check: **27 checks, all passed**. The screenshots in [`../screenshots/`](../screenshots/) come from
+  this run.
+- Clean-up: `docker compose down` (the named volume was kept), the clones were deleted, and two empty anonymous
+  volumes left by the offline containers were removed.
+
 ## Not verified
 
 - Docker Desktop, macOS and native Linux hosts.

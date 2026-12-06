@@ -63,6 +63,20 @@ bash scripts/docker-smoke.sh        # optional end-to-end check: upload, history
 
 Open http://127.0.0.1:8080. History is kept in the `pixeliq-data` volume across restarts.
 
+## Screenshots
+
+Taken by the headless browser check against the Docker deployment (`docs/benchmarks/docker-verification.md`
+Run 4). The images are the licensed samples in `samples/` ([attribution](samples/ATTRIBUTION.md)).
+
+| Result: calibrated presence, uncalibrated severity, reliability, regional maps | Batch with a rejected file |
+|---|---|
+| [![Analysis result](docs/screenshots/desktop-result.png)](docs/screenshots/desktop-result.png) | [![Batch page](docs/screenshots/desktop-batch.png)](docs/screenshots/desktop-batch.png) |
+| **History with filters** | **Phone width (390 px)** |
+| [![History](docs/screenshots/desktop-history.png)](docs/screenshots/desktop-history.png) | [![Phone](docs/screenshots/phone-saved-result.png)](docs/screenshots/phone-saved-result.png) |
+
+More in [docs/screenshots/](docs/screenshots/): the saved result, the model page, an upload error and the
+analyse page on a phone.
+
 ## Quick start (local development)
 
 Requirements: Python 3.11, Node.js 24. Windows PowerShell shown; on Linux or macOS use `.venv/bin/python`.
@@ -185,6 +199,7 @@ discloses the re-use ([docs/model-training.md](docs/model-training.md) §7).
 - **Training conditions.** Every training image was a PNG with a 1024 px long side. Compression was learned
   from JPEG qualities 3–45 (compressed) and ≥ 88 (labelled none); qualities 46–87 were never seen. Smaller
   images and aspect ratios above 2.1 are outside what was learned.
-- **Operations.** No authentication, rate limiting or TLS; one process with a bounded queue; about 3.5
-  analyses per second on the benchmark machine ([docs/benchmark.md](docs/benchmark.md)). Not ready for
+- **Operations.** No authentication, rate limiting or TLS; one process with a bounded queue; about 4.6
+  analyses per second on the benchmark machine ([docs/benchmark.md](docs/benchmark.md)). Performance was
+  measured on one machine only. Not ready for
   exposure to untrusted networks ([docs/architecture.md](docs/architecture.md) §7).

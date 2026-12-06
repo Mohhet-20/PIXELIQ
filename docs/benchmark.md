@@ -1,10 +1,107 @@
 # PIXELIQ — Performance Benchmark
 
-Status: measured 2026-12-06 on one development machine · raw results:
-[`docs/benchmarks/benchmark-2026-12-06-windows.json`](benchmarks/benchmark-2026-12-06-windows.json)
+These are measurements from single runs on one development machine. They describe this setup, not a
+guaranteed service level, and no performance target is claimed beyond what is listed here.
 
-These are measurements from a single run on a single machine. They describe this setup, not a guaranteed
-service level, and no performance target is claimed beyond what is listed here.
+- **§0** is the final application (regional maps, sensitivity, batch, observability, inference thread limit).
+- **§1–4** are the Phase 4 measurement, kept unchanged for comparison. That code had no regional maps or
+  sensitivity table.
+
+## 0. Final measurement (2026-12-06)
+
+### 0.1 Runs and raw files
+
+All runs used the method of §1 with `--images-dir samples/images`: the eight generated images plus the nine
+licensed sample images. No test-split images were used.
+
+| Run | Code | Power | Raw file | Use |
+|---|---|---|---|---|
+| A | `069bdc1`, inference threads 1 (default) | mains | [`benchmark-2026-12-06-final-windows-069bdc1.txt`](benchmarks/benchmark-2026-12-06-final-windows-069bdc1.txt), the script's printed output | main result |
+| B | `069bdc1`, `PIXELIQ_INFERENCE_THREADS=0` (scikit-learn default, one OpenMP thread per logical CPU) | mains for the first 10 images, then battery | [`benchmark-2026-12-06-final-windows-threads0.json`](benchmarks/benchmark-2026-12-06-final-windows-threads0.json) | baseline; only its first 10 images are comparable |
+| C | `18abd2b`, threads 1; the server code is the same as A | battery | [`benchmark-2026-12-06-final-windows-battery.json`](benchmarks/benchmark-2026-12-06-final-windows-battery.json) | per-request p95 and "inference + decision"; absolute times are about 2.7× slower |
+
+The laptop was unplugged during run B and stayed on battery (Balanced power plan). In run C, every stage was
+2.5–4× slower than in run A, including model loading and feature extraction, which the code changes do not
+touch. Run A's JSON was overwritten by run C. Its complete printed output, which is the source of the numbers
+below, is kept as the log file.
+
+### 0.2 Inference thread limit (decision #36)
+
+scikit-learn's gradient-boosting models start a team of OpenMP threads (22 on this machine) for every predict
+call. One analysis predicts a single row through 13 models, plus a small batch for the sensitivity table.
+Starting and synchronising the threads cost far more than the prediction.
+
+`PIXELIQ_INFERENCE_THREADS=1`, the default since `069bdc1`, limits OpenMP around those calls. The outputs are
+identical (`backend/tests/test_inference_threads.py` compares all nine sample images field by field).
+
+| | Threads 0 (before) | Threads 1 (now) |
+|---|---|---|
+| In-process A/B, `02_blur.png`, 25 alternating runs each: inference median / p95 | 246 / 296 ms | 45 / 50 ms |
+| Same A/B: sensitivity median | 58 ms | 11 ms |
+| Same A/B: total processing median / p95 | 548 / 594 ms | 294 / 311 ms |
+| HTTP, 1024×768 PNG (runs B and A): client median | 605 ms | 304 ms |
+| HTTP, `01_clean.png` (runs B and A): client median | 566 ms | 294 ms |
+| Concurrency, 1 / 2 / 4 / 8 clients (B is on battery from here) | 1.27 / 0.83 / 1.14 / 1.36 analyses/s | 3.33 / 4.59 / 4.60 / 4.62 analyses/s |
+
+The A/B rows alternate the two settings request by request, so a change in machine state affects both
+equally. Run B's concurrency rows are on battery and overstate the gap.
+
+### 0.3 Final latency (run A, mains power, threads 1; medians of 20 requests, ms)
+
+| Image | Measured at | Decode + resize | Features (incl. decode) | Inference | Sensitivity | Regional | Client median | Client p95 |
+|---|---|---|---|---|---|---|---|---|
+| generated 640×480 PNG | 640×480 | 4.7 | 80.1 | 41.4 | 10.8 | 7.7 | 162.5 | 203.8 |
+| generated 1024×768 PNG | 1024×768 | 10.6 | 206.9 | 42.3 | 10.9 | 19.0 | 304.2 | 411.1 |
+| generated 1024×768 JPEG | 1024×768 | 7.0 | 197.1 | 41.1 | 10.7 | 18.8 | 292.3 | 355.7 |
+| generated 2048×1536 JPEG | 1024×768 | 27.3 | 279.1 | 41.7 | 10.8 | 19.2 | 380.2 | 451.6 |
+| generated 4000×3000 PNG (13.5 MiB) | 1024×768 | 192.4 | 462.4 | 41.3 | 11.1 | 18.9 | 618.2 | 658.2 |
+| **generated 4000×3000 JPEG (12 MP)** | 1024×768 | **130.9** | **399.6** | **41.7** | 10.5 | 18.7 | 510.3 | **554.2** |
+| sample images 01–09 (range of 9) | 683–1024 px | 10.0–17.7 | 179.5–193.0 | 40.4–42.1 | 10.2–11.0 | 16.6–17.3 | 274.5–298.9 | 306.1–347.3 |
+
+Concurrency (1024×768 PNG, default limits of 2 running and 4 waiting):
+
+| Clients | Results | Analyses per second | Latency median / p95 |
+|---|---|---|---|
+| 1 | 6 × 201 | 3.33 | 295 / 322 ms |
+| 2 | 12 × 201 | 4.59 | 435 / 451 ms |
+| 4 | 24 × 201 | 4.60 | 842 / 873 ms |
+| 8 | 36 × 201, 12 × 503 | 4.62 | 1 293 / 1 333 ms |
+
+Start-up and memory:
+- model release load median 616 ms;
+- process launch to ready 3.69 s;
+- 207 MiB after start-up, 241 MiB after the run, 438 MiB peak.
+
+### 0.4 Phase 0 budget (12 MP JPEG, `docs/architecture.md` §9 as written in Phase 0)
+
+| Stage | Budget | Measured (run A unless stated) | Verdict |
+|---|---|---|---|
+| Decode + resize | < 250 ms | 131 ms median | met at the median |
+| Feature extraction at 1024 px | < 300 ms | 269 ms median (399.6 total − 130.9 decode) | met at the median |
+| Inference + decision | < 50 ms | Windows (run A): inference 41.7 ms median, with a few ms of decision work on top (run C, on battery: 175 ms inference + decision against 171 ms inference). Docker on mains power (§0.5): **41.4 ms median, 43.9 ms p95** over 30 requests | met in the Docker deployment, median and p95, for this run on this machine |
+| End-to-end p95 | < 1.5 s | 554 ms client p95 | met |
+
+The sensitivity table (about 11 ms) and the regional maps (about 19 ms) are explanations added after Phase 0.
+They are outside "inference + decision" and inside the end-to-end figure.
+
+### 0.5 Docker (Linux container in WSL2, mains power)
+
+`scripts/docker_latency.py` was run against the Compose stack built from a clean clone of `18abd2b`, with 30
+requests per image (`docs/benchmarks/docker-verification.md` Run 4):
+
+| Image | Decode + resize | Features (incl. decode) | Inference | Inference + decision | Server processing |
+|---|---|---|---|---|---|
+| `02_blur.png` | 16.6 ms median | 123.2 ms | 37.9 / 42.7 ms (median / p95) | 39.1 / 44.8 ms | 181 / 202 ms |
+| 12 MP JPEG | 107.5 ms | 252.7 ms | 39.5 / 42.1 ms | **41.4 / 43.9 ms** | 316 / 328 ms |
+
+Feature extraction is faster in the Linux container than on Windows (§0.3). Before the thread limit, the same
+container spent 1.0–1.6 s per analysis (Run 3, seen in the history page).
+
+### 0.6 What was not changed
+
+Feature extraction is now the largest cost. Its code and the 60-feature schema are frozen since Phase 2
+(fingerprint `4954989d…1119`), so it was not optimised. Reducing the number of models or trees would need
+retraining, which is out of scope.
 
 ## 1. Method
 
