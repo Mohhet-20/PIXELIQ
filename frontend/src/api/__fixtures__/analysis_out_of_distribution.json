@@ -1,6 +1,6 @@
 {
-  "id": "a9841324-2b0d-4eec-a379-79a06e7a1d0b",
-  "created_at": "2026-12-06T13:06:08.221124Z",
+  "id": "fa9be9c2-c3a6-4487-854c-093a7eddd4d8",
+  "created_at": "2026-12-06T14:17:58.878905Z",
   "status": "completed",
   "image": {
     "filename": "noise.png",
@@ -2125,7 +2125,7 @@
     "notes": [
       "Regional maps are measurements of the image, computed per tile of a 4x4 grid. They are not inputs to the model and do not change any prediction.",
       "A flagged tile has a measurement more extreme than in 99 % of clean training images. It is not a detected defect: a dark doorway or a white sky can be flagged, and a defective region may not be.",
-      "The model was trained on whole-image degradations; how well these maps localise a defect has not been measured."
+      "The model was trained on whole-image degradations. On synthetic local defects, the related map's most extreme tile lay inside the defect in 61-100 % of images, but flags marked only 0-42 % of them (docs/regional-maps.md); localisation of real local defects has not been measured."
     ]
   },
   "model": {
@@ -2137,19 +2137,19 @@
     "severity_model": "hist_gradient_boosting multiclass (uncalibrated)",
     "quality_model": "hist_gradient_boosting (calibration: sigmoid)"
   },
-  "processing_time_ms": 282.121,
+  "processing_time_ms": 340.69,
   "timings_ms": {
-    "preprocess": 10.62,
-    "sharpness": 69.355,
-    "exposure": 31.984,
-    "contrast": 15.223,
-    "noise": 59.43,
-    "compression": 6.593,
-    "corruption": 10.341,
-    "color": 8.632,
-    "total": 214.883,
-    "inference": 36.787,
-    "sensitivity": 10.054,
-    "regional": 18.585
+    "preprocess": 20.228,
+    "sharpness": 86.644,
+    "exposure": 41.205,
+    "contrast": 20.706,
+    "noise": 51.676,
+    "compression": 7.104,
+    "corruption": 12.616,
+    "color": 8.532,
+    "total": 251.221,
+    "inference": 55.325,
+    "sensitivity": 11.681,
+    "regional": 20.367
   }
 }

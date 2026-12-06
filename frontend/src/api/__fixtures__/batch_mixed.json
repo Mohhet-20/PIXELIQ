@@ -8,8 +8,8 @@
       "filename": "small.png",
       "status": "completed",
       "result": {
-        "id": "cf28140c-a184-44a7-aa98-7ffead9d2fd7",
-        "created_at": "2026-12-06T13:06:08.469036Z",
+        "id": "ade2590a-45f4-4f2d-a161-0ba7c9351a2c",
+        "created_at": "2026-12-06T14:17:59.178461Z",
         "status": "completed",
         "image": {
           "filename": "small.png",
@@ -1866,7 +1866,7 @@
           "notes": [
             "Regional maps are measurements of the image, computed per tile of a 4x4 grid. They are not inputs to the model and do not change any prediction.",
             "A flagged tile has a measurement more extreme than in 99 % of clean training images. It is not a detected defect: a dark doorway or a white sky can be flagged, and a defective region may not be.",
-            "The model was trained on whole-image degradations; how well these maps localise a defect has not been measured."
+            "The model was trained on whole-image degradations. On synthetic local defects, the related map's most extreme tile lay inside the defect in 61-100 % of images, but flags marked only 0-42 % of them (docs/regional-maps.md); localisation of real local defects has not been measured."
           ]
         },
         "model": {
@@ -1878,20 +1878,20 @@
           "severity_model": "hist_gradient_boosting multiclass (uncalibrated)",
           "quality_model": "hist_gradient_boosting (calibration: sigmoid)"
         },
-        "processing_time_ms": 64.939,
+        "processing_time_ms": 79.215,
         "timings_ms": {
-          "preprocess": 1.833,
-          "sharpness": 3.927,
-          "exposure": 3.435,
-          "contrast": 0.63,
-          "noise": 2.9,
-          "compression": 0.208,
-          "corruption": 0.72,
-          "color": 0.41,
-          "total": 14.714,
-          "inference": 36.392,
-          "sensitivity": 11.013,
-          "regional": 2.036
+          "preprocess": 2.136,
+          "sharpness": 4.784,
+          "exposure": 2.843,
+          "contrast": 0.889,
+          "noise": 4.09,
+          "compression": 0.231,
+          "corruption": 0.792,
+          "color": 0.495,
+          "total": 17.398,
+          "inference": 44.61,
+          "sensitivity": 11.417,
+          "regional": 3.367
         }
       },
       "error": null
@@ -1919,8 +1919,8 @@
       "filename": "scene_q30.jpg",
       "status": "completed",
       "result": {
-        "id": "6fa077e8-2ca4-40ac-a999-76c367716ac5",
-        "created_at": "2026-12-06T13:06:08.712374Z",
+        "id": "a7193528-406d-4b80-b0bf-52b176ddb389",
+        "created_at": "2026-12-06T14:17:59.505040Z",
         "status": "completed",
         "image": {
           "filename": "scene_q30.jpg",
@@ -3774,7 +3774,7 @@
           "notes": [
             "Regional maps are measurements of the image, computed per tile of a 4x4 grid. They are not inputs to the model and do not change any prediction.",
             "A flagged tile has a measurement more extreme than in 99 % of clean training images. It is not a detected defect: a dark doorway or a white sky can be flagged, and a defective region may not be.",
-            "The model was trained on whole-image degradations; how well these maps localise a defect has not been measured."
+            "The model was trained on whole-image degradations. On synthetic local defects, the related map's most extreme tile lay inside the defect in 61-100 % of images, but flags marked only 0-42 % of them (docs/regional-maps.md); localisation of real local defects has not been measured."
           ]
         },
         "model": {
@@ -3786,20 +3786,20 @@
           "severity_model": "hist_gradient_boosting multiclass (uncalibrated)",
           "quality_model": "hist_gradient_boosting (calibration: sigmoid)"
         },
-        "processing_time_ms": 243.059,
+        "processing_time_ms": 323.104,
         "timings_ms": {
-          "preprocess": 4.345,
-          "sharpness": 58.555,
-          "exposure": 32.432,
-          "contrast": 15.12,
-          "noise": 41.326,
-          "compression": 6.786,
-          "corruption": 10.136,
-          "color": 8.384,
-          "total": 180.013,
-          "inference": 35.178,
-          "sensitivity": 9.329,
-          "regional": 17.945
+          "preprocess": 6.094,
+          "sharpness": 70.751,
+          "exposure": 36.945,
+          "contrast": 16.431,
+          "noise": 46.247,
+          "compression": 6.156,
+          "corruption": 12.637,
+          "color": 9.832,
+          "total": 212.571,
+          "inference": 45.369,
+          "sensitivity": 11.361,
+          "regional": 53.192
         }
       },
       "error": null

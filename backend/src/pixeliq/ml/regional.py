@@ -26,8 +26,9 @@ REGIONAL_NOTES = (
     "the model and do not change any prediction.",
     "A flagged tile has a measurement more extreme than in 99 % of clean training images. It is not a "
     "detected defect: a dark doorway or a white sky can be flagged, and a defective region may not be.",
-    "The model was trained on whole-image degradations; how well these maps localise a defect has not been "
-    "measured.",
+    "The model was trained on whole-image degradations. On synthetic local defects, the related map's most "
+    "extreme tile lay inside the defect in 61-100 % of images, but flags marked only 0-42 % of them "
+    "(docs/regional-maps.md); localisation of real local defects has not been measured.",
 )
 
 
