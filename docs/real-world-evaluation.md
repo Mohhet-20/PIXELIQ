@@ -7,7 +7,7 @@ labelled real-world images exist yet. No real-world result has been produced, es
 ## 1. Goal
 
 Measure how the frozen model performs on ordinary photographs with naturally occurring defects, labelled by
-people. Compare it with the synthetic test results (`ml/reports/test_evaluation.md`), and check whether the
+people. Compare it with the synthetic test results (`ml/reports/test_evaluation_2.md`), and check whether the
 reliability status warns where accuracy drops.
 
 ## 2. Rules
@@ -96,7 +96,7 @@ annotations. Those tests are not an evaluation.
 
 ## 6. Interpreting the result
 
-- Compare each metric with `ml/reports/test_evaluation.md`. Expect lower figures: real defects differ from the
+- Compare each metric with `ml/reports/test_evaluation_2.md`. Expect lower figures: real defects differ from the
   synthetic operators, and the stress test already shows sensitivity to unseen processing
   (`docs/calibration-and-reliability.md`).
 - Check whether `limited` or `out_of_distribution` images are the ones with errors. The stress test suggests the

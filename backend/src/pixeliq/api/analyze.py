@@ -37,13 +37,21 @@ def analyze(response: Response, services: Annotated[AppServices, Depends(get_ser
     limit = services.settings.max_upload_bytes
     # Admission first: the upload is read into memory only once a running slot is held (at most
     # max_concurrent_analyses at a time); a waiting or refused request keeps its body in the multipart spool.
-    with services.gate.slot():
-        data = file.file.read(limit + 1)
-        if len(data) > limit:
-            raise AppError("The upload exceeds the maximum allowed size.", code="FILE_TOO_LARGE",
-                           status_code=413, details={"max_upload_bytes": limit})
-        result = analyzer.analyze(data, file.filename)
-    repository.save(result)  # one transaction; on failure nothing is stored and the request fails with 503
+    try:
+        with services.gate.slot():
+            data = file.file.read(limit + 1)
+            if len(data) > limit:
+                raise AppError("The upload exceeds the maximum allowed size.", code="FILE_TOO_LARGE",
+                               status_code=413, details={"max_upload_bytes": limit})
+            result = analyzer.analyze(data, file.filename)
+        repository.save(result)  # one transaction; on failure nothing is stored and the request fails with 503
+    except AppError as exc:
+        services.metrics.record_analysis(exc.code)
+        raise
+    except Exception:
+        services.metrics.record_analysis("INTERNAL_ERROR")
+        raise
+    services.metrics.record_analysis()
     response.headers["Location"] = f"/api/v1/analyses/{result.id}"
     return result
 
@@ -64,13 +72,16 @@ def _analyse_one(services: AppServices, analyzer: Analyzer, repository: Analysis
     except AppError as exc:
         level = logging.WARNING if isinstance(exc, (ServiceBusyError, DatabaseUnavailableError)) else logging.INFO
         logger.log(level, "batch item %d failed: %s", index, exc.code)
+        services.metrics.record_analysis(exc.code)
         return BatchItem(index=index, filename=filename, status="failed", result=None,
                          error=BatchItemError(code=exc.code, message=exc.message, details=exc.details))
     except Exception:  # an unexpected failure of one file must not lose the others' results
         logger.exception("batch item %d failed unexpectedly", index)
+        services.metrics.record_analysis("INTERNAL_ERROR")
         return BatchItem(index=index, filename=filename, status="failed", result=None,
                          error=BatchItemError(code="INTERNAL_ERROR", details={},
                                               message="An unexpected error occurred while analysing this file."))
+    services.metrics.record_analysis()
     return BatchItem(index=index, filename=filename, status="completed", result=result, error=None)
 
 
@@ -92,6 +103,7 @@ def analyze_batch(services: Annotated[AppServices, Depends(get_services)],
     if len(files) > maximum:
         raise AppError(f"A batch can contain at most {maximum} files.", code="TOO_MANY_FILES", status_code=400,
                        details={"max_batch_files": maximum, "received": len(files)})
+    services.metrics.record_batch(len(files))
     items = [_analyse_one(services, analyzer, repository, file, index) for index, file in enumerate(files)]
     completed = sum(item.status == "completed" for item in items)
     logger.info("batch of %d analysed: %d completed, %d failed", len(items), completed, len(items) - completed)

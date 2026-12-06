@@ -41,6 +41,7 @@ value stops the server with a message.
 |---|---|---|
 | `PIXELIQ_ENV` | `development` | `development`, `production` or `test` (informational). |
 | `PIXELIQ_LOG_LEVEL` | `INFO` | `DEBUG`, `INFO`, `WARNING`, `ERROR`. |
+| `PIXELIQ_LOG_FORMAT` | `text` | `text` (readable lines) or `json` (one JSON object per line; access lines carry `request_id`, method, path, status and duration). Docker Compose sets `json`. |
 | `PIXELIQ_DATABASE_URL` | `sqlite:///./data/pixeliq.db` | SQLite file; its folder is created on start-up. |
 | `PIXELIQ_MODEL_DIR` | `ml/artifacts/release` | Frozen model release (§5). |
 | `PIXELIQ_REFERENCE_PATH` | `ml/artifacts/reference/feature_reference.json` | Feature reference for evidence and the reliability rule (§5). |
@@ -197,6 +198,12 @@ It uploads the images through the real UI, opens history, a saved result, an unk
 1366 px and 390 px widths, checks keyboard access to the file picker and basic accessibility rules (alt text,
 labels, names, one `h1`, heading order, landmarks, no horizontal page scrolling), fails on console errors, and
 saves screenshots.
+
+**Everything at once.** `bash scripts/verify.sh` (Git Bash on Windows, or Linux) runs ruff, mypy, pytest with
+coverage, the integrity checks of the frozen artifacts (model SHA-256, feature fingerprint, and no change since
+the Phase 2 and Phase 3 commits) and all frontend checks including the build; `--quick` skips coverage and the
+build. GitHub Actions (`.github/workflows/ci.yml`) runs the same script on Ubuntu, then builds the Docker
+Compose stack and runs `scripts/docker-smoke.sh`.
 
 **Benchmark**: `.venv\Scripts\python backend/scripts/benchmark.py` (method and results in
 `docs/benchmark.md`).

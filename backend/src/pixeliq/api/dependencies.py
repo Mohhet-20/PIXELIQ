@@ -2,11 +2,12 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 from fastapi import Request
 
 from pixeliq.core.errors import DatabaseUnavailableError, ModelUnavailableError
+from pixeliq.core.metrics import Metrics
 from pixeliq.core.settings import Settings
 from pixeliq.db.repository import AnalysisRepository
 from pixeliq.db.session import Database
@@ -25,6 +26,7 @@ class AppServices:
     release: ModelRelease | None = None
     reference: FeatureReference | None = None
     analyzer: Analyzer | None = None
+    metrics: Metrics = field(default_factory=Metrics)
 
 
 def get_services(request: Request) -> AppServices:

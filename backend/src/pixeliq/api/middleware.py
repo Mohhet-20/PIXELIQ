@@ -11,7 +11,8 @@ from typing import Any
 from starlette.types import ASGIApp, Message, Receive, Scope, Send
 
 from pixeliq.api.errors import error_response
-from pixeliq.core.logging import request_id_var
+from pixeliq.core.logging import FIELDS_ATTRIBUTE, request_id_var
+from pixeliq.core.metrics import Metrics
 
 logger = logging.getLogger("pixeliq.access")
 
@@ -19,10 +20,11 @@ _VALID_REQUEST_ID = re.compile(r"^[A-Za-z0-9._-]{1,64}$")
 
 
 class RequestIdMiddleware:
-    """Accept a well-formed ``X-Request-ID`` or generate one; return it and log method, path, status, time."""
+    """Accept a well-formed ``X-Request-ID`` or generate one; return it, log the request and count it."""
 
-    def __init__(self, app: ASGIApp) -> None:
+    def __init__(self, app: ASGIApp, metrics: Metrics | None = None) -> None:
         self.app = app
+        self.metrics = metrics
 
     async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
         if scope["type"] != "http":
@@ -46,7 +48,12 @@ class RequestIdMiddleware:
             await self.app(scope, receive, send_with_id)
         finally:
             elapsed = (time.perf_counter() - started) * 1000.0
-            logger.info("%s %s -> %d in %.1f ms", scope.get("method"), scope.get("path"), status["code"], elapsed)
+            path = str(scope.get("path"))
+            logger.info("%s %s -> %d in %.1f ms", scope.get("method"), path, status["code"], elapsed,
+                        extra={FIELDS_ATTRIBUTE: {"method": scope.get("method"), "path": path,
+                                                  "status": status["code"], "duration_ms": round(elapsed, 1)}})
+            if self.metrics is not None:
+                self.metrics.record_request(path, status["code"], elapsed)
             request_id_var.reset(token)
 
 

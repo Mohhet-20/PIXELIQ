@@ -27,6 +27,7 @@ Conventions:
 | GET | `/api/v1/analyses` | Stored results, paginated and filterable | 200 |
 | GET | `/api/v1/analyses/{analysis_id}` | One stored result, in full | 200 |
 | GET | `/api/v1/model` | The deployed model release (model card) | 200 |
+| GET | `/metrics` | Internal counters and latency percentiles since start-up (not forwarded by nginx; §2) | 200 |
 | GET | `/api/v1/openapi.json`, `/api/v1/docs` | OpenAPI document and Swagger UI | 200 |
 
 `/health` and `/ready` sit at the root, not under `/api/v1`, so that process supervisors can probe them
@@ -49,6 +50,24 @@ GET /ready   →  200 (or 503 with "status": "not_ready" and the failing check m
 
 The server does not start at all if the model release or feature reference fails verification (§9), so a
 running server with `checks.model = "unavailable"` does not occur in normal operation.
+
+`GET /metrics` returns counters of this process since it started (they reset on restart and cover one worker):
+
+```json
+{"uptime_seconds": 412.3, "requests_total": 57,
+ "routes": {"/api/v1/analyze": {"requests": 9, "by_status_class": {"2xx": 7, "4xx": 2},
+                                "latency_ms": {"window": 9, "p50": 640.2, "p95": 1210.8, "max": 1302.5}}, ...},
+ "analyses": {"completed": 7, "failed": 2, "failed_by_code": {"UNSUPPORTED_MEDIA_TYPE": 2}},
+ "batches": {"requests": 1, "files": 3},
+ "version": "0.1.0", "model_version": "pixeliq-hist_gradient_boosting-20261205-1201ad5d",
+ "gate": {"max_concurrent": 2, "max_waiting": 4, "admitted": 0}}
+```
+
+Route labels are bounded (ids become `{id}`, unknown paths `other`); latency percentiles cover the last 1000
+requests of each route. Batch files are counted as analyses. The values above are illustrative. The Docker
+nginx front end does not forward `/metrics`; read it inside the backend container (`docs/deployment.md` §6).
+Every response also carries an `X-Request-ID` header (the client's, if it sent a valid one), which appears in
+the access log line for that request.
 
 ---
 

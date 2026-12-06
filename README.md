@@ -10,10 +10,12 @@ probability of *acceptable*; a model output, not a perceptual rating), the image
 result, and a reliability status that says how closely the image resembles the training data. Results are stored and can
 be browsed in a history. All inference runs on the server; no external AI or vision service is used.
 
-> **Project status: Phase 4 — application implemented.** A FastAPI backend serves the frozen Phase 3 model
-> with SQLite history, and a React frontend provides upload, results, history and a model page. Earlier
-> phases: a reproducible dataset pipeline (Phase 1), a deterministic 60-feature extraction engine (Phase 2), and
-> trained, calibrated and evaluated models (Phase 3).
+> **Project status: application complete, real-world evaluation pending.** A FastAPI backend serves the frozen
+> Phase 3 model with SQLite history. A React frontend provides single and batch upload, results with
+> regional maps and per-image sensitivity, history and a model page. The application is deployed with Docker
+> Compose (verified from a clean clone). Earlier phases: a reproducible dataset pipeline (Phase 1), a
+> deterministic 60-feature extraction engine (Phase 2), and trained, calibrated and evaluated models
+> (Phase 3). Status of every requirement: [docs/assessment-traceability.md](docs/assessment-traceability.md).
 >
 > On the **synthetic** test split, the released defect presence heads reach macro F1 0.947 and the quality
 > classifier macro F1 0.914; the severity heads reach a mean quadratic-weighted κ of 0.928 on a test split that
@@ -102,6 +104,10 @@ node node_modules/prettier/bin/prettier.cjs --check .
 node node_modules/vitest/vitest.mjs run
 ```
 
+**All checks at once** (Git Bash or Linux): `bash scripts/verify.sh` runs the Python and frontend checks
+above, the tests with coverage, the frontend build and the integrity checks of the frozen model and feature
+engine. `.github/workflows/ci.yml` runs the same script, then the Docker smoke test.
+
 ## Documentation
 
 | Document | Contents |
@@ -109,13 +115,16 @@ node node_modules/vitest/vitest.mjs run
 | [docs/development.md](docs/development.md) | Install, run, configuration, model artifacts, database, tests, troubleshooting |
 | [docs/api-contract.md](docs/api-contract.md) | Endpoints, response fields with a real example, reliability rule, error codes |
 | [docs/architecture.md](docs/architecture.md) | Pipeline, modules, output kinds, uncertainty handling, security controls and gaps, decision log |
+| [docs/model-card.md](docs/model-card.md) | Intended use, data, evaluation results and limitations of the frozen model |
+| [docs/deployment.md](docs/deployment.md) | Docker Compose: containers, configuration, data, logs and metrics, verification |
+| [docs/reproducibility.md](docs/reproducibility.md) | What is pinned, how to regenerate each artifact and report, `scripts/verify.sh`, CI |
 | [docs/real-world-evaluation.md](docs/real-world-evaluation.md) | Protocol, annotation template and script for a real-world evaluation (not yet performed: no labelled real images) |
 | [docs/calibration-and-reliability.md](docs/calibration-and-reliability.md) | What is calibrated, reliability tables, distribution-shift stress test and the limits of the out-of-distribution rule |
 | [docs/explanations.md](docs/explanations.md) | Evidence, per-image sensitivity and the validation failure gallery |
 | [docs/regional-maps.md](docs/regional-maps.md) | Regional measurement maps, "unusual region" thresholds and how often they fire |
 | [docs/benchmark.md](docs/benchmark.md) | Benchmark method, environment and measured results |
 | [docs/implementation-roadmap.md](docs/implementation-roadmap.md) | Phases and status |
-| [docs/assessment-traceability.md](docs/assessment-traceability.md) | Requirement → module → verification → evidence |
+| [docs/assessment-traceability.md](docs/assessment-traceability.md) | Requirement → implementation → verification → evidence → limitation, with final status |
 | [docs/dataset-engineering.md](docs/dataset-engineering.md) | Dataset pipeline: sources, licences, degradations, labels, splits, leakage controls |
 | [docs/feature-extraction.md](docs/feature-extraction.md) | Every feature's definition and unit, schema and fingerprint, validation |
 | [docs/model-training.md](docs/model-training.md) | Targets, grouped CV, selection, thresholds, calibration, results, test-use history |

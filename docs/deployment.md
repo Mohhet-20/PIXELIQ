@@ -76,6 +76,7 @@ Compose reads an optional `.env` file next to `compose.yaml` (see the "Docker Co
 |---|---|---|
 | `PIXELIQ_HTTP_BIND` / `PIXELIQ_HTTP_PORT` | `127.0.0.1` / `8080` | Where the UI is published. Use `0.0.0.0` only behind a firewall and TLS (no authentication exists). |
 | `PIXELIQ_LOG_LEVEL` | `INFO` | Backend log level |
+| `PIXELIQ_LOG_FORMAT` | `json` | Backend log format: JSON lines (`docker compose logs backend`) or `text` |
 | `PIXELIQ_MAX_UPLOAD_BYTES` | `15728640` | Backend upload limit. If you change it, set `PIXELIQ_PROXY_MAX_BODY` to the limit + 64 KiB, in KiB, and rebuild the frontend with `VITE_MAX_UPLOAD_BYTES` equal to the limit. |
 | `PIXELIQ_PROXY_MAX_BODY` | `15424k` | nginx body limit |
 | `PIXELIQ_MAX_BATCH_FILES` / `PIXELIQ_MAX_BATCH_BYTES` | `10` / `52428800` | Batch limits (`docs/api-contract.md` §3.4). If you change the byte limit, set `PIXELIQ_PROXY_MAX_BATCH_BODY` to it + 64 KiB, in KiB. |
@@ -107,7 +108,21 @@ The image sets `PIXELIQ_ENV=production`, `PIXELIQ_DATABASE_URL=sqlite:////app/da
 - an unknown id (404);
 - a batch of two valid images and one invalid file (200; two stored, one item `UNSUPPORTED_MEDIA_TYPE`) and an
   oversized batch (413 from nginx, as JSON);
+- that `/metrics` is not reachable through nginx, and that the backend's metrics (read inside its container)
+  counted the analyses, the batch and the failed files;
+- that the backend logs are JSON lines carrying request ids;
 - after `docker compose restart`, that the result and the history total survived.
+
+**Logs and metrics.** `docker compose logs backend` shows one JSON object per line: `time`, `level`,
+`logger`, `message`, and on access lines (`pixeliq.access`) `request_id`, `method`, `path`, `status` and
+`duration_ms`. A client can send `X-Request-ID` to correlate its own logs; the backend returns the id it used.
+Process counters and latency percentiles (`docs/api-contract.md` §2):
+
+```bash
+docker compose exec -T backend python -c "import urllib.request; print(urllib.request.urlopen('http://127.0.0.1:8000/metrics').read().decode())"
+```
+
+They are in memory and reset on restart; there is no Prometheus endpoint or alerting.
 
 Recorded runs, with the exact commands and output, are in `docs/benchmarks/docker-verification.md`.
 

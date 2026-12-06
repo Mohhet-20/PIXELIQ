@@ -66,6 +66,13 @@ code=$(curl -s -o "$WORK/huge-batch.json" -w '%{http_code}' -F "files=@$WORK/hug
 check "54 MB batch refused by nginx: 413 FILE_TOO_LARGE" test "$code $(json "$WORK/huge-batch.json" "d['error']['code']")" = "413 FILE_TOO_LARGE"
 after=$(curl -s "$BASE/api/v1/analyses" | python3 -c "import json,sys; print(json.load(sys.stdin)['total'])")
 
+# /metrics is internal: nginx does not forward it (the UI's fallback page answers instead), so read it inside
+# the backend container.
+check "metrics are not exposed through nginx" sh -c "! curl -s '$BASE/metrics' | grep -q uptime_seconds"
+docker compose exec -T backend python -c "import urllib.request; print(urllib.request.urlopen('http://127.0.0.1:8000/metrics').read().decode())" > "$WORK/metrics.json" 2>/dev/null
+check "backend metrics counted the analyses and the batch"   test "$(json "$WORK/metrics.json" "d['analyses']['completed'] >= 3 and d['batches']['requests'] >= 1 and d['analyses']['failed_by_code'].get('UNSUPPORTED_MEDIA_TYPE', 0) >= 2")" = True
+check "backend logs are JSON lines with request ids"   sh -c "docker compose logs --no-log-prefix backend 2>/dev/null | grep '\"logger\": \"pixeliq.access\"' | tail -1 | python3 -c 'import json,sys; r=json.loads(sys.stdin.read()); sys.exit(not (r[\"request_id\"] != \"-\" and r[\"status\"] > 0))'"
+
 echo "--- restarting the containers"
 docker compose restart >/dev/null 2>&1
 check "ready again after restart" wait_ready

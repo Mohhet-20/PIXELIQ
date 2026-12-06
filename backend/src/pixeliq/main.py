@@ -42,7 +42,7 @@ MULTIPART_OVERHEAD_BYTES = 64 * 1024
 
 def create_app(settings: Settings | None = None) -> FastAPI:
     settings = settings or Settings()
-    configure_logging(settings.log_level)
+    configure_logging(settings.log_level, settings.log_format)
     gate = AnalysisGate(settings.max_concurrent_analyses, settings.max_waiting_analyses,
                         settings.queue_timeout_seconds)
     services = AppServices(settings=settings, gate=gate)
@@ -89,5 +89,5 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.add_middleware(UploadLimitMiddleware, paths=(f"{API_PREFIX}/analyze/batch",),
                        max_upload_bytes=settings.max_batch_bytes, overhead_bytes=MULTIPART_OVERHEAD_BYTES,
                        limit_name="max_batch_bytes")
-    app.add_middleware(RequestIdMiddleware)
+    app.add_middleware(RequestIdMiddleware, metrics=services.metrics)
     return app

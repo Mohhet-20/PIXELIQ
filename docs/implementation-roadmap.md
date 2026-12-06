@@ -1,6 +1,6 @@
 # PIXELIQ — Implementation Roadmap
 
-Status: Phases 0–5 complete (Phase 5, the frontend, was built in Phase 4); Phase 6 (Docker) not started; Phase 7 (real-world evaluation) open. Requirement status: `docs/assessment-traceability.md` · Budget: 48 hours total
+Status: Phases 0–6 complete (Phase 5, the frontend, was built in Phase 4); Phase 7 complete except the real-world evaluation, which needs labelled real images. Requirement status: `docs/assessment-traceability.md` · Budget: 48 hours total
 
 Every phase ends with explicit exit criteria. A phase is not complete until its checks pass and its docs are
 updated. Time estimates include tests.
@@ -140,10 +140,12 @@ Original plan:
 
 **Exit:** `npm run build`, `npm run lint`, `tsc --noEmit`, Vitest and Playwright smoke green.
 
-## Phase 6 — Deployment (not started)
+## Phase 6 — Deployment (implemented)
 
-Docker is not installed on the development machine, so no container configuration could be built or tested
-(decision #28). The application runs as two processes (`docs/development.md` §4).
+Docker Engine was installed in WSL2 after Phase 4 and decision #28 was superseded by #31. Backend and frontend
+images, Compose with health checks, a named volume and a read-only model mount are in `docker/` and
+`compose.yaml`. A clean-clone `build --no-cache` and the smoke test (upload, batch, errors, metrics, logs and
+history across a restart) are recorded in `docs/benchmarks/docker-verification.md`.
 
 Original plan:
 
@@ -155,10 +157,18 @@ Original plan:
 
 **Exit:** clean-clone deployment works; documented in README.
 
-## Phase 7 — Evaluation, samples, documentation (partly done)
+## Phase 7 — Evaluation, samples, documentation (done except the real-world evaluation)
 
-Done in Phase 4: the latency and throughput benchmark (`docs/benchmark.md`) and the README. Open: a real-world
-labelled evaluation set, `sample_data/` with attribution, and the remaining traceability evidence.
+Done:
+- the benchmark (`docs/benchmark.md`);
+- licensed sample images with attribution and recorded predictions (`samples/`);
+- calibration and reliability tables, and a distribution-shift stress test (`docs/calibration-and-reliability.md`);
+- the failure gallery (`docs/explanations.md`);
+- the model card, the reproducibility guide and `scripts/verify.sh`;
+- the final traceability status.
+
+Open: the real-world evaluation. The protocol, template and script are ready (`docs/real-world-evaluation.md`),
+but no labelled real images exist, and labels are not invented.
 
 Original plan:
 
@@ -176,4 +186,4 @@ Original plan:
 ## Stretch goals (only after Phase 7 exit)
 
 Batch analysis endpoint (done: `POST /api/v1/analyze/batch` and the Batch page, decision #33); small CNN
-comparison; IsolationForest OOD; Alembic migrations; CI workflow.
+comparison; IsolationForest OOD; Alembic migrations; CI workflow (written: `.github/workflows/ci.yml`, decision #35; not yet run on GitHub, because the repository has no remote).

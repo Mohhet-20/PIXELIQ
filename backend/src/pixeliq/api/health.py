@@ -1,8 +1,8 @@
-"""Liveness (``/health``) and readiness (``/ready``)."""
+"""Liveness (``/health``), readiness (``/ready``) and process metrics (``/metrics``)."""
 
 from __future__ import annotations
 
-from typing import Annotated
+from typing import Annotated, Any
 
 from fastapi import APIRouter, Depends
 from fastapi.responses import JSONResponse
@@ -35,3 +35,12 @@ def ready(services: Annotated[AppServices, Depends(get_services)]) -> JSONRespon
         feature_fingerprint=release.feature_fingerprint if release else None,
     )
     return JSONResponse(status_code=200 if ok else 503, content=body.model_dump())
+
+
+@router.get("/metrics", summary="Request, analysis and admission counters of this process (JSON)")
+def metrics(services: Annotated[AppServices, Depends(get_services)]) -> dict[str, Any]:
+    gate = services.gate
+    return services.metrics.snapshot(
+        version=__version__,
+        model_version=services.release.model_version if services.release else None,
+        gate={"max_concurrent": gate.max_concurrent, "max_waiting": gate.max_waiting, "admitted": gate.admitted})

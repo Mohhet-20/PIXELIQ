@@ -27,6 +27,7 @@ class Settings(BaseSettings):
 
     env: Literal["development", "production", "test"] = "development"
     log_level: Literal["DEBUG", "INFO", "WARNING", "ERROR"] = "INFO"
+    log_format: Literal["text", "json"] = "text"
 
     # Storage
     database_url: str = "sqlite:///./data/pixeliq.db"

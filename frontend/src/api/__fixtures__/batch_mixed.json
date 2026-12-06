@@ -8,8 +8,8 @@
       "filename": "small.png",
       "status": "completed",
       "result": {
-        "id": "a536cec9-7263-47a6-a7d2-b6969aa17dc7",
-        "created_at": "2026-12-06T07:58:12.744789Z",
+        "id": "ed5fbd26-6966-4767-9f97-008402da802f",
+        "created_at": "2026-12-06T08:05:15.090220Z",
         "status": "completed",
         "image": {
           "filename": "small.png",
@@ -1878,20 +1878,20 @@
           "severity_model": "hist_gradient_boosting multiclass (uncalibrated)",
           "quality_model": "hist_gradient_boosting (calibration: sigmoid)"
         },
-        "processing_time_ms": 899.211,
+        "processing_time_ms": 1108.326,
         "timings_ms": {
-          "preprocess": 7.524,
-          "sharpness": 16.587,
-          "exposure": 9.601,
-          "contrast": 2.391,
-          "noise": 13.067,
-          "compression": 0.735,
-          "corruption": 2.159,
-          "color": 1.463,
-          "total": 56.268,
-          "inference": 723.555,
-          "sensitivity": 107.273,
-          "regional": 9.736
+          "preprocess": 3.826,
+          "sharpness": 15.109,
+          "exposure": 9.16,
+          "contrast": 2.072,
+          "noise": 11.928,
+          "compression": 0.788,
+          "corruption": 4.282,
+          "color": 0.973,
+          "total": 50.245,
+          "inference": 947.044,
+          "sensitivity": 99.144,
+          "regional": 9.213
         }
       },
       "error": null
@@ -1919,8 +1919,8 @@
       "filename": "scene_q30.jpg",
       "status": "completed",
       "result": {
-        "id": "95bff1c6-7214-414f-909e-f78cb32ad2c6",
-        "created_at": "2026-12-06T07:58:13.991212Z",
+        "id": "0b3b3c75-f958-4a2b-a93b-47cc87731309",
+        "created_at": "2026-12-06T08:05:16.626921Z",
         "status": "completed",
         "image": {
           "filename": "scene_q30.jpg",
@@ -3786,20 +3786,20 @@
           "severity_model": "hist_gradient_boosting multiclass (uncalibrated)",
           "quality_model": "hist_gradient_boosting (calibration: sigmoid)"
         },
-        "processing_time_ms": 1239.696,
+        "processing_time_ms": 1529.688,
         "timings_ms": {
-          "preprocess": 14.401,
-          "sharpness": 198.362,
-          "exposure": 83.386,
-          "contrast": 46.426,
-          "noise": 143.99,
-          "compression": 18.472,
-          "corruption": 36.768,
-          "color": 19.648,
-          "total": 572.457,
-          "inference": 509.656,
-          "sensitivity": 94.477,
-          "regional": 61.253
+          "preprocess": 16.07,
+          "sharpness": 187.738,
+          "exposure": 114.34,
+          "contrast": 51.344,
+          "noise": 132.958,
+          "compression": 16.911,
+          "corruption": 38.185,
+          "color": 30.922,
+          "total": 596.506,
+          "inference": 733.737,
+          "sensitivity": 137.067,
+          "regional": 60.319
         }
       },
       "error": null

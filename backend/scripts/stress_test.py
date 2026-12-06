@@ -269,7 +269,7 @@ def report(stress: dict[str, Any]) -> str:
               "", "## Presence calibration on the validation split", "",
               f"{ECE_BINS} equal-width bins of the calibrated probability; *observed* = share of images in the bin "
               "with the defect. Validation took part in choosing the calibrator, so this is optimistic; the test "
-              "split figures are in `ml/reports/test_evaluation.md`.", ""]
+              "split figures for the frozen model are in `ml/reports/test_evaluation_2.md`.", ""]
     for defect, table in stress["validation_reliability"].items():
         cells = ", ".join(f"{b['bin']}: {b['mean_predicted']:.2f} vs {b['observed']:.2f} (n={b['n']})"
                           for b in table["bins"])

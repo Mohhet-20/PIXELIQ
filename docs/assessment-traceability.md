@@ -1,7 +1,8 @@
 # PIXELIQ — Assessment Traceability Matrix
 
 Maps every mandatory requirement to its implementation module, verification method and assessment category.
-"Evidence" is filled in as phases complete; a requirement is met only when its evidence column points to a
+The requirement matrix is the planning record, with evidence added phase by phase (some early entries are
+superseded; the final status table below is current); a requirement is met only when its evidence column points to a
 passing check or a generated report.
 
 ## Assessment weights
@@ -39,36 +40,43 @@ passing check or a generated report.
 | 17 | Docker-based deployment | `backend/Dockerfile`, `frontend/Dockerfile`, `docker-compose.yml` | Clean-clone `docker compose up --build` + health + upload check | Deployment | 6 | **Not met**: Docker not available on the development machine; no container configuration shipped untested (decision #28) |
 | 18 | Reproducible evaluation, samples, documentation | `ml/scripts/*`, `ml/reports/`, `sample_data/`, `docs/`, README | One-command regeneration of reports; dataset card; README run-through from clean clone | Model evaluation, Code quality/docs | 2, 3, 7 | Phase 1 (partial): reproducible dataset pipeline + validation + generated `ml/reports/dataset_card.md`; `docs/dataset-engineering.md`; byte-reproducibility test `test_generation.py`; Phase 3: `train_models` → `freeze_model` → `evaluate_test` reproduce the reports; freeze verifies bit-identical validation predictions.; Phase 4: `docs/development.md`, `docs/benchmark.md` + `backend/scripts/benchmark.py` (raw results in `docs/benchmarks/`); feature reference rebuilt byte-identically by `ml.scripts.build_feature_reference` (`ml/tests/test_reference_build.py`); fresh-checkout install and run verified |
 
-## Requirement status (Phase 4 acceptance, 2026-12-06)
+## Final status (2026-12-06, after the completion workstreams)
 
-Categories: **Implemented and tested**: built, with passing automated checks for the stated behaviour.
-**Implemented but not fully verified**: built and tested, but part of the planned verification has not been
-done; the gap is named. **Not implemented**. **Not applicable**: a planned check whose precondition does not
-exist. All model figures are from synthetic test data; real-world accuracy is not measured for any defect.
+This replaces the Phase 4 status table, which is in commit `7989c75`. Each row gives the implementation, how it
+was verified, where the evidence is and what remains limited. Categories:
+- **Met**: built and checked by passing automated checks or recorded runs.
+- **Met on synthetic data only**: built and tested, but accuracy is measured on synthetic degradations only.
+- **Partly met**: some of it is built and checked, and the missing part is named.
+- **Not met**.
 
-| # | Requirement | Status | What is missing or why |
-|---|---|---|---|
-| 1 | Accept an uploaded image | Implemented and tested | — |
-| 2 | Detect blur | Implemented but not fully verified | Tested on the synthetic test split only; the planned real-world blur subset does not exist. |
-| 3 | Detect underexposure | Implemented but not fully verified | As #2: synthetic data only. |
-| 4 | Detect overexposure | Implemented but not fully verified | As #2. Fired on 7 % of benign test images; severity is weak (test F1 0.49 mild, 0.44 moderate). |
-| 5 | Detect noise | Implemented but not fully verified | As #2: synthetic data only. |
-| 6 | Detect corruption / severe degradation | Implemented but not fully verified | Undecodable files are rejected (tested). The corruption head is evaluated on synthetic data only; it fired on 2 % of clean test and 8 % of clean validation images, and block-shuffle recall is 0.68. |
-| 7 | Potential visual defects (scoped) | Compression head: implemented but not fully verified. Regional *defect* rules: **not implemented**. Regional measurement maps and "unusual region" flags: implemented and tested; localisation accuracy not measured | No labelled data to choose defect thresholds (decision #22); the flags are set on clean training images only (#32) and fire on 9–48 % of degraded validation images. |
-| 8 | Genuine AI/ML decision component | Implemented and tested | — |
-| 9 | Extract image characteristics | Implemented and tested | — |
-| 10 | Quality score and classification | Classification: implemented but not fully verified (synthetic data only). 0–100 score: **not implemented** (decision #19). MOS correlation: not applicable (no MOS data). | |
-| 11 | Explain issues: severity, confidence, statistics | Implemented and tested | Severity is uncalibrated by design and labelled as such; calibration is measured on synthetic data only. |
-| 12 | REST API | Implemented and tested | — |
-| 13 | Validate uploads | Implemented and tested | — |
-| 14 | Persist results | Implemented and tested | The Docker volume check is not applicable without Docker (#17). |
-| 15 | History endpoint | Implemented and tested | — |
-| 16 | Web interface | Implemented and tested | Component tests and a headless browser smoke test; no manual screen-reader or cross-browser audit. |
-| 17 | Docker deployment | **Not implemented** | Docker was not available to build or test a configuration (decision #28). |
-| 18 | Reproducible evaluation and documentation | Implemented but not fully verified | Feature reference rebuild and fresh-checkout install verified. The full dataset → training pipeline was not rerun in Phase 4 (hours of computation). `sample_data/` does not exist. Real-world evaluation (Phase 7) is open. |
-| — | No external AI/vision APIs | Implemented but not fully verified | No network client is used at runtime (dependency review). The planned offline run in Docker was not done. |
-| — | Latency budget (inference + decision < 50 ms, Phase 0) | **Not met** | Inference takes about 79 ms in-process (`docs/benchmark.md` §3.2, `architecture.md` §9). |
-| — | Test coverage target (≥ 85 % lines, `quality-standards.md` §4) | Implemented and tested | Measured: backend `pixeliq` 96.5 % lines, `ml/` without scripts 89.0 %. Untested paths are listed in `quality-standards.md` §4. |
+A row is not "Met" just because code exists.
+
+Every row below was last checked by `bash scripts/verify.sh`, the Docker smoke test and the browser smoke test.
+Their recorded runs are in `docs/benchmarks/docker-verification.md`.
+
+| # | Requirement | Implementation | Verification | Evidence | Limitation | Status |
+|---|---|---|---|---|---|---|
+| 1 | Accept an uploaded image | `api/analyze.py`, `services/analysis.py`, `UploadPanel.tsx` | API tests; Vitest; browser and Docker smoke | `test_api_analyze.py`, `UploadPanel.test.tsx`, smoke "upload sample image -> 201" | — | Met |
+| 2–5 | Detect blur, underexposure, overexposure, noise | `ml/features/*`, presence and severity heads in the frozen bundle | Validation and test-split metrics; directional feature tests; stress test | `ml/reports/test_evaluation_2.md`, `ml/reports/stress_test.md`, `test_features_directional.py` | Synthetic degradations only. Blur and overexposure severity are weak. Noise is often missed under JPEG compression. Mild blur below the training band is still detected (`calibration-and-reliability.md`) | Met on synthetic data only |
+| 6 | Detect corruption / severe degradation | strict decoder (`preprocessing.py`); corruption head | Error-code tests; head metrics | `test_api_analyze.py` (422/415), `test_evaluation_2.md` | Head F1 0.888. Fires on 8 % of clean validation images. Block-shuffle recall 0.68 | Met on synthetic data only |
+| 7 | Potential visual defects (scoped) | compression head; regional maps and "unusual region" flags (`ml/regional/maps.py`, `pixeliq/ml/regional.py`, `RegionalPanel.tsx`) | Head metrics; regional tests; flag rates on clean and degraded validation | `test_regional.py`, `test_regional_api.py`, `RegionalPanel.test.tsx`, `ml/reports/regional_reference.md` | Flags mark unusual measurements, not defects. Localisation accuracy is not measured (no labelled local defects) | Partly met |
+| 8 | Genuine AI/ML decision component | `ml/training/`, frozen bundle, `pixeliq/ml/registry.py` | Model selection against baselines; checksum and tamper tests | `ml/reports/model_selection.md`, `test_api_lifecycle.py` | — | Met |
+| 9 | Extract image characteristics | `ml/features/` (60 features, schema 1.0.0, fingerprint `4954989d…1119`) | Schema, determinism, golden and directional tests; integrity step in `verify.sh` | `test_features_*.py`, `docs/feature-extraction.md` | — | Met |
+| 10 | Overall quality score and classification | quality classifier; score = 100 × calibrated P(ACCEPTABLE) (#30) | Classifier metrics; score bounds and derivation tests | `test_evaluation_2.md` (macro F1 0.914, ECE 0.019), score tests in `test_api_analyze.py` and `test_api_history.py`, `samples/predictions.md` | The score is a model probability, not a perceptual rating. No MOS data exists to correlate | Met on synthetic data only |
+| 11 | Explain issues: severity, confidence, statistics | calibrated presence; uncalibrated severity labelled as such; evidence; sensitivity (`services/sensitivity.py`); limitations; failure gallery | Calibration tables; sensitivity and gallery tests; schema tests | `calibration-and-reliability.md`, `explanations.md`, `test_sensitivity.py`, `test_failure_gallery.py`, `ml/reports/failure_gallery.md` | Calibration holds on the synthetic distribution only. Sensitivity is a perturbation, not a causal attribution | Met |
+| 12 | REST API | `api/` routers, `schemas/`, OpenAPI | Endpoint tests; OpenAPI snapshot test | `api-contract.md`, `frontend/src/api/openapi.json` | No authentication | Met |
+| 13 | Validate uploads | `services/validation.py`, upload-limit middleware, nginx body limits | Tests for every error code; Docker 413 and 415 checks | `test_api_analyze.py`, `test_api_batch.py`, Docker smoke | — | Met |
+| 14 | Persist results | `db/` (SQLite; named volume in Docker) | Round-trip, rollback and restart tests; Docker restart check | `test_api_history.py`, Docker smoke "result still stored after restart" | Single-file SQLite; no migrations | Met |
+| 15 | History endpoint | `GET /api/v1/analyses`, `/{id}`; `HistoryPage.tsx` | Pagination, filter and 404 tests; Docker smoke | `test_api_history.py`, `HistoryPage.test.tsx` | — | Met |
+| 16 | Web interface | `frontend/` (Analyse, Batch, History, Saved analysis, Model pages) | Vitest; headless browser smoke at 1366 px and 390 px with basic accessibility checks | Vitest suite; browser smoke runs in `docker-verification.md` | No manual screen-reader or cross-browser audit | Met |
+| 17 | Docker deployment | `docker/`, `compose.yaml`, nginx, health checks, volume | Clean-clone `build --no-cache`, smoke test (upload, batch, errors, metrics, logs, restart), browser smoke | `docs/benchmarks/docker-verification.md` | Verified on Docker Engine in WSL2 only. No TLS or authentication. CI Docker job written but not run (no remote) | Met |
+| 18 | Reproducible evaluation, samples, documentation | `ml/scripts/`, `backend/scripts/`, `samples/`, `docs/`, `scripts/verify.sh`, CI workflow | Byte-reproducible generation and reference tests; report-consistency tests; `verify.sh` | `docs/reproducibility.md`, `docs/model-card.md`, `samples/predictions.md` | The full dataset-to-model pipeline was not rerun after Phase 3 (hours). GitHub Actions has not run | Partly met |
+| — | Real-world evaluation | protocol, template, `backend/scripts/evaluate_real_world.py` | Script tests on constructed annotations | `docs/real-world-evaluation.md`, `test_real_world_eval.py` | **No labelled real images; not performed.** No real-world accuracy is claimed | Not met |
+| — | Batch analysis | `POST /api/v1/analyze/batch`, `BatchPage.tsx` | API tests; Docker and browser smoke | `test_api_batch.py`, `BatchPage.test.tsx` | Synchronous, at most 10 files by default | Met |
+| — | Observability | JSON logs with request ids, `GET /metrics` (`core/logging.py`, `core/metrics.py`) | `test_observability.py`; Docker smoke checks | `deployment.md` §6 | In-memory metrics, one process. No alerting | Met |
+| — | No external AI/vision APIs | all inference in-process from local artifacts | Dependency review; offline container run (see `docker-verification.md`) | `docs/benchmarks/docker-verification.md` | — | see evidence |
+| — | Latency budget (< 50 ms inference + decision, Phase 0) | — | Benchmark | `docs/benchmark.md` | About 79 ms in Phase 4; sensitivity (~32 ms) and regional maps were added since | Not met |
+| — | Test coverage ≥ 85 % lines | — | `verify.sh` (pytest-cov) | `quality-standards.md` §4; 90 % lines over `pixeliq` and `ml` combined (this run, scripts included) | — | Met |
 
 ## Cross-cutting constraint
 

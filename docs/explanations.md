@@ -53,7 +53,8 @@ release metadata (0.9416); it does not differ, so these are the frozen model's o
 `backend/tests/test_failure_gallery.py` checks the committed files without the dataset.
 
 Validation took part in model selection, so these rates are optimistic. The locked test evaluation
-(`ml/reports/test_evaluation.md`) is the unbiased estimate.
+(`ml/reports/test_evaluation_2.md`, for the frozen model) is the better estimate; it discloses that the split
+was evaluated once before for an earlier bundle.
 
 | Head | FP | FN | Uncertain (wrong) | What the errors have in common |
 |---|---|---|---|---|
