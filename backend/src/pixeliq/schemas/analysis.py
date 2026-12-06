@@ -50,8 +50,19 @@ class ImageInfo(Schema):
 
 
 QUALITY_SCORE_DEFINITION = (
+    "100 x P(ACCEPTABLE) + 50 x P(DEGRADED) from the calibrated quality classifier: the expected quality class on "
+    "a 0-100 scale (ACCEPTABLE 100, DEGRADED 50, DEFECTIVE 0). The weight 50 is a chosen equal spacing of the "
+    "ordered classes, not a measured value. A model output calibrated on synthetic validation data; not a human "
+    "perceptual quality rating.")
+# Definition used until 2026-12-06 (decision #30). Results stored with it are re-scored on read (decision #37).
+LEGACY_SCORE_DEFINITION = (
     "100 x the calibrated probability of the ACCEPTABLE quality class. A model output on a 0-100 scale, "
     "calibrated on synthetic validation data; not a human perceptual quality rating.")
+
+
+def quality_score(probabilities: dict[str, float]) -> float:
+    """The overall 0-100 score: the expected quality class with ACCEPTABLE 100, DEGRADED 50, DEFECTIVE 0."""
+    return 100.0 * float(probabilities["ACCEPTABLE"]) + 50.0 * float(probabilities["DEGRADED"])
 
 
 class QualityResult(Schema):
@@ -60,28 +71,36 @@ class QualityResult(Schema):
     probabilities: dict[QualityClass, float]
     calibrated: Literal[True] = True
     calibration_method: str
-    score: float = Field(ge=0.0, le=100.0, description="Overall quality score: 100 x probabilities.ACCEPTABLE. "
-                                                       "Derived from the quality classifier; see score_definition")
+    score: float = Field(ge=0.0, le=100.0, description="Overall quality score: 100 x probabilities.ACCEPTABLE + "
+                                                       "50 x probabilities.DEGRADED. Derived from the quality "
+                                                       "classifier; see score_definition")
     score_definition: Literal[
-        "100 x the calibrated probability of the ACCEPTABLE quality class. A model output on a 0-100 scale, "
-        "calibrated on synthetic validation data; not a human perceptual quality rating."
+        "100 x P(ACCEPTABLE) + 50 x P(DEGRADED) from the calibrated quality classifier: the expected quality class on "
+        "a 0-100 scale (ACCEPTABLE 100, DEGRADED 50, DEFECTIVE 0). The weight 50 is a chosen equal spacing of the "
+        "ordered classes, not a measured value. A model output calibrated on synthetic validation data; not a human "
+        "perceptual quality rating."
     ] = QUALITY_SCORE_DEFINITION  # type: ignore[assignment]
 
     @model_validator(mode="before")
     @classmethod
     def _derive_score(cls, data: Any) -> Any:
-        """The score is always 100 x P(ACCEPTABLE): derived when absent (results stored before the score
-        existed), and refused when a supplied value differs."""
+        """The score is always derived from the probabilities. It is filled in when absent (results stored before
+        the score existed), re-scored when it carries the legacy definition and equals 100 x P(ACCEPTABLE)
+        (results stored before decision #37), and refused when a supplied value matches neither."""
         if not isinstance(data, dict) or not isinstance(data.get("probabilities"), dict):
             return data
-        acceptable = data["probabilities"].get("ACCEPTABLE")
-        if not isinstance(acceptable, int | float):
+        probabilities = data["probabilities"]
+        if not all(isinstance(probabilities.get(k), int | float) for k in ("ACCEPTABLE", "DEGRADED")):
             return data
-        expected = 100.0 * float(acceptable)
+        expected = quality_score(probabilities)
         if "score" not in data:
-            return {**data, "score": expected}
+            return {**data, "score": expected, "score_definition": QUALITY_SCORE_DEFINITION}
+        if (data.get("score_definition") == LEGACY_SCORE_DEFINITION
+                and math.isclose(float(data["score"]), 100.0 * float(probabilities["ACCEPTABLE"]),
+                                 rel_tol=0.0, abs_tol=1e-9)):
+            return {**data, "score": expected, "score_definition": QUALITY_SCORE_DEFINITION}
         if not math.isclose(float(data["score"]), expected, rel_tol=0.0, abs_tol=1e-9):
-            raise ValueError("score must equal 100 x probabilities.ACCEPTABLE")
+            raise ValueError("score must equal 100 x probabilities.ACCEPTABLE + 50 x probabilities.DEGRADED")
         return data
 
 

@@ -41,7 +41,8 @@ files = ["backend/src/pixeliq", "backend/tests", "ml/data_engineering", "ml/feat
          "ml/scripts/build_feature_reference.py", "ml/scripts/build_samples.py", "backend/scripts",
          "ml/regional", "ml/scripts/build_regional_reference.py", "ml/tests/test_regional.py",
          "scripts/docker_latency.py", "ml/scripts/rule_baseline.py",
-         "ml/tests/test_rule_baseline.py"]
+         "ml/tests/test_rule_baseline.py",
+         "ml/scripts/quality_score_analysis.py", "ml/tests/test_quality_score_analysis.py"]
 
 [[tool.mypy.overrides]]
 module = ["cv2", "cv2.*", "sklearn", "sklearn.*", "joblib", "joblib.*", "scipy", "scipy.*", "threadpoolctl"]

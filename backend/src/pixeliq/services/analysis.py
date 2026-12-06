@@ -46,6 +46,7 @@ from pixeliq.schemas.analysis import (
     ReliabilityCondition,
     SensitivityChange,
     SeverityResult,
+    quality_score,
 )
 from pixeliq.services.limitations import DEFECT_LIMITATIONS, GENERAL_NOTES
 from pixeliq.services.sensitivity import (
@@ -275,7 +276,7 @@ class Analyzer:
             quality=QualityResult(predicted_class=prediction.quality_class[0],
                                   probabilities=quality_probabilities,
                                   calibration_method=str(metadata_model["quality_model"]["calibration"]),
-                                  score=100.0 * quality_probabilities["ACCEPTABLE"]),
+                                  score=quality_score(quality_probabilities)),
             defects=defects,
             summary=summary,
             features=feature_values,

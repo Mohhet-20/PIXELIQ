@@ -19,7 +19,7 @@ from pixeliq.db.models import Analysis, AnalysisDefect, Base, SchemaInfo
 from pixeliq.db.repository import AnalysisRepository
 from pixeliq.db.session import Database, DatabaseSchemaError
 from pixeliq.main import create_app
-from pixeliq.schemas.analysis import AnalysisResult
+from pixeliq.schemas.analysis import LEGACY_SCORE_DEFINITION, AnalysisResult
 
 from .conftest import make_settings
 from .images import encode, scene
@@ -143,6 +143,21 @@ def test_schema_version_mismatch_refuses_startup(tmp_path: Path) -> None:
         Database(url).initialise()
     with pytest.raises(DatabaseSchemaError), TestClient(create_app(make_settings(tmp_path, database_url=url))):
         pass
+
+
+def test_results_stored_with_the_legacy_score_are_rescored_on_read(client: TestClient) -> None:
+    posted = _analyse(client, encode(scene(256, 256, seed=5)))
+    database = client.app.state.services.database  # type: ignore[attr-defined]
+    with database.sessions.begin() as session:  # rewrite the row as it was stored before decision #37
+        row = session.get_one(Analysis, posted["id"])
+        payload = json.loads(row.result_json)
+        payload["quality"]["score"] = 100.0 * payload["quality"]["probabilities"]["ACCEPTABLE"]
+        payload["quality"]["score_definition"] = LEGACY_SCORE_DEFINITION
+        row.result_json = json.dumps(payload)
+    stored = client.get(f"/api/v1/analyses/{posted['id']}").json()
+    assert stored["quality"]["score"] == posted["quality"]["score"]
+    assert stored["quality"]["score_definition"] == posted["quality"]["score_definition"]
+    assert client.get("/api/v1/analyses").json()["items"][0]["quality_score"] == posted["quality"]["score"]
 
 
 def test_results_stored_without_a_score_still_load(client: TestClient) -> None:

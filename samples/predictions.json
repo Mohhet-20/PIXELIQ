@@ -2,7 +2,7 @@
   "images/01_clean.png": {
     "quality": {
       "predicted_class": "ACCEPTABLE",
-      "score": 52.0776,
+      "score": 70.4879,
       "probabilities": {
         "ACCEPTABLE": 0.520776,
         "DEGRADED": 0.368205,
@@ -52,7 +52,7 @@
   "images/02_blur.png": {
     "quality": {
       "predicted_class": "DEGRADED",
-      "score": 0.2234,
+      "score": 44.9554,
       "probabilities": {
         "ACCEPTABLE": 0.002234,
         "DEGRADED": 0.894639,
@@ -102,7 +102,7 @@
   "images/03_underexposure.png": {
     "quality": {
       "predicted_class": "DEFECTIVE",
-      "score": 0.2222,
+      "score": 0.3044,
       "probabilities": {
         "ACCEPTABLE": 0.002222,
         "DEGRADED": 0.001645,
@@ -152,7 +152,7 @@
   "images/04_overexposure.png": {
     "quality": {
       "predicted_class": "DEGRADED",
-      "score": 1.2858,
+      "score": 45.8622,
       "probabilities": {
         "ACCEPTABLE": 0.012858,
         "DEGRADED": 0.891528,
@@ -202,7 +202,7 @@
   "images/05_noise.png": {
     "quality": {
       "predicted_class": "DEGRADED",
-      "score": 20.8176,
+      "score": 46.0897,
       "probabilities": {
         "ACCEPTABLE": 0.208176,
         "DEGRADED": 0.505444,
@@ -252,7 +252,7 @@
   "images/06_compression.png": {
     "quality": {
       "predicted_class": "DEGRADED",
-      "score": 1.0237,
+      "score": 37.7881,
       "probabilities": {
         "ACCEPTABLE": 0.010237,
         "DEGRADED": 0.735288,
@@ -302,7 +302,7 @@
   "images/07_corruption.png": {
     "quality": {
       "predicted_class": "DEFECTIVE",
-      "score": 0.2222,
+      "score": 0.3038,
       "probabilities": {
         "ACCEPTABLE": 0.002222,
         "DEGRADED": 0.001632,
@@ -352,7 +352,7 @@
   "images/08_compound.png": {
     "quality": {
       "predicted_class": "DEFECTIVE",
-      "score": 0.2222,
+      "score": 0.3054,
       "probabilities": {
         "ACCEPTABLE": 0.002222,
         "DEGRADED": 0.001665,
@@ -402,7 +402,7 @@
   "images/09_clean_second_source.png": {
     "quality": {
       "predicted_class": "ACCEPTABLE",
-      "score": 91.242,
+      "score": 94.8166,
       "probabilities": {
         "ACCEPTABLE": 0.91242,
         "DEGRADED": 0.071493,

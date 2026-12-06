@@ -101,9 +101,10 @@ export function AnalysisView({ result, previewUrl = null, showPermalink = false 
             <span className="text-sm text-muted">/ 100 quality score</span>
           </div>
           <p className="mb-4 text-xs text-muted">
-            The score is 100 × the classifier's calibrated probability that the image is acceptable (
-            {percent(quality.probabilities.ACCEPTABLE)}). It is a model output, calibrated on synthetic
-            validation data, not a human rating of perceived quality.
+            The score is the classifier's expected quality class on a 0–100 scale: 100 × P(acceptable) + 50 ×
+            P(degraded) + 0 × P(defective). The 50 is a chosen equal spacing of the three classes, not a
+            measured value. P(acceptable) is {percent(quality.probabilities.ACCEPTABLE)}. It is a model
+            output, calibrated on synthetic validation data, not a human rating of perceived quality.
           </p>
           <div className="flex flex-wrap items-center gap-3">
             <Badge tone={QUALITY_TONE[quality.predicted_class]}>

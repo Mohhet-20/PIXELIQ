@@ -1108,7 +1108,7 @@
             "maximum": 100.0,
             "minimum": 0.0,
             "title": "Quality Score",
-            "description": "100 x the calibrated P(ACCEPTABLE); see QualityResult.score"
+            "description": "100 x P(ACCEPTABLE) + 50 x P(DEGRADED); see QualityResult.score"
           },
           "detected_defects": {
             "items": {
@@ -1594,13 +1594,13 @@
             "maximum": 100.0,
             "minimum": 0.0,
             "title": "Score",
-            "description": "Overall quality score: 100 x probabilities.ACCEPTABLE. Derived from the quality classifier; see score_definition"
+            "description": "Overall quality score: 100 x probabilities.ACCEPTABLE + 50 x probabilities.DEGRADED. Derived from the quality classifier; see score_definition"
           },
           "score_definition": {
             "type": "string",
-            "const": "100 x the calibrated probability of the ACCEPTABLE quality class. A model output on a 0-100 scale, calibrated on synthetic validation data; not a human perceptual quality rating.",
+            "const": "100 x P(ACCEPTABLE) + 50 x P(DEGRADED) from the calibrated quality classifier: the expected quality class on a 0-100 scale (ACCEPTABLE 100, DEGRADED 50, DEFECTIVE 0). The weight 50 is a chosen equal spacing of the ordered classes, not a measured value. A model output calibrated on synthetic validation data; not a human perceptual quality rating.",
             "title": "Score Definition",
-            "default": "100 x the calibrated probability of the ACCEPTABLE quality class. A model output on a 0-100 scale, calibrated on synthetic validation data; not a human perceptual quality rating."
+            "default": "100 x P(ACCEPTABLE) + 50 x P(DEGRADED) from the calibrated quality classifier: the expected quality class on a 0-100 scale (ACCEPTABLE 100, DEGRADED 50, DEFECTIVE 0). The weight 50 is a chosen equal spacing of the ordered classes, not a measured value. A model output calibrated on synthetic validation data; not a human perceptual quality rating."
           }
         },
         "additionalProperties": false,

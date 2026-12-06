@@ -6,15 +6,15 @@ demonstrate the outputs; they are not an evaluation (see `ml/reports/`).
 
 | Sample | Applied (label) | Detected by presence heads | Severity heads (level > 0) | Quality class | Score | Reliability |
 |---|---|---|---|---|---|---|
-| `images/01_clean.png` | none (expected ACCEPTABLE) | none | none | ACCEPTABLE | 52.1 | supported |
-| `images/02_blur.png` | blur mild (expected DEGRADED) | blur | blur mild | DEGRADED | 0.2 | supported |
-| `images/03_underexposure.png` | underexposure severe (expected DEFECTIVE) | blur, underexposure | blur mild, underexposure severe | DEFECTIVE | 0.2 | supported |
-| `images/04_overexposure.png` | overexposure severe (expected DEFECTIVE) | overexposure | overexposure moderate | DEGRADED | 1.3 | supported |
-| `images/05_noise.png` | noise mild (expected DEGRADED) | noise | noise mild | DEGRADED | 20.8 | supported |
-| `images/06_compression.png` | compression moderate (expected DEGRADED) | blur, compression | compression moderate | DEGRADED | 1.0 | supported |
-| `images/07_corruption.png` | corruption moderate (expected DEFECTIVE) | corruption | corruption moderate | DEFECTIVE | 0.2 | supported |
-| `images/08_compound.png` | compression moderate, noise moderate, underexposure severe (expected DEFECTIVE) | blur, underexposure, noise, compression | blur moderate, underexposure severe, noise moderate, compression moderate | DEFECTIVE | 0.2 | supported |
-| `images/09_clean_second_source.png` | none (expected ACCEPTABLE) | none | none | ACCEPTABLE | 91.2 | supported |
+| `images/01_clean.png` | none (expected ACCEPTABLE) | none | none | ACCEPTABLE | 70.5 | supported |
+| `images/02_blur.png` | blur mild (expected DEGRADED) | blur | blur mild | DEGRADED | 45.0 | supported |
+| `images/03_underexposure.png` | underexposure severe (expected DEFECTIVE) | blur, underexposure | blur mild, underexposure severe | DEFECTIVE | 0.3 | supported |
+| `images/04_overexposure.png` | overexposure severe (expected DEFECTIVE) | overexposure | overexposure moderate | DEGRADED | 45.9 | supported |
+| `images/05_noise.png` | noise mild (expected DEGRADED) | noise | noise mild | DEGRADED | 46.1 | supported |
+| `images/06_compression.png` | compression moderate (expected DEGRADED) | blur, compression | compression moderate | DEGRADED | 37.8 | supported |
+| `images/07_corruption.png` | corruption moderate (expected DEFECTIVE) | corruption | corruption moderate | DEFECTIVE | 0.3 | supported |
+| `images/08_compound.png` | compression moderate, noise moderate, underexposure severe (expected DEFECTIVE) | blur, underexposure, noise, compression | blur moderate, underexposure severe, noise moderate, compression moderate | DEFECTIVE | 0.3 | supported |
+| `images/09_clean_second_source.png` | none (expected ACCEPTABLE) | none | none | ACCEPTABLE | 94.8 | supported |
 | `invalid/not_an_image.jpg` | not an image | rejected: HTTP 415 `UNSUPPORTED_MEDIA_TYPE` | | | | |
 
 Presence/severity disagreements (shown in the UI, never reconciled): `images/06_compression.png`: blur.

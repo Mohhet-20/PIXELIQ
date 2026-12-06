@@ -1,0 +1,107 @@
+{
+  "builder": "python -m ml.scripts.quality_score_analysis",
+  "model_version": "pixeliq-hist_gradient_boosting-20261205-1201ad5d",
+  "split": "validation",
+  "test_split_used": false,
+  "n": 989,
+  "definitions": {
+    "legacy": {
+      "spearman_with_true_class": 0.5567,
+      "auc_acceptable_vs_rest": 0.9918,
+      "auc_degraded_vs_defective": 0.5917,
+      "by_true_class": {
+        "ACCEPTABLE": {
+          "n": 180,
+          "p10": 65.2088,
+          "median": 97.3612,
+          "p90": 99.2485
+        },
+        "DEGRADED": {
+          "n": 363,
+          "p10": 0.2216,
+          "median": 0.3381,
+          "p90": 2.5482
+        },
+        "DEFECTIVE": {
+          "n": 446,
+          "p10": 0.2221,
+          "median": 0.2253,
+          "p90": 1.4485
+        }
+      },
+      "clean_median": 96.9467,
+      "single_degradation_median_by_severity": {
+        "1": 0.6469,
+        "2": 0.2562,
+        "3": 0.2303
+      },
+      "by_predicted_class": {
+        "ACCEPTABLE": {
+          "n": 173,
+          "min": 44.8579,
+          "max": 99.5749
+        },
+        "DEGRADED": {
+          "n": 363,
+          "min": 0.2216,
+          "max": 39.8446
+        },
+        "DEFECTIVE": {
+          "n": 453,
+          "min": 0.2221,
+          "max": 42.8664
+        }
+      },
+      "share_outside_predicted_class_third": 0.3761
+    },
+    "ordinal": {
+      "spearman_with_true_class": 0.8513,
+      "auc_acceptable_vs_rest": 0.9667,
+      "auc_degraded_vs_defective": 0.9447,
+      "by_true_class": {
+        "ACCEPTABLE": {
+          "n": 180,
+          "p10": 74.5184,
+          "median": 98.1686,
+          "p90": 99.5003
+        },
+        "DEGRADED": {
+          "n": 363,
+          "p10": 24.9078,
+          "median": 47.3098,
+          "p90": 49.6182
+        },
+        "DEFECTIVE": {
+          "n": 446,
+          "p10": 0.3065,
+          "median": 1.2513,
+          "p90": 27.5016
+        }
+      },
+      "clean_median": 97.9336,
+      "single_degradation_median_by_severity": {
+        "1": 48.3932,
+        "2": 46.8074,
+        "3": 2.291
+      },
+      "by_predicted_class": {
+        "ACCEPTABLE": {
+          "n": 173,
+          "min": 57.9482,
+          "max": 99.6869
+        },
+        "DEGRADED": {
+          "n": 363,
+          "min": 26.2426,
+          "max": 68.9266
+        },
+        "DEFECTIVE": {
+          "n": 453,
+          "min": 0.2952,
+          "max": 47.5977
+        }
+      },
+      "share_outside_predicted_class_third": 0.0313
+    }
+  }
+}

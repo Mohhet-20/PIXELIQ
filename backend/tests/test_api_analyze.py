@@ -15,7 +15,13 @@ from ml.features import FEATURE_NAMES, extract_features_from_bytes
 from ml.training.targets import DEFECTS
 from pixeliq.main import create_app
 from pixeliq.ml.registry import load_release
-from pixeliq.schemas.analysis import QUALITY_SCORE_DEFINITION, AnalysisResult, QualityResult
+from pixeliq.schemas.analysis import (
+    LEGACY_SCORE_DEFINITION,
+    QUALITY_SCORE_DEFINITION,
+    AnalysisResult,
+    QualityResult,
+    quality_score,
+)
 from pixeliq.services.analysis import _agreement, sanitize_filename
 
 from .conftest import RELEASE_DIR, make_settings
@@ -73,7 +79,10 @@ def test_api_outputs_equal_direct_model_inference(client: TestClient) -> None:
     assert list(body["quality"]["probabilities"].values()) == prediction.quality_probabilities[0].tolist()
     assert body["quality"]["predicted_class"] == prediction.quality_class[0]
     acceptable = prediction.quality_classes.index("ACCEPTABLE")
-    assert body["quality"]["score"] == 100.0 * float(prediction.quality_probabilities[0, acceptable])
+    degraded = prediction.quality_classes.index("DEGRADED")
+    assert body["quality"]["score"] == pytest.approx(100.0 * float(prediction.quality_probabilities[0, acceptable])
+                                                     + 50.0 * float(prediction.quality_probabilities[0, degraded]),
+                                                     abs=1e-9)
     assert "not a human perceptual quality rating" in body["quality"]["score_definition"]
 
 
@@ -201,12 +210,33 @@ def test_reliability_flags(client: TestClient, image: Any, status: str | None, c
     assert len(body["defects"]) == 6 and body["quality"]["predicted_class"]
 
 
-def test_quality_score_is_derived_from_the_acceptable_probability() -> None:
+def test_quality_score_is_the_expected_quality_class() -> None:
     probabilities = {"ACCEPTABLE": 0.25, "DEGRADED": 0.5, "DEFECTIVE": 0.25}
     base = {"predicted_class": "DEGRADED", "probabilities": probabilities, "calibration_method": "sigmoid"}
-    # Results stored before the score existed have no score: it is derived, not missing.
-    assert QualityResult.model_validate(base).score == 25.0
-    assert QualityResult.model_validate({**base, "score": 25.0}).score == 25.0
-    with pytest.raises(ValidationError, match="ACCEPTABLE"):  # a score that is not 100 x P(ACCEPTABLE)
-        QualityResult.model_validate({**base, "score": 50.0})
+    # 100 x 0.25 + 50 x 0.5 + 0 x 0.25. Results stored before the score existed have no score: it is derived.
+    assert QualityResult.model_validate(base).score == 50.0
+    assert QualityResult.model_validate({**base, "score": 50.0}).score == 50.0
+    with pytest.raises(ValidationError, match="DEGRADED"):  # a score that matches neither definition
+        QualityResult.model_validate({**base, "score": 40.0})
+    with pytest.raises(ValidationError, match="DEGRADED"):  # the legacy value without the legacy definition
+        QualityResult.model_validate({**base, "score": 25.0})
     assert get_args(QualityResult.model_fields["score_definition"].annotation) == (QUALITY_SCORE_DEFINITION,)
+
+
+def test_results_scored_with_the_legacy_definition_are_rescored_on_read() -> None:
+    probabilities = {"ACCEPTABLE": 0.25, "DEGRADED": 0.5, "DEFECTIVE": 0.25}
+    legacy = {"predicted_class": "DEGRADED", "probabilities": probabilities, "calibration_method": "sigmoid",
+              "score": 25.0, "score_definition": LEGACY_SCORE_DEFINITION}
+    upgraded = QualityResult.model_validate(legacy)
+    assert upgraded.score == 50.0 and upgraded.score_definition == QUALITY_SCORE_DEFINITION
+    with pytest.raises(ValidationError):  # a legacy definition with a value it never produced is refused
+        QualityResult.model_validate({**legacy, "score": 30.0})
+
+
+def test_quality_score_orders_the_classes() -> None:
+    def score(a: float, d: float) -> float:
+        return quality_score({"ACCEPTABLE": a, "DEGRADED": d, "DEFECTIVE": 1.0 - a - d})
+
+    assert score(1.0, 0.0) == 100.0 and score(0.0, 1.0) == 50.0 and score(0.0, 0.0) == 0.0
+    # Moving probability from DEFECTIVE to DEGRADED, or from DEGRADED to ACCEPTABLE, never lowers the score.
+    assert score(0.1, 0.6) > score(0.1, 0.3) and score(0.4, 0.3) > score(0.1, 0.6)
