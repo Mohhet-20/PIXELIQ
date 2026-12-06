@@ -171,8 +171,8 @@ and after.
 > **Not implemented (Phase 4, `architecture.md` decision #19).** The weights below were never validated
 > against a ground-truth score, and Phase 3 trained a calibrated 3-class quality classifier instead. The
 > application reports that classifier's class and probabilities. The weighted score below was never built;
-> the 0–100 score the application shows is 100 × the classifier's calibrated P(ACCEPTABLE) (decision #30),
-> which uses no weights. The plan is kept for the record.
+> the 0–100 score the application shows is the classifier's expected class, 100 × P(ACCEPTABLE) + 50 ×
+> P(DEGRADED) (decision #37, replacing #30's 100 × P(ACCEPTABLE)); it uses no defect weights. The plan is kept for the record.
 
 The dataset defines a ground-truth **overall class** per sample (ACCEPTABLE / DEGRADED / DEFECTIVE; rules in
 `dataset-engineering.md` §6). The quality label shown to users must be evaluated against that class: the score

@@ -88,68 +88,135 @@ curl -F "file=@photo.jpg" http://127.0.0.1:8000/api/v1/analyze
 - On success: `201 Created`, `Location: /api/v1/analyses/{id}`, and the stored result. The upload itself is
   not kept; only the result is stored.
 
-### 3.1 Response (trimmed: the real response has six defects and 60 features)
+### 3.1 Response (trimmed: the real response has six defects, 60 features and regional maps; numbers rounded to four decimals)
+
+Recorded on 2026-12-06 from `samples/images/02_blur.png` with the frozen model, after three warm-up requests.
 
 ```json
 {
-  "id": "43f74698-d8e2-4262-aa51-4c755043e990",
-  "created_at": "2026-12-06T04:43:39.319615Z",
+  "id": "f72c96ea-b053-4f64-b5df-d2b349a650ba",
+  "created_at": "2026-12-06T13:07:05.779954Z",
   "status": "completed",
   "image": {
-    "filename": "blur.png", "format": "PNG", "file_size_bytes": 1174669,
-    "sha256": "a8819bbf8ff6e0bd760844b0289e6c3a616b30df9765cca674e73af6160a0ee1",
-    "width": 819, "height": 1024, "stored_width": 819, "stored_height": 1024, "exif_orientation": 1,
-    "analysis_width": 819, "analysis_height": 1024, "analysis_scale": 1.0,
-    "has_alpha": false, "alpha_transparent_fraction": 0.0, "grayscale_content": false, "n_frames": 1
+    "filename": "02_blur.png",
+    "format": "PNG",
+    "file_size_bytes": 728684,
+    "sha256": "9ca175753659444f0d39d8c9b9628da02614f5bc9923fdfc1b88ba27f60b650f",
+    "width": 1024,
+    "height": 708,
+    "stored_width": 1024,
+    "stored_height": 708,
+    "exif_orientation": 1,
+    "analysis_width": 1024,
+    "analysis_height": 708,
+    "analysis_scale": 1.0,
+    "has_alpha": false,
+    "alpha_transparent_fraction": 0.0,
+    "grayscale_content": false,
+    "n_frames": 1
   },
   "quality": {
-    "source": "ml_model", "predicted_class": "DEGRADED",
-    "probabilities": {"ACCEPTABLE": 0.0783, "DEGRADED": 0.6758, "DEFECTIVE": 0.2459},
-    "calibrated": true, "calibration_method": "sigmoid",
-    "score": 7.83,
-    "score_definition": "100 x the calibrated probability of the ACCEPTABLE quality class. A model output on a 0-100 scale, calibrated on synthetic validation data; not a human perceptual quality rating."
+    "source": "ml_model",
+    "predicted_class": "DEGRADED",
+    "probabilities": {"ACCEPTABLE": 0.0022, "DEGRADED": 0.8946, "DEFECTIVE": 0.1031},
+    "calibrated": true,
+    "calibration_method": "sigmoid",
+    "score": 44.9554,
+    "score_definition": "100 x P(ACCEPTABLE) + 50 x P(DEGRADED) from the calibrated quality classifier: the expected quality class on a 0-100 scale (ACCEPTABLE 100, DEGRADED 50, DEFECTIVE 0). The weight 50 is a chosen equal spacing of the ordered classes, not a measured value. A model output calibrated on synthetic validation data; not a human perceptual quality rating."
   },
   "defects": [
     {
       "type": "blur",
       "presence": {
-        "source": "ml_model", "probability": 0.9902, "threshold": 0.4911, "detected": true,
-        "calibrated": true, "calibration_method": "isotonic"
+        "source": "ml_model",
+        "probability": 1.0,
+        "threshold": 0.4911,
+        "detected": true,
+        "calibrated": true,
+        "calibration_method": "isotonic"
       },
       "severity": {
-        "source": "ml_model", "level": 3, "label": "severe",
-        "probabilities": {"none": 0.0003, "mild": 0.0076, "moderate": 0.4823, "severe": 0.5098},
+        "source": "ml_model",
+        "level": 1,
+        "label": "mild",
+        "probabilities": {"none": 0.0, "mild": 0.8352, "moderate": 0.1628, "severe": 0.002},
         "calibrated": false
       },
       "agreement": {
-        "status": "consistent_present", "consistent": true,
+        "status": "consistent_present",
+        "consistent": true,
         "message": "The presence model and the severity model both indicate this defect."
       },
       "evidence": [
         {
-          "source": "measurement", "feature": "sharp_gradient_p99", "family": "sharpness", "unit": "luma/px",
-          "description": "99th percentile of Sobel gradient magnitude.", "value": 18.4934,
-          "global_importance": 0.02761,
+          "source": "measurement",
+          "feature": "sharp_gradient_p99",
+          "family": "sharpness",
+          "unit": "luma/px",
+          "description": "99th percentile of Sobel gradient magnitude.",
+          "value": 21.5136,
+          "global_importance": 0.0276,
           "train_without_defect": {"n": 3499, "p05": 21.8888, "p50": 52.6187, "p95": 79.7214},
           "train_with_defect": {"n": 1129, "p05": 5.0, "p50": 18.4159, "p95": 54.0335}
         }
       ],
+      "sensitivity": {
+        "source": "ml_model",
+        "method": "Each evidence measurement is replaced, one at a time and then all together, by its median in training images without this defect; the presence model is run again with every other measurement unchanged.",
+        "note": "Shows how the model's output responds to these measurements for this image. It is not a cause in the image: measurements are correlated, and a modified set of measurements may not correspond to any real image.",
+        "single": [
+          {
+            "features": ["sharp_gradient_p99"],
+            "values": [21.5136],
+            "reference_values": [52.6187],
+            "probability": 0.9902,
+            "change": -0.0098,
+            "detected": true
+          }
+        ],
+        "combined": {
+          "features": ["sharp_gradient_p99", "sharp_tile_max", "sharp_multiscale_ratio", "noise_impulse_fraction"],
+          "values": [21.5136, 35.8286, 0.1769, 0.0],
+          "reference_values": [52.6187, 4624.38, 1.1763, 0.0001],
+          "probability": 0.3077,
+          "change": -0.6923,
+          "detected": false
+        },
+        "changes": null
+      },
       "limitations": [
-        "Sharpness is measured globally: shallow depth of field, smooth subjects or deliberately soft images can read as blur."
+        "Sharpness is measured globally: shallow depth of field, smooth subjects or deliberately soft images can read as blur.",
+        "On the synthetic test split, motion blur was detected less often (recall 0.86) than Gaussian or defocus blur (1.00).",
+        "Blur severity is weak: moderate blur was recognised as moderate in 36 % of test cases."
       ]
     }
   ],
   "summary": {"detected_defects": ["blur"], "disagreements": []},
   "features": [
     {
-      "source": "measurement", "name": "sharp_laplacian_var", "family": "sharpness", "unit": "luma^2",
-      "value": 92.9004, "training_low": 0.595378, "training_high": 28584.1, "outside_training_range": false
+      "source": "measurement",
+      "name": "sharp_laplacian_var",
+      "family": "sharpness",
+      "unit": "luma^2",
+      "value": 12.4851,
+      "training_low": 0.5954,
+      "training_high": 28584.1,
+      "outside_training_range": false
     }
   ],
   "reliability": {
-    "source": "reference", "status": "supported", "features_outside_training_range": [],
-    "out_of_distribution_threshold": 10, "validation_flag_rate": 0.0081, "conditions": [],
-    "notes": ["The models were trained and evaluated on synthetic degradations of curated photographs. Accuracy on real-world images has not been established."]
+    "source": "reference",
+    "status": "supported",
+    "features_outside_training_range": [],
+    "out_of_distribution_threshold": 10,
+    "validation_flag_rate": 0.0081,
+    "conditions": [],
+    "notes": [
+      "The models were trained and evaluated on synthetic degradations of curated photographs. Accuracy on real-world images has not been established.",
+      "Presence and quality probabilities were calibrated on synthetic validation data. Severity scores are not calibrated: read them as a ranking of levels, not as probabilities.",
+      "Presence and severity come from separate models and can disagree. Both are shown unchanged.",
+      "The out-of-distribution status is a rule on training feature ranges, not a probability. It does not catch unfamiliar degradations: haze, colour casts, vignetting, gamma changes and WebP compression applied to validation images were all reported as supported (ml/reports/stress_test.md)."
+    ]
   },
   "model": {
     "version": "pixeliq-hist_gradient_boosting-20261205-1201ad5d",
@@ -160,9 +227,21 @@ curl -F "file=@photo.jpg" http://127.0.0.1:8000/api/v1/analyze
     "severity_model": "hist_gradient_boosting multiclass (uncalibrated)",
     "quality_model": "hist_gradient_boosting (calibration: sigmoid)"
   },
-  "processing_time_ms": 469.968,
-  "timings_ms": {"preprocess": 17.9, "sharpness": 65.0, "exposure": 36.4, "contrast": 18.5, "noise": 55.7,
-                 "compression": 7.3, "corruption": 13.0, "color": 9.6, "total": 226.3, "inference": 242.1}
+  "processing_time_ms": 241.49,
+  "timings_ms": {
+    "preprocess": 14.523,
+    "sharpness": 55.478,
+    "exposure": 30.067,
+    "contrast": 13.9,
+    "noise": 39.895,
+    "compression": 6.09,
+    "corruption": 9.291,
+    "color": 8.158,
+    "total": 179.625,
+    "inference": 34.931,
+    "sensitivity": 9.178,
+    "regional": 16.255
+  }
 }
 ```
 
@@ -171,7 +250,7 @@ curl -F "file=@photo.jpg" http://127.0.0.1:8000/api/v1/analyze
 | Field | Source | Meaning |
 |---|---|---|
 | `quality` | ML: quality classifier | Overall class ACCEPTABLE / DEGRADED / DEFECTIVE with calibrated probabilities. A separate model, **not** computed from the defect results. |
-| `quality.score` | ML, derived | The overall quality score: exactly 100 × `probabilities.ACCEPTABLE` (0–100). It uses no weights and no defect results; it is the calibrated probability (on synthetic validation data) on a 0–100 scale, **not** a human perceptual quality rating (decision #30). Results stored before the score existed get it derived on read; a stored value that differs is rejected. |
+| `quality.score` | ML, derived | The overall quality score (0–100): `100 × probabilities.ACCEPTABLE + 50 × probabilities.DEGRADED`, the expected quality class with ACCEPTABLE 100, DEGRADED 50, DEFECTIVE 0 (decision #37). The weight 50 is a chosen equal spacing of the ordered classes, not a measured value. It uses no defect results. It is a calibrated model output (on synthetic validation data), **not** a human perceptual rating. Results stored with the earlier definition (`100 × P(ACCEPTABLE)`, decision #30) are re-scored when read; a stored value that matches neither definition is rejected. Ordering on validation: `ml/reports/quality_score.md`. |
 | `defects[].presence` | ML: one presence head per defect | Calibrated probability that the defect is present; `detected` is `probability ≥ threshold` with the frozen per-defect threshold. |
 | `defects[].severity` | ML: one severity head per defect | Level 0–3 (`none`, `mild`, `moderate`, `severe`) = the highest score. The scores are **not calibrated** (`calibrated: false`): read them as a ranking of levels, not as probabilities. |
 | `defects[].agreement` | Rule on the two outputs above | `consistent_present` (detected and level ≥ 1), `consistent_absent` (not detected and level 0), `presence_without_severity` (detected, level 0), `severity_without_presence` (not detected, level ≥ 1). Neither output is changed to make them agree. |
@@ -254,12 +333,12 @@ Ordering is by `(created_at, id)`, so pages are stable even when timestamps are 
 {
   "items": [
     {
-      "id": "99756e6e-58c9-448a-b07b-2d16de84faba", "created_at": "2026-12-05T20:57:17.556867Z",
+      "id": "997ea8ed-b0be-463d-8d81-a833b6cd32ac", "created_at": "2026-12-06T13:06:08.295146Z",
       "filename": "small.png", "image_format": "PNG", "width": 320, "height": 240,
-      "quality_class": "DEFECTIVE", "quality_probability": 0.5002, "quality_score": 20.36,
+      "quality_class": "DEFECTIVE", "quality_probability": 0.5002, "quality_score": 35.171,
       "detected_defects": [],
       "disagreement_count": 0, "reliability_status": "limited",
-      "model_version": "pixeliq-hist_gradient_boosting-20261205-1201ad5d", "processing_time_ms": 314.548
+      "model_version": "pixeliq-hist_gradient_boosting-20261205-1201ad5d", "processing_time_ms": 63.879
     }
   ],
   "total": 4, "limit": 20, "offset": 0

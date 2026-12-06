@@ -13,7 +13,7 @@
 
 - Screening photographs for six technical defects: blur, underexposure, overexposure, noise, compression
   artifacts and corruption. Also a three-level overall quality class and a 0–100 score
-  (= 100 × P(ACCEPTABLE)).
+  (= 100 × P(ACCEPTABLE) + 50 × P(DEGRADED), the expected class; the 50 is a chosen spacing, decision #37).
 - Decision support with a person in the loop: every output comes with its source, its calibration status,
   evidence, sensitivity and known limitations.
 

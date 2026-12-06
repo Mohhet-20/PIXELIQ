@@ -5,8 +5,9 @@
 PIXELIQ analyses an uploaded image for six technical defects: blur, underexposure, overexposure, noise,
 compression artifacts, and corruption or severe degradation. For each defect it reports a calibrated presence
 probability and a separately predicted severity level (none, mild, moderate, severe). It also gives an
-overall quality class (acceptable, degraded, defective) with a 0–100 quality score (100 × the calibrated
-probability of *acceptable*; a model output, not a perceptual rating), the image measurements behind the
+overall quality class (acceptable, degraded, defective) with a 0–100 quality score (the classifier's expected
+class: 100 × P(acceptable) + 50 × P(degraded), where 50 is a chosen equal spacing; a model output, not a
+perceptual rating), the image measurements behind the
 result, and a reliability status that says how closely the image resembles the training data. Results are stored and can
 be browsed in a history. All inference runs on the server; no external AI or vision service is used.
 
@@ -76,6 +77,12 @@ threshold per defect; [ml/reports/rule_baseline.md](ml/reports/rule_baseline.md)
 0.942, severity mean QW κ 0.742 → 0.918, quality accuracy 0.713 → 0.903. Exposure and compression are almost
 solved by one measurement (F1 0.91–0.92 against 0.95–0.99); corruption (0.40 → 0.89), noise (0.70 → 0.92) and
 blur (0.75 → 0.93) need the combination of measurements.
+
+**Overall score** (0–100, decision #37): the quality classifier's expected class, 100 × P(acceptable) + 50 ×
+P(degraded). On validation it orders images by their true class with Spearman ρ 0.85 (0.56 for the earlier
+100 × P(acceptable), which gave almost every degraded or defective image a score near 0); medians: clean 98,
+mild single defect 48, severe single defect 2 ([ml/reports/quality_score.md](ml/reports/quality_score.md)).
+The weight 50 is a chosen spacing, not a measured value, so the score is always shown with the class.
 
 Where the model is weak, and how that was checked:
 - **Failure cases**: false positives, false negatives and uncertain cases per head on the validation split
@@ -152,15 +159,15 @@ curl http://127.0.0.1:8000/api/v1/analyses/<id>                                 
 curl http://127.0.0.1:8000/ready                                                         # model and database checks
 ```
 
-Abridged response (full example and every field: [docs/api-contract.md](docs/api-contract.md) §3):
+Abridged response for `samples/images/02_blur.png` (full example and every field: [docs/api-contract.md](docs/api-contract.md) §3):
 
 ```json
 {
-  "quality": {"predicted_class": "DEGRADED", "score": 7.8,
-              "probabilities": {"ACCEPTABLE": 0.078, "DEGRADED": 0.676, "DEFECTIVE": 0.246}},
+  "quality": {"predicted_class": "DEGRADED", "score": 45.0,
+              "probabilities": {"ACCEPTABLE": 0.002, "DEGRADED": 0.895, "DEFECTIVE": 0.103}},
   "defects": [{"type": "blur",
-               "presence": {"probability": 0.990, "threshold": 0.491, "detected": true, "calibrated": true},
-               "severity": {"level": 3, "label": "severe", "calibrated": false}}],
+               "presence": {"probability": 1.0, "threshold": 0.491, "detected": true, "calibrated": true},
+               "severity": {"level": 1, "label": "mild", "calibrated": false}}],
   "reliability": {"status": "supported"}
 }
 ```
