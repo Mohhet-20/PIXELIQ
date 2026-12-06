@@ -73,7 +73,7 @@ export function ModelPage() {
           </Section>
 
           <Section title="Decision thresholds" source="Frozen per-defect presence thresholds.">
-            <dl className="grid gap-x-6 sm:grid-cols-2">
+            <dl className="grid gap-x-6 sm:grid-cols-2 sm:[&>*:nth-child(2)]:border-t-0">
               {DEFECTS.map((d) => (
                 <Row key={d} label={DEFECT_NAMES[d]}>
                   <span className="tabular">{percent(query.data.presence.thresholds[d])}</span>
