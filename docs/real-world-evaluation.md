@@ -1,8 +1,22 @@
 # PIXELIQ — Real-world evaluation protocol
 
-**Status: BLOCKED, not yet performed (no labelled real photographs).** Everything PIXELIQ reports about accuracy comes from synthetic degradations of
-curated photographs. This protocol, the annotation template and the evaluation script are ready, but no
-labelled real-world images exist yet. No real-world result has been produced, estimated or invented.
+**Status: images collected, awaiting human annotation; not yet performed.** Everything PIXELIQ reports about
+accuracy comes from synthetic degradations of curated photographs. No real-world result has been produced,
+estimated or invented.
+
+**Collected set (2026-12-06).** 58 photographs, below the 60-image pilot of §3, so any result will be reported
+as an informal pilot.
+- **Source:** the project owner's own phone photographs, sent through WhatsApp. They were therefore re-encoded
+  as JPEG, at most 1280 px on the long side, with metadata removed.
+- **Selection:** 68 photographs were received. 10 were excluded: 8 screenshots, 1 computer screenshot and 1
+  near-duplicate. Images were selected without running PIXELIQ.
+- **Content:** food plates (13), indoor scenes (classrooms, lecture halls, library, home), outdoor and campus
+  scenes, people, close-ups of objects, night and low-light scenes, and camera photographs of screens.
+- **Storage:** the images, the source manifest and the two blank annotation sheets (A and B) are kept locally
+  and are ignored by git, because they show people, including children.
+- **Not used:** two downloaded datasets were not used. The images.cv "nature" export contained no images. The
+  LIVE IQA Release 2 archive is password-protected, and apart from 29 reference images it consists of
+  synthetically distorted copies, which this protocol excludes.
 
 ## 1. Goal
 
