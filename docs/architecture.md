@@ -189,7 +189,10 @@ the models were trained on.
 What the rule is not: it is not a probability, and its ability to catch images on which the models are wrong
 has not been measured. No labelled real-world or out-of-distribution set exists to measure it. Observed
 behaviour: uniform random noise and a flat grey image are flagged `out_of_distribution`; the dataset's test
-images, including severely degraded ones, are `supported`. The reference is rebuilt byte-for-byte by
+images, including severely degraded ones, are `supported`. The distribution-shift stress test
+(`ml/reports/stress_test.md`, `docs/calibration-and-reliability.md`) shows the rule's main gap: haze, colour
+cast, vignetting, gamma 1.8 and WebP q40 applied to the 90 clean validation images were flagged on none of
+them (over-sharpening on 24 %), while the models' outputs changed substantially. The reference is rebuilt byte-for-byte by
 `ml.scripts.build_feature_reference`.
 
 ---

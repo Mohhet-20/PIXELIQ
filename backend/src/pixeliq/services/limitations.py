@@ -13,8 +13,9 @@ GENERAL_NOTES: tuple[str, ...] = (
     "Presence and quality probabilities were calibrated on synthetic validation data. Severity scores are not "
     "calibrated: read them as a ranking of levels, not as probabilities.",
     "Presence and severity come from separate models and can disagree. Both are shown unchanged.",
-    "The out-of-distribution status is a rule on training feature ranges, not a probability. Its ability to "
-    "detect unsupported images has not been measured.",
+    "The out-of-distribution status is a rule on training feature ranges, not a probability. It does not "
+    "catch unfamiliar degradations: haze, colour casts, vignetting, gamma changes and WebP compression applied "
+    "to validation images were all reported as supported (ml/reports/stress_test.md).",
 )
 
 DEFECT_LIMITATIONS: dict[str, tuple[str, ...]] = {

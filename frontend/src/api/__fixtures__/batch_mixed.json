@@ -8,8 +8,8 @@
       "filename": "small.png",
       "status": "completed",
       "result": {
-        "id": "7557399a-2cd1-4202-a77b-c49987b1e2e4",
-        "created_at": "2026-12-06T07:26:28.130917Z",
+        "id": "a536cec9-7263-47a6-a7d2-b6969aa17dc7",
+        "created_at": "2026-12-06T07:58:12.744789Z",
         "status": "completed",
         "image": {
           "filename": "small.png",
@@ -1523,7 +1523,7 @@
             "The models were trained and evaluated on synthetic degradations of curated photographs. Accuracy on real-world images has not been established.",
             "Presence and quality probabilities were calibrated on synthetic validation data. Severity scores are not calibrated: read them as a ranking of levels, not as probabilities.",
             "Presence and severity come from separate models and can disagree. Both are shown unchanged.",
-            "The out-of-distribution status is a rule on training feature ranges, not a probability. Its ability to detect unsupported images has not been measured."
+            "The out-of-distribution status is a rule on training feature ranges, not a probability. It does not catch unfamiliar degradations: haze, colour casts, vignetting, gamma changes and WebP compression applied to validation images were all reported as supported (ml/reports/stress_test.md)."
           ]
         },
         "regions": {
@@ -1878,20 +1878,20 @@
           "severity_model": "hist_gradient_boosting multiclass (uncalibrated)",
           "quality_model": "hist_gradient_boosting (calibration: sigmoid)"
         },
-        "processing_time_ms": 269.856,
+        "processing_time_ms": 899.211,
         "timings_ms": {
-          "preprocess": 2.895,
-          "sharpness": 5.614,
-          "exposure": 11.77,
-          "contrast": 3.664,
-          "noise": 7.966,
-          "compression": 0.482,
-          "corruption": 1.68,
-          "color": 1.033,
-          "total": 37.61,
-          "inference": 185.557,
-          "sensitivity": 38.084,
-          "regional": 6.765
+          "preprocess": 7.524,
+          "sharpness": 16.587,
+          "exposure": 9.601,
+          "contrast": 2.391,
+          "noise": 13.067,
+          "compression": 0.735,
+          "corruption": 2.159,
+          "color": 1.463,
+          "total": 56.268,
+          "inference": 723.555,
+          "sensitivity": 107.273,
+          "regional": 9.736
         }
       },
       "error": null
@@ -1919,8 +1919,8 @@
       "filename": "scene_q30.jpg",
       "status": "completed",
       "result": {
-        "id": "53bae68a-00d4-43eb-837c-bee31471c3ec",
-        "created_at": "2026-12-06T07:26:28.759176Z",
+        "id": "95bff1c6-7214-414f-909e-f78cb32ad2c6",
+        "created_at": "2026-12-06T07:58:13.991212Z",
         "status": "completed",
         "image": {
           "filename": "scene_q30.jpg",
@@ -3431,7 +3431,7 @@
             "The models were trained and evaluated on synthetic degradations of curated photographs. Accuracy on real-world images has not been established.",
             "Presence and quality probabilities were calibrated on synthetic validation data. Severity scores are not calibrated: read them as a ranking of levels, not as probabilities.",
             "Presence and severity come from separate models and can disagree. Both are shown unchanged.",
-            "The out-of-distribution status is a rule on training feature ranges, not a probability. Its ability to detect unsupported images has not been measured."
+            "The out-of-distribution status is a rule on training feature ranges, not a probability. It does not catch unfamiliar degradations: haze, colour casts, vignetting, gamma changes and WebP compression applied to validation images were all reported as supported (ml/reports/stress_test.md)."
           ]
         },
         "regions": {
@@ -3786,20 +3786,20 @@
           "severity_model": "hist_gradient_boosting multiclass (uncalibrated)",
           "quality_model": "hist_gradient_boosting (calibration: sigmoid)"
         },
-        "processing_time_ms": 621.356,
+        "processing_time_ms": 1239.696,
         "timings_ms": {
-          "preprocess": 11.238,
-          "sharpness": 130.992,
-          "exposure": 52.917,
-          "contrast": 28.486,
-          "noise": 80.687,
-          "compression": 7.932,
-          "corruption": 25.648,
-          "color": 12.638,
-          "total": 360.908,
-          "inference": 171.413,
-          "sensitivity": 43.433,
-          "regional": 44.234
+          "preprocess": 14.401,
+          "sharpness": 198.362,
+          "exposure": 83.386,
+          "contrast": 46.426,
+          "noise": 143.99,
+          "compression": 18.472,
+          "corruption": 36.768,
+          "color": 19.648,
+          "total": 572.457,
+          "inference": 509.656,
+          "sensitivity": 94.477,
+          "regional": 61.253
         }
       },
       "error": null

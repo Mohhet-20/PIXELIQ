@@ -1,6 +1,6 @@
 {
-  "id": "872ac774-d223-428e-bd24-8a1673437d4a",
-  "created_at": "2026-12-06T07:26:27.666514Z",
+  "id": "8de4843d-63fa-4e1d-87e6-dca7586cbff9",
+  "created_at": "2026-12-06T07:58:11.484660Z",
   "status": "completed",
   "image": {
     "filename": "small.png",
@@ -1514,7 +1514,7 @@
       "The models were trained and evaluated on synthetic degradations of curated photographs. Accuracy on real-world images has not been established.",
       "Presence and quality probabilities were calibrated on synthetic validation data. Severity scores are not calibrated: read them as a ranking of levels, not as probabilities.",
       "Presence and severity come from separate models and can disagree. Both are shown unchanged.",
-      "The out-of-distribution status is a rule on training feature ranges, not a probability. Its ability to detect unsupported images has not been measured."
+      "The out-of-distribution status is a rule on training feature ranges, not a probability. It does not catch unfamiliar degradations: haze, colour casts, vignetting, gamma changes and WebP compression applied to validation images were all reported as supported (ml/reports/stress_test.md)."
     ]
   },
   "regions": {
@@ -1869,19 +1869,19 @@
     "severity_model": "hist_gradient_boosting multiclass (uncalibrated)",
     "quality_model": "hist_gradient_boosting (calibration: sigmoid)"
   },
-  "processing_time_ms": 240.426,
+  "processing_time_ms": 997.549,
   "timings_ms": {
-    "preprocess": 4.574,
-    "sharpness": 13.15,
-    "exposure": 6.79,
-    "contrast": 2.109,
-    "noise": 7.338,
-    "compression": 0.679,
-    "corruption": 2.317,
-    "color": 1.194,
-    "total": 39.7,
-    "inference": 146.349,
-    "sensitivity": 46.274,
-    "regional": 6.364
+    "preprocess": 6.243,
+    "sharpness": 13.024,
+    "exposure": 10.41,
+    "contrast": 3.025,
+    "noise": 11.838,
+    "compression": 0.867,
+    "corruption": 3.126,
+    "color": 1.743,
+    "total": 52.729,
+    "inference": 673.763,
+    "sensitivity": 258.96,
+    "regional": 9.994
   }
 }

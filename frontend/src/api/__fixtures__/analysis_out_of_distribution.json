@@ -1,6 +1,6 @@
 {
-  "id": "7c5858e1-5b93-47dd-b0d3-eb4fd076ee58",
-  "created_at": "2026-12-06T07:26:27.406819Z",
+  "id": "ce34826a-0f27-4de0-bd48-3a39149d624a",
+  "created_at": "2026-12-06T07:58:10.459668Z",
   "status": "completed",
   "image": {
     "filename": "noise.png",
@@ -1637,7 +1637,7 @@
       "The models were trained and evaluated on synthetic degradations of curated photographs. Accuracy on real-world images has not been established.",
       "Presence and quality probabilities were calibrated on synthetic validation data. Severity scores are not calibrated: read them as a ranking of levels, not as probabilities.",
       "Presence and severity come from separate models and can disagree. Both are shown unchanged.",
-      "The out-of-distribution status is a rule on training feature ranges, not a probability. Its ability to detect unsupported images has not been measured."
+      "The out-of-distribution status is a rule on training feature ranges, not a probability. It does not catch unfamiliar degradations: haze, colour casts, vignetting, gamma changes and WebP compression applied to validation images were all reported as supported (ml/reports/stress_test.md)."
     ]
   },
   "regions": {
@@ -2137,19 +2137,19 @@
     "severity_model": "hist_gradient_boosting multiclass (uncalibrated)",
     "quality_model": "hist_gradient_boosting (calibration: sigmoid)"
   },
-  "processing_time_ms": 636.918,
+  "processing_time_ms": 1866.807,
   "timings_ms": {
-    "preprocess": 20.347,
-    "sharpness": 139.971,
-    "exposure": 54.254,
-    "contrast": 24.43,
-    "noise": 78.016,
-    "compression": 17.781,
-    "corruption": 31.263,
-    "color": 14.412,
-    "total": 391.093,
-    "inference": 164.404,
-    "sensitivity": 35.029,
-    "regional": 42.943
+    "preprocess": 32.694,
+    "sharpness": 196.977,
+    "exposure": 94.412,
+    "contrast": 50.573,
+    "noise": 145.381,
+    "compression": 16.304,
+    "corruption": 39.808,
+    "color": 25.658,
+    "total": 609.577,
+    "inference": 1048.22,
+    "sensitivity": 144.752,
+    "regional": 60.114
   }
 }

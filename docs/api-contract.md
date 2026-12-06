@@ -177,7 +177,8 @@ curl -F "file=@photo.jpg" http://127.0.0.1:8000/api/v1/analyze
 
 Info conditions (`downscaled_for_analysis`, `webp_compression`) do not change the status. k is the smallest
 value whose flag rate on the validation split is ≤ 1 % (observed 0.81 %). The status is a rule, not a
-probability, and its ability to detect harmful inputs has not been measured (see `docs/architecture.md` §6).
+probability. It does not catch unfamiliar degradation types: in the stress test, haze, colour casts,
+vignetting, gamma changes and WebP compression were all reported `supported` (`docs/calibration-and-reliability.md`).
 
 Unsupported input is different from out-of-distribution input: a file the service cannot analyse is rejected
 with an error (§7) and produces no result.
