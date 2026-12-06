@@ -23,3 +23,13 @@ def test_inference_and_decision_excludes_extraction_and_explanations() -> None:
     assert module._inference_and_decision(payload) == 70.0
     del timings["sensitivity"], timings["regional"]  # older results lack them
     assert module._inference_and_decision(payload) == 100.0
+
+
+def test_docker_latency_probe_refuses_non_http_urls_and_summarises() -> None:
+    spec = importlib.util.spec_from_file_location("docker_latency", ROOT / "scripts/docker_latency.py")
+    assert spec and spec.loader
+    module = importlib.util.module_from_spec(spec)
+    sys.modules[spec.name] = module
+    spec.loader.exec_module(module)
+    assert module.main(["x", "file:///etc/passwd", str(ROOT / "samples/images/02_blur.png"), "1"]) == 2
+    assert module.describe([float(v) for v in range(1, 21)]) == "median 10.5 p95 19.0"
