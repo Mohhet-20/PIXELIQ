@@ -1,6 +1,6 @@
 # PIXELIQ — Real-world evaluation protocol
 
-**Status: not yet performed.** Everything PIXELIQ reports about accuracy comes from synthetic degradations of
+**Status: BLOCKED, not yet performed (no labelled real photographs).** Everything PIXELIQ reports about accuracy comes from synthetic degradations of
 curated photographs. This protocol, the annotation template and the evaluation script are ready, but no
 labelled real-world images exist yet. No real-world result has been produced, estimated or invented.
 
@@ -34,6 +34,30 @@ reliability status warns where accuracy drops.
   compressed images from messaging apps or old web pages; truncated or damaged files where available.
 - **Do not edit images to create defects.** Synthetic defects are what the model was trained on.
 - Formats: JPEG, PNG, WebP or BMP, as uploaded by a user. Keep the original files.
+- Do not use images from the PIXELIQ dataset (`ml/datasets/`) or its source list
+  (`ml/source_lists/wikimedia_commons_qi.jsonl`). In particular, never use the synthetic test split: it is for
+  reporting, not tuning, and it is not real-world data.
+
+**Shot list.** The collection target is 210 images. A category is what you aim for when collecting; the
+annotators' labels decide what each image actually shows.
+
+| Category | Target | Typical ways to get it without editing |
+|---|---|---|
+| Clean, well exposed and sharp | 60 | everyday phone and camera photos in good light |
+| Motion blur | 15 | handheld shots in dim light, moving subjects, shots taken from a moving vehicle |
+| Missed focus | 10 | close-ups where the camera focused on the background; old autofocus misses |
+| Underexposure | 20 | indoor scenes without flash, backlit subjects, dusk |
+| Overexposure | 20 | bright sky or snow exposed for shadows, flash too close, sunlit windows |
+| Noise | 20 | night and indoor phone photos, high-ISO camera shots, small-sensor cameras |
+| Compression | 20 | photos received through messaging apps, images saved from old web pages |
+| Corruption | as many as exist | partly downloaded files, damaged memory-card files (keep them unrepaired) |
+| Hard negatives | 25 | shallow depth of field with a sharp subject; intentional night, low-key and high-key scenes; black-and-white; film-style grain |
+
+Hard negatives test false alarms. An image can belong to several categories; label all its defects.
+
+**Smallest useful set.** With 60 images (20 clean, 5 per defect category and 15 hard negatives), you can run
+the evaluation and look at individual errors. The metrics will have very wide intervals, so report it as a
+pilot, not as an accuracy figure.
 
 ## 4. Annotation
 
@@ -73,12 +97,27 @@ result. Where they disagree on a defect, the image is left out of that defect's 
 
 ## 5. Running the evaluation
 
+Run these from the repository root, in this order:
+
 ```bash
-.venv/Scripts/python backend/scripts/evaluate_real_world.py \
-    --images evaluation/real-world/images \
+# 1. Put the photographs into evaluation/real-world/images/ (git ignores this folder), then create one blank
+#    sheet per annotator, already listing every image. Existing sheets are never overwritten.
+.venv/Scripts/python backend/scripts/evaluate_real_world.py --images evaluation/real-world/images --init A,B
+
+# 2. Each annotator fills in their own sheet (any spreadsheet program; save as CSV, UTF-8). Then check the
+#    sheets. This does not load the model and analyses nothing, so labels stay blind to the predictions.
+.venv/Scripts/python backend/scripts/evaluate_real_world.py --images evaluation/real-world/images \
+    --annotations evaluation/real-world/annotations_A.csv \
+    --annotations evaluation/real-world/annotations_B.csv --check
+
+# 3. Evaluate, once: the same command without --check.
+.venv/Scripts/python backend/scripts/evaluate_real_world.py --images evaluation/real-world/images \
     --annotations evaluation/real-world/annotations_A.csv \
     --annotations evaluation/real-world/annotations_B.csv
 ```
+
+With a single annotator, use `--init A` and one `--annotations` file. Kappa is then not reported. The script
+ignores hidden files and `Thumbs.db`, `desktop.ini` and `.DS_Store`.
 
 The script refuses to run if any image lacks an annotation, an annotation names a missing image, or a value is
 invalid. It analyses each image through the same `Analyzer` as the API and records images the service rejects.

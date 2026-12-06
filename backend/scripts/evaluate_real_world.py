@@ -1,8 +1,12 @@
 """Evaluate the frozen model on real photographs labelled by people (protocol: docs/real-world-evaluation.md).
 
-    .venv/Scripts/python backend/scripts/evaluate_real_world.py \\
-        --images evaluation/real-world/images --annotations evaluation/real-world/annotations_A.csv \\
-        [--annotations evaluation/real-world/annotations_B.csv] [--output evaluation/real-world/results]
+    # 1. blank sheets, one per annotator, listing every image (labels empty, for people to fill in)
+    .venv/Scripts/python backend/scripts/evaluate_real_world.py --images evaluation/real-world/images --init A,B
+    # 2. check the filled-in sheets without running the model (labels stay blind to predictions)
+    .venv/Scripts/python backend/scripts/evaluate_real_world.py --images evaluation/real-world/images \\
+        --annotations evaluation/real-world/annotations_A.csv \\
+        --annotations evaluation/real-world/annotations_B.csv --check
+    # 3. evaluate: the same command without --check ([--output evaluation/real-world/results])
 
 Each annotation file follows ``evaluation/real-world/annotations_template.csv`` (one annotator per file).
 With two annotators, an image counts as having a defect when both agree; images they disagree on are reported
@@ -36,6 +40,8 @@ SEVERITIES = ("none", "mild", "moderate", "severe")
 QUALITIES = ("ACCEPTABLE", "DEGRADED", "DEFECTIVE")
 COLUMNS = ("image_file", "annotator", "source", "licence", *DEFECTS, "overall_quality", "exclude", "notes")
 ECE_BINS = 10
+# Files an operating system puts into folders by itself; they are not images to evaluate.
+SYSTEM_FILES = {"thumbs.db", "desktop.ini", ".ds_store"}
 
 
 class AnnotationError(ValueError):
@@ -120,11 +126,42 @@ def _sha256(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def evaluate(images: Path, annotation_paths: Sequence[Path], analyzer: Any) -> dict[str, Any]:
+def image_files(images: Path) -> list[str]:
+    """The files to evaluate: every file in the folder except hidden and operating-system files."""
+    if not images.is_dir():
+        raise AnnotationError(f"no images folder at {images}")
+    return sorted(p.name for p in images.iterdir()
+                  if p.is_file() and not p.name.startswith(".") and p.name.lower() not in SYSTEM_FILES)
+
+
+def init_sheets(images: Path, annotators: Sequence[str], folder: Path) -> list[Path]:
+    """Write one blank annotation sheet per annotator, listing every image. Never overwrites a sheet."""
+    files = image_files(images)
+    if not files:
+        raise AnnotationError(f"{images} contains no image files")
+    codes = [code.strip() for code in annotators if code.strip()]
+    if not 1 <= len(codes) <= 2 or len(set(codes)) != len(codes):
+        raise AnnotationError("give one or two different annotator codes, e.g. --init A,B")
+    paths = [folder / f"annotations_{code}.csv" for code in codes]
+    existing = [p.name for p in paths if p.exists()]
+    if existing:
+        raise AnnotationError(f"refusing to overwrite {', '.join(existing)}")
+    for code, path in zip(codes, paths, strict=True):
+        with path.open("w", encoding="utf-8", newline="") as handle:
+            writer = csv.DictWriter(handle, fieldnames=COLUMNS)
+            writer.writeheader()
+            for name in files:
+                writer.writerow({column: "" for column in COLUMNS} | {"image_file": name, "annotator": code})
+    return paths
+
+
+def check_annotations(images: Path, annotation_paths: Sequence[Path]
+                      ) -> tuple[list[dict[str, Annotation]], list[str], list[str]]:
+    """Validate the sheets against the images folder: (annotations per sheet, all files, included files)."""
     if not 1 <= len(annotation_paths) <= 2:
         raise AnnotationError("give one or two annotation files")
     sets = [read_annotations(path) for path in annotation_paths]
-    files = sorted(p.name for p in images.iterdir() if p.is_file())
+    files = image_files(images)
     for path, labelled in zip(annotation_paths, sets, strict=True):
         missing = sorted(set(files) - set(labelled))
         unknown = sorted(set(labelled) - set(files))
@@ -134,6 +171,11 @@ def evaluate(images: Path, annotation_paths: Sequence[Path], analyzer: Any) -> d
     included = [name for name in files if not any(s[name].exclude for s in sets)]
     if not included:
         raise AnnotationError("no image left after exclusions")
+    return sets, files, included
+
+
+def evaluate(images: Path, annotation_paths: Sequence[Path], analyzer: Any) -> dict[str, Any]:
+    sets, files, included = check_annotations(images, annotation_paths)
 
     agreement: dict[str, Any] = {}
     if len(sets) == 2:
@@ -228,9 +270,28 @@ def report(result: Mapping[str, Any]) -> str:
 def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--images", type=Path, required=True)
-    parser.add_argument("--annotations", type=Path, action="append", required=True)
+    parser.add_argument("--annotations", type=Path, action="append", default=[])
     parser.add_argument("--output", type=Path, default=ROOT / "evaluation/real-world/results")
+    parser.add_argument("--init", metavar="CODES",
+                        help="write blank sheets for these annotators (e.g. A,B) next to the images folder, then stop")
+    parser.add_argument("--check", action="store_true", help="validate the sheets without running the model")
     args = parser.parse_args(argv)
+
+    try:
+        if args.init:
+            for path in init_sheets(args.images, args.init.split(","), args.images.parent):
+                print(f"[real-world] wrote {path}")
+            return 0
+        if not args.annotations:
+            parser.error("--annotations is required unless --init is given")
+        if args.check:
+            sets, files, included = check_annotations(args.images, args.annotations)
+            print(f"[real-world] annotations complete: {len(files)} images, {len(files) - len(included)} "
+                  f"excluded, {len(sets)} annotator(s). Nothing was analysed.")
+            return 0
+    except AnnotationError as exc:
+        print(f"[real-world] refused:\n{exc}", file=sys.stderr)
+        return 2
 
     from ml.features.preprocessing import PreprocessingConfig
     from pixeliq.ml.regional import load_regional_reference

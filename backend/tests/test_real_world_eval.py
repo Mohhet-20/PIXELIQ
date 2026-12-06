@@ -92,3 +92,39 @@ def test_cohen_kappa(script: ModuleType) -> None:
     assert script.cohen_kappa([1, 0, 1, 0], [1, 0, 1, 0]) == 1.0
     assert script.cohen_kappa([1, 1, 0, 0], [1, 0, 1, 0]) == 0.0
     assert script.cohen_kappa([], []) is None
+
+
+def test_init_writes_blank_sheets_that_check_refuses_until_filled(script: ModuleType, tmp_path: Path) -> None:
+    images = _images(tmp_path / "images")
+    (images / "Thumbs.db").write_bytes(b"x")  # operating-system files are not images
+    (images / ".hidden").write_bytes(b"x")
+    paths = script.init_sheets(images, ["A", "B"], tmp_path)
+    assert [p.name for p in paths] == ["annotations_A.csv", "annotations_B.csv"]
+    with paths[0].open(encoding="utf-8", newline="") as handle:
+        rows = list(csv.DictReader(handle))
+    assert [r["image_file"] for r in rows] == ["img0.png", "img1.png", "img2.png"]
+    assert all(r["annotator"] == "A" and r["blur"] == "" and r["overall_quality"] == "" for r in rows)
+    with pytest.raises(script.AnnotationError, match="refusing to overwrite"):
+        script.init_sheets(images, ["A"], tmp_path)
+    with pytest.raises(script.AnnotationError, match="blur must be one of"):  # blank labels are never accepted
+        script.check_annotations(images, paths)
+    assert script.main(["--images", str(images), "--annotations", str(paths[0]), "--check"]) == 2
+
+    filled = _write(tmp_path / "filled.csv", script, [{"image_file": f"img{i}.png"} for i in range(3)])
+    sets, files, included = script.check_annotations(images, [filled])
+    assert files == ["img0.png", "img1.png", "img2.png"] and included == files and len(sets) == 1
+    assert script.main(["--images", str(images), "--annotations", str(filled), "--check"]) == 0
+
+
+def test_init_refuses_bad_annotator_codes_and_empty_folders(script: ModuleType, tmp_path: Path) -> None:
+    images = _images(tmp_path / "images")
+    with pytest.raises(script.AnnotationError, match="annotator codes"):
+        script.init_sheets(images, ["A", "A"], tmp_path)
+    with pytest.raises(script.AnnotationError, match="annotator codes"):
+        script.init_sheets(images, ["A", "B", "C"], tmp_path)
+    empty = tmp_path / "empty"
+    empty.mkdir()
+    with pytest.raises(script.AnnotationError, match="no image files"):
+        script.init_sheets(empty, ["A"], tmp_path)
+    with pytest.raises(script.AnnotationError, match="no images folder"):
+        script.image_files(tmp_path / "missing")
