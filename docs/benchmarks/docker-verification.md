@@ -188,6 +188,21 @@ Model SHA-256 `275dd294…30bb`; no local changes in the clone. The laptop was *
   passed) confirmed that a WhatsApp JPEG displays correctly; its screenshots were not kept in the repository.
 - The stack was left running for the demonstration; the named volume was kept.
 
+## Run 7: JPEG reliability condition, b231fe7 (2026-12-06)
+
+The Run 6 clone, fast-forwarded to b231fe7 (decision #38) and rebuilt with the layer cache (22 s).
+
+- `scripts/docker-smoke.sh`: **22 passed, 0 failed**.
+- Through nginx: `01_clean.png` saved by Pillow as JPEG quality 75 returned `limited` with the condition
+  `jpeg_quality_between_training_bands` (class ACCEPTABLE, compression detected); the same image at
+  quality 30 returned `supported` with no condition and compression detected.
+- Browser check: the first attempt got 26 of 27, then a second attempt could not load the first page: the
+  WSL VM had stopped when its keep-alive process expired, and the stack was down (`/ready` gave no answer).
+  After restarting the VM and `docker compose up -d --wait`, the check passed **27 of 27** with no console
+  errors. The result page for the quality-75 JPEG showed the "Outside some training conditions" badge, the
+  condition's message, and the compression card with its detection, an "Uncertain" badge and the note.
+- Laptop on battery. The stack was left running; the named volume was kept.
+
 ## Not verified
 
 - Docker Desktop, macOS and native Linux hosts.
