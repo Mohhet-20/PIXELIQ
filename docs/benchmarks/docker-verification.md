@@ -18,7 +18,7 @@ Commit `ae0b288` ("feat: add Docker Compose deployment"). A fresh `git clone` in
 that nothing untracked (datasets, virtual environment, `.env`, local database) could reach the build.
 
 ```bash
-git clone /mnt/c/Users/balak/PIXELIQ ~/pixeliq-clean && cd ~/pixeliq-clean
+git clone /mnt/c/<path-to>/PIXELIQ ~/pixeliq-clean && cd ~/pixeliq-clean
 export COMPOSE_PROJECT_NAME=pixeliqclean PIXELIQ_HTTP_PORT=8081
 docker compose build --no-cache --pull
 docker compose up -d --wait
@@ -62,7 +62,7 @@ PASS  history total unchanged by restart
 
 ## Run 2: working tree, browser check (2026-12-06)
 
-The same commit, built from `/mnt/c/Users/balak/PIXELIQ` and published on port 8080.
+The same commit, built from the Windows working tree (mounted under `/mnt/c/...`) and published on port 8080.
 
 - `scripts/docker-smoke.sh`: 16 passed, 0 failed.
 - Container users: backend uid 10001 (`pixeliq`), frontend uid 101 (`nginx`). Writing to the backend's root
