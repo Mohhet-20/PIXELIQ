@@ -1,0 +1,403 @@
+{
+  "builder": "python -m ml.scripts.build_regional_reference",
+  "dataset": {
+    "samples_manifest_sha256": "94e4409b8cfe6f1c09c53284d91035f0ef60342e44dd34a6b293f45b60d5d0ba",
+    "test_split_used": false,
+    "train_clean_images": 844,
+    "validation_images": 989
+  },
+  "feature_fingerprint": "4954989d7cd119f98bcc97225db1578d7b57703289958afe0629d945cbcf1119",
+  "feature_schema_version": "1.0.0",
+  "grid": 4,
+  "maps": {
+    "brightness": {
+      "clean_train_tiles": {
+        "p01": 29.8905,
+        "p05": 54.9788,
+        "p50": 119.833,
+        "p95": 192.867,
+        "p99": 220.702
+      },
+      "description": "Mean Y' (0-255) of the tile.",
+      "feature_link": "min / max / std over tiles = region_lum_tile_min / region_lum_tile_max / region_lum_tile_std",
+      "unit": "luma"
+    },
+    "highlight_clip": {
+      "clean_train_tiles": {
+        "p01": 0.0,
+        "p05": 0.0,
+        "p50": 0.0,
+        "p95": 0.0560605,
+        "p99": 0.409054
+      },
+      "description": "Fraction of the tile's pixels with at least one channel >= 253.",
+      "feature_link": "max over tiles = region_highlight_clip_tile_max",
+      "unit": "fraction"
+    },
+    "noise": {
+      "clean_train_tiles": {
+        "p01": 0.0161482,
+        "p05": 0.109907,
+        "p50": 0.707222,
+        "p95": 9.36366,
+        "p99": 15.9959
+      },
+      "description": "Noise estimate in the tile's flattest areas: 10th percentile of the Immerkaer sigma over its 16x16 cells (as noise_sigma_flat_p10, but per tile).",
+      "feature_link": "per-tile version of noise_sigma_flat_p10 (not an aggregate of it)",
+      "unit": "luma"
+    },
+    "shadow_clip": {
+      "clean_train_tiles": {
+        "p01": 0.0,
+        "p05": 0.0,
+        "p50": 0.0,
+        "p95": 0.00309214,
+        "p99": 0.028479
+      },
+      "description": "Fraction of the tile's pixels whose R, G and B are all <= 2.",
+      "feature_link": "max over tiles = region_shadow_clip_tile_max",
+      "unit": "fraction"
+    },
+    "sharpness": {
+      "clean_train_tiles": {
+        "p01": 1.57348,
+        "p05": 5.41641,
+        "p50": 1445.47,
+        "p95": 9399.75,
+        "p99": 15318.6
+      },
+      "description": "Laplacian variance of Y' in the tile (high-frequency detail).",
+      "feature_link": "min / median / max over tiles = sharp_tile_min / sharp_tile_median / sharp_tile_max",
+      "unit": "luma\u00b2"
+    }
+  },
+  "method": "Per rule, the tile minimum (low rules) or maximum (high rules) of each clean training image; threshold = its 0.01 / 0.99 quantile. A tile is flagged when its value is strictly beyond the threshold.",
+  "reference_format_version": "1.0",
+  "rules": {
+    "bright_region": {
+      "direction": "high",
+      "label": "Region much brighter than in clean training images",
+      "map": "brightness",
+      "related_defects": [
+        "overexposure"
+      ],
+      "threshold": 245.433,
+      "train_clean_flag_rate": 0.0095
+    },
+    "clipped_highlights": {
+      "direction": "high",
+      "label": "Large share of clipped highlights in this region",
+      "map": "highlight_clip",
+      "related_defects": [
+        "overexposure"
+      ],
+      "threshold": 0.972679,
+      "train_clean_flag_rate": 0.0095
+    },
+    "crushed_shadows": {
+      "direction": "high",
+      "label": "Large share of crushed (pure black) shadows in this region",
+      "map": "shadow_clip",
+      "related_defects": [
+        "underexposure"
+      ],
+      "threshold": 0.115303,
+      "train_clean_flag_rate": 0.0095
+    },
+    "dark_region": {
+      "direction": "low",
+      "label": "Region much darker than in clean training images",
+      "map": "brightness",
+      "related_defects": [
+        "underexposure"
+      ],
+      "threshold": 13.5663,
+      "train_clean_flag_rate": 0.0095
+    },
+    "low_detail": {
+      "direction": "low",
+      "label": "Very little fine detail in this region",
+      "map": "sharpness",
+      "related_defects": [
+        "blur"
+      ],
+      "threshold": 0.609278,
+      "train_clean_flag_rate": 0.0095
+    },
+    "noisy_region": {
+      "direction": "high",
+      "label": "Noise estimate in this region's flat areas is unusually high",
+      "map": "noise",
+      "related_defects": [
+        "noise"
+      ],
+      "threshold": 22.8768,
+      "train_clean_flag_rate": 0.0095
+    }
+  },
+  "train_clean_any_flag_rate": 0.045,
+  "validation_flag_rates": {
+    "blur": {
+      "any": 0.2447,
+      "bright_region": 0.038,
+      "by_severity": {
+        "1": {
+          "any": 0.093,
+          "bright_region": 0.0,
+          "clipped_highlights": 0.0,
+          "crushed_shadows": 0.0233,
+          "dark_region": 0.0,
+          "low_detail": 0.0465,
+          "n": 43,
+          "noisy_region": 0.0233
+        },
+        "2": {
+          "any": 0.2391,
+          "bright_region": 0.0326,
+          "clipped_highlights": 0.0217,
+          "crushed_shadows": 0.0326,
+          "dark_region": 0.0435,
+          "low_detail": 0.2065,
+          "n": 92,
+          "noisy_region": 0.0109
+        },
+        "3": {
+          "any": 0.3137,
+          "bright_region": 0.0588,
+          "clipped_highlights": 0.0196,
+          "crushed_shadows": 0.0196,
+          "dark_region": 0.0196,
+          "low_detail": 0.2451,
+          "n": 102,
+          "noisy_region": 0.0
+        }
+      },
+      "clipped_highlights": 0.0169,
+      "crushed_shadows": 0.0253,
+      "dark_region": 0.0253,
+      "low_detail": 0.1941,
+      "n": 237,
+      "noisy_region": 0.0084
+    },
+    "clean": {
+      "any": 0.0333,
+      "bright_region": 0.0056,
+      "clipped_highlights": 0.0278,
+      "crushed_shadows": 0.0,
+      "dark_region": 0.0,
+      "low_detail": 0.0056,
+      "n": 180,
+      "noisy_region": 0.0
+    },
+    "compression": {
+      "any": 0.1598,
+      "bright_region": 0.0861,
+      "by_severity": {
+        "1": {
+          "any": 0.193,
+          "bright_region": 0.0702,
+          "clipped_highlights": 0.0351,
+          "crushed_shadows": 0.0,
+          "dark_region": 0.0,
+          "low_detail": 0.1404,
+          "n": 57,
+          "noisy_region": 0.0
+        },
+        "2": {
+          "any": 0.0851,
+          "bright_region": 0.0638,
+          "clipped_highlights": 0.0426,
+          "crushed_shadows": 0.0106,
+          "dark_region": 0.0,
+          "low_detail": 0.0319,
+          "n": 94,
+          "noisy_region": 0.0
+        },
+        "3": {
+          "any": 0.2151,
+          "bright_region": 0.1183,
+          "clipped_highlights": 0.0323,
+          "crushed_shadows": 0.0215,
+          "dark_region": 0.0215,
+          "low_detail": 0.086,
+          "n": 93,
+          "noisy_region": 0.0
+        }
+      },
+      "clipped_highlights": 0.0369,
+      "crushed_shadows": 0.0123,
+      "dark_region": 0.0082,
+      "low_detail": 0.0779,
+      "n": 244,
+      "noisy_region": 0.0
+    },
+    "corruption": {
+      "any": 0.3034,
+      "bright_region": 0.0,
+      "by_severity": {
+        "1": {
+          "any": 0.0741,
+          "bright_region": 0.0,
+          "clipped_highlights": 0.0,
+          "crushed_shadows": 0.0741,
+          "dark_region": 0.0,
+          "low_detail": 0.0,
+          "n": 27,
+          "noisy_region": 0.0
+        },
+        "2": {
+          "any": 0.3235,
+          "bright_region": 0.0,
+          "clipped_highlights": 0.0,
+          "crushed_shadows": 0.1176,
+          "dark_region": 0.0,
+          "low_detail": 0.2059,
+          "n": 34,
+          "noisy_region": 0.0
+        },
+        "3": {
+          "any": 0.5,
+          "bright_region": 0.0,
+          "clipped_highlights": 0.0,
+          "crushed_shadows": 0.1071,
+          "dark_region": 0.1071,
+          "low_detail": 0.3929,
+          "n": 28,
+          "noisy_region": 0.1071
+        }
+      },
+      "clipped_highlights": 0.0,
+      "crushed_shadows": 0.1011,
+      "dark_region": 0.0337,
+      "low_detail": 0.2022,
+      "n": 89,
+      "noisy_region": 0.0337
+    },
+    "noise": {
+      "any": 0.0892,
+      "bright_region": 0.026,
+      "by_severity": {
+        "1": {
+          "any": 0.0492,
+          "bright_region": 0.0,
+          "clipped_highlights": 0.0,
+          "crushed_shadows": 0.0,
+          "dark_region": 0.0328,
+          "low_detail": 0.0164,
+          "n": 61,
+          "noisy_region": 0.0
+        },
+        "2": {
+          "any": 0.0571,
+          "bright_region": 0.0476,
+          "clipped_highlights": 0.019,
+          "crushed_shadows": 0.0,
+          "dark_region": 0.0095,
+          "low_detail": 0.0,
+          "n": 105,
+          "noisy_region": 0.0
+        },
+        "3": {
+          "any": 0.1456,
+          "bright_region": 0.0194,
+          "clipped_highlights": 0.0,
+          "crushed_shadows": 0.0194,
+          "dark_region": 0.0097,
+          "low_detail": 0.0,
+          "n": 103,
+          "noisy_region": 0.0971
+        }
+      },
+      "clipped_highlights": 0.0074,
+      "crushed_shadows": 0.0074,
+      "dark_region": 0.0149,
+      "low_detail": 0.0037,
+      "n": 269,
+      "noisy_region": 0.0372
+    },
+    "overexposure": {
+      "any": 0.4805,
+      "bright_region": 0.4026,
+      "by_severity": {
+        "1": {
+          "any": 0.3611,
+          "bright_region": 0.1667,
+          "clipped_highlights": 0.3333,
+          "crushed_shadows": 0.0,
+          "dark_region": 0.0,
+          "low_detail": 0.1111,
+          "n": 36,
+          "noisy_region": 0.0
+        },
+        "2": {
+          "any": 0.4462,
+          "bright_region": 0.3846,
+          "clipped_highlights": 0.2769,
+          "crushed_shadows": 0.0,
+          "dark_region": 0.0,
+          "low_detail": 0.1538,
+          "n": 65,
+          "noisy_region": 0.0154
+        },
+        "3": {
+          "any": 0.6038,
+          "bright_region": 0.5849,
+          "clipped_highlights": 0.3962,
+          "crushed_shadows": 0.0,
+          "dark_region": 0.0,
+          "low_detail": 0.2453,
+          "n": 53,
+          "noisy_region": 0.0
+        }
+      },
+      "clipped_highlights": 0.3312,
+      "crushed_shadows": 0.0,
+      "dark_region": 0.0,
+      "low_detail": 0.1753,
+      "n": 154,
+      "noisy_region": 0.0065
+    },
+    "underexposure": {
+      "any": 0.233,
+      "bright_region": 0.0,
+      "by_severity": {
+        "1": {
+          "any": 0.1852,
+          "bright_region": 0.0,
+          "clipped_highlights": 0.0,
+          "crushed_shadows": 0.0,
+          "dark_region": 0.037,
+          "low_detail": 0.1481,
+          "n": 54,
+          "noisy_region": 0.0185
+        },
+        "2": {
+          "any": 0.1364,
+          "bright_region": 0.0,
+          "clipped_highlights": 0.0,
+          "crushed_shadows": 0.0758,
+          "dark_region": 0.0152,
+          "low_detail": 0.0455,
+          "n": 66,
+          "noisy_region": 0.0
+        },
+        "3": {
+          "any": 0.3929,
+          "bright_region": 0.0,
+          "clipped_highlights": 0.0,
+          "crushed_shadows": 0.2679,
+          "dark_region": 0.2679,
+          "low_detail": 0.1071,
+          "n": 56,
+          "noisy_region": 0.0
+        }
+      },
+      "clipped_highlights": 0.0,
+      "crushed_shadows": 0.1136,
+      "dark_region": 0.1023,
+      "low_detail": 0.0966,
+      "n": 176,
+      "noisy_region": 0.0057
+    }
+  }
+}

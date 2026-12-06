@@ -27,6 +27,7 @@ from pixeliq.core.logging import configure_logging
 from pixeliq.core.settings import Settings
 from pixeliq.db.repository import AnalysisRepository
 from pixeliq.db.session import Database
+from pixeliq.ml.regional import load_regional_reference
 from pixeliq.ml.registry import load_release
 from pixeliq.ml.reliability import load_reference
 from pixeliq.services.analysis import Analyzer
@@ -53,7 +54,9 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         release = load_release(settings.model_dir)
         reference = load_reference(settings.reference_path, release)
         services.release, services.reference = release, reference
-        services.analyzer = Analyzer(release=release, reference=reference, preprocessing=settings.preprocessing)
+        regional = load_regional_reference(settings.regional_reference_path, release.feature_fingerprint)
+        services.analyzer = Analyzer(release=release, reference=reference, preprocessing=settings.preprocessing,
+                                     regional=regional)
         database = Database(settings.database_url)
         database.initialise()
         services.database, services.repository = database, AnalysisRepository(database)

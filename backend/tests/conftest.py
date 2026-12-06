@@ -15,6 +15,7 @@ from pixeliq.main import create_app
 REPO_ROOT = Path(__file__).resolve().parents[2]
 RELEASE_DIR = REPO_ROOT / "ml" / "artifacts" / "release"
 REFERENCE_PATH = REPO_ROOT / "ml" / "artifacts" / "reference" / "feature_reference.json"
+REGIONAL_REFERENCE_PATH = REPO_ROOT / "ml" / "artifacts" / "reference" / "regional_reference.json"
 
 
 def make_settings(tmp_path: Path, **overrides: Any) -> Settings:
@@ -22,6 +23,7 @@ def make_settings(tmp_path: Path, **overrides: Any) -> Settings:
         "env": "test",
         "model_dir": RELEASE_DIR,
         "reference_path": REFERENCE_PATH,
+        "regional_reference_path": REGIONAL_REFERENCE_PATH,
         "database_url": f"sqlite:///{(tmp_path / 'pixeliq-test.db').as_posix()}",
         "log_level": "WARNING",
     }

@@ -279,6 +279,7 @@ async function run() {
         cardsMarkedDisagree: cards.filter((card) => card.textContent.includes("Models disagree")).map((card) => card.dataset.testid),
         uncalibratedSeverityLabels: cards.filter((card) => card.textContent.includes("uncalibrated scores")).length,
         preview: !!view.querySelector("img[alt^='Analysed image']"),
+        regionalTiles: view.querySelectorAll("[data-testid=regional-tile]").length,
       };
     })()`);
     results.push({ file: basename(file), outcome, ...facts });
@@ -291,6 +292,7 @@ async function run() {
       `${basename(file)}: severity labelled uncalibrated on all 6 cards`,
       facts?.uncalibratedSeverityLabels === 6,
     );
+    check(`${basename(file)}: regional measurement map drawn (16 tiles)`, facts?.regionalTiles === 16);
     if (index === 0) await screenshot("desktop-result");
   }
   writeFileSync(join(outDir, "uploads.json"), JSON.stringify(results, null, 2));

@@ -467,6 +467,17 @@
           "reliability": {
             "$ref": "#/components/schemas/Reliability"
           },
+          "regions": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/RegionalAnalysis"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Regional measurement maps; absent in results stored before they existed"
+          },
           "model": {
             "$ref": "#/components/schemas/ModelInfo"
           },
@@ -1391,6 +1402,288 @@
           "n"
         ],
         "title": "ReferenceRange"
+      },
+      "RegionalAnalysis": {
+        "properties": {
+          "source": {
+            "type": "string",
+            "const": "measurement",
+            "title": "Source",
+            "default": "measurement"
+          },
+          "grid": {
+            "type": "integer",
+            "title": "Grid"
+          },
+          "analysis_width": {
+            "type": "integer",
+            "title": "Analysis Width"
+          },
+          "analysis_height": {
+            "type": "integer",
+            "title": "Analysis Height"
+          },
+          "tiles": {
+            "items": {
+              "items": {
+                "type": "integer"
+              },
+              "type": "array"
+            },
+            "type": "array",
+            "title": "Tiles",
+            "description": "Tile bounds [x0, y0, x1, y1] in analysis pixels, row-major"
+          },
+          "maps": {
+            "items": {
+              "$ref": "#/components/schemas/RegionalMap"
+            },
+            "type": "array",
+            "title": "Maps"
+          },
+          "rules": {
+            "items": {
+              "$ref": "#/components/schemas/RegionalRule"
+            },
+            "type": "array",
+            "title": "Rules"
+          },
+          "flags": {
+            "items": {
+              "$ref": "#/components/schemas/RegionalFlag"
+            },
+            "type": "array",
+            "title": "Flags",
+            "description": "Tiles beyond a rule's clean-training threshold"
+          },
+          "train_clean_any_flag_rate": {
+            "type": "number",
+            "title": "Train Clean Any Flag Rate",
+            "description": "Share of clean training images with at least one flag"
+          },
+          "clean_validation_any_flag_rate": {
+            "type": "number",
+            "title": "Clean Validation Any Flag Rate",
+            "description": "Share of clean validation images with at least one flag"
+          },
+          "notes": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Notes"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "grid",
+          "analysis_width",
+          "analysis_height",
+          "tiles",
+          "maps",
+          "rules",
+          "flags",
+          "train_clean_any_flag_rate",
+          "clean_validation_any_flag_rate",
+          "notes"
+        ],
+        "title": "RegionalAnalysis",
+        "description": "Per-tile measurements and thresholds from clean training images. Not model outputs, not detections."
+      },
+      "RegionalFlag": {
+        "properties": {
+          "rule": {
+            "type": "string",
+            "enum": [
+              "low_detail",
+              "dark_region",
+              "bright_region",
+              "clipped_highlights",
+              "crushed_shadows",
+              "noisy_region"
+            ],
+            "title": "Rule"
+          },
+          "map": {
+            "type": "string",
+            "enum": [
+              "sharpness",
+              "brightness",
+              "highlight_clip",
+              "shadow_clip",
+              "noise"
+            ],
+            "title": "Map"
+          },
+          "tile": {
+            "type": "integer",
+            "title": "Tile"
+          },
+          "row": {
+            "type": "integer",
+            "title": "Row"
+          },
+          "col": {
+            "type": "integer",
+            "title": "Col"
+          },
+          "value": {
+            "type": "number",
+            "title": "Value"
+          },
+          "threshold": {
+            "type": "number",
+            "title": "Threshold"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "rule",
+          "map",
+          "tile",
+          "row",
+          "col",
+          "value",
+          "threshold"
+        ],
+        "title": "RegionalFlag"
+      },
+      "RegionalMap": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "enum": [
+              "sharpness",
+              "brightness",
+              "highlight_clip",
+              "shadow_clip",
+              "noise"
+            ],
+            "title": "Name"
+          },
+          "unit": {
+            "type": "string",
+            "title": "Unit"
+          },
+          "description": {
+            "type": "string",
+            "title": "Description"
+          },
+          "feature_link": {
+            "type": "string",
+            "title": "Feature Link",
+            "description": "How the map relates to the 60 model features"
+          },
+          "values": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "title": "Values",
+            "description": "One value per tile, row-major (grid x grid)"
+          },
+          "clean_train_tiles": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "type": "object",
+            "title": "Clean Train Tiles",
+            "description": "Percentiles of this measurement over all tiles of clean training images"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "name",
+          "unit",
+          "description",
+          "feature_link",
+          "values",
+          "clean_train_tiles"
+        ],
+        "title": "RegionalMap"
+      },
+      "RegionalRule": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "enum": [
+              "low_detail",
+              "dark_region",
+              "bright_region",
+              "clipped_highlights",
+              "crushed_shadows",
+              "noisy_region"
+            ],
+            "title": "Name"
+          },
+          "map": {
+            "type": "string",
+            "enum": [
+              "sharpness",
+              "brightness",
+              "highlight_clip",
+              "shadow_clip",
+              "noise"
+            ],
+            "title": "Map"
+          },
+          "direction": {
+            "type": "string",
+            "enum": [
+              "low",
+              "high"
+            ],
+            "title": "Direction"
+          },
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "related_defects": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "blur",
+                "underexposure",
+                "overexposure",
+                "noise",
+                "compression",
+                "corruption"
+              ]
+            },
+            "type": "array",
+            "title": "Related Defects"
+          },
+          "threshold": {
+            "type": "number",
+            "title": "Threshold",
+            "description": "1st (low) or 99th (high) percentile of the clean training images' tile minimum (low) or maximum (high)"
+          },
+          "train_clean_flag_rate": {
+            "type": "number",
+            "title": "Train Clean Flag Rate"
+          },
+          "clean_validation_flag_rate": {
+            "type": "number",
+            "title": "Clean Validation Flag Rate"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "name",
+          "map",
+          "direction",
+          "label",
+          "related_defects",
+          "threshold",
+          "train_clean_flag_rate",
+          "clean_validation_flag_rate"
+        ],
+        "title": "RegionalRule"
       },
       "Reliability": {
         "properties": {

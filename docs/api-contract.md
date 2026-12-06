@@ -160,7 +160,8 @@ curl -F "file=@photo.jpg" http://127.0.0.1:8000/api/v1/analyze
 | `defects[].limitations` | Fixed text | Known weaknesses of that head, with figures from the evaluation reports. |
 | `features` | Measurements | All 60 features with their training 0.5–99.5 % range. Deterministic; no confidence applies. |
 | `reliability` | Rule against the training data | See §3.3. |
-| `timings_ms` | Server | Feature-family timings, `total` extraction time and model `inference` time; `processing_time_ms` is the whole analysis. |
+| `regions` | Measurements + thresholds from clean training images | Per-tile maps (4 × 4 grid: `sharpness`, `brightness`, `highlight_clip`, `shadow_clip`, `noise`), tile bounds, the six "unusual region" rules with their thresholds and flag rates, and `flags` (tiles strictly beyond a threshold). Not model outputs, not detections, not inputs to the model (decision #32, `docs/regional-maps.md`). `null` in results stored before it existed, or if the maps could not be computed. |
+| `timings_ms` | Server | Feature-family timings, `total` extraction time, model `inference` time and `regional` (maps) time; `processing_time_ms` is the whole analysis. |
 
 ### 3.3 Reliability (out-of-distribution rule)
 

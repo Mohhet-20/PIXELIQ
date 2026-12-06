@@ -44,6 +44,7 @@ value stops the server with a message.
 | `PIXELIQ_DATABASE_URL` | `sqlite:///./data/pixeliq.db` | SQLite file; its folder is created on start-up. |
 | `PIXELIQ_MODEL_DIR` | `ml/artifacts/release` | Frozen model release (§5). |
 | `PIXELIQ_REFERENCE_PATH` | `ml/artifacts/reference/feature_reference.json` | Feature reference for evidence and the reliability rule (§5). |
+| `PIXELIQ_REGIONAL_REFERENCE_PATH` | `ml/artifacts/reference/regional_reference.json` | Clean-training thresholds for the regional "unusual region" flags (`docs/regional-maps.md`). |
 | `PIXELIQ_MAX_UPLOAD_BYTES` | `15728640` (15 MiB) | Upload limit, 1 KiB to 50 MiB. Bodies are refused while streaming. |
 | `PIXELIQ_MAX_IMAGE_PIXELS` | `50000000` | Pixel limit, checked from the image header before decoding. |
 | `PIXELIQ_MIN_IMAGE_SIDE` | `64` | Smallest accepted side (16 to 1024). |

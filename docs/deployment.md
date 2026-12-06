@@ -80,7 +80,7 @@ Compose reads an optional `.env` file next to `compose.yaml` (see the "Docker Co
 | `PIXELIQ_MAX_CONCURRENT_ANALYSES` / `PIXELIQ_MAX_WAITING_ANALYSES` | `2` / `4` | Admission gate |
 
 The image sets `PIXELIQ_ENV=production`, `PIXELIQ_DATABASE_URL=sqlite:////app/data/pixeliq.db`,
-`PIXELIQ_MODEL_DIR` and `PIXELIQ_REFERENCE_PATH`. All other settings keep their defaults
+`PIXELIQ_MODEL_DIR`, `PIXELIQ_REFERENCE_PATH` and `PIXELIQ_REGIONAL_REFERENCE_PATH`. All other settings keep their defaults
 (`docs/development.md` §3).
 
 ## 5. Data

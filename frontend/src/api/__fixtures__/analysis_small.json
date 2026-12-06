@@ -1,6 +1,6 @@
 {
-  "id": "9dd098be-41c0-4add-affb-92d040db1e19",
-  "created_at": "2026-12-06T06:31:21.436876Z",
+  "id": "d4a3d146-6eb8-4074-9b25-f231210eac4c",
+  "created_at": "2026-12-06T07:00:14.951191Z",
   "status": "completed",
   "image": {
     "filename": "small.png",
@@ -1180,6 +1180,349 @@
       "The out-of-distribution status is a rule on training feature ranges, not a probability. Its ability to detect unsupported images has not been measured."
     ]
   },
+  "regions": {
+    "source": "measurement",
+    "grid": 4,
+    "analysis_width": 320,
+    "analysis_height": 240,
+    "tiles": [
+      [
+        0,
+        0,
+        80,
+        60
+      ],
+      [
+        80,
+        0,
+        160,
+        60
+      ],
+      [
+        160,
+        0,
+        240,
+        60
+      ],
+      [
+        240,
+        0,
+        320,
+        60
+      ],
+      [
+        0,
+        60,
+        80,
+        120
+      ],
+      [
+        80,
+        60,
+        160,
+        120
+      ],
+      [
+        160,
+        60,
+        240,
+        120
+      ],
+      [
+        240,
+        60,
+        320,
+        120
+      ],
+      [
+        0,
+        120,
+        80,
+        180
+      ],
+      [
+        80,
+        120,
+        160,
+        180
+      ],
+      [
+        160,
+        120,
+        240,
+        180
+      ],
+      [
+        240,
+        120,
+        320,
+        180
+      ],
+      [
+        0,
+        180,
+        80,
+        240
+      ],
+      [
+        80,
+        180,
+        160,
+        240
+      ],
+      [
+        160,
+        180,
+        240,
+        240
+      ],
+      [
+        240,
+        180,
+        320,
+        240
+      ]
+    ],
+    "maps": [
+      {
+        "name": "sharpness",
+        "unit": "luma\u00b2",
+        "description": "Laplacian variance of Y' in the tile (high-frequency detail).",
+        "feature_link": "min / median / max over tiles = sharp_tile_min / sharp_tile_median / sharp_tile_max",
+        "values": [
+          58.92946398250001,
+          405.59220444333334,
+          47.08879195333332,
+          44.20979931041666,
+          78.96384522083333,
+          201.68733340625005,
+          41.94306312125,
+          44.46600856083334,
+          177.0441585195834,
+          85.42828844666668,
+          74.17342232666668,
+          42.75229595833334,
+          128.308846025,
+          74.37445066375001,
+          79.19661580708333,
+          63.191588842083355
+        ],
+        "clean_train_tiles": {
+          "p01": 1.57348,
+          "p05": 5.41641,
+          "p50": 1445.47,
+          "p95": 9399.75,
+          "p99": 15318.6
+        }
+      },
+      {
+        "name": "brightness",
+        "unit": "luma",
+        "description": "Mean Y' (0-255) of the tile.",
+        "feature_link": "min / max / std over tiles = region_lum_tile_min / region_lum_tile_max / region_lum_tile_std",
+        "values": [
+          128.05550541666665,
+          120.46385145833332,
+          109.37092229166667,
+          111.96032479166666,
+          126.069495,
+          106.85215125,
+          110.74164708333332,
+          113.73284625000001,
+          131.65049291666665,
+          109.65144750000002,
+          127.82798083333333,
+          121.60278958333332,
+          136.84499666666665,
+          106.42026729166666,
+          117.52392375000001,
+          102.35885104166667
+        ],
+        "clean_train_tiles": {
+          "p01": 29.8905,
+          "p05": 54.9788,
+          "p50": 119.833,
+          "p95": 192.867,
+          "p99": 220.702
+        }
+      },
+      {
+        "name": "highlight_clip",
+        "unit": "fraction",
+        "description": "Fraction of the tile's pixels with at least one channel >= 253.",
+        "feature_link": "max over tiles = region_highlight_clip_tile_max",
+        "values": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "clean_train_tiles": {
+          "p01": 0.0,
+          "p05": 0.0,
+          "p50": 0.0,
+          "p95": 0.0560605,
+          "p99": 0.409054
+        }
+      },
+      {
+        "name": "shadow_clip",
+        "unit": "fraction",
+        "description": "Fraction of the tile's pixels whose R, G and B are all <= 2.",
+        "feature_link": "max over tiles = region_shadow_clip_tile_max",
+        "values": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "clean_train_tiles": {
+          "p01": 0.0,
+          "p05": 0.0,
+          "p50": 0.0,
+          "p95": 0.00309214,
+          "p99": 0.028479
+        }
+      },
+      {
+        "name": "noise",
+        "unit": "luma",
+        "description": "Noise estimate in the tile's flattest areas: 10th percentile of the Immerkaer sigma over its 16x16 cells (as noise_sigma_flat_p10, but per tile).",
+        "feature_link": "per-tile version of noise_sigma_flat_p10 (not an aggregate of it)",
+        "values": [
+          0.2782215407848292,
+          0.16433526772936607,
+          0.6791252372666803,
+          0.6254812706942915,
+          0.42832337026647155,
+          0.47212049807174006,
+          0.7250841687668719,
+          0.7680966697007587,
+          0.25166254131794324,
+          0.48865706423872574,
+          0.557041669623783,
+          0.7214147978843813,
+          0.011673772590979981,
+          0.6247676323189687,
+          0.631676036925086,
+          0.2624663376503259
+        ],
+        "clean_train_tiles": {
+          "p01": 0.0161482,
+          "p05": 0.109907,
+          "p50": 0.707222,
+          "p95": 9.36366,
+          "p99": 15.9959
+        }
+      }
+    ],
+    "rules": [
+      {
+        "name": "low_detail",
+        "map": "sharpness",
+        "direction": "low",
+        "label": "Very little fine detail in this region",
+        "related_defects": [
+          "blur"
+        ],
+        "threshold": 0.609278,
+        "train_clean_flag_rate": 0.0095,
+        "clean_validation_flag_rate": 0.0056
+      },
+      {
+        "name": "dark_region",
+        "map": "brightness",
+        "direction": "low",
+        "label": "Region much darker than in clean training images",
+        "related_defects": [
+          "underexposure"
+        ],
+        "threshold": 13.5663,
+        "train_clean_flag_rate": 0.0095,
+        "clean_validation_flag_rate": 0.0
+      },
+      {
+        "name": "bright_region",
+        "map": "brightness",
+        "direction": "high",
+        "label": "Region much brighter than in clean training images",
+        "related_defects": [
+          "overexposure"
+        ],
+        "threshold": 245.433,
+        "train_clean_flag_rate": 0.0095,
+        "clean_validation_flag_rate": 0.0056
+      },
+      {
+        "name": "clipped_highlights",
+        "map": "highlight_clip",
+        "direction": "high",
+        "label": "Large share of clipped highlights in this region",
+        "related_defects": [
+          "overexposure"
+        ],
+        "threshold": 0.972679,
+        "train_clean_flag_rate": 0.0095,
+        "clean_validation_flag_rate": 0.0278
+      },
+      {
+        "name": "crushed_shadows",
+        "map": "shadow_clip",
+        "direction": "high",
+        "label": "Large share of crushed (pure black) shadows in this region",
+        "related_defects": [
+          "underexposure"
+        ],
+        "threshold": 0.115303,
+        "train_clean_flag_rate": 0.0095,
+        "clean_validation_flag_rate": 0.0
+      },
+      {
+        "name": "noisy_region",
+        "map": "noise",
+        "direction": "high",
+        "label": "Noise estimate in this region's flat areas is unusually high",
+        "related_defects": [
+          "noise"
+        ],
+        "threshold": 22.8768,
+        "train_clean_flag_rate": 0.0095,
+        "clean_validation_flag_rate": 0.0
+      }
+    ],
+    "flags": [],
+    "train_clean_any_flag_rate": 0.045,
+    "clean_validation_any_flag_rate": 0.0333,
+    "notes": [
+      "Regional maps are measurements of the image, computed per tile of a 4x4 grid. They are not inputs to the model and do not change any prediction.",
+      "A flagged tile has a measurement more extreme than in 99 % of clean training images. It is not a detected defect: a dark doorway or a white sky can be flagged, and a defective region may not be.",
+      "The model was trained on whole-image degradations; how well these maps localise a defect has not been measured."
+    ]
+  },
   "model": {
     "version": "pixeliq-hist_gradient_boosting-20261205-1201ad5d",
     "model_sha256": "275dd294ccaf23cea633be7f288ea33a22b64f4a2c62b213981de835942030bb",
@@ -1189,17 +1532,18 @@
     "severity_model": "hist_gradient_boosting multiclass (uncalibrated)",
     "quality_model": "hist_gradient_boosting (calibration: sigmoid)"
   },
-  "processing_time_ms": 121.915,
+  "processing_time_ms": 173.78,
   "timings_ms": {
-    "preprocess": 2.522,
-    "sharpness": 5.839,
-    "exposure": 3.671,
-    "contrast": 1.032,
-    "noise": 4.465,
-    "compression": 0.294,
-    "corruption": 1.017,
-    "color": 0.564,
-    "total": 20.823,
-    "inference": 100.251
+    "preprocess": 3.581,
+    "sharpness": 8.389,
+    "exposure": 4.992,
+    "contrast": 1.16,
+    "noise": 5.414,
+    "compression": 0.4,
+    "corruption": 1.367,
+    "color": 0.854,
+    "total": 27.633,
+    "inference": 140.711,
+    "regional": 4.12
   }
 }

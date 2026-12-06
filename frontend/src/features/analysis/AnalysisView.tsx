@@ -19,7 +19,9 @@ import {
 import { QUALITY_TONE, RELIABILITY_TONE } from "../../lib/tones";
 import { DefectCard } from "./DefectCard";
 import { FeatureTable } from "./FeatureTable";
+import { RegionalPanel } from "./RegionalPanel";
 import { ReliabilityPanel } from "./ReliabilityPanel";
+
 const QUALITY_BAR: Record<QualityClass, string> = {
   ACCEPTABLE: "bg-ok",
   DEGRADED: "bg-sev-mild",
@@ -156,6 +158,7 @@ export function AnalysisView({ result, previewUrl = null, showPermalink = false 
       </section>
 
       <ReliabilityPanel reliability={reliability} />
+      {result.regions ? <RegionalPanel regions={result.regions} previewUrl={previewUrl} /> : null}
       <FeatureTable features={result.features} />
 
       <Section title="Model" source="The frozen release that produced this result.">

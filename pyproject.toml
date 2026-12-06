@@ -38,7 +38,8 @@ files = ["backend/src/pixeliq", "backend/tests", "ml/data_engineering", "ml/feat
          "ml/scripts/extract_features.py",
          "ml/scripts/feature_report.py", "ml/scripts/train_models.py", "ml/scripts/freeze_model.py",
          "ml/scripts/evaluate_test.py", "ml/scripts/audit_training.py", "ml/reference",
-         "ml/scripts/build_feature_reference.py", "ml/scripts/build_samples.py", "backend/scripts"]
+         "ml/scripts/build_feature_reference.py", "ml/scripts/build_samples.py", "backend/scripts",
+         "ml/regional", "ml/scripts/build_regional_reference.py", "ml/tests/test_regional.py"]
 
 [[tool.mypy.overrides]]
 module = ["cv2", "cv2.*", "sklearn", "sklearn.*", "joblib", "joblib.*", "scipy", "scipy.*"]

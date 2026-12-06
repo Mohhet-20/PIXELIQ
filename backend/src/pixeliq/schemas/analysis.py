@@ -184,6 +184,60 @@ class ModelInfo(Schema):
     quality_model: str
 
 
+RegionalMapName = Literal["sharpness", "brightness", "highlight_clip", "shadow_clip", "noise"]
+RegionalRuleName = Literal["low_detail", "dark_region", "bright_region", "clipped_highlights", "crushed_shadows",
+                           "noisy_region"]
+
+
+class RegionalMap(Schema):
+    name: RegionalMapName
+    unit: str
+    description: str
+    feature_link: str = Field(description="How the map relates to the 60 model features")
+    values: list[float] = Field(description="One value per tile, row-major (grid x grid)")
+    clean_train_tiles: dict[str, float] = Field(
+        description="Percentiles of this measurement over all tiles of clean training images")
+
+
+class RegionalRule(Schema):
+    name: RegionalRuleName
+    map: RegionalMapName
+    direction: Literal["low", "high"]
+    label: str
+    related_defects: list[DefectType]
+    threshold: float = Field(description="1st (low) or 99th (high) percentile of the clean training images' "
+                                         "tile minimum (low) or maximum (high)")
+    train_clean_flag_rate: float
+    clean_validation_flag_rate: float
+
+
+class RegionalFlag(Schema):
+    rule: RegionalRuleName
+    map: RegionalMapName
+    tile: int
+    row: int
+    col: int
+    value: float
+    threshold: float
+
+
+class RegionalAnalysis(Schema):
+    """Per-tile measurements and thresholds from clean training images. Not model outputs, not detections."""
+
+    source: Literal["measurement"] = "measurement"
+    grid: int
+    analysis_width: int
+    analysis_height: int
+    tiles: list[list[int]] = Field(description="Tile bounds [x0, y0, x1, y1] in analysis pixels, row-major")
+    maps: list[RegionalMap]
+    rules: list[RegionalRule]
+    flags: list[RegionalFlag] = Field(description="Tiles beyond a rule's clean-training threshold")
+    train_clean_any_flag_rate: float = Field(description="Share of clean training images with at least one flag")
+    clean_validation_any_flag_rate: float = Field(
+        description="Share of clean validation images with at least one flag")
+    notes: list[str]
+
+
 class AnalysisSummary(Schema):
     detected_defects: list[DefectType]
     disagreements: list[DefectType]
@@ -199,6 +253,8 @@ class AnalysisResult(Schema):
     summary: AnalysisSummary
     features: list[FeatureValue]
     reliability: Reliability
+    regions: RegionalAnalysis | None = Field(
+        default=None, description="Regional measurement maps; absent in results stored before they existed")
     model: ModelInfo
     processing_time_ms: float
     timings_ms: dict[str, float]

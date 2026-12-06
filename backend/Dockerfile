@@ -22,17 +22,19 @@ RUN useradd --uid 10001 --user-group --no-create-home --shell /usr/sbin/nologin 
     && mkdir -p /app/data /app/ml/artifacts \
     && chown pixeliq:pixeliq /app/data
 
-# Only the code the service imports: feature extraction, the bundle loader and their helpers.
+# Only the code the service imports: feature extraction, the bundle loader, the regional maps and their helpers.
 COPY ml/__init__.py ml/__init__.py
 COPY ml/data_engineering ml/data_engineering
 COPY ml/features ml/features
 COPY ml/training ml/training
+COPY ml/regional ml/regional
+COPY ml/reference/__init__.py ml/reference/regional.py ml/reference/
 COPY backend/src backend/src
 
 ENV PIXELIQ_ENV=production \
     PIXELIQ_DATABASE_URL=sqlite:////app/data/pixeliq.db \
     PIXELIQ_MODEL_DIR=/app/ml/artifacts/release \
-    PIXELIQ_REFERENCE_PATH=/app/ml/artifacts/reference/feature_reference.json
+    PIXELIQ_REFERENCE_PATH=/app/ml/artifacts/reference/feature_reference.json     PIXELIQ_REGIONAL_REFERENCE_PATH=/app/ml/artifacts/reference/regional_reference.json
 
 USER pixeliq
 EXPOSE 8000

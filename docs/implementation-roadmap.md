@@ -87,7 +87,8 @@ below, with reasons, are decisions #19–#29 in `docs/architecture.md` §10:
 - no `decision`, `scoring` or `explanation` services and no weighted 0–100 score (a score derived from the
   quality classifier alone was added afterwards, decision #30): presence, severity and quality are
   separate model outputs; evidence and limitations come from the feature reference and the reports (#19, #23);
-- no regional rule-based defects (#22); no preview storage (#26);
+- no regional rule-based defects (#22); regional measurement maps with "unusual region" flags from clean
+  training images were added afterwards (#32, `docs/regional-maps.md`); no preview storage (#26);
 - `/health` and `/ready` at the root (#20);
 - the OOD check is a feature-range count rule built in `ml/reference/` from train and validation only (#24);
 - integration tests use the real frozen release, not a fixture bundle;

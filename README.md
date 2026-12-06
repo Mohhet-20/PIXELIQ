@@ -39,6 +39,9 @@ upload → size and format checks → strict decode → canonical image (long si
   with a "models disagree" notice and neither is changed. Severity scores are labelled as uncalibrated.
   Measurements carry no confidence. The reliability status is a rule against the training data, not a
   probability. Each defect lists its known limitations.
+- **Regional maps**: per-tile sharpness, brightness, clipping and noise on a 4 × 4 grid, shaded over the image,
+  with tiles beyond clean-training thresholds marked "unusual". Measurements only, not a learned localisation
+  ([docs/regional-maps.md](docs/regional-maps.md)).
 
 ## Run with Docker
 
@@ -100,6 +103,7 @@ node node_modules/vitest/vitest.mjs run
 | [docs/development.md](docs/development.md) | Install, run, configuration, model artifacts, database, tests, troubleshooting |
 | [docs/api-contract.md](docs/api-contract.md) | Endpoints, response fields with a real example, reliability rule, error codes |
 | [docs/architecture.md](docs/architecture.md) | Pipeline, modules, output kinds, uncertainty handling, security controls and gaps, decision log |
+| [docs/regional-maps.md](docs/regional-maps.md) | Regional measurement maps, "unusual region" thresholds and how often they fire |
 | [docs/benchmark.md](docs/benchmark.md) | Benchmark method, environment and measured results |
 | [docs/implementation-roadmap.md](docs/implementation-roadmap.md) | Phases and status |
 | [docs/assessment-traceability.md](docs/assessment-traceability.md) | Requirement → module → verification → evidence |

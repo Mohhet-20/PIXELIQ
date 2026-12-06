@@ -137,6 +137,58 @@ export interface Reliability {
   notes: string[];
 }
 
+export type RegionalMapName = "sharpness" | "brightness" | "highlight_clip" | "shadow_clip" | "noise";
+export type RegionalRuleName =
+  "low_detail" | "dark_region" | "bright_region" | "clipped_highlights" | "crushed_shadows" | "noisy_region";
+
+export interface RegionalMap {
+  name: RegionalMapName;
+  unit: string;
+  description: string;
+  feature_link: string;
+  /** One value per tile, row-major. */
+  values: number[];
+  /** Percentiles (p01, p05, p50, p95, p99) over all tiles of clean training images. */
+  clean_train_tiles: Record<string, number>;
+}
+
+export interface RegionalRule {
+  name: RegionalRuleName;
+  map: RegionalMapName;
+  direction: "low" | "high";
+  label: string;
+  related_defects: DefectType[];
+  threshold: number;
+  train_clean_flag_rate: number;
+  clean_validation_flag_rate: number;
+}
+
+export interface RegionalFlag {
+  rule: RegionalRuleName;
+  map: RegionalMapName;
+  tile: number;
+  row: number;
+  col: number;
+  value: number;
+  threshold: number;
+}
+
+/** Per-tile measurements with thresholds from clean training images. Not model outputs, not detections. */
+export interface RegionalAnalysis {
+  source: "measurement";
+  grid: number;
+  analysis_width: number;
+  analysis_height: number;
+  /** [x0, y0, x1, y1] in analysis pixels, row-major. */
+  tiles: number[][];
+  maps: RegionalMap[];
+  rules: RegionalRule[];
+  flags: RegionalFlag[];
+  train_clean_any_flag_rate: number;
+  clean_validation_any_flag_rate: number;
+  notes: string[];
+}
+
 export interface ModelInfo {
   version: string;
   model_sha256: string;
@@ -157,6 +209,8 @@ export interface AnalysisResult {
   summary: { detected_defects: DefectType[]; disagreements: DefectType[] };
   features: FeatureValue[];
   reliability: Reliability;
+  /** Absent (null) in results stored before regional maps existed. */
+  regions?: RegionalAnalysis | null;
   model: ModelInfo;
   processing_time_ms: number;
   timings_ms: Record<string, number>;

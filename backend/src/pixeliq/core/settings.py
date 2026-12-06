@@ -34,6 +34,7 @@ class Settings(BaseSettings):
     # Model release and the out-of-distribution reference built for it
     model_dir: Path = Path("ml/artifacts/release")
     reference_path: Path = Path("ml/artifacts/reference/feature_reference.json")
+    regional_reference_path: Path = Path("ml/artifacts/reference/regional_reference.json")
 
     # Upload validation (the extractor enforces the same limits while decoding)
     max_upload_bytes: int = Field(default=15 * 1024 * 1024, ge=1024, le=50 * 1024 * 1024)
