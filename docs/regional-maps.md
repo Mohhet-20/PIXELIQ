@@ -56,9 +56,29 @@ From `ml/reports/regional_reference.md` (989 validation images):
 - **Degraded images.** Share with at least one flagged tile: overexposure 48 %, corruption 30 %, blur 24 %,
   underexposure 23 %, compression 16 %, noise 9 %. Most degraded images are **not** flagged; the flags are far
   less sensitive than the model's presence heads and are not a substitute for them.
-- **Localisation was not measured.** The training degradations cover the whole image and no labelled images
-  with local defects exist. The synthetic tests show that a pure black patch is flagged in its own tile only,
-  which checks the mechanics, not real-world accuracy.
+- **Localisation on synthetic local defects** (section 3a). No labelled real images with local defects
+  exist, so localisation was measured on defects placed in known tiles.
+
+## 3a. Localisation on synthetic local defects (`ml/reports/localization.md`)
+
+`backend/scripts/localization_eval.py` puts one degradation into a known, tile-aligned patch of each of the 90
+clean validation images (1 tile or a 2 × 2 block; moderate and severe strengths from the generator's bands;
+blur, darkening, brightening, noise) and analyses the result with the deployed `Analyzer`. It also uses the 89
+corruption-only validation variants, whose damaged tiles are known from the clean variant. Nothing was tuned.
+
+- **The maps localise.** The related map's most extreme tile (least sharp for blur, darkest or brightest for
+  exposure, noisiest for noise) lies inside the patch in 61–100 % of images, against chance of 6 % (1 tile)
+  or 25 % (2 × 2). For severe patches: blur 99–100 %, underexposure 86–96 %, overexposure 86–96 %, noise 94 %.
+- **The flags are conservative.** A related-rule flag lands in the patch in 0–42 % of images (tile recall
+  0–37 %), and never in an untouched tile (0 % with or without the patch). The thresholds sit at the 1st/99th
+  percentile of clean images' most extreme tile, so a local defect must be more extreme than any clean
+  scene's darkest, brightest, flattest or noisiest tile. The noise rule never fires: severe noise
+  (σ 25 per channel) is about σ 17 in luma, below the 22.9 threshold that textured clean tiles reach.
+- **Corruption** has no dedicated rule. Band loss (65 %) and JPEG truncation (81 %) are flagged in a damaged
+  tile, through the uniform grey or black areas they leave; block shuffle and channel dropout never are.
+- **Reading.** The shaded maps show where a degradation is; the red "unusual" outlines are reliable when they
+  appear (no false placements in this test) but miss most local defects. Neither is a learned detector, and
+  the evidence is synthetic: real local defects (a smudge, a blown window) were not measured.
 
 ## 4. How the result and the UI present them
 

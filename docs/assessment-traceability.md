@@ -54,7 +54,7 @@ is missing, and the missing part is named; **NOT MET**.
 | 11 | Deployed URL if deployed online | not deployed online (local Compose is acceptable) | — | PASS (n/a) | — |
 | 12 | Complete source; README; database setup; API docs or examples; results and explanation; sample images; Docker config | repository; README *Results*, *API examples*, *Database*; `samples/` | — | PASS | — |
 | 13 | Batch image analysis | `POST /api/v1/analyze/batch`, Batch page | `test_api_batch.py`; smoke | PASS | synchronous, 10 files |
-| 13 | Quality heatmaps or localisation | 4 × 4 regional measurement maps with flags, shown over the image | `docs/regional-maps.md` | PARTIAL | localisation accuracy not measured |
+| 13 | Quality heatmaps or localisation | 4 × 4 regional measurement maps with flags, shown over the image | `ml/reports/localization.md`: on synthetic local patches the related map's extreme tile is in the patch in 61–100 % of images (chance 6–25 %); flags hit 0–42 %, with no flags outside the patch | PASS | synthetic local defects only; flags have low recall; no rule for compression or corruption |
 | 13 | Confidence calibration or uncertainty | isotonic/sigmoid calibration; reliability rule | ECE 0.005–0.019 on test; `docs/calibration-and-reliability.md` | PASS | calibration holds on the synthetic distribution |
 | 13 | Model versioning | model version, SHA-256, schema fingerprint in every result; start-up integrity checks | `/ready`, `test_api_lifecycle.py` | PASS | — |
 | 13 | Automated backend and frontend tests | pytest (456, 90 % line coverage), Vitest (47) | `scripts/verify.sh` | PASS | — |

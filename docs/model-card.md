@@ -68,8 +68,9 @@ Error patterns on validation: `docs/explanations.md` §3. Behaviour under distri
   WebP compression were reported `supported` in the stress test.
 - **Narrow responses.** Gaussian blur at σ 0.8 px, below the mildest training band, is already detected on
   98 % of images. Noise is often missed when JPEG compression is also present.
-- **No localisation.** The model sees whole-image measurements. Regional maps are measurements, not a learned
-  localisation (`docs/regional-maps.md`).
+- **No learned localisation.** The model sees whole-image measurements. Regional maps are measurements; on
+  synthetic local defects they point at the damaged tile in 61–100 % of images, while their flags catch only
+  0–42 % (`docs/regional-maps.md` §3a). Real local defects were not measured.
 
 ## 6. Ethical and privacy notes
 

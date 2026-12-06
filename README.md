@@ -11,7 +11,7 @@ perceptual rating), the image measurements behind the
 result, and a reliability status that says how closely the image resembles the training data. Results are stored and can
 be browsed in a history. All inference runs on the server; no external AI or vision service is used.
 
-> **Status.** Every mandatory item of the assessment brief is implemented, and six of its eight optional items
+> **Status.** Every mandatory item of the assessment brief is implemented, and seven of its eight optional items
 > are complete; the brief-by-brief mapping with evidence is in [Assessment brief coverage](#assessment-brief-coverage).
 > A FastAPI backend serves a frozen, calibrated scikit-learn model with SQLite history; a React frontend offers
 > single and batch upload, results with regional maps and per-image sensitivity, history and a model page; Docker
@@ -51,8 +51,10 @@ upload → size and format checks → strict decode → canonical image (long si
 - **Batch analysis**: up to 10 images per request (`POST /api/v1/analyze/batch` and the Batch page). Each file
   is analysed and stored on its own, and a failed file does not stop the others.
 - **Regional maps**: per-tile sharpness, brightness, clipping and noise on a 4 × 4 grid, shaded over the image,
-  with tiles beyond clean-training thresholds marked "unusual". Measurements only, not a learned localisation
-  ([docs/regional-maps.md](docs/regional-maps.md)).
+  with tiles beyond clean-training thresholds marked "unusual". Measurements, not a learned localisation. On
+  synthetic local defects the map's most extreme tile falls inside the damaged patch in 61–100 % of images
+  (chance 6–25 %); the "unusual" flags never misplace a patch but catch only 0–42 % of them
+  ([docs/regional-maps.md](docs/regional-maps.md) §3a).
 
 ## Results
 
@@ -213,7 +215,7 @@ Every item of the original brief, with its evidence: [docs/assessment-traceabili
 | §10 Explainability | evidence, sensitivity, regional maps | PASS |
 | §11–12 Docker, env vars, health, model loading, submission items | `compose.yaml`, `docs/deployment.md` | PASS |
 | §13 Optional: batch, calibration, versioning, tests, concurrency, monitoring | | PASS |
-| §13 Optional: heatmaps / localisation | regional maps | PARTIAL: localisation accuracy not measured |
+| §13 Optional: heatmaps / localisation | regional maps; `ml/reports/localization.md` | PASS (measured on synthetic local defects) |
 | §13 Optional: CI/CD | `.github/workflows/ci.yml` | PARTIAL: not yet run on GitHub |
 
 ## Documentation

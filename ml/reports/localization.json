@@ -1,0 +1,304 @@
+{
+  "builder": "python backend/scripts/localization_eval.py",
+  "split": "validation",
+  "test_split_used": false,
+  "sources": 90,
+  "grid": 4,
+  "seed": 20261206,
+  "damage_level": 20,
+  "damaged_tile_share": 0.25,
+  "clean_images_with_any_flag": 0.0,
+  "patches": {
+    "blur | moderate | 1 tile": {
+      "defect": "blur",
+      "strength": "moderate",
+      "size": "1 tile",
+      "n": 90,
+      "rules": [
+        "low_detail"
+      ],
+      "chance_pointing": 0.0625,
+      "hit_rate": 0.0444,
+      "any_related_flag_rate": 0.0444,
+      "tile_recall": 0.0444,
+      "outside_flag_rate": 0.0,
+      "outside_flag_rate_without_patch": 0.0,
+      "map_pointing": 0.9444
+    },
+    "blur | moderate | 2x2 tiles": {
+      "defect": "blur",
+      "strength": "moderate",
+      "size": "2x2 tiles",
+      "n": 90,
+      "rules": [
+        "low_detail"
+      ],
+      "chance_pointing": 0.25,
+      "hit_rate": 0.1222,
+      "any_related_flag_rate": 0.1222,
+      "tile_recall": 0.0444,
+      "outside_flag_rate": 0.0,
+      "outside_flag_rate_without_patch": 0.0,
+      "map_pointing": 0.9667
+    },
+    "blur | severe | 1 tile": {
+      "defect": "blur",
+      "strength": "severe",
+      "size": "1 tile",
+      "n": 90,
+      "rules": [
+        "low_detail"
+      ],
+      "chance_pointing": 0.0625,
+      "hit_rate": 0.1222,
+      "any_related_flag_rate": 0.1222,
+      "tile_recall": 0.1222,
+      "outside_flag_rate": 0.0,
+      "outside_flag_rate_without_patch": 0.0,
+      "map_pointing": 0.9889
+    },
+    "blur | severe | 2x2 tiles": {
+      "defect": "blur",
+      "strength": "severe",
+      "size": "2x2 tiles",
+      "n": 90,
+      "rules": [
+        "low_detail"
+      ],
+      "chance_pointing": 0.25,
+      "hit_rate": 0.2444,
+      "any_related_flag_rate": 0.2444,
+      "tile_recall": 0.1306,
+      "outside_flag_rate": 0.0,
+      "outside_flag_rate_without_patch": 0.0,
+      "map_pointing": 1.0
+    },
+    "underexposure | moderate | 1 tile": {
+      "defect": "underexposure",
+      "strength": "moderate",
+      "size": "1 tile",
+      "n": 90,
+      "rules": [
+        "dark_region",
+        "crushed_shadows"
+      ],
+      "chance_pointing": 0.0625,
+      "hit_rate": 0.0444,
+      "any_related_flag_rate": 0.0444,
+      "tile_recall": 0.0444,
+      "outside_flag_rate": 0.0,
+      "outside_flag_rate_without_patch": 0.0,
+      "map_pointing": 0.6444
+    },
+    "underexposure | moderate | 2x2 tiles": {
+      "defect": "underexposure",
+      "strength": "moderate",
+      "size": "2x2 tiles",
+      "n": 90,
+      "rules": [
+        "dark_region",
+        "crushed_shadows"
+      ],
+      "chance_pointing": 0.25,
+      "hit_rate": 0.0556,
+      "any_related_flag_rate": 0.0556,
+      "tile_recall": 0.0167,
+      "outside_flag_rate": 0.0,
+      "outside_flag_rate_without_patch": 0.0,
+      "map_pointing": 0.8778
+    },
+    "underexposure | severe | 1 tile": {
+      "defect": "underexposure",
+      "strength": "severe",
+      "size": "1 tile",
+      "n": 90,
+      "rules": [
+        "dark_region",
+        "crushed_shadows"
+      ],
+      "chance_pointing": 0.0625,
+      "hit_rate": 0.0889,
+      "any_related_flag_rate": 0.0889,
+      "tile_recall": 0.0889,
+      "outside_flag_rate": 0.0,
+      "outside_flag_rate_without_patch": 0.0,
+      "map_pointing": 0.8556
+    },
+    "underexposure | severe | 2x2 tiles": {
+      "defect": "underexposure",
+      "strength": "severe",
+      "size": "2x2 tiles",
+      "n": 90,
+      "rules": [
+        "dark_region",
+        "crushed_shadows"
+      ],
+      "chance_pointing": 0.25,
+      "hit_rate": 0.1667,
+      "any_related_flag_rate": 0.1667,
+      "tile_recall": 0.0889,
+      "outside_flag_rate": 0.0,
+      "outside_flag_rate_without_patch": 0.0,
+      "map_pointing": 0.9556
+    },
+    "overexposure | moderate | 1 tile": {
+      "defect": "overexposure",
+      "strength": "moderate",
+      "size": "1 tile",
+      "n": 90,
+      "rules": [
+        "bright_region",
+        "clipped_highlights"
+      ],
+      "chance_pointing": 0.0625,
+      "hit_rate": 0.0889,
+      "any_related_flag_rate": 0.0889,
+      "tile_recall": 0.1222,
+      "outside_flag_rate": 0.0,
+      "outside_flag_rate_without_patch": 0.0,
+      "map_pointing": 0.6111
+    },
+    "overexposure | moderate | 2x2 tiles": {
+      "defect": "overexposure",
+      "strength": "moderate",
+      "size": "2x2 tiles",
+      "n": 90,
+      "rules": [
+        "bright_region",
+        "clipped_highlights"
+      ],
+      "chance_pointing": 0.25,
+      "hit_rate": 0.1889,
+      "any_related_flag_rate": 0.1889,
+      "tile_recall": 0.1444,
+      "outside_flag_rate": 0.0,
+      "outside_flag_rate_without_patch": 0.0,
+      "map_pointing": 0.8444
+    },
+    "overexposure | severe | 1 tile": {
+      "defect": "overexposure",
+      "strength": "severe",
+      "size": "1 tile",
+      "n": 90,
+      "rules": [
+        "bright_region",
+        "clipped_highlights"
+      ],
+      "chance_pointing": 0.0625,
+      "hit_rate": 0.2444,
+      "any_related_flag_rate": 0.2444,
+      "tile_recall": 0.3667,
+      "outside_flag_rate": 0.0,
+      "outside_flag_rate_without_patch": 0.0,
+      "map_pointing": 0.8556
+    },
+    "overexposure | severe | 2x2 tiles": {
+      "defect": "overexposure",
+      "strength": "severe",
+      "size": "2x2 tiles",
+      "n": 90,
+      "rules": [
+        "bright_region",
+        "clipped_highlights"
+      ],
+      "chance_pointing": 0.25,
+      "hit_rate": 0.4222,
+      "any_related_flag_rate": 0.4222,
+      "tile_recall": 0.3167,
+      "outside_flag_rate": 0.0,
+      "outside_flag_rate_without_patch": 0.0,
+      "map_pointing": 0.9556
+    },
+    "noise | moderate | 1 tile": {
+      "defect": "noise",
+      "strength": "moderate",
+      "size": "1 tile",
+      "n": 90,
+      "rules": [
+        "noisy_region"
+      ],
+      "chance_pointing": 0.0625,
+      "hit_rate": 0.0,
+      "any_related_flag_rate": 0.0,
+      "tile_recall": 0.0,
+      "outside_flag_rate": 0.0,
+      "outside_flag_rate_without_patch": 0.0,
+      "map_pointing": 0.7556
+    },
+    "noise | moderate | 2x2 tiles": {
+      "defect": "noise",
+      "strength": "moderate",
+      "size": "2x2 tiles",
+      "n": 90,
+      "rules": [
+        "noisy_region"
+      ],
+      "chance_pointing": 0.25,
+      "hit_rate": 0.0,
+      "any_related_flag_rate": 0.0,
+      "tile_recall": 0.0,
+      "outside_flag_rate": 0.0,
+      "outside_flag_rate_without_patch": 0.0,
+      "map_pointing": 0.8111
+    },
+    "noise | severe | 1 tile": {
+      "defect": "noise",
+      "strength": "severe",
+      "size": "1 tile",
+      "n": 90,
+      "rules": [
+        "noisy_region"
+      ],
+      "chance_pointing": 0.0625,
+      "hit_rate": 0.0,
+      "any_related_flag_rate": 0.0,
+      "tile_recall": 0.0,
+      "outside_flag_rate": 0.0,
+      "outside_flag_rate_without_patch": 0.0,
+      "map_pointing": 0.9444
+    },
+    "noise | severe | 2x2 tiles": {
+      "defect": "noise",
+      "strength": "severe",
+      "size": "2x2 tiles",
+      "n": 90,
+      "rules": [
+        "noisy_region"
+      ],
+      "chance_pointing": 0.25,
+      "hit_rate": 0.0,
+      "any_related_flag_rate": 0.0,
+      "tile_recall": 0.0,
+      "outside_flag_rate": 0.0,
+      "outside_flag_rate_without_patch": 0.0,
+      "map_pointing": 0.9444
+    }
+  },
+  "corruption": {
+    "band_loss": {
+      "n": 20,
+      "mean_damaged_tiles": 8.35,
+      "hit_rate": 0.65,
+      "outside_flag_rate": 0.05
+    },
+    "block_shuffle": {
+      "n": 15,
+      "mean_damaged_tiles": 12.0,
+      "hit_rate": 0.0,
+      "outside_flag_rate": 0.0
+    },
+    "channel_dropout": {
+      "n": 21,
+      "mean_damaged_tiles": 6.0,
+      "hit_rate": 0.0,
+      "outside_flag_rate": 0.0
+    },
+    "jpeg_truncation": {
+      "n": 16,
+      "mean_damaged_tiles": 7.44,
+      "hit_rate": 0.8125,
+      "outside_flag_rate": 0.0
+    }
+  },
+  "corruption_without_damaged_tile": 17
+}
