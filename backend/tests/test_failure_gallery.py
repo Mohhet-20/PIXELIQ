@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import importlib.util
 import json
+import re
 from pathlib import Path
 from types import ModuleType
 from typing import Any
@@ -63,3 +64,25 @@ def test_counts_and_examples_are_consistent(gallery: dict[str, Any]) -> None:
 
 def test_markdown_report_is_current(gallery: dict[str, Any]) -> None:
     assert _script().report(gallery) == GALLERY.with_suffix(".md").read_text("utf-8")
+
+
+def test_failure_examples_page_shows_only_freely_licensed_sources(gallery: dict[str, Any]) -> None:
+    spec = importlib.util.spec_from_file_location("failure_examples", ROOT / "backend/scripts/failure_examples.py")
+    assert spec and spec.loader
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    sample = next(iter(next(iter(gallery["defects"].values()))["examples"]["false_positives"]))
+    source_id = sample["sample_id"].rsplit("-v", 1)[0]
+    for licence, kept in (("CC0", True), ("Public domain", True), ("CC BY-SA 4.0", False)):
+        sources = {s: {"license": "CC BY-SA 4.0"} for s in
+                   {e["sample_id"].rsplit("-v", 1)[0] for d in gallery["defects"].values()
+                    for entries in d["examples"].values() for e in entries}}
+        sources[source_id] = {"license": licence}
+        rows = module.free_examples(gallery, sources)
+        assert all(r["source"]["license"] in module.FREE_LICENCES for r in rows)
+        assert any(r["sample_id"] == sample["sample_id"] for r in rows) is kept
+
+    page = (ROOT / "docs/failure-examples.md").read_text("utf-8")
+    linked = re.findall(r"\(failure-examples/([^)]+\.jpg)\)", page)
+    assert linked and all((ROOT / "docs/failure-examples" / name).is_file() for name in linked)
+    assert "CC BY-SA" not in page

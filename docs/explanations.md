@@ -52,6 +52,12 @@ test split is not loaded. The script stops if its macro F1 differs from the vali
 release metadata (0.9416); it does not differ, so these are the frozen model's own predictions.
 `backend/tests/test_failure_gallery.py` checks the committed files without the dataset.
 
+**Thumbnails.** `backend/scripts/failure_examples.py` copies the gallery's examples whose source photograph is in
+the public domain or CC0 (10 of 69 examples, two sources) as small thumbnails into
+[`failure-examples.md`](failure-examples.md); the other sources (mostly CC BY-SA) are not redistributed. Five of
+the ten are variants of one source, a painted portrait: its brushwork has few sharp edges, so the blur head
+fires on every variant, including the undegraded one (91 % against a 49 % threshold).
+
 Validation took part in model selection, so these rates are optimistic. The locked test evaluation
 (`ml/reports/test_evaluation_2.md`, for the frozen model) is the better estimate; it discloses that the split
 was evaluated once before for an earlier bundle.

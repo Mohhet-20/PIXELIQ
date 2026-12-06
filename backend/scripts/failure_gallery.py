@@ -153,7 +153,7 @@ def _example_rows(entries: Sequence[Mapping[str, Any]]) -> list[str]:
         top_text = "—" if top is None else (f"`{top['feature']}` {top['value']} → {top['reference']}: "
                                              f"{top['change'] * 100:+.1f} pp")
         combined = "—" if e["sensitivity_all_evidence"] is None else f"{e['sensitivity_all_evidence'] * 100:+.1f} pp"
-        rows.append(f"| [{e['sample_id']}]({e['image']}) ({e['variant_kind']}) | {e['applied']} | "
+        rows.append(f"| `{e['sample_id']}` ({e['variant_kind']}) | {e['applied']} | "
                     f"{e['probability']:.1%} ({e['threshold']:.1%}) | {e['predicted_severity']} / "
                     f"{e['predicted_quality']} | {top_text} | {combined} |")
     return [*rows, ""]
@@ -175,7 +175,9 @@ def report(gallery: Mapping[str, Any]) -> str:
         "- *Most sensitive evidence*: the evidence feature whose replacement by its median in training images "
         "without the defect changes this image's probability most; *All evidence*: all replaced together. This "
         "is the model's response, not a cause in the image (`docs/explanations.md`).",
-        "- Image links point to `ml/datasets/`, which is generated locally and not committed.",
+        "- Sample ids name files in `ml/datasets/generated/validation/`, which is regenerated locally (README, "
+        "*Rebuilding the model*) and not committed. Thumbnails of the examples from public-domain and CC0 "
+        "sources are in `docs/failure-examples.md`.",
         "",
         "## Summary",
         "",
