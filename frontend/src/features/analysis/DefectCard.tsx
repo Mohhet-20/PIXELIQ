@@ -4,6 +4,7 @@ import { Badge, type Tone } from "../../components/ui/Badge";
 import { ProbabilityBar } from "../../components/ui/ProbabilityBar";
 import { DEFECT_NAMES, SEVERITY_NAMES, percent } from "../../lib/format";
 import { EvidenceRange } from "./EvidenceRange";
+import { SensitivityTable } from "./SensitivityTable";
 
 const SEVERITY_TONE: Record<SeverityLabel, Tone> = {
   none: "neutral",
@@ -99,6 +100,17 @@ export function DefectCard({ defect }: { defect: DefectResult }) {
             ))}
           </div>
         </details>
+
+        {defect.sensitivity ? (
+          <details>
+            <summary className="cursor-pointer text-sm font-medium text-accent">
+              Sensitivity to the evidence
+            </summary>
+            <div className="mt-3">
+              <SensitivityTable sensitivity={defect.sensitivity} probability={presence.probability} />
+            </div>
+          </details>
+        ) : null}
 
         <details>
           <summary className="cursor-pointer text-sm font-medium text-accent">Known limitations</summary>

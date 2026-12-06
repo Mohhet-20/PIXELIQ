@@ -1,6 +1,6 @@
 {
-  "id": "19bb4b7b-82c0-4b97-9e7f-3ddb4590af5a",
-  "created_at": "2026-12-06T07:18:42.691984Z",
+  "id": "7c5858e1-5b93-47dd-b0d3-eb4fd076ee58",
+  "created_at": "2026-12-06T07:26:27.406819Z",
   "status": "completed",
   "image": {
     "filename": "noise.png",
@@ -147,6 +147,92 @@
           }
         }
       ],
+      "sensitivity": {
+        "source": "ml_model",
+        "method": "Each evidence measurement is replaced, one at a time and then all together, by its median in training images without this defect; the presence model is run again with every other measurement unchanged.",
+        "note": "Shows how the model's output responds to these measurements for this image. It is not a cause in the image: measurements are correlated, and a modified set of measurements may not correspond to any real image.",
+        "single": [
+          {
+            "features": [
+              "sharp_gradient_p99"
+            ],
+            "values": [
+              62.81300683483982
+            ],
+            "reference_values": [
+              52.6187
+            ],
+            "probability": 0.29411764705882354,
+            "change": 0.1248868778280543,
+            "detected": false
+          },
+          {
+            "features": [
+              "sharp_tile_max"
+            ],
+            "values": [
+              49063.26303047567
+            ],
+            "reference_values": [
+              4624.38
+            ],
+            "probability": 0.28125,
+            "change": 0.11201923076923076,
+            "detected": false
+          },
+          {
+            "features": [
+              "sharp_multiscale_ratio"
+            ],
+            "values": [
+              3.986312859616527
+            ],
+            "reference_values": [
+              1.17631
+            ],
+            "probability": 0.015384615384615385,
+            "change": -0.15384615384615385,
+            "detected": false
+          },
+          {
+            "features": [
+              "noise_impulse_fraction"
+            ],
+            "values": [
+              0.023209889729817707
+            ],
+            "reference_values": [
+              0.000111525
+            ],
+            "probability": 0.16923076923076924,
+            "change": 0.0,
+            "detected": false
+          }
+        ],
+        "combined": {
+          "features": [
+            "sharp_gradient_p99",
+            "sharp_tile_max",
+            "sharp_multiscale_ratio",
+            "noise_impulse_fraction"
+          ],
+          "values": [
+            62.81300683483982,
+            49063.26303047567,
+            3.986312859616527,
+            0.023209889729817707
+          ],
+          "reference_values": [
+            52.6187,
+            4624.38,
+            1.17631,
+            0.000111525
+          ],
+          "probability": 0.16923076923076924,
+          "change": 0.0,
+          "detected": false
+        }
+      },
       "limitations": [
         "Sharpness is measured globally: shallow depth of field, smooth subjects or deliberately soft images can read as blur.",
         "On the synthetic test split, motion blur was detected less often (recall 0.86) than Gaussian or defocus blur (1.00).",
@@ -203,6 +289,28 @@
           }
         }
       ],
+      "sensitivity": {
+        "source": "ml_model",
+        "method": "Each evidence measurement is replaced, one at a time and then all together, by its median in training images without this defect; the presence model is run again with every other measurement unchanged.",
+        "note": "Shows how the model's output responds to these measurements for this image. It is not a cause in the image: measurements are correlated, and a modified set of measurements may not correspond to any real image.",
+        "single": [
+          {
+            "features": [
+              "hist_occupied_fraction"
+            ],
+            "values": [
+              0.99609375
+            ],
+            "reference_values": [
+              0.992188
+            ],
+            "probability": 0.0,
+            "change": 0.0,
+            "detected": false
+          }
+        ],
+        "combined": null
+      },
       "limitations": [
         "Training photographs were screened to be well exposed; intentionally dark (low-key) photographs are likely to be flagged."
       ]
@@ -257,6 +365,28 @@
           }
         }
       ],
+      "sensitivity": {
+        "source": "ml_model",
+        "method": "Each evidence measurement is replaced, one at a time and then all together, by its median in training images without this defect; the presence model is run again with every other measurement unchanged.",
+        "note": "Shows how the model's output responds to these measurements for this image. It is not a cause in the image: measurements are correlated, and a modified set of measurements may not correspond to any real image.",
+        "single": [
+          {
+            "features": [
+              "exposure_highlight_clip_fraction"
+            ],
+            "values": [
+              0.034854888916015625
+            ],
+            "reference_values": [
+              0.000694155
+            ],
+            "probability": 0.0,
+            "change": -0.012711864406779662,
+            "detected": false
+          }
+        ],
+        "combined": null
+      },
       "limitations": [
         "Training photographs were screened to be well exposed; intentionally bright (high-key) photographs are likely to be flagged. The head fired on 7 % of benign test images.",
         "Overexposure severity is weak for mild and moderate levels (test F1 0.49 and 0.44)."
@@ -354,6 +484,75 @@
           }
         }
       ],
+      "sensitivity": {
+        "source": "ml_model",
+        "method": "Each evidence measurement is replaced, one at a time and then all together, by its median in training images without this defect; the presence model is run again with every other measurement unchanged.",
+        "note": "Shows how the model's output responds to these measurements for this image. It is not a cause in the image: measurements are correlated, and a modified set of measurements may not correspond to any real image.",
+        "single": [
+          {
+            "features": [
+              "noise_chroma_sigma_flat"
+            ],
+            "values": [
+              67.30131440752042
+            ],
+            "reference_values": [
+              0.0601403
+            ],
+            "probability": 0.19130434782608696,
+            "change": -0.808695652173913,
+            "detected": false
+          },
+          {
+            "features": [
+              "noise_sigma_flat_p10"
+            ],
+            "values": [
+              44.54816202275927
+            ],
+            "reference_values": [
+              0.196314
+            ],
+            "probability": 0.8076923076923077,
+            "change": -0.1923076923076923,
+            "detected": true
+          },
+          {
+            "features": [
+              "noise_impulse_fraction"
+            ],
+            "values": [
+              0.023209889729817707
+            ],
+            "reference_values": [
+              3.17891e-05
+            ],
+            "probability": 1.0,
+            "change": 0.0,
+            "detected": true
+          }
+        ],
+        "combined": {
+          "features": [
+            "noise_chroma_sigma_flat",
+            "noise_sigma_flat_p10",
+            "noise_impulse_fraction"
+          ],
+          "values": [
+            67.30131440752042,
+            44.54816202275927,
+            0.023209889729817707
+          ],
+          "reference_values": [
+            0.0601403,
+            0.196314,
+            3.17891e-05
+          ],
+          "probability": 0.0022172949002217295,
+          "change": -0.9977827050997783,
+          "detected": false
+        }
+      },
       "limitations": [
         "Noise is estimated in flat areas; fine texture can raise the estimate.",
         "The noise head fired on 11 % of JPEG-compressed test images that had no added noise."
@@ -430,6 +629,58 @@
           }
         }
       ],
+      "sensitivity": {
+        "source": "ml_model",
+        "method": "Each evidence measurement is replaced, one at a time and then all together, by its median in training images without this defect; the presence model is run again with every other measurement unchanged.",
+        "note": "Shows how the model's output responds to these measurements for this image. It is not a cause in the image: measurements are correlated, and a modified set of measurements may not correspond to any real image.",
+        "single": [
+          {
+            "features": [
+              "compression_blockiness_mean"
+            ],
+            "values": [
+              1.0032986210319161
+            ],
+            "reference_values": [
+              1.05657
+            ],
+            "probability": 0.057692307692307696,
+            "change": 0.0,
+            "detected": false
+          },
+          {
+            "features": [
+              "noise_chroma_sigma_flat"
+            ],
+            "values": [
+              67.30131440752042
+            ],
+            "reference_values": [
+              0.17649
+            ],
+            "probability": 0.07692307692307693,
+            "change": 0.019230769230769232,
+            "detected": false
+          }
+        ],
+        "combined": {
+          "features": [
+            "compression_blockiness_mean",
+            "noise_chroma_sigma_flat"
+          ],
+          "values": [
+            1.0032986210319161,
+            67.30131440752042
+          ],
+          "reference_values": [
+            1.05657,
+            0.17649
+          ],
+          "probability": 0.07692307692307693,
+          "change": 0.019230769230769232,
+          "detected": false
+        }
+      },
       "limitations": [
         "Blockiness measures structure on an 8-pixel grid; it is evidence of block artifacts, not proof that the file was JPEG-compressed.",
         "Training covered JPEG quality 3-45 (compressed) and 88 or above (labelled none); qualities 46-87 never occurred, so behaviour on moderate compression is unknown."
@@ -548,6 +799,92 @@
           }
         }
       ],
+      "sensitivity": {
+        "source": "ml_model",
+        "method": "Each evidence measurement is replaced, one at a time and then all together, by its median in training images without this defect; the presence model is run again with every other measurement unchanged.",
+        "note": "Shows how the model's output responds to these measurements for this image. It is not a cause in the image: measurements are correlated, and a modified set of measurements may not correspond to any real image.",
+        "single": [
+          {
+            "features": [
+              "corrupt_dead_channel_fraction"
+            ],
+            "values": [
+              0.011258443196614584
+            ],
+            "reference_values": [
+              0.000243604
+            ],
+            "probability": 0.014184397163120567,
+            "change": -0.007554733271662041,
+            "detected": false
+          },
+          {
+            "features": [
+              "corrupt_longest_uniform_run"
+            ],
+            "values": [
+              0.0
+            ],
+            "reference_values": [
+              0.0
+            ],
+            "probability": 0.021739130434782608,
+            "change": 0.0,
+            "detected": false
+          },
+          {
+            "features": [
+              "corrupt_row_activity_jump_ratio"
+            ],
+            "values": [
+              0.10748873569910379
+            ],
+            "reference_values": [
+              0.263103
+            ],
+            "probability": 0.0958904109589041,
+            "change": 0.0741512805241215,
+            "detected": false
+          },
+          {
+            "features": [
+              "compression_blockiness_h"
+            ],
+            "values": [
+              1.003613350615
+            ],
+            "reference_values": [
+              1.09131
+            ],
+            "probability": 0.021739130434782608,
+            "change": 0.0,
+            "detected": false
+          }
+        ],
+        "combined": {
+          "features": [
+            "corrupt_dead_channel_fraction",
+            "corrupt_longest_uniform_run",
+            "corrupt_row_activity_jump_ratio",
+            "compression_blockiness_h"
+          ],
+          "values": [
+            0.011258443196614584,
+            0.0,
+            0.10748873569910379,
+            1.003613350615
+          ],
+          "reference_values": [
+            0.000243604,
+            0.0,
+            0.263103,
+            1.09131
+          ],
+          "probability": 0.0958904109589041,
+          "change": 0.0741512805241215,
+          "detected": false
+        }
+      },
       "limitations": [
         "Corruption measurements react to natural content such as smooth skies, water, horizons and facades. The head fired on 2 % of clean test images and 8 % of clean validation images.",
         "Block-shuffle damage was the hardest case (test recall 0.68)."
@@ -1800,18 +2137,19 @@
     "severity_model": "hist_gradient_boosting multiclass (uncalibrated)",
     "quality_model": "hist_gradient_boosting (calibration: sigmoid)"
   },
-  "processing_time_ms": 616.065,
+  "processing_time_ms": 636.918,
   "timings_ms": {
-    "preprocess": 21.108,
-    "sharpness": 141.949,
-    "exposure": 51.553,
-    "contrast": 20.867,
-    "noise": 85.283,
-    "compression": 11.284,
-    "corruption": 26.573,
-    "color": 23.051,
-    "total": 386.785,
-    "inference": 184.448,
-    "regional": 41.565
+    "preprocess": 20.347,
+    "sharpness": 139.971,
+    "exposure": 54.254,
+    "contrast": 24.43,
+    "noise": 78.016,
+    "compression": 17.781,
+    "corruption": 31.263,
+    "color": 14.412,
+    "total": 391.093,
+    "inference": 164.404,
+    "sensitivity": 35.029,
+    "regional": 42.943
   }
 }

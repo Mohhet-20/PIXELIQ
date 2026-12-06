@@ -1,0 +1,1707 @@
+{
+  "builder": "python backend/scripts/failure_gallery.py",
+  "macro_f1": 0.941576,
+  "macro_f1_matches_release_metadata": true,
+  "model_version": "pixeliq-hist_gradient_boosting-20261205-1201ad5d",
+  "model_sha256": "275dd294ccaf23cea633be7f288ea33a22b64f4a2c62b213981de835942030bb",
+  "split": "validation",
+  "test_split_used": false,
+  "n": 989,
+  "uncertain_margin": 0.1,
+  "examples_per_category": 5,
+  "defects": {
+    "blur": {
+      "threshold": 0.4911,
+      "n": 989,
+      "positives": 237,
+      "true_positives": 219,
+      "false_positives": 14,
+      "false_negatives": 18,
+      "uncertain": 23,
+      "uncertain_wrong": 10,
+      "precision": 0.9399,
+      "recall": 0.9241,
+      "missed_by_true_severity": {
+        "mild": {
+          "positives": 43,
+          "missed": 3
+        },
+        "moderate": {
+          "positives": 92,
+          "missed": 7
+        },
+        "severe": {
+          "positives": 102,
+          "missed": 8
+        }
+      },
+      "false_positives_by_other_degradation": {
+        "compression": 4,
+        "noise + underexposure": 4,
+        "noise": 3,
+        "no other degradation": 1,
+        "underexposure": 1,
+        "overexposure": 1
+      },
+      "false_negatives_by_other_degradation": {
+        "noise": 7,
+        "compression + noise": 5,
+        "compression + overexposure": 2,
+        "compression": 2,
+        "no other degradation": 1,
+        "noise + underexposure": 1
+      },
+      "errors_by_source_image": {
+        "src_b1d997f2f5520809": 7,
+        "src_2a71282e4c2501d2": 2,
+        "src_451fcba9e815ab7d": 2
+      },
+      "examples": {
+        "false_positives": [
+          {
+            "sample_id": "src_b1d997f2f5520809-v05",
+            "image": "../datasets/generated/validation/src_b1d997f2f5520809-v05.png",
+            "variant_kind": "single",
+            "applied": "gaussian_noise (sigma 11.7601; noise moderate)",
+            "labels": {
+              "noise": 2
+            },
+            "probability": 0.9902,
+            "threshold": 0.4911,
+            "predicted_severity": "severe",
+            "predicted_quality": "DEFECTIVE",
+            "sensitivity_all_evidence": -0.5344,
+            "most_sensitive_feature": {
+              "feature": "sharp_gradient_p99",
+              "value": 15.464,
+              "reference": 52.6187,
+              "change": -0.1481
+            }
+          },
+          {
+            "sample_id": "src_b1d997f2f5520809-v04",
+            "image": "../datasets/generated/validation/src_b1d997f2f5520809-v04.png",
+            "variant_kind": "single",
+            "applied": "overexpose (stops 0.7425; overexposure mild)",
+            "labels": {
+              "overexposure": 1
+            },
+            "probability": 0.9167,
+            "threshold": 0.4911,
+            "predicted_severity": "moderate",
+            "predicted_quality": "DEGRADED",
+            "sensitivity_all_evidence": -0.9013,
+            "most_sensitive_feature": {
+              "feature": "noise_impulse_fraction",
+              "value": 0.0,
+              "reference": 0.0001,
+              "change": -0.3904
+            }
+          },
+          {
+            "sample_id": "src_b1d997f2f5520809-v00",
+            "image": "../datasets/generated/validation/src_b1d997f2f5520809-v00.png",
+            "variant_kind": "clean",
+            "applied": "none (clean variant)",
+            "labels": {},
+            "probability": 0.913,
+            "threshold": 0.4911,
+            "predicted_severity": "severe",
+            "predicted_quality": "ACCEPTABLE",
+            "sensitivity_all_evidence": -0.9058,
+            "most_sensitive_feature": {
+              "feature": "noise_impulse_fraction",
+              "value": 0.0,
+              "reference": 0.0001,
+              "change": -0.4572
+            }
+          },
+          {
+            "sample_id": "src_b1d997f2f5520809-v03",
+            "image": "../datasets/generated/validation/src_b1d997f2f5520809-v03.png",
+            "variant_kind": "single",
+            "applied": "underexpose (stops 3.5677; underexposure severe)",
+            "labels": {
+              "underexposure": 3
+            },
+            "probability": 0.913,
+            "threshold": 0.4911,
+            "predicted_severity": "moderate",
+            "predicted_quality": "DEFECTIVE",
+            "sensitivity_all_evidence": -0.7438,
+            "most_sensitive_feature": {
+              "feature": "noise_impulse_fraction",
+              "value": 0.0,
+              "reference": 0.0001,
+              "change": -0.2944
+            }
+          },
+          {
+            "sample_id": "src_b1d997f2f5520809-v06",
+            "image": "../datasets/generated/validation/src_b1d997f2f5520809-v06.png",
+            "variant_kind": "single",
+            "applied": "jpeg_compression (quality 38; compression mild)",
+            "labels": {
+              "compression": 1
+            },
+            "probability": 0.913,
+            "threshold": 0.4911,
+            "predicted_severity": "moderate",
+            "predicted_quality": "DEGRADED",
+            "sensitivity_all_evidence": -0.8977,
+            "most_sensitive_feature": {
+              "feature": "sharp_tile_max",
+              "value": 145.0825,
+              "reference": 4624.38,
+              "change": -0.4964
+            }
+          }
+        ],
+        "false_negatives": [
+          {
+            "sample_id": "src_312b47847ea1dfbf-v10",
+            "image": "../datasets/generated/validation/src_312b47847ea1dfbf-v10.png",
+            "variant_kind": "compound",
+            "applied": "motion_blur (angle_deg 94.82, length 31; blur severe); salt_pepper_noise (density 0.0735; noise severe); jpeg_compression (quality 26; compression moderate)",
+            "labels": {
+              "blur": 3,
+              "compression": 2,
+              "noise": 3
+            },
+            "probability": 0.0,
+            "threshold": 0.4911,
+            "predicted_severity": "none",
+            "predicted_quality": "DEFECTIVE",
+            "sensitivity_all_evidence": 0.0,
+            "most_sensitive_feature": {
+              "feature": "sharp_gradient_p99",
+              "value": 68.8769,
+              "reference": 52.6187,
+              "change": 0.0072
+            }
+          },
+          {
+            "sample_id": "src_134b6c3fecc5cf41-v02",
+            "image": "../datasets/generated/validation/src_134b6c3fecc5cf41-v02.png",
+            "variant_kind": "single",
+            "applied": "motion_blur (angle_deg 91.42, length 5; blur mild)",
+            "labels": {
+              "blur": 1
+            },
+            "probability": 0.0072,
+            "threshold": 0.4911,
+            "predicted_severity": "none",
+            "predicted_quality": "DEGRADED",
+            "sensitivity_all_evidence": -0.0072,
+            "most_sensitive_feature": {
+              "feature": "sharp_gradient_p99",
+              "value": 32.4849,
+              "reference": 52.6187,
+              "change": -0.0072
+            }
+          },
+          {
+            "sample_id": "src_66772aac3c162690-v10",
+            "image": "../datasets/generated/validation/src_66772aac3c162690-v10.png",
+            "variant_kind": "compound",
+            "applied": "defocus_blur (radius 7; blur severe); salt_pepper_noise (density 0.0228; noise severe); jpeg_compression (quality 11; compression severe)",
+            "labels": {
+              "blur": 3,
+              "compression": 3,
+              "noise": 3
+            },
+            "probability": 0.0072,
+            "threshold": 0.4911,
+            "predicted_severity": "none",
+            "predicted_quality": "DEFECTIVE",
+            "sensitivity_all_evidence": -0.0072,
+            "most_sensitive_feature": {
+              "feature": "sharp_gradient_p99",
+              "value": 34.4692,
+              "reference": 52.6187,
+              "change": -0.0072
+            }
+          },
+          {
+            "sample_id": "src_34840c47e0808ce2-v10",
+            "image": "../datasets/generated/validation/src_34840c47e0808ce2-v10.png",
+            "variant_kind": "compound",
+            "applied": "gaussian_blur (sigma 6.999; blur severe); salt_pepper_noise (density 0.0244; noise severe); jpeg_compression (quality 12; compression severe)",
+            "labels": {
+              "blur": 3,
+              "compression": 3,
+              "noise": 3
+            },
+            "probability": 0.1692,
+            "threshold": 0.4911,
+            "predicted_severity": "none",
+            "predicted_quality": "DEFECTIVE",
+            "sensitivity_all_evidence": -0.1692,
+            "most_sensitive_feature": {
+              "feature": "sharp_gradient_p99",
+              "value": 34.8986,
+              "reference": 52.6187,
+              "change": -0.162
+            }
+          },
+          {
+            "sample_id": "src_512beae7c8458e78-v08",
+            "image": "../datasets/generated/validation/src_512beae7c8458e78-v08.png",
+            "variant_kind": "pair",
+            "applied": "gaussian_blur (sigma 4.2704; blur severe); salt_pepper_noise (density 0.0166; noise moderate)",
+            "labels": {
+              "blur": 3,
+              "noise": 2
+            },
+            "probability": 0.2812,
+            "threshold": 0.4911,
+            "predicted_severity": "none",
+            "predicted_quality": "DEFECTIVE",
+            "sensitivity_all_evidence": -0.2741,
+            "most_sensitive_feature": {
+              "feature": "sharp_multiscale_ratio",
+              "value": 5.1317,
+              "reference": 1.1763,
+              "change": -0.2741
+            }
+          }
+        ],
+        "uncertain": [
+          {
+            "sample_id": "src_a31cef6c58849143-v10",
+            "image": "../datasets/generated/validation/src_a31cef6c58849143-v10.png",
+            "variant_kind": "compound",
+            "applied": "motion_blur (angle_deg 52.89, length 19; blur severe); underexpose (stops 2.9258; underexposure severe); gaussian_noise (sigma 22.8505; noise severe)",
+            "labels": {
+              "blur": 3,
+              "noise": 3,
+              "underexposure": 3
+            },
+            "probability": 0.5263,
+            "threshold": 0.4911,
+            "predicted_severity": "moderate",
+            "predicted_quality": "DEFECTIVE",
+            "sensitivity_all_evidence": -0.5191,
+            "most_sensitive_feature": {
+              "feature": "sharp_gradient_p99",
+              "value": 18.6901,
+              "reference": 52.6187,
+              "change": -0.3571
+            }
+          },
+          {
+            "sample_id": "src_bd8cddf55bf8f94f-v08",
+            "image": "../datasets/generated/validation/src_bd8cddf55bf8f94f-v08.png",
+            "variant_kind": "pair",
+            "applied": "motion_blur (angle_deg 142.32, length 5; blur mild); jpeg_compression (quality 22; compression moderate)",
+            "labels": {
+              "blur": 1,
+              "compression": 2
+            },
+            "probability": 0.5263,
+            "threshold": 0.4911,
+            "predicted_severity": "mild",
+            "predicted_quality": "DEGRADED",
+            "sensitivity_all_evidence": -0.5263,
+            "most_sensitive_feature": {
+              "feature": "sharp_multiscale_ratio",
+              "value": 0.2552,
+              "reference": 1.1763,
+              "change": -0.5191
+            }
+          },
+          {
+            "sample_id": "src_e1cb40fb58c381e2-v08",
+            "image": "../datasets/generated/validation/src_e1cb40fb58c381e2-v08.png",
+            "variant_kind": "pair",
+            "applied": "underexpose (stops 2.0796; underexposure moderate); salt_pepper_noise (density 0.0062; noise moderate)",
+            "labels": {
+              "noise": 2,
+              "underexposure": 2
+            },
+            "probability": 0.5263,
+            "threshold": 0.4911,
+            "predicted_severity": "none",
+            "predicted_quality": "DEGRADED",
+            "sensitivity_all_evidence": -0.3571,
+            "most_sensitive_feature": {
+              "feature": "noise_impulse_fraction",
+              "value": 0.0052,
+              "reference": 0.0001,
+              "change": -0.2186
+            }
+          },
+          {
+            "sample_id": "src_18bd27a0618f5b88-v09",
+            "image": "../datasets/generated/validation/src_18bd27a0618f5b88-v09.png",
+            "variant_kind": "pair",
+            "applied": "motion_blur (angle_deg 75.97, length 19; blur severe); salt_pepper_noise (density 0.0053; noise mild)",
+            "labels": {
+              "blur": 3,
+              "noise": 1
+            },
+            "probability": 0.4559,
+            "threshold": 0.4911,
+            "predicted_severity": "none",
+            "predicted_quality": "DEGRADED",
+            "sensitivity_all_evidence": -0.4487,
+            "most_sensitive_feature": {
+              "feature": "noise_impulse_fraction",
+              "value": 0.005,
+              "reference": 0.0001,
+              "change": -0.2867
+            }
+          },
+          {
+            "sample_id": "src_376ac7ffcb7a0e34-v09",
+            "image": "../datasets/generated/validation/src_376ac7ffcb7a0e34-v09.png",
+            "variant_kind": "pair",
+            "applied": "gaussian_noise (sigma 37.7614; noise severe); jpeg_compression (quality 16; compression moderate)",
+            "labels": {
+              "compression": 2,
+              "noise": 3
+            },
+            "probability": 0.4559,
+            "threshold": 0.4911,
+            "predicted_severity": "none",
+            "predicted_quality": "DEFECTIVE",
+            "sensitivity_all_evidence": 0.0,
+            "most_sensitive_feature": {
+              "feature": "sharp_gradient_p99",
+              "value": 54.1302,
+              "reference": 52.6187,
+              "change": 0.0
+            }
+          }
+        ]
+      }
+    },
+    "underexposure": {
+      "threshold": 0.4394,
+      "n": 989,
+      "positives": 176,
+      "true_positives": 173,
+      "false_positives": 6,
+      "false_negatives": 3,
+      "uncertain": 0,
+      "uncertain_wrong": 0,
+      "precision": 0.9665,
+      "recall": 0.983,
+      "missed_by_true_severity": {
+        "mild": {
+          "positives": 54,
+          "missed": 3
+        },
+        "moderate": {
+          "positives": 66,
+          "missed": 0
+        },
+        "severe": {
+          "positives": 56,
+          "missed": 0
+        }
+      },
+      "false_positives_by_other_degradation": {
+        "corruption": 2,
+        "blur": 2,
+        "blur + compression + noise": 1,
+        "blur + noise": 1
+      },
+      "false_negatives_by_other_degradation": {
+        "noise": 3
+      },
+      "errors_by_source_image": {
+        "src_f17919acd00d6b58": 2,
+        "src_134b6c3fecc5cf41": 1,
+        "src_34840c47e0808ce2": 1
+      },
+      "examples": {
+        "false_positives": [
+          {
+            "sample_id": "src_134b6c3fecc5cf41-v10",
+            "image": "../datasets/generated/validation/src_134b6c3fecc5cf41-v10.png",
+            "variant_kind": "compound",
+            "applied": "gaussian_blur (sigma 6.4788; blur severe); gaussian_noise (sigma 15.4435; noise moderate); jpeg_compression (quality 24; compression moderate)",
+            "labels": {
+              "blur": 3,
+              "compression": 2,
+              "noise": 2
+            },
+            "probability": 1.0,
+            "threshold": 0.4394,
+            "predicted_severity": "moderate",
+            "predicted_quality": "DEFECTIVE",
+            "sensitivity_all_evidence": null,
+            "most_sensitive_feature": {
+              "feature": "hist_occupied_fraction",
+              "value": 0.7031,
+              "reference": 0.9922,
+              "change": -0.7692
+            }
+          },
+          {
+            "sample_id": "src_66772aac3c162690-v02",
+            "image": "../datasets/generated/validation/src_66772aac3c162690-v02.png",
+            "variant_kind": "single",
+            "applied": "gaussian_blur (sigma 4.8935; blur severe)",
+            "labels": {
+              "blur": 3
+            },
+            "probability": 0.6667,
+            "threshold": 0.4394,
+            "predicted_severity": "moderate",
+            "predicted_quality": "DEFECTIVE",
+            "sensitivity_all_evidence": null,
+            "most_sensitive_feature": {
+              "feature": "hist_occupied_fraction",
+              "value": 0.3477,
+              "reference": 0.9922,
+              "change": -0.6361
+            }
+          },
+          {
+            "sample_id": "src_34840c47e0808ce2-v07",
+            "image": "../datasets/generated/validation/src_34840c47e0808ce2-v07.png",
+            "variant_kind": "corruption",
+            "applied": "band_loss (bands 2, fill black, target_fraction 0.7427; corruption severe)",
+            "labels": {
+              "corruption": 3
+            },
+            "probability": 0.6,
+            "threshold": 0.4394,
+            "predicted_severity": "mild",
+            "predicted_quality": "DEFECTIVE",
+            "sensitivity_all_evidence": null,
+            "most_sensitive_feature": {
+              "feature": "hist_occupied_fraction",
+              "value": 0.8164,
+              "reference": 0.9922,
+              "change": -0.3692
+            }
+          },
+          {
+            "sample_id": "src_f17919acd00d6b58-v02",
+            "image": "../datasets/generated/validation/src_f17919acd00d6b58-v02.png",
+            "variant_kind": "single",
+            "applied": "motion_blur (angle_deg 34.93, length 30; blur severe)",
+            "labels": {
+              "blur": 3
+            },
+            "probability": 0.5455,
+            "threshold": 0.4394,
+            "predicted_severity": "none",
+            "predicted_quality": "DEFECTIVE",
+            "sensitivity_all_evidence": null,
+            "most_sensitive_feature": {
+              "feature": "hist_occupied_fraction",
+              "value": 0.6719,
+              "reference": 0.9922,
+              "change": -0.5148
+            }
+          },
+          {
+            "sample_id": "src_f17919acd00d6b58-v08",
+            "image": "../datasets/generated/validation/src_f17919acd00d6b58-v08.png",
+            "variant_kind": "pair",
+            "applied": "defocus_blur (radius 3; blur moderate); salt_pepper_noise (density 0.002; noise mild)",
+            "labels": {
+              "blur": 2,
+              "noise": 1
+            },
+            "probability": 0.5455,
+            "threshold": 0.4394,
+            "predicted_severity": "none",
+            "predicted_quality": "DEFECTIVE",
+            "sensitivity_all_evidence": null,
+            "most_sensitive_feature": {
+              "feature": "hist_occupied_fraction",
+              "value": 0.7461,
+              "reference": 0.9922,
+              "change": -0.5148
+            }
+          }
+        ],
+        "false_negatives": [
+          {
+            "sample_id": "src_a7855a27e7f69053-v08",
+            "image": "../datasets/generated/validation/src_a7855a27e7f69053-v08.png",
+            "variant_kind": "pair",
+            "applied": "underexpose (stops 0.9578; underexposure mild); gaussian_noise (sigma 15.1367; noise moderate)",
+            "labels": {
+              "noise": 2,
+              "underexposure": 1
+            },
+            "probability": 0.0306,
+            "threshold": 0.4394,
+            "predicted_severity": "none",
+            "predicted_quality": "DEGRADED",
+            "sensitivity_all_evidence": null,
+            "most_sensitive_feature": {
+              "feature": "hist_occupied_fraction",
+              "value": 0.8828,
+              "reference": 0.9922,
+              "change": 0.0
+            }
+          },
+          {
+            "sample_id": "src_ef2f1fd3c9aeb60e-v08",
+            "image": "../datasets/generated/validation/src_ef2f1fd3c9aeb60e-v08.png",
+            "variant_kind": "pair",
+            "applied": "underexpose (stops 0.7019; underexposure mild); gaussian_noise (sigma 9.7273; noise moderate)",
+            "labels": {
+              "noise": 2,
+              "underexposure": 1
+            },
+            "probability": 0.2308,
+            "threshold": 0.4394,
+            "predicted_severity": "none",
+            "predicted_quality": "DEGRADED",
+            "sensitivity_all_evidence": null,
+            "most_sensitive_feature": {
+              "feature": "hist_occupied_fraction",
+              "value": 0.8711,
+              "reference": 0.9922,
+              "change": -0.2002
+            }
+          },
+          {
+            "sample_id": "src_554ef63eadf47944-v08",
+            "image": "../datasets/generated/validation/src_554ef63eadf47944-v08.png",
+            "variant_kind": "pair",
+            "applied": "underexpose (stops 0.8045; underexposure mild); gaussian_noise (sigma 6.3371; noise mild)",
+            "labels": {
+              "noise": 1,
+              "underexposure": 1
+            },
+            "probability": 0.3333,
+            "threshold": 0.4394,
+            "predicted_severity": "mild",
+            "predicted_quality": "DEGRADED",
+            "sensitivity_all_evidence": null,
+            "most_sensitive_feature": {
+              "feature": "hist_occupied_fraction",
+              "value": 0.8281,
+              "reference": 0.9922,
+              "change": -0.3333
+            }
+          }
+        ],
+        "uncertain": []
+      }
+    },
+    "overexposure": {
+      "threshold": 0.5024,
+      "n": 989,
+      "positives": 154,
+      "true_positives": 144,
+      "false_positives": 4,
+      "false_negatives": 10,
+      "uncertain": 10,
+      "uncertain_wrong": 1,
+      "precision": 0.973,
+      "recall": 0.9351,
+      "missed_by_true_severity": {
+        "mild": {
+          "positives": 36,
+          "missed": 4
+        },
+        "moderate": {
+          "positives": 65,
+          "missed": 6
+        },
+        "severe": {
+          "positives": 53,
+          "missed": 0
+        }
+      },
+      "false_positives_by_other_degradation": {
+        "no other degradation": 4
+      },
+      "false_negatives_by_other_degradation": {
+        "compression": 3,
+        "no other degradation": 3,
+        "compression + noise": 2,
+        "blur + noise": 2
+      },
+      "errors_by_source_image": {
+        "src_45a99bfe3f8d09ea": 2,
+        "src_66772aac3c162690": 2,
+        "src_f9656ca94bf6fae3": 2
+      },
+      "examples": {
+        "false_positives": [
+          {
+            "sample_id": "src_8e95c43939262b9a-v01",
+            "image": "../datasets/generated/validation/src_8e95c43939262b9a-v01.png",
+            "variant_kind": "benign",
+            "applied": "overexpose (stops 0.2785; overexposure none); jpeg_compression (quality 88; compression none)",
+            "labels": {},
+            "probability": 0.9904,
+            "threshold": 0.5024,
+            "predicted_severity": "mild",
+            "predicted_quality": "DEGRADED",
+            "sensitivity_all_evidence": null,
+            "most_sensitive_feature": {
+              "feature": "exposure_highlight_clip_fraction",
+              "value": 0.4151,
+              "reference": 0.0007,
+              "change": -0.419
+            }
+          },
+          {
+            "sample_id": "src_512beae7c8458e78-v01",
+            "image": "../datasets/generated/validation/src_512beae7c8458e78-v01.png",
+            "variant_kind": "benign",
+            "applied": "overexpose (stops 0.2909; overexposure none); jpeg_compression (quality 90; compression none)",
+            "labels": {},
+            "probability": 0.9286,
+            "threshold": 0.5024,
+            "predicted_severity": "severe",
+            "predicted_quality": "ACCEPTABLE",
+            "sensitivity_all_evidence": null,
+            "most_sensitive_feature": {
+              "feature": "exposure_highlight_clip_fraction",
+              "value": 0.1409,
+              "reference": 0.0007,
+              "change": -0.8058
+            }
+          },
+          {
+            "sample_id": "src_2f0085702ff5c4bd-v01",
+            "image": "../datasets/generated/validation/src_2f0085702ff5c4bd-v01.png",
+            "variant_kind": "benign",
+            "applied": "overexpose (stops 0.2169; overexposure none); jpeg_compression (quality 95; compression none)",
+            "labels": {},
+            "probability": 0.8636,
+            "threshold": 0.5024,
+            "predicted_severity": "moderate",
+            "predicted_quality": "ACCEPTABLE",
+            "sensitivity_all_evidence": null,
+            "most_sensitive_feature": {
+              "feature": "exposure_highlight_clip_fraction",
+              "value": 0.4998,
+              "reference": 0.0007,
+              "change": -0.8355
+            }
+          },
+          {
+            "sample_id": "src_80fb9bac4d895d58-v01",
+            "image": "../datasets/generated/validation/src_80fb9bac4d895d58-v01.png",
+            "variant_kind": "benign",
+            "applied": "overexpose (stops 0.1749; overexposure none); jpeg_compression (quality 89; compression none)",
+            "labels": {},
+            "probability": 0.8636,
+            "threshold": 0.5024,
+            "predicted_severity": "moderate",
+            "predicted_quality": "ACCEPTABLE",
+            "sensitivity_all_evidence": null,
+            "most_sensitive_feature": {
+              "feature": "exposure_highlight_clip_fraction",
+              "value": 0.1358,
+              "reference": 0.0007,
+              "change": -0.7408
+            }
+          }
+        ],
+        "false_negatives": [
+          {
+            "sample_id": "src_134b6c3fecc5cf41-v09",
+            "image": "../datasets/generated/validation/src_134b6c3fecc5cf41-v09.png",
+            "variant_kind": "pair",
+            "applied": "overexpose (stops 0.9196; overexposure mild); jpeg_compression (quality 13; compression severe)",
+            "labels": {
+              "compression": 3,
+              "overexposure": 1
+            },
+            "probability": 0.0,
+            "threshold": 0.5024,
+            "predicted_severity": "none",
+            "predicted_quality": "DEGRADED",
+            "sensitivity_all_evidence": null,
+            "most_sensitive_feature": {
+              "feature": "exposure_highlight_clip_fraction",
+              "value": 0.0427,
+              "reference": 0.0007,
+              "change": 0.0
+            }
+          },
+          {
+            "sample_id": "src_45a99bfe3f8d09ea-v08",
+            "image": "../datasets/generated/validation/src_45a99bfe3f8d09ea-v08.png",
+            "variant_kind": "pair",
+            "applied": "overexpose (stops 1.0152; overexposure mild); jpeg_compression (quality 23; compression moderate)",
+            "labels": {
+              "compression": 2,
+              "overexposure": 1
+            },
+            "probability": 0.0098,
+            "threshold": 0.5024,
+            "predicted_severity": "none",
+            "predicted_quality": "DEGRADED",
+            "sensitivity_all_evidence": null,
+            "most_sensitive_feature": {
+              "feature": "exposure_highlight_clip_fraction",
+              "value": 0.0345,
+              "reference": 0.0007,
+              "change": -0.0098
+            }
+          },
+          {
+            "sample_id": "src_e5bdf632eb70eb81-v10",
+            "image": "../datasets/generated/validation/src_e5bdf632eb70eb81-v10.png",
+            "variant_kind": "compound",
+            "applied": "gaussian_blur (sigma 4.2511; blur severe); overexpose (stops 1.4721; overexposure moderate); gaussian_noise (sigma 29.1146; noise severe)",
+            "labels": {
+              "blur": 3,
+              "noise": 3,
+              "overexposure": 2
+            },
+            "probability": 0.0127,
+            "threshold": 0.5024,
+            "predicted_severity": "none",
+            "predicted_quality": "DEFECTIVE",
+            "sensitivity_all_evidence": null,
+            "most_sensitive_feature": {
+              "feature": "exposure_highlight_clip_fraction",
+              "value": 0.0999,
+              "reference": 0.0007,
+              "change": -0.0127
+            }
+          },
+          {
+            "sample_id": "src_a31cef6c58849143-v04",
+            "image": "../datasets/generated/validation/src_a31cef6c58849143-v04.png",
+            "variant_kind": "single",
+            "applied": "overexpose (stops 0.7805; overexposure mild)",
+            "labels": {
+              "overexposure": 1
+            },
+            "probability": 0.0222,
+            "threshold": 0.5024,
+            "predicted_severity": "none",
+            "predicted_quality": "ACCEPTABLE",
+            "sensitivity_all_evidence": null,
+            "most_sensitive_feature": {
+              "feature": "exposure_highlight_clip_fraction",
+              "value": 0.0152,
+              "reference": 0.0007,
+              "change": -0.0124
+            }
+          },
+          {
+            "sample_id": "src_45a99bfe3f8d09ea-v10",
+            "image": "../datasets/generated/validation/src_45a99bfe3f8d09ea-v10.png",
+            "variant_kind": "compound",
+            "applied": "overexpose (stops 1.5429; overexposure moderate); gaussian_noise (sigma 11.2457; noise moderate); jpeg_compression (quality 16; compression moderate)",
+            "labels": {
+              "compression": 2,
+              "noise": 2,
+              "overexposure": 2
+            },
+            "probability": 0.1228,
+            "threshold": 0.5024,
+            "predicted_severity": "none",
+            "predicted_quality": "DEFECTIVE",
+            "sensitivity_all_evidence": null,
+            "most_sensitive_feature": {
+              "feature": "exposure_highlight_clip_fraction",
+              "value": 0.0901,
+              "reference": 0.0007,
+              "change": -0.1101
+            }
+          }
+        ],
+        "uncertain": [
+          {
+            "sample_id": "src_54a44612e71d0b92-v09",
+            "image": "../datasets/generated/validation/src_54a44612e71d0b92-v09.png",
+            "variant_kind": "pair",
+            "applied": "overexpose (stops 0.7706; overexposure mild); jpeg_compression (quality 15; compression moderate)",
+            "labels": {
+              "compression": 2,
+              "overexposure": 1
+            },
+            "probability": 0.5714,
+            "threshold": 0.5024,
+            "predicted_severity": "none",
+            "predicted_quality": "DEFECTIVE",
+            "sensitivity_all_evidence": null,
+            "most_sensitive_feature": {
+              "feature": "exposure_highlight_clip_fraction",
+              "value": 0.0602,
+              "reference": 0.0007,
+              "change": -0.4486
+            }
+          },
+          {
+            "sample_id": "src_80fb9bac4d895d58-v06",
+            "image": "../datasets/generated/validation/src_80fb9bac4d895d58-v06.png",
+            "variant_kind": "single",
+            "applied": "jpeg_compression (quality 4; compression severe)",
+            "labels": {
+              "compression": 3
+            },
+            "probability": 0.4333,
+            "threshold": 0.5024,
+            "predicted_severity": "none",
+            "predicted_quality": "DEFECTIVE",
+            "sensitivity_all_evidence": null,
+            "most_sensitive_feature": {
+              "feature": "exposure_highlight_clip_fraction",
+              "value": 0.0519,
+              "reference": 0.0007,
+              "change": -0.3105
+            }
+          },
+          {
+            "sample_id": "src_80fb9bac4d895d58-v09",
+            "image": "../datasets/generated/validation/src_80fb9bac4d895d58-v09.png",
+            "variant_kind": "pair",
+            "applied": "salt_pepper_noise (density 0.0388; noise severe); jpeg_compression (quality 15; compression moderate)",
+            "labels": {
+              "compression": 2,
+              "noise": 3
+            },
+            "probability": 0.4333,
+            "threshold": 0.5024,
+            "predicted_severity": "moderate",
+            "predicted_quality": "DEFECTIVE",
+            "sensitivity_all_evidence": null,
+            "most_sensitive_feature": {
+              "feature": "exposure_highlight_clip_fraction",
+              "value": 0.0839,
+              "reference": 0.0007,
+              "change": -0.3105
+            }
+          },
+          {
+            "sample_id": "src_8a6738c3f9675cf2-v01",
+            "image": "../datasets/generated/validation/src_8a6738c3f9675cf2-v01.png",
+            "variant_kind": "benign",
+            "applied": "hflip (; benign, not a defect); overexpose (stops 0.0729; overexposure none); jpeg_compression (quality 93; compression none)",
+            "labels": {},
+            "probability": 0.4333,
+            "threshold": 0.5024,
+            "predicted_severity": "mild",
+            "predicted_quality": "DEGRADED",
+            "sensitivity_all_evidence": null,
+            "most_sensitive_feature": {
+              "feature": "exposure_highlight_clip_fraction",
+              "value": 0.0479,
+              "reference": 0.0007,
+              "change": -0.3105
+            }
+          },
+          {
+            "sample_id": "src_8b5b4980fe08eee9-v10",
+            "image": "../datasets/generated/validation/src_8b5b4980fe08eee9-v10.png",
+            "variant_kind": "compound",
+            "applied": "motion_blur (angle_deg 51.26, length 12; blur moderate); gaussian_noise (sigma 8.8842; noise moderate); jpeg_compression (quality 6; compression severe)",
+            "labels": {
+              "blur": 2,
+              "compression": 3,
+              "noise": 2
+            },
+            "probability": 0.4333,
+            "threshold": 0.5024,
+            "predicted_severity": "none",
+            "predicted_quality": "DEFECTIVE",
+            "sensitivity_all_evidence": null,
+            "most_sensitive_feature": {
+              "feature": "exposure_highlight_clip_fraction",
+              "value": 0.0544,
+              "reference": 0.0007,
+              "change": -0.4111
+            }
+          }
+        ]
+      }
+    },
+    "noise": {
+      "threshold": 0.4464,
+      "n": 989,
+      "positives": 269,
+      "true_positives": 237,
+      "false_positives": 12,
+      "false_negatives": 32,
+      "uncertain": 11,
+      "uncertain_wrong": 4,
+      "precision": 0.9518,
+      "recall": 0.881,
+      "missed_by_true_severity": {
+        "mild": {
+          "positives": 61,
+          "missed": 9
+        },
+        "moderate": {
+          "positives": 105,
+          "missed": 19
+        },
+        "severe": {
+          "positives": 103,
+          "missed": 4
+        }
+      },
+      "false_positives_by_other_degradation": {
+        "compression": 10,
+        "compression + overexposure": 1,
+        "blur + compression": 1
+      },
+      "false_negatives_by_other_degradation": {
+        "compression": 12,
+        "blur + compression": 10,
+        "compression + overexposure": 6,
+        "compression + underexposure": 3,
+        "blur": 1
+      },
+      "errors_by_source_image": {
+        "src_942f2a0312ed7bdf": 3,
+        "src_2a71282e4c2501d2": 2,
+        "src_5f136db313c19c3d": 2
+      },
+      "examples": {
+        "false_positives": [
+          {
+            "sample_id": "src_dc4555ae2d5d8db4-v06",
+            "image": "../datasets/generated/validation/src_dc4555ae2d5d8db4-v06.png",
+            "variant_kind": "single",
+            "applied": "jpeg_compression (quality 32; compression mild)",
+            "labels": {
+              "compression": 1
+            },
+            "probability": 0.9091,
+            "threshold": 0.4464,
+            "predicted_severity": "severe",
+            "predicted_quality": "DEGRADED",
+            "sensitivity_all_evidence": -0.6346,
+            "most_sensitive_feature": {
+              "feature": "noise_sigma_flat_p10",
+              "value": 2.2426,
+              "reference": 0.1963,
+              "change": -0.5162
+            }
+          },
+          {
+            "sample_id": "src_2a71282e4c2501d2-v06",
+            "image": "../datasets/generated/validation/src_2a71282e4c2501d2-v06.png",
+            "variant_kind": "single",
+            "applied": "jpeg_compression (quality 5; compression severe)",
+            "labels": {
+              "compression": 3
+            },
+            "probability": 0.6716,
+            "threshold": 0.4464,
+            "predicted_severity": "none",
+            "predicted_quality": "DEFECTIVE",
+            "sensitivity_all_evidence": -0.005,
+            "most_sensitive_feature": {
+              "feature": "noise_sigma_flat_p10",
+              "value": 0.0464,
+              "reference": 0.1963,
+              "change": 0.2374
+            }
+          },
+          {
+            "sample_id": "src_67630f1153a63245-v08",
+            "image": "../datasets/generated/validation/src_67630f1153a63245-v08.png",
+            "variant_kind": "pair",
+            "applied": "overexpose (stops 2.1521; overexposure severe); jpeg_compression (quality 9; compression severe)",
+            "labels": {
+              "compression": 3,
+              "overexposure": 3
+            },
+            "probability": 0.6716,
+            "threshold": 0.4464,
+            "predicted_severity": "moderate",
+            "predicted_quality": "DEFECTIVE",
+            "sensitivity_all_evidence": -0.005,
+            "most_sensitive_feature": {
+              "feature": "noise_sigma_flat_p10",
+              "value": 0.0,
+              "reference": 0.1963,
+              "change": 0.1361
+            }
+          },
+          {
+            "sample_id": "src_b1d997f2f5520809-v06",
+            "image": "../datasets/generated/validation/src_b1d997f2f5520809-v06.png",
+            "variant_kind": "single",
+            "applied": "jpeg_compression (quality 38; compression mild)",
+            "labels": {
+              "compression": 1
+            },
+            "probability": 0.6716,
+            "threshold": 0.4464,
+            "predicted_severity": "none",
+            "predicted_quality": "DEGRADED",
+            "sensitivity_all_evidence": -0.1716,
+            "most_sensitive_feature": {
+              "feature": "noise_chroma_sigma_flat",
+              "value": 0.0,
+              "reference": 0.0601,
+              "change": -0.1716
+            }
+          },
+          {
+            "sample_id": "src_cd8fc7d7d7bede1a-v06",
+            "image": "../datasets/generated/validation/src_cd8fc7d7d7bede1a-v06.png",
+            "variant_kind": "single",
+            "applied": "jpeg_compression (quality 32; compression mild)",
+            "labels": {
+              "compression": 1
+            },
+            "probability": 0.6716,
+            "threshold": 0.4464,
+            "predicted_severity": "none",
+            "predicted_quality": "DEFECTIVE",
+            "sensitivity_all_evidence": -0.0716,
+            "most_sensitive_feature": {
+              "feature": "noise_chroma_sigma_flat",
+              "value": 0.0213,
+              "reference": 0.0601,
+              "change": -0.005
+            }
+          }
+        ],
+        "false_negatives": [
+          {
+            "sample_id": "src_d038ae5c47b74e88-v09",
+            "image": "../datasets/generated/validation/src_d038ae5c47b74e88-v09.png",
+            "variant_kind": "pair",
+            "applied": "gaussian_noise (sigma 4.2273; noise mild); jpeg_compression (quality 31; compression mild)",
+            "labels": {
+              "compression": 1,
+              "noise": 1
+            },
+            "probability": 0.0022,
+            "threshold": 0.4464,
+            "predicted_severity": "none",
+            "predicted_quality": "DEGRADED",
+            "sensitivity_all_evidence": 0.0281,
+            "most_sensitive_feature": {
+              "feature": "noise_sigma_flat_p10",
+              "value": 0.0269,
+              "reference": 0.1963,
+              "change": 0.0281
+            }
+          },
+          {
+            "sample_id": "src_9d7b76b0b2da15c7-v08",
+            "image": "../datasets/generated/validation/src_9d7b76b0b2da15c7-v08.png",
+            "variant_kind": "pair",
+            "applied": "gaussian_noise (sigma 9.4017; noise moderate); jpeg_compression (quality 39; compression mild)",
+            "labels": {
+              "compression": 1,
+              "noise": 2
+            },
+            "probability": 0.0392,
+            "threshold": 0.4464,
+            "predicted_severity": "none",
+            "predicted_quality": "DEGRADED",
+            "sensitivity_all_evidence": -0.037,
+            "most_sensitive_feature": {
+              "feature": "noise_sigma_flat_p10",
+              "value": 2.1245,
+              "reference": 0.1963,
+              "change": -0.037
+            }
+          },
+          {
+            "sample_id": "src_f9656ca94bf6fae3-v09",
+            "image": "../datasets/generated/validation/src_f9656ca94bf6fae3-v09.png",
+            "variant_kind": "pair",
+            "applied": "gaussian_noise (sigma 6.1891; noise mild); jpeg_compression (quality 37; compression mild)",
+            "labels": {
+              "compression": 1,
+              "noise": 1
+            },
+            "probability": 0.0517,
+            "threshold": 0.4464,
+            "predicted_severity": "none",
+            "predicted_quality": "DEGRADED",
+            "sensitivity_all_evidence": -0.0495,
+            "most_sensitive_feature": {
+              "feature": "noise_impulse_fraction",
+              "value": 0.0008,
+              "reference": 0.0,
+              "change": -0.0495
+            }
+          },
+          {
+            "sample_id": "src_84df0ec92f407362-v10",
+            "image": "../datasets/generated/validation/src_84df0ec92f407362-v10.png",
+            "variant_kind": "compound",
+            "applied": "motion_blur (angle_deg 146.6, length 16; blur moderate); gaussian_noise (sigma 9.7953; noise moderate); jpeg_compression (quality 21; compression moderate)",
+            "labels": {
+              "blur": 2,
+              "compression": 2,
+              "noise": 2
+            },
+            "probability": 0.0617,
+            "threshold": 0.4464,
+            "predicted_severity": "none",
+            "predicted_quality": "DEGRADED",
+            "sensitivity_all_evidence": 0.1296,
+            "most_sensitive_feature": {
+              "feature": "noise_sigma_flat_p10",
+              "value": 0.0858,
+              "reference": 0.1963,
+              "change": 0.1905
+            }
+          },
+          {
+            "sample_id": "src_0d488e67d3ec70c9-v10",
+            "image": "../datasets/generated/validation/src_0d488e67d3ec70c9-v10.png",
+            "variant_kind": "compound",
+            "applied": "gaussian_blur (sigma 2.5285; blur moderate); gaussian_noise (sigma 8.3555; noise moderate); jpeg_compression (quality 14; compression severe)",
+            "labels": {
+              "blur": 2,
+              "compression": 3,
+              "noise": 2
+            },
+            "probability": 0.1034,
+            "threshold": 0.4464,
+            "predicted_severity": "none",
+            "predicted_quality": "DEFECTIVE",
+            "sensitivity_all_evidence": 0.1488,
+            "most_sensitive_feature": {
+              "feature": "noise_sigma_flat_p10",
+              "value": 0.0872,
+              "reference": 0.1963,
+              "change": 0.1711
+            }
+          }
+        ],
+        "uncertain": [
+          {
+            "sample_id": "src_1f8961ff95b7ca33-v06",
+            "image": "../datasets/generated/validation/src_1f8961ff95b7ca33-v06.png",
+            "variant_kind": "single",
+            "applied": "jpeg_compression (quality 5; compression severe)",
+            "labels": {
+              "compression": 3
+            },
+            "probability": 0.3929,
+            "threshold": 0.4464,
+            "predicted_severity": "none",
+            "predicted_quality": "DEFECTIVE",
+            "sensitivity_all_evidence": 0.0,
+            "most_sensitive_feature": {
+              "feature": "noise_sigma_flat_p10",
+              "value": 0.0,
+              "reference": 0.1963,
+              "change": 0.2788
+            }
+          },
+          {
+            "sample_id": "src_2806d30a3d27f9ff-v06",
+            "image": "../datasets/generated/validation/src_2806d30a3d27f9ff-v06.png",
+            "variant_kind": "single",
+            "applied": "jpeg_compression (quality 44; compression mild)",
+            "labels": {
+              "compression": 1
+            },
+            "probability": 0.3929,
+            "threshold": 0.4464,
+            "predicted_severity": "none",
+            "predicted_quality": "DEGRADED",
+            "sensitivity_all_evidence": -0.2894,
+            "most_sensitive_feature": {
+              "feature": "noise_sigma_flat_p10",
+              "value": 0.7344,
+              "reference": 0.1963,
+              "change": -0.2016
+            }
+          },
+          {
+            "sample_id": "src_28cf1c2d867231d4-v10",
+            "image": "../datasets/generated/validation/src_28cf1c2d867231d4-v10.png",
+            "variant_kind": "compound",
+            "applied": "overexpose (stops 2.492; overexposure severe); salt_pepper_noise (density 0.0318; noise severe); jpeg_compression (quality 4; compression severe)",
+            "labels": {
+              "compression": 3,
+              "noise": 3,
+              "overexposure": 3
+            },
+            "probability": 0.3929,
+            "threshold": 0.4464,
+            "predicted_severity": "none",
+            "predicted_quality": "DEFECTIVE",
+            "sensitivity_all_evidence": -0.3311,
+            "most_sensitive_feature": {
+              "feature": "noise_chroma_sigma_flat",
+              "value": 0.0,
+              "reference": 0.0601,
+              "change": -0.1406
+            }
+          },
+          {
+            "sample_id": "src_554ef63eadf47944-v07",
+            "image": "../datasets/generated/validation/src_554ef63eadf47944-v07.png",
+            "variant_kind": "corruption",
+            "applied": "block_shuffle (block 32, target_fraction 0.4501; corruption severe)",
+            "labels": {
+              "corruption": 3
+            },
+            "probability": 0.3929,
+            "threshold": 0.4464,
+            "predicted_severity": "none",
+            "predicted_quality": "DEFECTIVE",
+            "sensitivity_all_evidence": -0.1984,
+            "most_sensitive_feature": {
+              "feature": "noise_chroma_sigma_flat",
+              "value": 0.0361,
+              "reference": 0.0601,
+              "change": -0.1406
+            }
+          },
+          {
+            "sample_id": "src_cae91ff4281997df-v06",
+            "image": "../datasets/generated/validation/src_cae91ff4281997df-v06.png",
+            "variant_kind": "single",
+            "applied": "jpeg_compression (quality 3; compression severe)",
+            "labels": {
+              "compression": 3
+            },
+            "probability": 0.3929,
+            "threshold": 0.4464,
+            "predicted_severity": "none",
+            "predicted_quality": "DEFECTIVE",
+            "sensitivity_all_evidence": 0.1071,
+            "most_sensitive_feature": {
+              "feature": "noise_sigma_flat_p10",
+              "value": 0.0,
+              "reference": 0.1963,
+              "change": 0.3214
+            }
+          }
+        ]
+      }
+    },
+    "compression": {
+      "threshold": 0.4667,
+      "n": 989,
+      "positives": 244,
+      "true_positives": 241,
+      "false_positives": 3,
+      "false_negatives": 3,
+      "uncertain": 0,
+      "uncertain_wrong": 0,
+      "precision": 0.9877,
+      "recall": 0.9877,
+      "missed_by_true_severity": {
+        "mild": {
+          "positives": 57,
+          "missed": 2
+        },
+        "moderate": {
+          "positives": 94,
+          "missed": 1
+        },
+        "severe": {
+          "positives": 93,
+          "missed": 0
+        }
+      },
+      "false_positives_by_other_degradation": {
+        "corruption": 1,
+        "noise": 1,
+        "no other degradation": 1
+      },
+      "false_negatives_by_other_degradation": {
+        "blur + noise": 1,
+        "no other degradation": 1,
+        "noise": 1
+      },
+      "errors_by_source_image": {
+        "src_9d7b76b0b2da15c7": 2,
+        "src_073f4f099a76211d": 1,
+        "src_ae4509f84ba03a09": 1
+      },
+      "examples": {
+        "false_positives": [
+          {
+            "sample_id": "src_f17919acd00d6b58-v01",
+            "image": "../datasets/generated/validation/src_f17919acd00d6b58-v01.png",
+            "variant_kind": "benign",
+            "applied": "hflip (; benign, not a defect); underexpose (stops 0.0008; underexposure none); jpeg_compression (quality 89; compression none)",
+            "labels": {},
+            "probability": 0.8333,
+            "threshold": 0.4667,
+            "predicted_severity": "mild",
+            "predicted_quality": "DEFECTIVE",
+            "sensitivity_all_evidence": -0.7756,
+            "most_sensitive_feature": {
+              "feature": "compression_blockiness_mean",
+              "value": 1.4167,
+              "reference": 1.0566,
+              "change": -0.7564
+            }
+          },
+          {
+            "sample_id": "src_073f4f099a76211d-v07",
+            "image": "../datasets/generated/validation/src_073f4f099a76211d-v07.png",
+            "variant_kind": "corruption",
+            "applied": "block_shuffle (block 32, target_fraction 0.2195; corruption moderate)",
+            "labels": {
+              "corruption": 2
+            },
+            "probability": 0.6,
+            "threshold": 0.4667,
+            "predicted_severity": "mild",
+            "predicted_quality": "DEFECTIVE",
+            "sensitivity_all_evidence": -0.6,
+            "most_sensitive_feature": {
+              "feature": "noise_chroma_sigma_flat",
+              "value": 0.0426,
+              "reference": 0.1765,
+              "change": -0.5885
+            }
+          },
+          {
+            "sample_id": "src_ae4509f84ba03a09-v05",
+            "image": "../datasets/generated/validation/src_ae4509f84ba03a09-v05.png",
+            "variant_kind": "single",
+            "applied": "salt_pepper_noise (density 0.0444; noise severe)",
+            "labels": {
+              "noise": 3
+            },
+            "probability": 0.6,
+            "threshold": 0.4667,
+            "predicted_severity": "none",
+            "predicted_quality": "DEFECTIVE",
+            "sensitivity_all_evidence": 0.0,
+            "most_sensitive_feature": {
+              "feature": "compression_blockiness_mean",
+              "value": 1.0458,
+              "reference": 1.0566,
+              "change": 0.0
+            }
+          }
+        ],
+        "false_negatives": [
+          {
+            "sample_id": "src_9d7b76b0b2da15c7-v06",
+            "image": "../datasets/generated/validation/src_9d7b76b0b2da15c7-v06.png",
+            "variant_kind": "single",
+            "applied": "jpeg_compression (quality 40; compression mild)",
+            "labels": {
+              "compression": 1
+            },
+            "probability": 0.0769,
+            "threshold": 0.4667,
+            "predicted_severity": "none",
+            "predicted_quality": "DEGRADED",
+            "sensitivity_all_evidence": -0.0769,
+            "most_sensitive_feature": {
+              "feature": "compression_blockiness_mean",
+              "value": 1.1748,
+              "reference": 1.0566,
+              "change": -0.0769
+            }
+          },
+          {
+            "sample_id": "src_9d7b76b0b2da15c7-v08",
+            "image": "../datasets/generated/validation/src_9d7b76b0b2da15c7-v08.png",
+            "variant_kind": "pair",
+            "applied": "gaussian_noise (sigma 9.4017; noise moderate); jpeg_compression (quality 39; compression mild)",
+            "labels": {
+              "compression": 1,
+              "noise": 2
+            },
+            "probability": 0.0769,
+            "threshold": 0.4667,
+            "predicted_severity": "none",
+            "predicted_quality": "DEGRADED",
+            "sensitivity_all_evidence": -0.0769,
+            "most_sensitive_feature": {
+              "feature": "compression_blockiness_mean",
+              "value": 1.188,
+              "reference": 1.0566,
+              "change": -0.0769
+            }
+          },
+          {
+            "sample_id": "src_312b47847ea1dfbf-v10",
+            "image": "../datasets/generated/validation/src_312b47847ea1dfbf-v10.png",
+            "variant_kind": "compound",
+            "applied": "motion_blur (angle_deg 94.82, length 31; blur severe); salt_pepper_noise (density 0.0735; noise severe); jpeg_compression (quality 26; compression moderate)",
+            "labels": {
+              "blur": 3,
+              "compression": 2,
+              "noise": 3
+            },
+            "probability": 0.125,
+            "threshold": 0.4667,
+            "predicted_severity": "moderate",
+            "predicted_quality": "DEFECTIVE",
+            "sensitivity_all_evidence": -0.0466,
+            "most_sensitive_feature": {
+              "feature": "compression_blockiness_mean",
+              "value": 1.0859,
+              "reference": 1.0566,
+              "change": -0.0466
+            }
+          }
+        ],
+        "uncertain": []
+      }
+    },
+    "corruption": {
+      "threshold": 0.3952,
+      "n": 989,
+      "positives": 89,
+      "true_positives": 82,
+      "false_positives": 14,
+      "false_negatives": 7,
+      "uncertain": 1,
+      "uncertain_wrong": 1,
+      "precision": 0.8542,
+      "recall": 0.9213,
+      "missed_by_true_severity": {
+        "mild": {
+          "positives": 27,
+          "missed": 5
+        },
+        "moderate": {
+          "positives": 34,
+          "missed": 1
+        },
+        "severe": {
+          "positives": 28,
+          "missed": 1
+        }
+      },
+      "false_positives_by_other_degradation": {
+        "no other degradation": 11,
+        "overexposure": 1,
+        "noise": 1,
+        "underexposure": 1
+      },
+      "false_negatives_by_other_degradation": {
+        "no other degradation": 7
+      },
+      "errors_by_source_image": {
+        "src_1f8961ff95b7ca33": 4,
+        "src_f23f99d21932d9e1": 3,
+        "src_c2ea7763cdd7f5e9": 2
+      },
+      "examples": {
+        "false_positives": [
+          {
+            "sample_id": "src_f23f99d21932d9e1-v00",
+            "image": "../datasets/generated/validation/src_f23f99d21932d9e1-v00.png",
+            "variant_kind": "clean",
+            "applied": "none (clean variant)",
+            "labels": {},
+            "probability": 0.9873,
+            "threshold": 0.3952,
+            "predicted_severity": "mild",
+            "predicted_quality": "DEFECTIVE",
+            "sensitivity_all_evidence": -0.9873,
+            "most_sensitive_feature": {
+              "feature": "corrupt_dead_channel_fraction",
+              "value": 0.0898,
+              "reference": 0.0002,
+              "change": -0.9873
+            }
+          },
+          {
+            "sample_id": "src_512beae7c8458e78-v00",
+            "image": "../datasets/generated/validation/src_512beae7c8458e78-v00.png",
+            "variant_kind": "clean",
+            "applied": "none (clean variant)",
+            "labels": {},
+            "probability": 0.9375,
+            "threshold": 0.3952,
+            "predicted_severity": "mild",
+            "predicted_quality": "DEFECTIVE",
+            "sensitivity_all_evidence": -0.3125,
+            "most_sensitive_feature": {
+              "feature": "compression_blockiness_h",
+              "value": 1.316,
+              "reference": 1.0913,
+              "change": -0.1956
+            }
+          },
+          {
+            "sample_id": "src_f23f99d21932d9e1-v01",
+            "image": "../datasets/generated/validation/src_f23f99d21932d9e1-v01.png",
+            "variant_kind": "benign",
+            "applied": "underexpose (stops 0.0947; underexposure none); jpeg_compression (quality 89; compression none)",
+            "labels": {},
+            "probability": 0.9375,
+            "threshold": 0.3952,
+            "predicted_severity": "mild",
+            "predicted_quality": "DEFECTIVE",
+            "sensitivity_all_evidence": -0.9329,
+            "most_sensitive_feature": {
+              "feature": "corrupt_dead_channel_fraction",
+              "value": 0.0875,
+              "reference": 0.0002,
+              "change": -0.9329
+            }
+          },
+          {
+            "sample_id": "src_1f8961ff95b7ca33-v00",
+            "image": "../datasets/generated/validation/src_1f8961ff95b7ca33-v00.png",
+            "variant_kind": "clean",
+            "applied": "none (clean variant)",
+            "labels": {},
+            "probability": 0.9231,
+            "threshold": 0.3952,
+            "predicted_severity": "moderate",
+            "predicted_quality": "DEFECTIVE",
+            "sensitivity_all_evidence": -0.9089,
+            "most_sensitive_feature": {
+              "feature": "corrupt_dead_channel_fraction",
+              "value": 0.4138,
+              "reference": 0.0002,
+              "change": -0.9089
+            }
+          },
+          {
+            "sample_id": "src_1f8961ff95b7ca33-v01",
+            "image": "../datasets/generated/validation/src_1f8961ff95b7ca33-v01.png",
+            "variant_kind": "benign",
+            "applied": "overexpose (stops 0.1043; overexposure none); jpeg_compression (quality 94; compression none)",
+            "labels": {},
+            "probability": 0.9231,
+            "threshold": 0.3952,
+            "predicted_severity": "moderate",
+            "predicted_quality": "DEFECTIVE",
+            "sensitivity_all_evidence": -0.9013,
+            "most_sensitive_feature": {
+              "feature": "corrupt_dead_channel_fraction",
+              "value": 0.3862,
+              "reference": 0.0002,
+              "change": -0.9089
+            }
+          }
+        ],
+        "false_negatives": [
+          {
+            "sample_id": "src_4dd1b43cde5b4617-v07",
+            "image": "../datasets/generated/validation/src_4dd1b43cde5b4617-v07.png",
+            "variant_kind": "corruption",
+            "applied": "channel_dropout (channel 1, target_fraction 0.0309; corruption mild)",
+            "labels": {
+              "corruption": 1
+            },
+            "probability": 0.0046,
+            "threshold": 0.3952,
+            "predicted_severity": "none",
+            "predicted_quality": "ACCEPTABLE",
+            "sensitivity_all_evidence": -0.0046,
+            "most_sensitive_feature": {
+              "feature": "corrupt_row_activity_jump_ratio",
+              "value": 0.137,
+              "reference": 0.2631,
+              "change": 0.0096
+            }
+          },
+          {
+            "sample_id": "src_9d7b76b0b2da15c7-v07",
+            "image": "../datasets/generated/validation/src_9d7b76b0b2da15c7-v07.png",
+            "variant_kind": "corruption",
+            "applied": "block_shuffle (block 32, target_fraction 0.0271; corruption mild)",
+            "labels": {
+              "corruption": 1
+            },
+            "probability": 0.0046,
+            "threshold": 0.3952,
+            "predicted_severity": "none",
+            "predicted_quality": "ACCEPTABLE",
+            "sensitivity_all_evidence": 0.0096,
+            "most_sensitive_feature": {
+              "feature": "corrupt_row_activity_jump_ratio",
+              "value": 0.1241,
+              "reference": 0.2631,
+              "change": 0.0172
+            }
+          },
+          {
+            "sample_id": "src_a14a3ae119bef50b-v07",
+            "image": "../datasets/generated/validation/src_a14a3ae119bef50b-v07.png",
+            "variant_kind": "corruption",
+            "applied": "block_shuffle (block 32, target_fraction 0.0529; corruption mild)",
+            "labels": {
+              "corruption": 1
+            },
+            "probability": 0.0294,
+            "threshold": 0.3952,
+            "predicted_severity": "none",
+            "predicted_quality": "DEGRADED",
+            "sensitivity_all_evidence": -0.0077,
+            "most_sensitive_feature": {
+              "feature": "compression_blockiness_h",
+              "value": 1.3138,
+              "reference": 1.0913,
+              "change": -0.0077
+            }
+          },
+          {
+            "sample_id": "src_e5bdf632eb70eb81-v07",
+            "image": "../datasets/generated/validation/src_e5bdf632eb70eb81-v07.png",
+            "variant_kind": "corruption",
+            "applied": "channel_dropout (channel 0, target_fraction 0.0241; corruption mild)",
+            "labels": {
+              "corruption": 1
+            },
+            "probability": 0.1143,
+            "threshold": 0.3952,
+            "predicted_severity": "none",
+            "predicted_quality": "ACCEPTABLE",
+            "sensitivity_all_evidence": -0.1001,
+            "most_sensitive_feature": {
+              "feature": "corrupt_dead_channel_fraction",
+              "value": 0.0209,
+              "reference": 0.0002,
+              "change": -0.1001
+            }
+          },
+          {
+            "sample_id": "src_b1d997f2f5520809-v07",
+            "image": "../datasets/generated/validation/src_b1d997f2f5520809-v07.png",
+            "variant_kind": "corruption",
+            "applied": "channel_dropout (channel 2, target_fraction 0.3851; corruption moderate)",
+            "labels": {
+              "corruption": 2
+            },
+            "probability": 0.2174,
+            "threshold": 0.3952,
+            "predicted_severity": "none",
+            "predicted_quality": "DEFECTIVE",
+            "sensitivity_all_evidence": -0.2128,
+            "most_sensitive_feature": {
+              "feature": "corrupt_dead_channel_fraction",
+              "value": 0.3848,
+              "reference": 0.0002,
+              "change": -0.2174
+            }
+          }
+        ],
+        "uncertain": [
+          {
+            "sample_id": "src_d6014222a08371a8-v00",
+            "image": "../datasets/generated/validation/src_d6014222a08371a8-v00.png",
+            "variant_kind": "clean",
+            "applied": "none (clean variant)",
+            "labels": {},
+            "probability": 0.4604,
+            "threshold": 0.3952,
+            "predicted_severity": "none",
+            "predicted_quality": "ACCEPTABLE",
+            "sensitivity_all_evidence": -0.4387,
+            "most_sensitive_feature": {
+              "feature": "corrupt_dead_channel_fraction",
+              "value": 0.0516,
+              "reference": 0.0002,
+              "change": -0.4387
+            }
+          }
+        ]
+      }
+    }
+  }
+}

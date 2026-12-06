@@ -93,12 +93,32 @@ export interface EvidenceItem {
   train_with_defect: ReferenceRange;
 }
 
+export interface SensitivityChange {
+  features: string[];
+  values: number[];
+  reference_values: number[];
+  probability: number;
+  change: number;
+  detected: boolean;
+}
+
+/** How this image's presence probability responds to its evidence measurements. Not a causal explanation. */
+export interface PresenceSensitivity {
+  source: "ml_model";
+  method: string;
+  note: string;
+  single: SensitivityChange[];
+  combined: SensitivityChange | null;
+}
+
 export interface DefectResult {
   type: DefectType;
   presence: PresenceResult;
   severity: SeverityResult;
   agreement: Agreement;
   evidence: EvidenceItem[];
+  /** Absent (null) in results stored before it existed. */
+  sensitivity?: PresenceSensitivity | null;
   limitations: string[];
 }
 

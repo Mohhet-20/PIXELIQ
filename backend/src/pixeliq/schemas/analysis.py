@@ -130,12 +130,34 @@ class EvidenceItem(Schema):
     train_with_defect: ReferenceRange
 
 
+class SensitivityChange(Schema):
+    features: list[str] = Field(description="Evidence features replaced by their reference value")
+    values: list[float] = Field(description="This image's values of those features")
+    reference_values: list[float] = Field(description="Median in training images without the defect")
+    probability: float = Field(description="Calibrated presence probability with the replaced values")
+    change: float = Field(description="probability minus the actual presence probability")
+    detected: bool = Field(description="Whether the replaced vector would reach the frozen threshold")
+
+
+class PresenceSensitivity(Schema):
+    """How this image's presence probability responds to its evidence measurements. Not a causal explanation."""
+
+    source: Literal["ml_model"] = "ml_model"
+    method: str
+    note: str
+    single: list[SensitivityChange] = Field(description="One evidence feature replaced at a time")
+    combined: SensitivityChange | None = Field(description="All evidence features replaced together "
+                                                           "(absent when the defect has one evidence feature)")
+
+
 class DefectResult(Schema):
     type: DefectType
     presence: PresenceResult
     severity: SeverityResult
     agreement: Agreement
     evidence: list[EvidenceItem]
+    sensitivity: PresenceSensitivity | None = Field(
+        default=None, description="Controlled perturbation of the evidence features; absent in older results")
     limitations: list[str]
 
 

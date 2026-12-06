@@ -37,14 +37,23 @@ from pixeliq.schemas.analysis import (
     ModelInfo,
     OutsideFeature,
     PresenceResult,
+    PresenceSensitivity,
     QualityResult,
     ReferenceRange,
     RegionalAnalysis,
     Reliability,
     ReliabilityCondition,
+    SensitivityChange,
     SeverityResult,
 )
 from pixeliq.services.limitations import DEFECT_LIMITATIONS, GENERAL_NOTES
+from pixeliq.services.sensitivity import (
+    SENSITIVITY_METHOD,
+    SENSITIVITY_NOTE,
+    DefectSensitivity,
+    Perturbation,
+    presence_sensitivity,
+)
 
 logger = logging.getLogger(__name__)
 
@@ -161,9 +170,22 @@ class Analyzer:
         inference_ms = round((time.perf_counter() - inference_started) * 1000.0, 3)
         assessment = self.reference.assess(vector, extraction.metadata)
         timings = {**extraction.timings_ms, "inference": inference_ms}
+        sensitivity = self._sensitivity(vector, timings)
         regions = self._regions(prepared, timings)
         result = self._result(data, filename, extraction.features, extraction.metadata, prediction, assessment,
-                              regions, timings=timings, started=started)
+                              regions, sensitivity, timings=timings, started=started)
+        return result
+
+    def _sensitivity(self, vector: np.ndarray[Any, np.dtype[np.float64]],
+                     timings: dict[str, float]) -> dict[str, DefectSensitivity] | None:
+        """Supplementary, like the regional maps: on failure the analysis is returned without it."""
+        started = time.perf_counter()
+        try:
+            result = presence_sensitivity(self.release.bundle, vector, self.reference.evidence)
+        except (ValueError, ArithmeticError, MemoryError, KeyError) as exc:
+            logger.warning("sensitivity unavailable: %s: %s", type(exc).__name__, exc)
+            return None
+        timings["sensitivity"] = round((time.perf_counter() - started) * 1000.0, 3)
         return result
 
     def _regions(self, prepared: PreparedImage | None, timings: dict[str, float]) -> RegionalAnalysis | None:
@@ -182,7 +204,8 @@ class Analyzer:
 
     def _result(self, data: bytes, filename: str | None, features: dict[str, float], metadata: dict[str, Any],
                 prediction: BundlePrediction, assessment: ReliabilityAssessment,
-                regions: RegionalAnalysis | None, *, timings: dict[str, float],
+                regions: RegionalAnalysis | None, sensitivity: dict[str, DefectSensitivity] | None, *,
+                timings: dict[str, float],
                 started: float) -> AnalysisResult:
         metadata_model = self.release.metadata
         defects: list[DefectResult] = []
@@ -207,6 +230,8 @@ class Analyzer:
                                                            prediction.severity_probabilities[0, j], strict=True)}),
                 agreement=_agreement(detected, level),
                 evidence=evidence,
+                sensitivity=_sensitivity_result(sensitivity[defect], float(self.release.bundle.thresholds[j]))
+                if sensitivity else None,
                 limitations=list(DEFECT_LIMITATIONS[defect]),
             ))
         specs = {spec.name: spec for spec in FEATURE_SPECS}
@@ -257,6 +282,20 @@ class Analyzer:
             timings_ms=timings,
         )
 
+
+
+def _change(perturbation: Perturbation, baseline: float, threshold: float) -> SensitivityChange:
+    return SensitivityChange(features=list(perturbation.features), values=list(perturbation.values),
+                             reference_values=list(perturbation.reference_values),
+                             probability=perturbation.probability, change=perturbation.probability - baseline,
+                             detected=perturbation.probability >= threshold)
+
+
+def _sensitivity_result(item: DefectSensitivity, threshold: float) -> PresenceSensitivity:
+    base = item.baseline_probability
+    return PresenceSensitivity(method=SENSITIVITY_METHOD, note=SENSITIVITY_NOTE,
+                               single=[_change(p, base, threshold) for p in item.single],
+                               combined=_change(item.combined, base, threshold) if item.combined else None)
 
 
 def _require_finite(prediction: BundlePrediction) -> None:

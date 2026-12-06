@@ -822,6 +822,17 @@
             "type": "array",
             "title": "Evidence"
           },
+          "sensitivity": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PresenceSensitivity"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Controlled perturbation of the evidence features; absent in older results"
+          },
           "limitations": {
             "items": {
               "type": "string"
@@ -1467,6 +1478,53 @@
         ],
         "title": "PresenceResult"
       },
+      "PresenceSensitivity": {
+        "properties": {
+          "source": {
+            "type": "string",
+            "const": "ml_model",
+            "title": "Source",
+            "default": "ml_model"
+          },
+          "method": {
+            "type": "string",
+            "title": "Method"
+          },
+          "note": {
+            "type": "string",
+            "title": "Note"
+          },
+          "single": {
+            "items": {
+              "$ref": "#/components/schemas/SensitivityChange"
+            },
+            "type": "array",
+            "title": "Single",
+            "description": "One evidence feature replaced at a time"
+          },
+          "combined": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SensitivityChange"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "All evidence features replaced together (absent when the defect has one evidence feature)"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "method",
+          "note",
+          "single",
+          "combined"
+        ],
+        "title": "PresenceSensitivity",
+        "description": "How this image's presence probability responds to its evidence measurements. Not a causal explanation."
+      },
       "QualityResult": {
         "properties": {
           "source": {
@@ -2007,6 +2065,60 @@
           "message"
         ],
         "title": "ReliabilityCondition"
+      },
+      "SensitivityChange": {
+        "properties": {
+          "features": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Features",
+            "description": "Evidence features replaced by their reference value"
+          },
+          "values": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "title": "Values",
+            "description": "This image's values of those features"
+          },
+          "reference_values": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "title": "Reference Values",
+            "description": "Median in training images without the defect"
+          },
+          "probability": {
+            "type": "number",
+            "title": "Probability",
+            "description": "Calibrated presence probability with the replaced values"
+          },
+          "change": {
+            "type": "number",
+            "title": "Change",
+            "description": "probability minus the actual presence probability"
+          },
+          "detected": {
+            "type": "boolean",
+            "title": "Detected",
+            "description": "Whether the replaced vector would reach the frozen threshold"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "features",
+          "values",
+          "reference_values",
+          "probability",
+          "change",
+          "detected"
+        ],
+        "title": "SensitivityChange"
       },
       "SeverityResult": {
         "properties": {

@@ -72,3 +72,10 @@ export function dateTime(iso: string): string {
 export function shortHash(hash: string, length = 12): string {
   return hash.slice(0, length);
 }
+
+/** A signed change in percentage points, e.g. "−42.1 pp"; changes below 0.05 pp read "no change". */
+export function pointChange(change: number): string {
+  const points = change * 100;
+  if (Math.abs(points) < 0.05) return "no change";
+  return `${points > 0 ? "+" : "−"}${Math.abs(points).toFixed(1)} pp`;
+}

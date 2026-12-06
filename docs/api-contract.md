@@ -158,6 +158,7 @@ curl -F "file=@photo.jpg" http://127.0.0.1:8000/api/v1/analyze
 | `defects[].agreement` | Rule on the two outputs above | `consistent_present` (detected and level ≥ 1), `consistent_absent` (not detected and level 0), `presence_without_severity` (detected, level 0), `severity_without_presence` (not detected, level ≥ 1). Neither output is changed to make them agree. |
 | `summary` | Derived | `detected_defects`: defects whose presence head fired. `disagreements`: defects whose agreement is not consistent. |
 | `defects[].evidence` | Measurements | The defect head's most important features (global validation permutation importance, at most four), the image's value, and the training distribution without and with the defect (5th/50th/95th percentiles). Global importance, **not** a per-image attribution. |
+| `defects[].sensitivity` | ML: the frozen presence head re-run | Each evidence feature replaced, one at a time and then together, by its median in training images without the defect; the resulting calibrated `probability`, its `change` and whether it would be `detected`. The model's response for this image, **not** a causal explanation (`docs/explanations.md` §2). `null` in older results. |
 | `defects[].limitations` | Fixed text | Known weaknesses of that head, with figures from the evaluation reports. |
 | `features` | Measurements | All 60 features with their training 0.5–99.5 % range. Deterministic; no confidence applies. |
 | `reliability` | Rule against the training data | See §3.3. |

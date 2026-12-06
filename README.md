@@ -39,6 +39,10 @@ upload → size and format checks → strict decode → canonical image (long si
   with a "models disagree" notice and neither is changed. Severity scores are labelled as uncalibrated.
   Measurements carry no confidence. The reliability status is a rule against the training data, not a
   probability. Each defect lists its known limitations.
+- **Explanations**: each defect card shows the head's evidence measurements and how this image's probability
+  changes when they are set to typical defect-free values (a model response, not a cause). A failure gallery
+  of the validation split lists false positives, false negatives and uncertain cases
+  ([docs/explanations.md](docs/explanations.md)).
 - **Batch analysis**: up to 10 images per request (`POST /api/v1/analyze/batch` and the Batch page). Each file
   is analysed and stored on its own, and a failed file does not stop the others.
 - **Regional maps**: per-tile sharpness, brightness, clipping and noise on a 4 × 4 grid, shaded over the image,
@@ -105,6 +109,7 @@ node node_modules/vitest/vitest.mjs run
 | [docs/development.md](docs/development.md) | Install, run, configuration, model artifacts, database, tests, troubleshooting |
 | [docs/api-contract.md](docs/api-contract.md) | Endpoints, response fields with a real example, reliability rule, error codes |
 | [docs/architecture.md](docs/architecture.md) | Pipeline, modules, output kinds, uncertainty handling, security controls and gaps, decision log |
+| [docs/explanations.md](docs/explanations.md) | Evidence, per-image sensitivity and the validation failure gallery |
 | [docs/regional-maps.md](docs/regional-maps.md) | Regional measurement maps, "unusual region" thresholds and how often they fire |
 | [docs/benchmark.md](docs/benchmark.md) | Benchmark method, environment and measured results |
 | [docs/implementation-roadmap.md](docs/implementation-roadmap.md) | Phases and status |
