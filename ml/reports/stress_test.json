@@ -30,7 +30,7 @@
         "DEGRADED": 0.0,
         "DEFECTIVE": 0.0667
       },
-      "mean_quality_score": 89.49,
+      "mean_quality_score": 91.24,
       "reliability_rate": {
         "supported": 1.0,
         "limited": 0.0,
@@ -65,7 +65,7 @@
         "DEGRADED": 0.0111,
         "DEFECTIVE": 0.0667
       },
-      "mean_quality_score": 88.92,
+      "mean_quality_score": 91.14,
       "reliability_rate": {
         "supported": 1.0,
         "limited": 0.0,
@@ -100,7 +100,7 @@
         "DEGRADED": 0.1111,
         "DEFECTIVE": 0.0667
       },
-      "mean_quality_score": 73.98,
+      "mean_quality_score": 82.03,
       "reliability_rate": {
         "supported": 1.0,
         "limited": 0.0,
@@ -135,7 +135,7 @@
         "DEGRADED": 0.4222,
         "DEFECTIVE": 0.1333
       },
-      "mean_quality_score": 43.53,
+      "mean_quality_score": 64.46,
       "reliability_rate": {
         "supported": 1.0,
         "limited": 0.0,
@@ -170,7 +170,7 @@
         "DEGRADED": 0.7444,
         "DEFECTIVE": 0.0778
       },
-      "mean_quality_score": 18.66,
+      "mean_quality_score": 50.89,
       "reliability_rate": {
         "supported": 1.0,
         "limited": 0.0,
@@ -205,7 +205,7 @@
         "DEGRADED": 0.8667,
         "DEFECTIVE": 0.0889
       },
-      "mean_quality_score": 7.12,
+      "mean_quality_score": 44.9,
       "reliability_rate": {
         "supported": 1.0,
         "limited": 0.0,
@@ -240,7 +240,7 @@
         "DEGRADED": 0.9222,
         "DEFECTIVE": 0.0667
       },
-      "mean_quality_score": 4.99,
+      "mean_quality_score": 44.57,
       "reliability_rate": {
         "supported": 1.0,
         "limited": 0.0,
@@ -275,7 +275,7 @@
         "DEGRADED": 0.9444,
         "DEFECTIVE": 0.0444
       },
-      "mean_quality_score": 4.38,
+      "mean_quality_score": 44.92,
       "reliability_rate": {
         "supported": 1.0,
         "limited": 0.0,
@@ -310,7 +310,7 @@
         "DEGRADED": 0.1,
         "DEFECTIVE": 0.0444
       },
-      "mean_quality_score": 80.27,
+      "mean_quality_score": 86.58,
       "reliability_rate": {
         "supported": 1.0,
         "limited": 0.0,
@@ -345,7 +345,7 @@
         "DEGRADED": 0.9889,
         "DEFECTIVE": 0.0111
       },
-      "mean_quality_score": 2.29,
+      "mean_quality_score": 48.02,
       "reliability_rate": {
         "supported": 1.0,
         "limited": 0.0,
@@ -380,7 +380,7 @@
         "DEGRADED": 0.8,
         "DEFECTIVE": 0.0
       },
-      "mean_quality_score": 30.69,
+      "mean_quality_score": 60.88,
       "reliability_rate": {
         "supported": 1.0,
         "limited": 0.0,
@@ -415,7 +415,7 @@
         "DEGRADED": 0.8556,
         "DEFECTIVE": 0.0
       },
-      "mean_quality_score": 28.19,
+      "mean_quality_score": 60.2,
       "reliability_rate": {
         "supported": 1.0,
         "limited": 0.0,
@@ -450,7 +450,7 @@
         "DEGRADED": 0.3778,
         "DEFECTIVE": 0.0556
       },
-      "mean_quality_score": 49.92,
+      "mean_quality_score": 70.87,
       "reliability_rate": {
         "supported": 1.0,
         "limited": 0.0,
@@ -485,7 +485,7 @@
         "DEGRADED": 0.5222,
         "DEFECTIVE": 0.0667
       },
-      "mean_quality_score": 36.45,
+      "mean_quality_score": 61.74,
       "reliability_rate": {
         "supported": 1.0,
         "limited": 0.0,
@@ -520,7 +520,7 @@
         "DEGRADED": 0.1556,
         "DEFECTIVE": 0.1556
       },
-      "mean_quality_score": 60.7,
+      "mean_quality_score": 72.74,
       "reliability_rate": {
         "supported": 1.0,
         "limited": 0.0,
@@ -555,7 +555,7 @@
         "DEGRADED": 0.9889,
         "DEFECTIVE": 0.0111
       },
-      "mean_quality_score": 1.64,
+      "mean_quality_score": 47.08,
       "reliability_rate": {
         "supported": 1.0,
         "limited": 0.0,
@@ -590,7 +590,7 @@
         "DEGRADED": 0.0444,
         "DEFECTIVE": 0.0556
       },
-      "mean_quality_score": 84.05,
+      "mean_quality_score": 87.99,
       "reliability_rate": {
         "supported": 1.0,
         "limited": 0.0,
@@ -625,7 +625,7 @@
         "DEGRADED": 0.0222,
         "DEFECTIVE": 0.1667
       },
-      "mean_quality_score": 70.87,
+      "mean_quality_score": 75.95,
       "reliability_rate": {
         "supported": 1.0,
         "limited": 0.0,
@@ -660,7 +660,7 @@
         "DEGRADED": 0.9111,
         "DEFECTIVE": 0.0444
       },
-      "mean_quality_score": 15.97,
+      "mean_quality_score": 52.66,
       "reliability_rate": {
         "supported": 1.0,
         "limited": 0.0,
@@ -695,7 +695,7 @@
         "DEGRADED": 0.1667,
         "DEFECTIVE": 0.1
       },
-      "mean_quality_score": 63.87,
+      "mean_quality_score": 74.34,
       "reliability_rate": {
         "supported": 1.0,
         "limited": 0.0,
@@ -730,7 +730,7 @@
         "DEGRADED": 0.2556,
         "DEFECTIVE": 0.6333
       },
-      "mean_quality_score": 12.29,
+      "mean_quality_score": 29.7,
       "reliability_rate": {
         "supported": 0.7556,
         "limited": 0.0,
