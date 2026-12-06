@@ -14,8 +14,8 @@ else PY=python3; fi
 
 EXPECTED_SHA="275dd294ccaf23cea633be7f288ea33a22b64f4a2c62b213981de835942030bb"
 EXPECTED_FINGERPRINT="4954989d7cd119f98bcc97225db1578d7b57703289958afe0629d945cbcf1119"
-PHASE2_COMMIT=8ec1edc   # feature engine
-PHASE3_COMMIT=fc48467   # frozen model, test evaluations and their access records
+PHASE2_COMMIT=fc8e2ae   # feature engine
+PHASE3_COMMIT=f213b14   # frozen model, test evaluations and their access records
 
 failed=()
 step() {  # step <name> <command...>

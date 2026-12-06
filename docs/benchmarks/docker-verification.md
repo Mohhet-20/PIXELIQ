@@ -14,7 +14,7 @@ what was observed. Nothing here was edited after the run.
 
 ## Run 1: clean clone, no build cache (2026-12-06)
 
-Commit `ae0b288` ("feat: add Docker Compose deployment"). A fresh `git clone` into the WSL file system, so
+Commit `21a0ebf` ("feat: add Docker Compose deployment"). A fresh `git clone` into the WSL file system, so
 that nothing untracked (datasets, virtual environment, `.env`, local database) could reach the build.
 
 ```bash
@@ -77,10 +77,10 @@ The same commit, built from the Windows working tree (mounted under `/mnt/c/...`
   - basic accessibility checks on every page at desktop and 390 px phone width.
 - The browser console showed no JavaScript errors. The only failed requests were the intended 415 and 404.
 
-## Run 3: final acceptance, clean clone of d730ce1 (2026-12-06)
+## Run 3: final acceptance, clean clone of 69155ab (2026-12-06)
 
 Same environment as above. The clone was made inside WSL from the local repository. It was checked out at
-`d730ce1`, the commit that adds observability, and had no local changes. `sha256sum` of the model gave
+`69155ab`, the commit that adds observability, and had no local changes. `sha256sum` of the model gave
 `275dd294…30bb`.
 
 - `docker compose build --no-cache --pull` took 274 s. Then `docker compose up -d --wait` brought both
@@ -108,7 +108,7 @@ Same environment as above. The clone was made inside WSL from the local reposito
 - `docker compose down` removed the containers and the network. The named volume was kept, because it is
   shared with the working-tree stack (project name `pixeliq`). The clone was deleted afterwards.
 
-## Run 4: final submission check, clean clone of 18abd2b (2026-12-06)
+## Run 4: final submission check, clean clone of 613c98e (2026-12-06)
 
 This run adds the inference thread limit (#36) and the final benchmark changes. Same procedure as Run 3,
 with a clean clone, no local changes and the model SHA-256 `275dd294…30bb`.
@@ -136,9 +136,9 @@ with a clean clone, no local changes and the model SHA-256 `275dd294…30bb`.
 - Clean-up: `docker compose down` (the named volume was kept), the clones were deleted, and two empty anonymous
   volumes left by the offline containers were removed.
 
-## Run 5: re-check after the real-world script change, clean clone of 14a75dc (2026-12-06)
+## Run 5: re-check after the real-world script change, clean clone of 7630264 (2026-12-06)
 
-No file that goes into either image changed since 18abd2b, so the images were built with the layer cache
+No file that goes into either image changed since 613c98e, so the images were built with the layer cache
 (3 s). Model SHA-256 `275dd294…30bb`; `/ready` reported the feature fingerprint `4954989d…1119`.
 
 - `scripts/docker-smoke.sh`: **22 passed, 0 failed**.
@@ -154,11 +154,11 @@ No file that goes into either image changed since 18abd2b, so the images were bu
   The 12 MP JPEG of the Phase 0 budget stayed below 50 ms at p95 in all three runs (Run 4 and the two rounds
   here). The medians are stable at 38–41 ms, but the p95 of the small sample exceeded 50 ms in two of four
   runs: with 30 requests, p95 is decided by one or two slow requests.
-- The raw file for Run 4 (`docker-latency-2026-12-06.txt`) was cited in commit 4d01cf9 but had not been
+- The raw file for Run 4 (`docker-latency-2026-12-06.txt`) was cited in commit 13d15f9 but had not been
   written. Its content was restored verbatim from the recorded output of that run.
 - Clean-up: `docker compose down` (named volume kept), clone deleted.
 
-## Run 6: final regression, clean clone of 1e410af, browser check on bd9a0c5 (2026-12-06)
+## Run 6: final regression, clean clone of 953f834, browser check on f49285f (2026-12-06)
 
 Model SHA-256 `275dd294…30bb`; no local changes in the clone. The laptop was **on battery** throughout
 (`Win32_Battery.BatteryStatus` = 1).
@@ -179,7 +179,7 @@ Model SHA-256 `275dd294…30bb`; no local changes in the clone. The laptop was *
   | generated 4000×3000 JPEG (12 MP) | 45.6 / **58.7** ms | 41.4 / 43.9 ms |
 
   On battery the medians stay below 50 ms but the p95 does not; the < 50 ms goal is met on mains power only.
-- The clone was then fast-forwarded to bd9a0c5 (the regional note now states the synthetic localisation
+- The clone was then fast-forwarded to f49285f (the regional note now states the synthetic localisation
   result; no image input other than `backend/src` changed) and rebuilt with the cache (16 s). The smoke test
   passed again (22/22), and the API returned the new note.
 - Browser check against http://127.0.0.1:8080, headless Chrome: **27 checks, all passed**, no console errors.
@@ -188,9 +188,9 @@ Model SHA-256 `275dd294…30bb`; no local changes in the clone. The laptop was *
   passed) confirmed that a WhatsApp JPEG displays correctly; its screenshots were not kept in the repository.
 - The stack was left running for the demonstration; the named volume was kept.
 
-## Run 7: JPEG reliability condition, b231fe7 (2026-12-06)
+## Run 7: JPEG reliability condition, 07f55e3 (2026-12-06)
 
-The Run 6 clone, fast-forwarded to b231fe7 (decision #38) and rebuilt with the layer cache (22 s).
+The Run 6 clone, fast-forwarded to 07f55e3 (decision #38) and rebuilt with the layer cache (22 s).
 
 - `scripts/docker-smoke.sh`: **22 passed, 0 failed**.
 - Through nginx: `01_clean.png` saved by Pillow as JPEG quality 75 returned `limited` with the condition
@@ -203,9 +203,9 @@ The Run 6 clone, fast-forwarded to b231fe7 (decision #38) and rebuilt with the l
   condition's message, and the compression card with its detection, an "Uncertain" badge and the note.
 - Laptop on battery. The stack was left running; the named volume was kept.
 
-## Run 8: interface polish, fc0a10b (2026-12-06)
+## Run 8: interface polish, 14c6028 (2026-12-06)
 
-The Run 6 clone, fast-forwarded to b5ff6ad and then fc0a10b (frontend layout and wording, README and docs; no
+The Run 6 clone, fast-forwarded to 92d0cb2 and then 14c6028 (frontend layout and wording, README and docs; no
 backend, model or feature change) and rebuilt with the layer cache (19 s).
 
 - `scripts/docker-smoke.sh`: **22 passed, 0 failed**, on both commits.

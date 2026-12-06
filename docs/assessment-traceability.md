@@ -99,7 +99,7 @@ is missing, and the missing part is named; **NOT MET**.
 
 ## Final status (2026-12-06, after the completion workstreams)
 
-This replaces the Phase 4 status table, which is in commit `7989c75`. Each row gives the implementation, how it
+This replaces the Phase 4 status table, which is in commit `a161982`. Each row gives the implementation, how it
 was verified, where the evidence is and what remains limited. Categories:
 - **Met**: built and checked by passing automated checks or recorded runs.
 - **Met on synthetic data only**: built and tested, but accuracy is measured on synthetic degradations only.

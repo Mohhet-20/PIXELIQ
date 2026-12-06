@@ -44,14 +44,14 @@ bash scripts/verify.sh --quick   # without coverage and the frontend build
 
 The integrity steps fail if:
 - the model SHA-256 or the feature fingerprint differs;
-- the release, training code, test reports or test-access records differ from the Phase 3 commit `fc48467`;
-- the feature engine or golden vectors differ from the Phase 2 commit `8ec1edc`.
+- the release, training code, test reports or test-access records differ from the Phase 3 commit `f213b14`;
+- the feature engine or golden vectors differ from the Phase 2 commit `fc8e2ae`.
 
 `.github/workflows/ci.yml` runs the same script, then the Docker Compose smoke test (`docs/deployment.md` §6).
 **It has not run on GitHub Actions**, because the repository has not been pushed to a remote; only the
 script and the smoke test have been run locally. `bash scripts/ci-local.sh` reproduces the verify job as CI
 would see it: a fresh clone of HEAD in a clean `python:3.11-bookworm` container with Node 24, without the
-local venv, `node_modules`, datasets or git-ignored files. On 2026-12-06 (commit `5cd5e19`) it passed every
+local venv, `node_modules`, datasets or git-ignored files. On 2026-12-06 (commit `9792750`) it passed every
 step: 471 tests, 89 % coverage. That shows the checks do not depend on local files; it is still not a
 GitHub Actions run (runner image, caching and the docker job were not exercised there).
 
@@ -61,3 +61,19 @@ GitHub Actions run (runner image, caching and the docker job were not exercised 
 wheels, `npm ci`. Base images are referenced by tag, not digest, so a rebuild months later can pull patched
 base layers. The application's Python and npm dependencies stay pinned. Recorded runs, including a clean-clone
 build without cache, are in `docs/benchmarks/docker-verification.md`.
+
+## 5. Commit ids in raw outputs
+
+The Git history was rewritten on 2026-12-06 to correct commit metadata and wording before publication. The
+code, model, data references and reports in each commit are unchanged, but every commit id changed. The
+documents above quote the current ids. Raw output files in `docs/benchmarks/` are kept exactly as they were
+written, so they quote the earlier ids:
+
+| Earlier id | Current id | Quoted in |
+|---|---|---|
+| `fc48467` | `f213b14` | `benchmark-2026-12-06-windows.json` |
+| `069bdc1` | `59198ba` | `benchmark-2026-12-06-final-windows-069bdc1.txt` (also in its name), `benchmark-2026-12-06-final-windows-threads0.json` |
+| `18abd2b` | `613c98e` | `benchmark-2026-12-06-final-windows-battery.json`, `docker-latency-2026-12-06.txt`, `docker-latency-2026-12-06-run5.txt` |
+| `4d01cf9` | `13d15f9` | `docker-latency-2026-12-06.txt` |
+| `14a75dc` | `7630264` | `docker-latency-2026-12-06-run5.txt` |
+| `1e410af` | `953f834` | `docker-latency-2026-12-06-run6.txt` |

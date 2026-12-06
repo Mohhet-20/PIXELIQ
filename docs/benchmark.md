@@ -16,9 +16,9 @@ licensed sample images. No test-split images were used.
 
 | Run | Code | Power | Raw file | Use |
 |---|---|---|---|---|
-| A | `069bdc1`, inference threads 1 (default) | mains | [`benchmark-2026-12-06-final-windows-069bdc1.txt`](benchmarks/benchmark-2026-12-06-final-windows-069bdc1.txt), the script's printed output | main result |
-| B | `069bdc1`, `PIXELIQ_INFERENCE_THREADS=0` (scikit-learn default, one OpenMP thread per logical CPU) | mains for the first 10 images, then battery | [`benchmark-2026-12-06-final-windows-threads0.json`](benchmarks/benchmark-2026-12-06-final-windows-threads0.json) | baseline; only its first 10 images are comparable |
-| C | `18abd2b`, threads 1; the server code is the same as A | battery | [`benchmark-2026-12-06-final-windows-battery.json`](benchmarks/benchmark-2026-12-06-final-windows-battery.json) | per-request p95 and "inference + decision"; absolute times are about 2.7× slower |
+| A | `59198ba`, inference threads 1 (default) | mains | [`benchmark-2026-12-06-final-windows-069bdc1.txt`](benchmarks/benchmark-2026-12-06-final-windows-069bdc1.txt), the script's printed output | main result |
+| B | `59198ba`, `PIXELIQ_INFERENCE_THREADS=0` (scikit-learn default, one OpenMP thread per logical CPU) | mains for the first 10 images, then battery | [`benchmark-2026-12-06-final-windows-threads0.json`](benchmarks/benchmark-2026-12-06-final-windows-threads0.json) | baseline; only its first 10 images are comparable |
+| C | `613c98e`, threads 1; the server code is the same as A | battery | [`benchmark-2026-12-06-final-windows-battery.json`](benchmarks/benchmark-2026-12-06-final-windows-battery.json) | per-request p95 and "inference + decision"; absolute times are about 2.7× slower |
 
 The laptop was unplugged during run B and stayed on battery (Balanced power plan). In run C, every stage was
 2.5–4× slower than in run A, including model loading and feature extraction, which the code changes do not
@@ -31,7 +31,7 @@ scikit-learn's gradient-boosting models start a team of OpenMP threads (22 on th
 call. One analysis predicts a single row through 13 models, plus a small batch for the sensitivity table.
 Starting and synchronising the threads cost far more than the prediction.
 
-`PIXELIQ_INFERENCE_THREADS=1`, the default since `069bdc1`, limits OpenMP around those calls. The outputs are
+`PIXELIQ_INFERENCE_THREADS=1`, the default since `59198ba`, limits OpenMP around those calls. The outputs are
 identical (`backend/tests/test_inference_threads.py` compares all nine sample images field by field).
 
 | | Threads 0 (before) | Threads 1 (now) |
@@ -86,7 +86,7 @@ They are outside "inference + decision" and inside the end-to-end figure.
 
 ### 0.5 Docker (Linux container in WSL2, mains power)
 
-`scripts/docker_latency.py` was run against the Compose stack built from a clean clone of `18abd2b`, with 30
+`scripts/docker_latency.py` was run against the Compose stack built from a clean clone of `613c98e`, with 30
 requests per image (`docs/benchmarks/docker-verification.md` Run 4):
 
 | Image | Decode + resize | Features (incl. decode) | Inference | Inference + decision | Server processing |
@@ -140,7 +140,7 @@ repository (`ml/datasets/` is git-ignored).
 | OS | Windows 11 Home (10.0.26200), AC power, normal desktop load (editor and browser open) |
 | Python / libraries | 3.11.9 · NumPy 2.4.6 · OpenCV 4.14.0 · Pillow 13.0.0 · scikit-learn 1.9.1 |
 | Server | uvicorn 0.55.0, one worker process; `PIXELIQ_OPENCV_THREADS=1`; other settings default |
-| Code | commit `fc48467` plus the uncommitted Phase 4 working tree |
+| Code | commit `f213b14` plus the uncommitted Phase 4 working tree |
 
 ## 3. Results
 
