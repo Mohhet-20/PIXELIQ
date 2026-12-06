@@ -12,6 +12,8 @@ import {
   bytes,
   dateTime,
   milliseconds,
+  percent,
+  qualityScore,
   shortHash,
 } from "../../lib/format";
 import { QUALITY_TONE, RELIABILITY_TONE } from "../../lib/tones";
@@ -92,6 +94,15 @@ export function AnalysisView({ result, previewUrl = null, showPermalink = false 
           title="Overall quality"
           source={`Separate ML classifier, calibrated (${quality.calibration_method}). Not derived from the defect results.`}
         >
+          <div className="mb-4 flex items-baseline gap-2" aria-label="Quality score">
+            <span className="tabular text-3xl font-semibold text-ink">{qualityScore(quality.score)}</span>
+            <span className="text-sm text-muted">/ 100 quality score</span>
+          </div>
+          <p className="mb-4 text-xs text-muted">
+            The score is 100 × the classifier's calibrated probability that the image is acceptable (
+            {percent(quality.probabilities.ACCEPTABLE)}). It is a model output, calibrated on synthetic
+            validation data, not a human rating of perceived quality.
+          </p>
           <div className="flex flex-wrap items-center gap-3">
             <Badge tone={QUALITY_TONE[quality.predicted_class]}>
               {QUALITY_NAMES[quality.predicted_class]}

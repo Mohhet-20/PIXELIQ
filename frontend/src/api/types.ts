@@ -46,6 +46,9 @@ export interface QualityResult {
   probabilities: Record<QualityClass, number>;
   calibrated: true;
   calibration_method: string;
+  /** 100 × probabilities.ACCEPTABLE: a model output on a 0–100 scale, not a perceptual rating. */
+  score: number;
+  score_definition: string;
 }
 
 export interface PresenceResult {
@@ -168,6 +171,7 @@ export interface HistoryItem {
   height: number;
   quality_class: QualityClass;
   quality_probability: number;
+  quality_score: number;
   detected_defects: DefectType[];
   disagreement_count: number;
   reliability_status: ReliabilityStatus;

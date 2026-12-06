@@ -84,7 +84,8 @@ Implemented on 2026-12-06 together with the frontend (Phase 5). As built: `docs/
 `docs/api-contract.md`, `docs/development.md`; measurements: `docs/benchmark.md`. Deviations from the plan
 below, with reasons, are decisions #19–#29 in `docs/architecture.md` §10:
 
-- no `decision`, `scoring` or `explanation` services and no 0–100 score: presence, severity and quality are
+- no `decision`, `scoring` or `explanation` services and no weighted 0–100 score (a score derived from the
+  quality classifier alone was added afterwards, decision #30): presence, severity and quality are
   separate model outputs; evidence and limitations come from the feature reference and the reports (#19, #23);
 - no regional rule-based defects (#22); no preview storage (#26);
 - `/health` and `/ready` at the root (#20);
@@ -120,7 +121,7 @@ Original plan:
 Built with React 19, Vite, TypeScript, Tailwind CSS 4, TanStack Query and React Router: Analyse, History,
 Saved analysis and Model pages; Vitest + Testing Library tests on real API fixtures; a browser smoke test
 (`frontend/scripts/browser-smoke.mjs`, headless Chrome or Edge over the DevTools protocol) instead of
-Playwright. No charts, score gauge or staged progress: the result has no score, and the upload shows a real
+Playwright. No charts, score gauge or staged progress: the result had no score at the time (#30 added one), and the upload shows a real
 elapsed time instead of invented stages (#19, #29).
 
 Original plan:

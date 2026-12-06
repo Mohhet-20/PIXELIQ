@@ -3,18 +3,19 @@
 from __future__ import annotations
 
 from pathlib import Path
-from typing import Any
+from typing import Any, get_args
 
 import cv2
 import numpy as np
 import pytest
 from fastapi.testclient import TestClient
+from pydantic import ValidationError
 
 from ml.features import FEATURE_NAMES, extract_features_from_bytes
 from ml.training.targets import DEFECTS
 from pixeliq.main import create_app
 from pixeliq.ml.registry import load_release
-from pixeliq.schemas.analysis import AnalysisResult
+from pixeliq.schemas.analysis import QUALITY_SCORE_DEFINITION, AnalysisResult, QualityResult
 from pixeliq.services.analysis import _agreement, sanitize_filename
 
 from .conftest import RELEASE_DIR, make_settings
@@ -71,6 +72,9 @@ def test_api_outputs_equal_direct_model_inference(client: TestClient) -> None:
         assert list(defect["severity"]["probabilities"].values()) == prediction.severity_probabilities[0, j].tolist()
     assert list(body["quality"]["probabilities"].values()) == prediction.quality_probabilities[0].tolist()
     assert body["quality"]["predicted_class"] == prediction.quality_class[0]
+    acceptable = prediction.quality_classes.index("ACCEPTABLE")
+    assert body["quality"]["score"] == 100.0 * float(prediction.quality_probabilities[0, acceptable])
+    assert "not a human perceptual quality rating" in body["quality"]["score_definition"]
 
 
 def test_real_disagreement_is_reported_not_reconciled(client: TestClient) -> None:
@@ -195,3 +199,14 @@ def test_reliability_flags(client: TestClient, image: Any, status: str | None, c
         assert len(outside) >= reliability["out_of_distribution_threshold"]
     # Predictions are kept for unsupported inputs; the status qualifies them.
     assert len(body["defects"]) == 6 and body["quality"]["predicted_class"]
+
+
+def test_quality_score_is_derived_from_the_acceptable_probability() -> None:
+    probabilities = {"ACCEPTABLE": 0.25, "DEGRADED": 0.5, "DEFECTIVE": 0.25}
+    base = {"predicted_class": "DEGRADED", "probabilities": probabilities, "calibration_method": "sigmoid"}
+    # Results stored before the score existed have no score: it is derived, not missing.
+    assert QualityResult.model_validate(base).score == 25.0
+    assert QualityResult.model_validate({**base, "score": 25.0}).score == 25.0
+    with pytest.raises(ValidationError, match="ACCEPTABLE"):  # a score that is not 100 x P(ACCEPTABLE)
+        QualityResult.model_validate({**base, "score": 50.0})
+    assert get_args(QualityResult.model_fields["score_definition"].annotation) == (QUALITY_SCORE_DEFINITION,)

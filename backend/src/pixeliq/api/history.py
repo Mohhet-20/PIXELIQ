@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import uuid
 from typing import Annotated, Literal
 
@@ -10,7 +11,7 @@ from fastapi import APIRouter, Depends, Query
 from pixeliq.api.dependencies import AppServices, get_repository, get_services
 from pixeliq.core.errors import ModelUnavailableError, NotFoundError
 from pixeliq.db.repository import AnalysisRepository, HistoryFilter, as_utc
-from pixeliq.schemas.analysis import AnalysisResult, DefectType, QualityClass
+from pixeliq.schemas.analysis import AnalysisResult, DefectType, QualityClass, QualityResult
 from pixeliq.schemas.errors import error_responses
 from pixeliq.schemas.history import HistoryItem, HistoryPage, ModelCard
 from pixeliq.services.limitations import GENERAL_NOTES
@@ -36,6 +37,7 @@ def list_analyses(
         id=row.id, created_at=as_utc(row.created_at), filename=row.filename, image_format=row.image_format,
         width=row.width, height=row.height, quality_class=row.quality_class,
         quality_probability=row.quality_probability,
+        quality_score=QualityResult.model_validate(json.loads(row.result_json)["quality"]).score,
         detected_defects=[d.defect for d in row.defects if d.detected],
         disagreement_count=row.disagreement_count,
         reliability_status=row.reliability_status,

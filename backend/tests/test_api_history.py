@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import datetime as dt
+import json
 import uuid
 from pathlib import Path
 from typing import Any
@@ -55,6 +56,7 @@ def test_history_list_order_pagination_and_filters(client: TestClient) -> None:
     assert item["filename"] == "img2.png" and item["quality_class"] == posted[2]["quality"]["predicted_class"]
     assert item["detected_defects"] == posted[2]["summary"]["detected_defects"]
     assert item["reliability_status"] == posted[2]["reliability"]["status"]
+    assert item["quality_score"] == posted[2]["quality"]["score"]
 
     first = client.get("/api/v1/analyses", params={"limit": 2}).json()["items"]
     second = client.get("/api/v1/analyses", params={"limit": 2, "offset": 2}).json()["items"]
@@ -141,6 +143,19 @@ def test_schema_version_mismatch_refuses_startup(tmp_path: Path) -> None:
         Database(url).initialise()
     with pytest.raises(DatabaseSchemaError), TestClient(create_app(make_settings(tmp_path, database_url=url))):
         pass
+
+
+def test_results_stored_without_a_score_still_load(client: TestClient) -> None:
+    posted = _analyse(client, encode(scene(256, 256, seed=4)))
+    database = client.app.state.services.database  # type: ignore[attr-defined]
+    with database.sessions.begin() as session:  # rewrite the row as an earlier version stored it
+        row = session.get_one(Analysis, posted["id"])
+        payload = json.loads(row.result_json)
+        del payload["quality"]["score"], payload["quality"]["score_definition"]
+        row.result_json = json.dumps(payload)
+    stored = client.get(f"/api/v1/analyses/{posted['id']}").json()
+    assert stored["quality"]["score"] == posted["quality"]["score"]
+    assert client.get("/api/v1/analyses").json()["items"][0]["quality_score"] == posted["quality"]["score"]
 
 
 def test_refused_database_is_left_unchanged(tmp_path: Path) -> None:

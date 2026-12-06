@@ -14,9 +14,10 @@ whether they agree. Nothing is reconciled.
 from __future__ import annotations
 
 import datetime as dt
-from typing import Literal
+import math
+from typing import Any, Literal
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 DefectType = Literal["blur", "underexposure", "overexposure", "noise", "compression", "corruption"]
 SeverityLabel = Literal["none", "mild", "moderate", "severe"]
@@ -48,12 +49,40 @@ class ImageInfo(Schema):
     n_frames: int
 
 
+QUALITY_SCORE_DEFINITION = (
+    "100 x the calibrated probability of the ACCEPTABLE quality class. A model output on a 0-100 scale, "
+    "calibrated on synthetic validation data; not a human perceptual quality rating.")
+
+
 class QualityResult(Schema):
     source: Literal["ml_model"] = "ml_model"
     predicted_class: QualityClass
     probabilities: dict[QualityClass, float]
     calibrated: Literal[True] = True
     calibration_method: str
+    score: float = Field(ge=0.0, le=100.0, description="Overall quality score: 100 x probabilities.ACCEPTABLE. "
+                                                       "Derived from the quality classifier; see score_definition")
+    score_definition: Literal[
+        "100 x the calibrated probability of the ACCEPTABLE quality class. A model output on a 0-100 scale, "
+        "calibrated on synthetic validation data; not a human perceptual quality rating."
+    ] = QUALITY_SCORE_DEFINITION  # type: ignore[assignment]
+
+    @model_validator(mode="before")
+    @classmethod
+    def _derive_score(cls, data: Any) -> Any:
+        """The score is always 100 x P(ACCEPTABLE): derived when absent (results stored before the score
+        existed), and refused when a supplied value differs."""
+        if not isinstance(data, dict) or not isinstance(data.get("probabilities"), dict):
+            return data
+        acceptable = data["probabilities"].get("ACCEPTABLE")
+        if not isinstance(acceptable, int | float):
+            return data
+        expected = 100.0 * float(acceptable)
+        if "score" not in data:
+            return {**data, "score": expected}
+        if not math.isclose(float(data["score"]), expected, rel_tol=0.0, abs_tol=1e-9):
+            raise ValueError("score must equal 100 x probabilities.ACCEPTABLE")
+        return data
 
 
 class PresenceResult(Schema):

@@ -1,6 +1,6 @@
 {
-  "id": "99756e6e-58c9-448a-b07b-2d16de84faba",
-  "created_at": "2026-12-05T20:57:17.556867Z",
+  "id": "9dd098be-41c0-4add-affb-92d040db1e19",
+  "created_at": "2026-12-06T06:31:21.436876Z",
   "status": "completed",
   "image": {
     "filename": "small.png",
@@ -29,7 +29,9 @@
       "DEFECTIVE": 0.5001753461630339
     },
     "calibrated": true,
-    "calibration_method": "sigmoid"
+    "calibration_method": "sigmoid",
+    "score": 20.359561357774613,
+    "score_definition": "100 x the calibrated probability of the ACCEPTABLE quality class. A model output on a 0-100 scale, calibrated on synthetic validation data; not a human perceptual quality rating."
   },
   "defects": [
     {
@@ -1187,17 +1189,17 @@
     "severity_model": "hist_gradient_boosting multiclass (uncalibrated)",
     "quality_model": "hist_gradient_boosting (calibration: sigmoid)"
   },
-  "processing_time_ms": 314.548,
+  "processing_time_ms": 121.915,
   "timings_ms": {
-    "preprocess": 2.253,
-    "sharpness": 5.012,
-    "exposure": 3.398,
-    "contrast": 0.666,
-    "noise": 3.276,
-    "compression": 0.233,
-    "corruption": 0.734,
-    "color": 0.469,
-    "total": 16.873,
-    "inference": 296.343
+    "preprocess": 2.522,
+    "sharpness": 5.839,
+    "exposure": 3.671,
+    "contrast": 1.032,
+    "noise": 4.465,
+    "compression": 0.294,
+    "corruption": 1.017,
+    "color": 0.564,
+    "total": 20.823,
+    "inference": 100.251
   }
 }

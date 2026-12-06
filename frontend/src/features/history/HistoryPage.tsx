@@ -6,7 +6,14 @@ import type { DefectType, QualityClass, ReliabilityStatus } from "../../api/type
 import { DEFECTS, QUALITY_CLASSES } from "../../api/types";
 import { Badge } from "../../components/ui/Badge";
 import { EmptyState, ErrorNotice, Spinner } from "../../components/ui/States";
-import { DEFECT_NAMES, QUALITY_NAMES, RELIABILITY_NAMES, dateTime, milliseconds } from "../../lib/format";
+import {
+  DEFECT_NAMES,
+  QUALITY_NAMES,
+  RELIABILITY_NAMES,
+  dateTime,
+  milliseconds,
+  qualityScore,
+} from "../../lib/format";
 import { QUALITY_TONE, RELIABILITY_TONE } from "../../lib/tones";
 
 const PAGE_SIZE = 20;
@@ -125,6 +132,7 @@ export function HistoryPage() {
               </p>
               <div className="mt-2 flex flex-wrap gap-1.5">
                 <Badge tone={QUALITY_TONE[item.quality_class]}>{QUALITY_NAMES[item.quality_class]}</Badge>
+                <Badge tone="neutral">Score {qualityScore(item.quality_score)}</Badge>
                 <Badge tone={RELIABILITY_TONE[item.reliability_status]}>
                   {RELIABILITY_NAMES[item.reliability_status]}
                 </Badge>
@@ -153,6 +161,7 @@ export function HistoryPage() {
                 <th className="px-4 py-2 font-medium">Analysed</th>
                 <th className="px-4 py-2 font-medium">File</th>
                 <th className="px-4 py-2 font-medium">Quality</th>
+                <th className="px-4 py-2 text-right font-medium">Score</th>
                 <th className="px-4 py-2 font-medium">Detected defects</th>
                 <th className="px-4 py-2 font-medium">Reliability</th>
                 <th className="px-4 py-2 text-right font-medium">Time</th>
@@ -175,6 +184,7 @@ export function HistoryPage() {
                   <td className="px-4 py-2">
                     <Badge tone={QUALITY_TONE[item.quality_class]}>{QUALITY_NAMES[item.quality_class]}</Badge>
                   </td>
+                  <td className="tabular px-4 py-2 text-right">{qualityScore(item.quality_score)}</td>
                   <td className="px-4 py-2 text-muted">
                     {item.detected_defects.length > 0
                       ? item.detected_defects.map((d) => DEFECT_NAMES[d]).join(", ")

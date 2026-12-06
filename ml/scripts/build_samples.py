@@ -1,0 +1,136 @@
+"""Copy a fixed set of sample images out of the generated dataset, with provenance and labels.
+
+    .venv/Scripts/python -m ml.scripts.build_samples
+
+The samples are files the Phase 1 pipeline already generated (``ml.scripts.generate_degradations``; byte-for-byte
+reproducible from the recorded seeds). Nothing is re-encoded: each file is copied and its SHA-256 is checked
+against ``ml/datasets/manifests/samples.jsonl``. Only **test-split** samples (never used for training or model
+selection) whose source photograph is **CC0 or public domain** are eligible, so the files may be redistributed.
+
+Writes ``samples/images/*.png``, ``samples/invalid/*``, ``samples/manifest.json`` and ``samples/ATTRIBUTION.md``.
+Needs the local (git-ignored) dataset in ``ml/datasets``; the committed samples do not.
+"""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import shutil
+from pathlib import Path
+from typing import Any
+
+ROOT = Path(__file__).resolve().parents[2]
+REDISTRIBUTABLE = ("CC0", "Public domain")
+
+# (sample_id in samples.jsonl, file name in samples/images, what it shows)
+SELECTION: tuple[tuple[str, str, str], ...] = (
+    ("src_0cdfbcf05afb61cd-v00", "01_clean.png", "Unmodified prepared photograph (no defect)"),
+    ("src_0cdfbcf05afb61cd-v02", "02_blur.png", "Blur only"),
+    ("src_0cdfbcf05afb61cd-v03", "03_underexposure.png", "Underexposure only"),
+    ("src_0cdfbcf05afb61cd-v04", "04_overexposure.png", "Overexposure only"),
+    ("src_0cdfbcf05afb61cd-v05", "05_noise.png", "Noise only"),
+    ("src_0cdfbcf05afb61cd-v06", "06_compression.png", "JPEG compression only (saved as PNG after compression)"),
+    ("src_0cdfbcf05afb61cd-v07", "07_corruption.png", "Pixel-level corruption only"),
+    ("src_0cdfbcf05afb61cd-v10", "08_compound.png", "Underexposure, noise and compression together"),
+    ("src_7d637cb78387a5fd-v00", "09_clean_second_source.png", "A second unmodified photograph (no defect)"),
+)
+INVALID_NAME = "not_an_image.jpg"
+INVALID_BYTES = b"This is a text file with a .jpg name. PIXELIQ identifies formats from file contents.\n"
+
+
+def _sha256(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def _sources_by_original_id(source_list: Path) -> dict[str, dict[str, Any]]:
+    rows = [json.loads(line) for line in source_list.read_text(encoding="utf-8").splitlines() if line.strip()]
+    return {row["original_id"]: row for row in rows}
+
+
+def build(dataset_root: Path, out_dir: Path, source_list: Path) -> dict[str, Any]:
+    manifest_rows = {}
+    for line in (dataset_root / "manifests" / "samples.jsonl").read_text(encoding="utf-8").splitlines():
+        if line.strip():
+            row = json.loads(line)
+            manifest_rows[row["sample_id"]] = row
+    sources = _sources_by_original_id(source_list)
+    (out_dir / "images").mkdir(parents=True, exist_ok=True)
+    (out_dir / "invalid").mkdir(parents=True, exist_ok=True)
+    entries = []
+    for sample_id, name, shows in SELECTION:
+        row = manifest_rows[sample_id]
+        if row["split"] != "test":
+            raise ValueError(f"{sample_id} is in the {row['split']} split; samples must come from the test split")
+        if row["source_license"] not in REDISTRIBUTABLE:
+            raise ValueError(f"{sample_id} has licence {row['source_license']}, which is not redistributable here")
+        source_file = dataset_root / row["relative_path"]
+        if _sha256(source_file) != row["file_sha256"]:
+            raise ValueError(f"{source_file} does not match its manifest SHA-256")
+        target = out_dir / "images" / name
+        shutil.copyfile(source_file, target)
+        origin = sources[row["source_original_id"]]
+        entries.append({
+            "file": f"images/{name}",
+            "shows": shows,
+            "sha256": row["file_sha256"],
+            "width": row["width"],
+            "height": row["height"],
+            "dataset_sample_id": sample_id,
+            "split": row["split"],
+            "labels": row["labels"],
+            "overall_quality": row["overall_quality"],
+            "operations": row["operations"],
+            "generator_version": row["generator_version"],
+            "sample_seed": row["sample_seed"],
+            "source": {
+                "title": origin["title"],
+                "author": origin["author"],
+                "license": row["source_license"],
+                "license_url": row["source_license_url"],
+                "description_url": origin["description_url"],
+                "attribution": row["source_attribution"],
+                "modifications": "Resized to a 1024 px long side by the dataset pipeline (PNG); degradations as "
+                                 "listed in 'operations'.",
+            },
+        })
+    (out_dir / "invalid" / INVALID_NAME).write_bytes(INVALID_BYTES)
+    manifest = {
+        "description": "PIXELIQ sample images: test-split images generated by the Phase 1 pipeline from CC0 "
+                       "photographs, with their labels. Labels describe the applied synthetic degradation, "
+                       "not a human judgement.",
+        "generated_by": "python -m ml.scripts.build_samples",
+        "images": entries,
+        "invalid": [{"file": f"invalid/{INVALID_NAME}", "expected_error": "UNSUPPORTED_MEDIA_TYPE (HTTP 415)"}],
+    }
+    (out_dir / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8", newline="\n")
+    lines = ["# Sample image attribution", "",
+             "Every sample is derived from a photograph released under CC0 (public domain dedication) on Wikimedia",
+             "Commons. Attribution is not legally required for CC0; it is given here as good practice.", ""]
+    seen = set()
+    for entry in entries:
+        source = entry["source"]
+        if source["description_url"] in seen:
+            continue
+        seen.add(source["description_url"])
+        used = ", ".join(e["file"] for e in entries if e["source"]["description_url"] == source["description_url"])
+        lines += [f"- **{source['title']}** by {source['author']}, {source['license']} "
+                  f"({source['license_url']}), {source['description_url']}.",
+                  f"  Used for: {used}. Modifications: {source['modifications']}"]
+    (out_dir / "ATTRIBUTION.md").write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
+    return manifest
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    parser.add_argument("--dataset-root", type=Path, default=ROOT / "ml" / "datasets")
+    parser.add_argument("--out", type=Path, default=ROOT / "samples")
+    parser.add_argument("--source-list", type=Path, default=ROOT / "ml" / "source_lists" / "wikimedia_commons_qi.jsonl")
+    args = parser.parse_args()
+    manifest = build(args.dataset_root, args.out, args.source_list)
+    print(f"[samples] wrote {len(manifest['images'])} images and manifest.json to {args.out}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

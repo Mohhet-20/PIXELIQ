@@ -23,6 +23,11 @@ describe("HistoryPage", () => {
       expect(within(table).getAllByRole("link")[0]).toHaveAttribute("href", `/analyses/${first.id}`);
     }
     expect(screen.getByText(`1–${String(PAGE.items.length)} of ${String(PAGE.total)}`)).toBeInTheDocument();
+    if (first) {
+      const firstRow = rows[0];
+      expect(firstRow).toBeDefined();
+      if (firstRow) expect(firstRow).toHaveTextContent(String(Math.round(first.quality_score)));
+    }
     // Phone widths get a stacked list with the same items (the table is hidden below the sm breakpoint).
     const list = screen.getByRole("list", { name: "Stored analyses" });
     expect(within(list).getAllByRole("listitem")).toHaveLength(PAGE.items.length);

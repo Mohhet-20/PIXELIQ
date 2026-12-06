@@ -1,46 +1,49 @@
 {
   "items": [
     {
-      "id": "99756e6e-58c9-448a-b07b-2d16de84faba",
-      "created_at": "2026-12-05T20:57:17.556867Z",
+      "id": "9dd098be-41c0-4add-affb-92d040db1e19",
+      "created_at": "2026-12-06T06:31:21.436876Z",
       "filename": "small.png",
       "image_format": "PNG",
       "width": 320,
       "height": 240,
       "quality_class": "DEFECTIVE",
       "quality_probability": 0.5001753461630339,
+      "quality_score": 20.359561357774613,
       "detected_defects": [],
       "disagreement_count": 0,
       "reliability_status": "limited",
       "model_version": "pixeliq-hist_gradient_boosting-20261205-1201ad5d",
-      "processing_time_ms": 314.548
+      "processing_time_ms": 121.915
     },
     {
-      "id": "b778c6d3-f1d5-4b29-8743-2686840d13db",
-      "created_at": "2026-12-05T20:57:17.198256Z",
+      "id": "ba5a27b5-d70b-4846-a5af-0fb3283970a1",
+      "created_at": "2026-12-06T06:31:21.301457Z",
       "filename": "noise.png",
       "image_format": "PNG",
       "width": 1024,
       "height": 768,
       "quality_class": "DEFECTIVE",
       "quality_probability": 0.9930806713142639,
+      "quality_score": 0.2226823092277117,
       "detected_defects": [
         "noise"
       ],
       "disagreement_count": 0,
       "reliability_status": "out_of_distribution",
       "model_version": "pixeliq-hist_gradient_boosting-20261205-1201ad5d",
-      "processing_time_ms": 653.397
+      "processing_time_ms": 355.56
     },
     {
-      "id": "ed5d6611-785f-4867-9fc0-3f8ac5c82985",
-      "created_at": "2026-12-05T20:57:16.529568Z",
+      "id": "d89629f2-455a-492f-a4cb-b141e0a26f78",
+      "created_at": "2026-12-06T06:31:20.925742Z",
       "filename": "scene_q30.jpg",
       "image_format": "JPEG",
       "width": 1024,
       "height": 768,
       "quality_class": "DEFECTIVE",
       "quality_probability": 0.9689354974248099,
+      "quality_score": 0.396318448726836,
       "detected_defects": [
         "blur",
         "compression"
@@ -48,22 +51,23 @@
       "disagreement_count": 0,
       "reliability_status": "supported",
       "model_version": "pixeliq-hist_gradient_boosting-20261205-1201ad5d",
-      "processing_time_ms": 490.156
+      "processing_time_ms": 318.472
     },
     {
-      "id": "e94e1820-8e95-490a-b485-c1282cd02a9e",
-      "created_at": "2026-12-05T20:57:16.031401Z",
+      "id": "2c64d20e-542a-491c-8239-77eda4100273",
+      "created_at": "2026-12-06T06:31:20.592304Z",
       "filename": "scene.png",
       "image_format": "PNG",
       "width": 1024,
       "height": 768,
       "quality_class": "DEFECTIVE",
       "quality_probability": 0.6417275377048406,
+      "quality_score": 6.059077307771924,
       "detected_defects": [],
       "disagreement_count": 1,
       "reliability_status": "supported",
       "model_version": "pixeliq-hist_gradient_boosting-20261205-1201ad5d",
-      "processing_time_ms": 525.11
+      "processing_time_ms": 301.335
     }
   ],
   "total": 4,

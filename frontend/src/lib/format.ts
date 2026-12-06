@@ -30,6 +30,11 @@ export const RELIABILITY_NAMES: Record<ReliabilityStatus, string> = {
 
 /** A probability as a percentage. Values that would round to 0 or 100 without being exactly 0 or 1 are shown as
  * "<0.1%" or ">99.9%", so a small probability is never presented as an exact zero. */
+/** The 0–100 quality score, rounded to a whole number for display. */
+export function qualityScore(value: number): string {
+  return `${Math.round(value)}`;
+}
+
 export function percent(value: number, digits = 1): string {
   const step = 10 ** -digits;
   const scaled = value * 100;

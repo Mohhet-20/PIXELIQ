@@ -3,7 +3,7 @@ from __future__ import annotations
 import datetime as dt
 from typing import Any, Literal
 
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 from pixeliq.schemas.analysis import DefectType, QualityClass
 
@@ -16,7 +16,9 @@ class HistoryItem(BaseModel):
     width: int
     height: int
     quality_class: QualityClass
-    quality_probability: float
+    quality_probability: float = Field(description="Calibrated probability of the predicted quality class")
+    quality_score: float = Field(ge=0.0, le=100.0,
+                                 description="100 x the calibrated P(ACCEPTABLE); see QualityResult.score")
     detected_defects: list[DefectType]
     disagreement_count: int
     reliability_status: Literal["supported", "limited", "out_of_distribution"]

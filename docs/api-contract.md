@@ -85,7 +85,9 @@ curl -F "file=@photo.jpg" http://127.0.0.1:8000/api/v1/analyze
   "quality": {
     "source": "ml_model", "predicted_class": "DEGRADED",
     "probabilities": {"ACCEPTABLE": 0.0783, "DEGRADED": 0.6758, "DEFECTIVE": 0.2459},
-    "calibrated": true, "calibration_method": "sigmoid"
+    "calibrated": true, "calibration_method": "sigmoid",
+    "score": 7.83,
+    "score_definition": "100 x the calibrated probability of the ACCEPTABLE quality class. A model output on a 0-100 scale, calibrated on synthetic validation data; not a human perceptual quality rating."
   },
   "defects": [
     {
@@ -148,7 +150,8 @@ curl -F "file=@photo.jpg" http://127.0.0.1:8000/api/v1/analyze
 
 | Field | Source | Meaning |
 |---|---|---|
-| `quality` | ML: quality classifier | Overall class ACCEPTABLE / DEGRADED / DEFECTIVE with calibrated probabilities. A separate model, **not** computed from the defect results. There is no 0–100 score (decision #19). |
+| `quality` | ML: quality classifier | Overall class ACCEPTABLE / DEGRADED / DEFECTIVE with calibrated probabilities. A separate model, **not** computed from the defect results. |
+| `quality.score` | ML, derived | The overall quality score: exactly 100 × `probabilities.ACCEPTABLE` (0–100). It uses no weights and no defect results; it is the calibrated probability (on synthetic validation data) on a 0–100 scale, **not** a human perceptual quality rating (decision #30). Results stored before the score existed get it derived on read; a stored value that differs is rejected. |
 | `defects[].presence` | ML: one presence head per defect | Calibrated probability that the defect is present; `detected` is `probability ≥ threshold` with the frozen per-defect threshold. |
 | `defects[].severity` | ML: one severity head per defect | Level 0–3 (`none`, `mild`, `moderate`, `severe`) = the highest score. The scores are **not calibrated** (`calibrated: false`): read them as a ranking of levels, not as probabilities. |
 | `defects[].agreement` | Rule on the two outputs above | `consistent_present` (detected and level ≥ 1), `consistent_absent` (not detected and level 0), `presence_without_severity` (detected, level 0), `severity_without_presence` (not detected, level ≥ 1). Neither output is changed to make them agree. |
@@ -200,7 +203,8 @@ Ordering is by `(created_at, id)`, so pages are stable even when timestamps are 
     {
       "id": "99756e6e-58c9-448a-b07b-2d16de84faba", "created_at": "2026-12-05T20:57:17.556867Z",
       "filename": "small.png", "image_format": "PNG", "width": 320, "height": 240,
-      "quality_class": "DEFECTIVE", "quality_probability": 0.5002, "detected_defects": [],
+      "quality_class": "DEFECTIVE", "quality_probability": 0.5002, "quality_score": 20.36,
+      "detected_defects": [],
       "disagreement_count": 0, "reliability_status": "limited",
       "model_version": "pixeliq-hist_gradient_boosting-20261205-1201ad5d", "processing_time_ms": 314.548
     }

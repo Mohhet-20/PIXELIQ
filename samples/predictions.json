@@ -1,0 +1,456 @@
+{
+  "images/01_clean.png": {
+    "quality": {
+      "predicted_class": "ACCEPTABLE",
+      "score": 52.0776,
+      "probabilities": {
+        "ACCEPTABLE": 0.520776,
+        "DEGRADED": 0.368205,
+        "DEFECTIVE": 0.111019
+      }
+    },
+    "defects": {
+      "blur": {
+        "presence_probability": 0.455882,
+        "detected": false,
+        "severity_level": 0,
+        "agreement": "consistent_absent"
+      },
+      "underexposure": {
+        "presence_probability": 0.0,
+        "detected": false,
+        "severity_level": 0,
+        "agreement": "consistent_absent"
+      },
+      "overexposure": {
+        "presence_probability": 0.0,
+        "detected": false,
+        "severity_level": 0,
+        "agreement": "consistent_absent"
+      },
+      "noise": {
+        "presence_probability": 0.0,
+        "detected": false,
+        "severity_level": 0,
+        "agreement": "consistent_absent"
+      },
+      "compression": {
+        "presence_probability": 0.0,
+        "detected": false,
+        "severity_level": 0,
+        "agreement": "consistent_absent"
+      },
+      "corruption": {
+        "presence_probability": 0.0,
+        "detected": false,
+        "severity_level": 0,
+        "agreement": "consistent_absent"
+      }
+    },
+    "reliability": "supported"
+  },
+  "images/02_blur.png": {
+    "quality": {
+      "predicted_class": "DEGRADED",
+      "score": 0.2234,
+      "probabilities": {
+        "ACCEPTABLE": 0.002234,
+        "DEGRADED": 0.894639,
+        "DEFECTIVE": 0.103127
+      }
+    },
+    "defects": {
+      "blur": {
+        "presence_probability": 1.0,
+        "detected": true,
+        "severity_level": 1,
+        "agreement": "consistent_present"
+      },
+      "underexposure": {
+        "presence_probability": 0.0,
+        "detected": false,
+        "severity_level": 0,
+        "agreement": "consistent_absent"
+      },
+      "overexposure": {
+        "presence_probability": 0.0,
+        "detected": false,
+        "severity_level": 0,
+        "agreement": "consistent_absent"
+      },
+      "noise": {
+        "presence_probability": 0.0,
+        "detected": false,
+        "severity_level": 0,
+        "agreement": "consistent_absent"
+      },
+      "compression": {
+        "presence_probability": 0.0,
+        "detected": false,
+        "severity_level": 0,
+        "agreement": "consistent_absent"
+      },
+      "corruption": {
+        "presence_probability": 0.0,
+        "detected": false,
+        "severity_level": 0,
+        "agreement": "consistent_absent"
+      }
+    },
+    "reliability": "supported"
+  },
+  "images/03_underexposure.png": {
+    "quality": {
+      "predicted_class": "DEFECTIVE",
+      "score": 0.2222,
+      "probabilities": {
+        "ACCEPTABLE": 0.002222,
+        "DEGRADED": 0.001645,
+        "DEFECTIVE": 0.996134
+      }
+    },
+    "defects": {
+      "blur": {
+        "presence_probability": 0.727273,
+        "detected": true,
+        "severity_level": 1,
+        "agreement": "consistent_present"
+      },
+      "underexposure": {
+        "presence_probability": 1.0,
+        "detected": true,
+        "severity_level": 3,
+        "agreement": "consistent_present"
+      },
+      "overexposure": {
+        "presence_probability": 0.0,
+        "detected": false,
+        "severity_level": 0,
+        "agreement": "consistent_absent"
+      },
+      "noise": {
+        "presence_probability": 0.0,
+        "detected": false,
+        "severity_level": 0,
+        "agreement": "consistent_absent"
+      },
+      "compression": {
+        "presence_probability": 0.0,
+        "detected": false,
+        "severity_level": 0,
+        "agreement": "consistent_absent"
+      },
+      "corruption": {
+        "presence_probability": 0.0,
+        "detected": false,
+        "severity_level": 0,
+        "agreement": "consistent_absent"
+      }
+    },
+    "reliability": "supported"
+  },
+  "images/04_overexposure.png": {
+    "quality": {
+      "predicted_class": "DEGRADED",
+      "score": 1.2858,
+      "probabilities": {
+        "ACCEPTABLE": 0.012858,
+        "DEGRADED": 0.891528,
+        "DEFECTIVE": 0.095614
+      }
+    },
+    "defects": {
+      "blur": {
+        "presence_probability": 0.007194,
+        "detected": false,
+        "severity_level": 0,
+        "agreement": "consistent_absent"
+      },
+      "underexposure": {
+        "presence_probability": 0.0,
+        "detected": false,
+        "severity_level": 0,
+        "agreement": "consistent_absent"
+      },
+      "overexposure": {
+        "presence_probability": 1.0,
+        "detected": true,
+        "severity_level": 2,
+        "agreement": "consistent_present"
+      },
+      "noise": {
+        "presence_probability": 0.0,
+        "detected": false,
+        "severity_level": 0,
+        "agreement": "consistent_absent"
+      },
+      "compression": {
+        "presence_probability": 0.0,
+        "detected": false,
+        "severity_level": 0,
+        "agreement": "consistent_absent"
+      },
+      "corruption": {
+        "presence_probability": 0.0,
+        "detected": false,
+        "severity_level": 0,
+        "agreement": "consistent_absent"
+      }
+    },
+    "reliability": "supported"
+  },
+  "images/05_noise.png": {
+    "quality": {
+      "predicted_class": "DEGRADED",
+      "score": 20.8176,
+      "probabilities": {
+        "ACCEPTABLE": 0.208176,
+        "DEGRADED": 0.505444,
+        "DEFECTIVE": 0.286381
+      }
+    },
+    "defects": {
+      "blur": {
+        "presence_probability": 0.307692,
+        "detected": false,
+        "severity_level": 0,
+        "agreement": "consistent_absent"
+      },
+      "underexposure": {
+        "presence_probability": 0.0,
+        "detected": false,
+        "severity_level": 0,
+        "agreement": "consistent_absent"
+      },
+      "overexposure": {
+        "presence_probability": 0.0,
+        "detected": false,
+        "severity_level": 0,
+        "agreement": "consistent_absent"
+      },
+      "noise": {
+        "presence_probability": 1.0,
+        "detected": true,
+        "severity_level": 1,
+        "agreement": "consistent_present"
+      },
+      "compression": {
+        "presence_probability": 0.0,
+        "detected": false,
+        "severity_level": 0,
+        "agreement": "consistent_absent"
+      },
+      "corruption": {
+        "presence_probability": 0.0,
+        "detected": false,
+        "severity_level": 0,
+        "agreement": "consistent_absent"
+      }
+    },
+    "reliability": "supported"
+  },
+  "images/06_compression.png": {
+    "quality": {
+      "predicted_class": "DEGRADED",
+      "score": 1.0237,
+      "probabilities": {
+        "ACCEPTABLE": 0.010237,
+        "DEGRADED": 0.735288,
+        "DEFECTIVE": 0.254475
+      }
+    },
+    "defects": {
+      "blur": {
+        "presence_probability": 0.526316,
+        "detected": true,
+        "severity_level": 0,
+        "agreement": "presence_without_severity"
+      },
+      "underexposure": {
+        "presence_probability": 0.0,
+        "detected": false,
+        "severity_level": 0,
+        "agreement": "consistent_absent"
+      },
+      "overexposure": {
+        "presence_probability": 0.0,
+        "detected": false,
+        "severity_level": 0,
+        "agreement": "consistent_absent"
+      },
+      "noise": {
+        "presence_probability": 0.051724,
+        "detected": false,
+        "severity_level": 0,
+        "agreement": "consistent_absent"
+      },
+      "compression": {
+        "presence_probability": 1.0,
+        "detected": true,
+        "severity_level": 2,
+        "agreement": "consistent_present"
+      },
+      "corruption": {
+        "presence_probability": 0.0,
+        "detected": false,
+        "severity_level": 0,
+        "agreement": "consistent_absent"
+      }
+    },
+    "reliability": "supported"
+  },
+  "images/07_corruption.png": {
+    "quality": {
+      "predicted_class": "DEFECTIVE",
+      "score": 0.2222,
+      "probabilities": {
+        "ACCEPTABLE": 0.002222,
+        "DEGRADED": 0.001632,
+        "DEFECTIVE": 0.996146
+      }
+    },
+    "defects": {
+      "blur": {
+        "presence_probability": 0.007194,
+        "detected": false,
+        "severity_level": 0,
+        "agreement": "consistent_absent"
+      },
+      "underexposure": {
+        "presence_probability": 0.0,
+        "detected": false,
+        "severity_level": 0,
+        "agreement": "consistent_absent"
+      },
+      "overexposure": {
+        "presence_probability": 0.0,
+        "detected": false,
+        "severity_level": 0,
+        "agreement": "consistent_absent"
+      },
+      "noise": {
+        "presence_probability": 0.103448,
+        "detected": false,
+        "severity_level": 0,
+        "agreement": "consistent_absent"
+      },
+      "compression": {
+        "presence_probability": 0.057692,
+        "detected": false,
+        "severity_level": 0,
+        "agreement": "consistent_absent"
+      },
+      "corruption": {
+        "presence_probability": 0.882353,
+        "detected": true,
+        "severity_level": 2,
+        "agreement": "consistent_present"
+      }
+    },
+    "reliability": "supported"
+  },
+  "images/08_compound.png": {
+    "quality": {
+      "predicted_class": "DEFECTIVE",
+      "score": 0.2222,
+      "probabilities": {
+        "ACCEPTABLE": 0.002222,
+        "DEGRADED": 0.001665,
+        "DEFECTIVE": 0.996113
+      }
+    },
+    "defects": {
+      "blur": {
+        "presence_probability": 0.913043,
+        "detected": true,
+        "severity_level": 2,
+        "agreement": "consistent_present"
+      },
+      "underexposure": {
+        "presence_probability": 1.0,
+        "detected": true,
+        "severity_level": 3,
+        "agreement": "consistent_present"
+      },
+      "overexposure": {
+        "presence_probability": 0.0,
+        "detected": false,
+        "severity_level": 0,
+        "agreement": "consistent_absent"
+      },
+      "noise": {
+        "presence_probability": 0.671642,
+        "detected": true,
+        "severity_level": 2,
+        "agreement": "consistent_present"
+      },
+      "compression": {
+        "presence_probability": 1.0,
+        "detected": true,
+        "severity_level": 2,
+        "agreement": "consistent_present"
+      },
+      "corruption": {
+        "presence_probability": 0.0,
+        "detected": false,
+        "severity_level": 0,
+        "agreement": "consistent_absent"
+      }
+    },
+    "reliability": "supported"
+  },
+  "images/09_clean_second_source.png": {
+    "quality": {
+      "predicted_class": "ACCEPTABLE",
+      "score": 91.242,
+      "probabilities": {
+        "ACCEPTABLE": 0.91242,
+        "DEGRADED": 0.071493,
+        "DEFECTIVE": 0.016087
+      }
+    },
+    "defects": {
+      "blur": {
+        "presence_probability": 0.007194,
+        "detected": false,
+        "severity_level": 0,
+        "agreement": "consistent_absent"
+      },
+      "underexposure": {
+        "presence_probability": 0.0,
+        "detected": false,
+        "severity_level": 0,
+        "agreement": "consistent_absent"
+      },
+      "overexposure": {
+        "presence_probability": 0.012712,
+        "detected": false,
+        "severity_level": 0,
+        "agreement": "consistent_absent"
+      },
+      "noise": {
+        "presence_probability": 0.002217,
+        "detected": false,
+        "severity_level": 0,
+        "agreement": "consistent_absent"
+      },
+      "compression": {
+        "presence_probability": 0.0,
+        "detected": false,
+        "severity_level": 0,
+        "agreement": "consistent_absent"
+      },
+      "corruption": {
+        "presence_probability": 0.0,
+        "detected": false,
+        "severity_level": 0,
+        "agreement": "consistent_absent"
+      }
+    },
+    "reliability": "supported"
+  },
+  "invalid/not_an_image.jpg": {
+    "status_code": 415,
+    "error_code": "UNSUPPORTED_MEDIA_TYPE"
+  }
+}

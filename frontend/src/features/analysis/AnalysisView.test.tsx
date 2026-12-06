@@ -42,6 +42,14 @@ describe("AnalysisView", () => {
     ).toBeInTheDocument();
   });
 
+  it("shows the quality score as 100 × P(acceptable), described as a model output", () => {
+    renderAt(<AnalysisView result={DISAGREEMENT} />);
+    const { score, probabilities } = DISAGREEMENT.quality;
+    expect(score).toBeCloseTo(100 * probabilities.ACCEPTABLE, 9); // from the real API fixture
+    expect(screen.getByLabelText("Quality score")).toHaveTextContent(`${String(Math.round(score))}/ 100`);
+    expect(screen.getByText(/not a human rating of perceived quality/)).toBeInTheDocument();
+  });
+
   it("flags an out-of-distribution image and lists the measurements outside the training range", () => {
     renderAt(<AnalysisView result={OOD} />);
     expect(screen.getAllByText("Out of distribution").length).toBeGreaterThanOrEqual(1);

@@ -5,8 +5,9 @@
 PIXELIQ analyses an uploaded image for six technical defects: blur, underexposure, overexposure, noise,
 compression artifacts, and corruption or severe degradation. For each defect it reports a calibrated presence
 probability and a separately predicted severity level (none, mild, moderate, severe). It also gives an
-overall quality class (acceptable, degraded, defective), the image measurements behind the result, and a
-reliability status that says how closely the image resembles the training data. Results are stored and can
+overall quality class (acceptable, degraded, defective) with a 0–100 quality score (100 × the calibrated
+probability of *acceptable*; a model output, not a perceptual rating), the image measurements behind the
+result, and a reliability status that says how closely the image resembles the training data. Results are stored and can
 be browsed in a history. All inference runs on the server; no external AI or vision service is used.
 
 > **Project status: Phase 4 — application implemented.** A FastAPI backend serves the frozen Phase 3 model
@@ -59,7 +60,7 @@ node node_modules/vite/bin/vite.js --host 127.0.0.1 --port 5173
 ```
 
 Open http://127.0.0.1:5173, drop a JPEG, PNG, WebP or BMP image (up to 15 MiB and 50 megapixels, at least
-64 px per side), and select *Analyse image*. The result is stored in `data/pixeliq.db` and listed under
+64 px per side), and select *Analyse image*. The CC0 images in [samples/](samples/) cover every defect. The result is stored in `data/pixeliq.db` and listed under
 *History*. The API documentation is at http://127.0.0.1:8000/api/v1/docs.
 
 `npm run dev`, `npm test` and the other npm scripts run the same commands. They are shown here as direct

@@ -821,7 +821,15 @@
           },
           "quality_probability": {
             "type": "number",
-            "title": "Quality Probability"
+            "title": "Quality Probability",
+            "description": "Calibrated probability of the predicted quality class"
+          },
+          "quality_score": {
+            "type": "number",
+            "maximum": 100.0,
+            "minimum": 0.0,
+            "title": "Quality Score",
+            "description": "100 x the calibrated P(ACCEPTABLE); see QualityResult.score"
           },
           "detected_defects": {
             "items": {
@@ -870,6 +878,7 @@
           "height",
           "quality_class",
           "quality_probability",
+          "quality_score",
           "detected_defects",
           "disagreement_count",
           "reliability_status",
@@ -1253,6 +1262,19 @@
           "calibration_method": {
             "type": "string",
             "title": "Calibration Method"
+          },
+          "score": {
+            "type": "number",
+            "maximum": 100.0,
+            "minimum": 0.0,
+            "title": "Score",
+            "description": "Overall quality score: 100 x probabilities.ACCEPTABLE. Derived from the quality classifier; see score_definition"
+          },
+          "score_definition": {
+            "type": "string",
+            "const": "100 x the calibrated probability of the ACCEPTABLE quality class. A model output on a 0-100 scale, calibrated on synthetic validation data; not a human perceptual quality rating.",
+            "title": "Score Definition",
+            "default": "100 x the calibrated probability of the ACCEPTABLE quality class. A model output on a 0-100 scale, calibrated on synthetic validation data; not a human perceptual quality rating."
           }
         },
         "additionalProperties": false,
@@ -1260,7 +1282,8 @@
         "required": [
           "predicted_class",
           "probabilities",
-          "calibration_method"
+          "calibration_method",
+          "score"
         ],
         "title": "QualityResult"
       },
