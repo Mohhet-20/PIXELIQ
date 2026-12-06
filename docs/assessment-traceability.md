@@ -74,7 +74,7 @@ Their recorded runs are in `docs/benchmarks/docker-verification.md`.
 | — | Real-world evaluation | protocol, template, `backend/scripts/evaluate_real_world.py` | Script tests on constructed annotations | `docs/real-world-evaluation.md`, `test_real_world_eval.py` | **No labelled real images; not performed.** No real-world accuracy is claimed | Not met |
 | — | Batch analysis | `POST /api/v1/analyze/batch`, `BatchPage.tsx` | API tests; Docker and browser smoke | `test_api_batch.py`, `BatchPage.test.tsx` | Synchronous, at most 10 files by default | Met |
 | — | Observability | JSON logs with request ids, `GET /metrics` (`core/logging.py`, `core/metrics.py`) | `test_observability.py`; Docker smoke checks | `deployment.md` §6 | In-memory metrics, one process. No alerting | Met |
-| — | No external AI/vision APIs | all inference in-process from local artifacts | Dependency review; offline container run (see `docker-verification.md`) | `docs/benchmarks/docker-verification.md` | — | see evidence |
+| — | No external AI/vision APIs | all inference in-process from local artifacts | Dependency review; backend container with `--network none` analysed a sample (201) | `docs/benchmarks/docker-verification.md` Run 3 | Checked for the analysis path; not every endpoint was exercised offline | Met |
 | — | Latency budget (< 50 ms inference + decision, Phase 0) | — | Benchmark | `docs/benchmark.md` | About 79 ms in Phase 4; sensitivity (~32 ms) and regional maps were added since | Not met |
 | — | Test coverage ≥ 85 % lines | — | `verify.sh` (pytest-cov) | `quality-standards.md` §4; 90 % lines over `pixeliq` and `ml` combined (this run, scripts included) | — | Met |
 

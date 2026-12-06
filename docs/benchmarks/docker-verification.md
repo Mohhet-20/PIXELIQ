@@ -77,8 +77,39 @@ The same commit, built from `/mnt/c/Users/balak/PIXELIQ` and published on port 8
   - basic accessibility checks on every page at desktop and 390 px phone width.
 - The browser console showed no JavaScript errors. The only failed requests were the intended 415 and 404.
 
+## Run 3: final acceptance, clean clone of d730ce1 (2026-12-06)
+
+Same environment as above. The clone was made inside WSL from the local repository. It was checked out at
+`d730ce1`, the commit that adds observability, and had no local changes. `sha256sum` of the model gave
+`275dd294…30bb`.
+
+- `docker compose build --no-cache --pull` took 274 s. Then `docker compose up -d --wait` brought both
+  containers up healthy. Image sizes: backend 896 MB, frontend 82.1 MB.
+- `scripts/docker-smoke.sh`: **22 passed, 0 failed**. On top of Run 1's 16 checks, it covered:
+  - a batch of two valid images and one invalid file (200; two stored, one 415 item);
+  - a 54 MB batch, refused by nginx with 413;
+  - `/metrics`, which is not reachable through nginx;
+  - the backend's metrics, read inside the container, which counted the analyses, the batch and the failed files;
+  - the backend's logs, which are JSON lines with request ids.
+- **Offline run.** The backend image was started with `--network none` and a read-only root. Its only network
+  interface was `lo`. A POST of `samples/images/02_blur.png` to `/api/v1/analyze` from inside the container
+  returned 201: quality score 0.22, blur presence probability 1.0. This confirms that inference needs no
+  network access.
+- Browser check against http://127.0.0.1:8080, with headless Chrome: **27 checks, all passed**.
+  - uploads of `02_blur.png`, `06_compression.png` and `09_clean_second_source.png`:
+    - each showed six cards with severity labelled uncalibrated;
+    - each showed a 16-tile regional map;
+    - for `06_compression.png`, the presence/severity disagreement for blur was disclosed, not reconciled;
+  - the invalid file showed `UNSUPPORTED_MEDIA_TYPE` with a request id;
+  - the batch page showed four rows, one of them failed;
+  - history, a saved result, an unknown id and the model page;
+  - accessibility basics at desktop width and at 390 px;
+  - no console errors.
+- `docker compose down` removed the containers and the network. The named volume was kept, because it is
+  shared with the working-tree stack (project name `pixeliq`). The clone was deleted afterwards.
+
 ## Not verified
 
 - Docker Desktop, macOS and native Linux hosts.
 - Running behind a TLS-terminating proxy.
-- Later commits: each later workstream that changes the images records its own run below.
+- GitHub Actions: `.github/workflows/ci.yml` runs the same smoke test, but it has not run, because the repository has no remote.
