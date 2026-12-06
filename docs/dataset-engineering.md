@@ -1,7 +1,7 @@
 # PIXELIQ — Dataset Engineering
 
 Status: Phase 1 implementation · Authoritative description of how the PIXELIQ training/evaluation dataset is
-built. It supersedes the planning notes formerly in `dataset-strategy.md`.
+built. It supersedes the earlier dataset planning notes.
 
 All counts quoted for the current build come from the generated dataset card
 [`ml/reports/dataset_card.md`](../ml/reports/dataset_card.md) and its machine-readable twin

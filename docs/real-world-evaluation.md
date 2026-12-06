@@ -240,7 +240,7 @@ detected on 58 of 58; at quality 95 every decision equals the original's, becaus
 quality does not remove the existing blocking.
 
 **Corruption detections.** Three photographs are flagged as corrupted: two camera photographs of screens
-(moiré, a dark cinema surround) and one ordinary well-lit photograph of food. On inspection (by the assistant,
+(moiré, a dark cinema surround) and one ordinary well-lit photograph of food. On visual inspection (by an AI model,
 not a ground truth) none shows band loss, shuffled blocks, a dropped channel or truncation. The screen photos
 are content outside the training data that the reliability rule does not catch; the food photograph is a plain
 false positive.
