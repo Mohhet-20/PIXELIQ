@@ -1,0 +1,23 @@
+Docker Compose stack built from a clean clone of 18abd2b (no build cache), WSL2 on the development machine.
+Mains power before and after (Win32_Battery.BatteryStatus = 2). Raw output of the latency probe, which was
+then added to the repository as scripts/docker_latency.py (same arithmetic, different labels).
+generated_4000x3000.jpeg: backend/scripts/benchmark.py photo_like(4000, 3000, seed 20261206), JPEG quality 90.
+This file was referenced from commit 4d01cf9 but was not written then; its content was restored on 2026-12-06,
+verbatim, from the recorded output of that run in the development session log.
+
+docker latency, 30 requests of 02_blur.png:
+  server processing median 181.4 p95 202.2
+  preprocess   median 16.6 p95 18.3
+  total        median 123.2 p95 134.1
+  inference    median 37.9 p95 42.7
+  sensitivity  median 9.8 p95 11.9
+  regional     median 9.4 p95 10.8
+  inference+decision median 39.1 p95 44.8
+docker latency, 30 requests of generated_4000x3000.jpeg:
+  server processing median 316.1 p95 327.6
+  preprocess   median 107.5 p95 115.8
+  total        median 252.7 p95 265.7
+  inference    median 39.5 p95 42.1
+  sensitivity  median 10.2 p95 11.6
+  regional     median 10.2 p95 12.1
+  inference+decision median 41.4 p95 43.9
