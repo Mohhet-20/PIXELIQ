@@ -23,9 +23,10 @@ from ml.features.extractor import ExtractionResult, _extract_prepared
 from ml.features.preprocessing import PreparedImage, PreprocessingConfig, prepare_bytes
 from ml.training.bundle import BundlePrediction
 from pixeliq.core.errors import AppError, ImageRejectedError
+from pixeliq.ml.jpeg import read_quantisation
 from pixeliq.ml.regional import RegionalReference
 from pixeliq.ml.registry import SEVERITY_LEVEL_NAMES, ModelRelease
-from pixeliq.ml.reliability import FeatureReference, ReliabilityAssessment
+from pixeliq.ml.reliability import JPEG_GAP_CONDITION, FeatureReference, ReliabilityAssessment
 from pixeliq.ml.threads import inference_thread_limit
 from pixeliq.schemas.analysis import (
     Agreement,
@@ -48,7 +49,7 @@ from pixeliq.schemas.analysis import (
     SeverityResult,
     quality_score,
 )
-from pixeliq.services.limitations import DEFECT_LIMITATIONS, GENERAL_NOTES
+from pixeliq.services.limitations import DEFECT_LIMITATIONS, GENERAL_NOTES, JPEG_GAP_COMPRESSION_NOTE
 from pixeliq.services.sensitivity import (
     SENSITIVITY_METHOD,
     SENSITIVITY_NOTE,
@@ -99,6 +100,14 @@ def _limits(config: PreprocessingConfig, code: str) -> dict[str, Any]:
         "unsupported_dimensions": {"max_aspect_ratio": config.max_aspect_ratio},
     }
     return table.get(code, {})
+
+
+def _limitations(defect: str, assessment: ReliabilityAssessment) -> list[str]:
+    """The defect's standing limitations, plus a note for this image when its JPEG quality was never trained on."""
+    notes = list(DEFECT_LIMITATIONS[defect])
+    if defect == "compression" and any(c.code == JPEG_GAP_CONDITION for c in assessment.conditions):
+        notes.insert(0, JPEG_GAP_COMPRESSION_NOTE)
+    return notes
 
 
 def _agreement(detected: bool, level: int) -> Agreement:
@@ -172,7 +181,8 @@ class Analyzer:
             raise AppError("The model could not analyse this image.", code="INFERENCE_FAILED") from exc
         _require_finite(prediction)
         inference_ms = round((time.perf_counter() - inference_started) * 1000.0, 3)
-        assessment = self.reference.assess(vector, extraction.metadata)
+        jpeg = read_quantisation(data) if extraction.metadata.get("format") == "JPEG" else None
+        assessment = self.reference.assess(vector, {**extraction.metadata, "jpeg_quantisation": jpeg})
         timings = {**extraction.timings_ms, "inference": inference_ms}
         sensitivity = self._sensitivity(vector, timings)
         regions = self._regions(prepared, timings)
@@ -237,7 +247,7 @@ class Analyzer:
                 evidence=evidence,
                 sensitivity=_sensitivity_result(sensitivity[defect], float(self.release.bundle.thresholds[j]))
                 if sensitivity else None,
-                limitations=list(DEFECT_LIMITATIONS[defect]),
+                limitations=_limitations(defect, assessment),
             ))
         specs = {spec.name: spec for spec in FEATURE_SPECS}
         outside = {item.name for item in assessment.outside_features}

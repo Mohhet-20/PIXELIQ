@@ -2,6 +2,7 @@ import { screen, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 
 import disagreement from "../../api/__fixtures__/analysis_disagreement.json";
+import jpegGap from "../../api/__fixtures__/analysis_jpeg_gap.json";
 import outOfDistribution from "../../api/__fixtures__/analysis_out_of_distribution.json";
 import small from "../../api/__fixtures__/analysis_small.json";
 import type { AnalysisResult } from "../../api/types";
@@ -12,6 +13,7 @@ import { AnalysisView } from "./AnalysisView";
 const DISAGREEMENT = disagreement as AnalysisResult;
 const OOD = outOfDistribution as AnalysisResult;
 const LIMITED = small as AnalysisResult;
+const JPEG_GAP = jpegGap as AnalysisResult;
 
 describe("AnalysisView", () => {
   it("renders all six defects with presence and severity kept separate", () => {
@@ -113,5 +115,30 @@ describe("AnalysisDetailPage", () => {
     renderAt(<AnalysisDetailPage />, { path: `/analyses/${DISAGREEMENT.id}`, pattern: "/analyses/:id" });
     expect(await screen.findByRole("alert")).toHaveTextContent("DATABASE_UNAVAILABLE");
     expect(screen.queryByText("This analysis does not exist")).not.toBeInTheDocument();
+  });
+});
+
+describe("AnalysisView with a JPEG between the training's compression bands", () => {
+  it("marks only the compression card as uncertain and explains why, without hiding its result", () => {
+    renderAt(<AnalysisView result={JPEG_GAP} />);
+    const condition = JPEG_GAP.reliability.conditions.find(
+      (c) => c.code === "jpeg_quality_between_training_bands",
+    );
+    expect(JPEG_GAP.reliability.status).toBe("limited");
+    expect(condition).toBeDefined();
+    if (condition) expect(screen.getByText(condition.message)).toBeInTheDocument();
+    const compression = screen.getByTestId("defect-compression");
+    expect(within(compression).getByText("Uncertain")).toBeInTheDocument();
+    expect(within(compression).getByText(/extrapolated and may be unreliable/)).toBeInTheDocument();
+    // The detection itself is still shown.
+    expect(within(compression).getByText("Detected")).toBeInTheDocument();
+    for (const other of ["blur", "noise", "corruption"]) {
+      expect(within(screen.getByTestId(`defect-${other}`)).queryByText("Uncertain")).not.toBeInTheDocument();
+    }
+  });
+
+  it("shows no compression caution without the condition", () => {
+    renderAt(<AnalysisView result={DISAGREEMENT} />);
+    expect(within(screen.getByTestId("defect-compression")).queryByText("Uncertain")).not.toBeInTheDocument();
   });
 });

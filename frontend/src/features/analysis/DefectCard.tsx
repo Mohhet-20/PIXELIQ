@@ -19,7 +19,8 @@ const SEVERITY_BAR: Record<SeverityLabel, string> = {
   severe: "bg-sev-severe",
 };
 
-export function DefectCard({ defect }: { defect: DefectResult }) {
+/** `caution`: an image-specific reason to read this card's presence result as uncertain (shown, never hidden). */
+export function DefectCard({ defect, caution }: { defect: DefectResult; caution?: string }) {
   const name = DEFECT_NAMES[defect.type];
   const { presence, severity, agreement } = defect;
   return (
@@ -36,6 +37,7 @@ export function DefectCard({ defect }: { defect: DefectResult }) {
           </Badge>
           <Badge tone={SEVERITY_TONE[severity.label]}>Severity: {SEVERITY_NAMES[severity.label]}</Badge>
           {!agreement.consistent ? <Badge tone="warn">Models disagree</Badge> : null}
+          {caution ? <Badge tone="warn">Uncertain</Badge> : null}
         </div>
       </header>
 
@@ -54,6 +56,11 @@ export function DefectCard({ defect }: { defect: DefectResult }) {
           <p className="mt-1 text-xs text-muted">
             Detected when the probability reaches the frozen threshold of {percent(presence.threshold)}.
           </p>
+          {caution ? (
+            <p className="mt-2 rounded-md border border-warn/40 bg-warn/5 px-2 py-1.5 text-xs text-ink">
+              {caution}
+            </p>
+          ) : null}
         </div>
 
         <div>

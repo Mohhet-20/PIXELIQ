@@ -52,6 +52,8 @@ def main() -> int:
         # A clean synthetic scene: the blur presence and severity models disagree on it with this release.
         "analysis_disagreement.json": ("scene.png", encode(scene())),
         "analysis_jpeg.json": ("scene_q30.jpg", encode(scene(seed=3), "JPEG", quality=30)),
+        # JPEG quality 75 (as WhatsApp sends): between the training's compression bands, so reliability is limited.
+        "analysis_jpeg_gap.json": ("scene_q75.jpg", encode(scene(seed=3), "JPEG", quality=75)),
         "analysis_out_of_distribution.json": (
             "noise.png", encode(np.random.default_rng(0).integers(0, 256, (768, 1024, 3), dtype=np.uint8))),
         "analysis_small.json": ("small.png", encode(small)),

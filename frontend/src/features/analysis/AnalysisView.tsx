@@ -28,6 +28,19 @@ const QUALITY_BAR: Record<QualityClass, string> = {
   DEFECTIVE: "bg-alert",
 };
 
+// Reliability condition raised when an uploaded JPEG was compressed at a quality the training never contained.
+const JPEG_GAP_CONDITION = "jpeg_quality_between_training_bands";
+
+function cautionFor(type: string, result: AnalysisResult): string | undefined {
+  if (type !== "compression") return undefined;
+  if (!result.reliability.conditions.some((condition) => condition.code === JPEG_GAP_CONDITION))
+    return undefined;
+  return (
+    "This JPEG's compression quality lies between the qualities seen in training, so this result is " +
+    "extrapolated and may be unreliable. See Reliability below."
+  );
+}
+
 function Fact({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div>
@@ -153,7 +166,7 @@ export function AnalysisView({ result, previewUrl = null, showPermalink = false 
         <h2 className="mb-3 text-sm font-semibold text-ink">Defect predictions</h2>
         <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
           {result.defects.map((defect) => (
-            <DefectCard key={defect.type} defect={defect} />
+            <DefectCard key={defect.type} defect={defect} caution={cautionFor(defect.type, result)} />
           ))}
         </div>
       </section>

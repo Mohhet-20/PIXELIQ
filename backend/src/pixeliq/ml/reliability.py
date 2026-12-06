@@ -9,7 +9,9 @@ Two independent checks, both derived from training data (``ml/artifacts/referenc
    been measured, because no labelled unsupported images exist.
 2. **Input conditions.** Facts about the upload that no (or almost no) training image shared: smaller than
    the 1024-px training resolution, an aspect ratio beyond the training range, grayscale content,
-   transparency, several frames. Downscaling from a larger original is reported as information.
+   transparency, several frames, and a JPEG quantised between the training's compression bands (quality
+   46-87, read from the file's own tables; ``pixeliq.ml.jpeg``, ``ml/reports/jpeg_reliability.md``).
+   Downscaling from a larger original is reported as information.
 
 A low-quality image is *not* out of distribution: the training data is mostly degraded images, so heavy
 blur or noise stays inside the ranges. Predictions are always returned; the status qualifies them.
@@ -27,11 +29,17 @@ from numpy.typing import NDArray
 from ml.data_engineering.fileio import read_json
 from ml.features.schema import FEATURE_NAMES, schema_fingerprint
 from pixeliq.core.errors import ModelLoadError
+from pixeliq.ml.jpeg import (
+    TRAINING_COMPRESSED_MAX_QUALITY,
+    TRAINING_NONE_MIN_QUALITY,
+    JpegQuantisation,
+)
 from pixeliq.ml.registry import ModelRelease
 
 REFERENCE_FORMAT_VERSION = "1.0"
 
 Status = Literal["supported", "limited", "out_of_distribution"]
+JPEG_GAP_CONDITION = "jpeg_quality_between_training_bands"
 Level = Literal["warning", "info"]
 
 
@@ -129,6 +137,17 @@ class FeatureReference:
         if int(metadata.get("n_frames", 1)) > 1:
             found.append(Condition("multiple_frames", "warning",
                                    f"The file has {metadata['n_frames']} frames; only the first was analysed."))
+        jpeg = metadata.get("jpeg_quantisation")
+        if isinstance(jpeg, JpegQuantisation) and jpeg.between_training_bands:
+            found.append(Condition(
+                JPEG_GAP_CONDITION, "warning",
+                f"This JPEG was compressed at about quality {jpeg.estimated_quality} (estimated from the quantisation "
+                f"tables stored in the file). Training images were compressed at quality "
+                f"{TRAINING_NONE_MIN_QUALITY} or above (labelled no compression) or {TRAINING_COMPRESSED_MAX_QUALITY} "
+                f"or below (labelled compressed); qualities {TRAINING_COMPRESSED_MAX_QUALITY + 1}-"
+                f"{TRAINING_NONE_MIN_QUALITY - 1}, common in messaging apps and on the web, never occurred. The "
+                "compression result, and the overall quality class that depends on it, are extrapolated for this "
+                "file and can change a lot between similar files. This does not mean the image is defective."))
         if metadata.get("format") == "WEBP":
             found.append(Condition("webp_compression", "info",
                                    "Compression in the training data was JPEG only. WebP compression artifacts "

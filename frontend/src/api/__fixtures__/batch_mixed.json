@@ -8,8 +8,8 @@
       "filename": "small.png",
       "status": "completed",
       "result": {
-        "id": "ade2590a-45f4-4f2d-a161-0ba7c9351a2c",
-        "created_at": "2026-12-06T14:17:59.178461Z",
+        "id": "50441597-8fae-45ac-b42f-dda2cc4a7541",
+        "created_at": "2026-12-06T15:11:51.683145Z",
         "status": "completed",
         "image": {
           "filename": "small.png",
@@ -896,6 +896,7 @@
             },
             "limitations": [
               "Corruption measurements react to natural content such as smooth skies, water, horizons and facades. The head fired on 2 % of clean test images and 8 % of clean validation images.",
+              "Natural causes seen on real photographs: strongly saturated colours (a channel near zero reads as a dropped channel), large uniform black or white areas such as a dark surround (read as lost bands), and photographs of screens with moire (abrupt changes of detail between rows). 'Sensitivity to the evidence' shows which measurement drove this result (docs/real-world-evaluation.md).",
               "Block-shuffle damage was the hardest case (test recall 0.68)."
             ]
           }
@@ -1878,20 +1879,20 @@
           "severity_model": "hist_gradient_boosting multiclass (uncalibrated)",
           "quality_model": "hist_gradient_boosting (calibration: sigmoid)"
         },
-        "processing_time_ms": 79.215,
+        "processing_time_ms": 71.649,
         "timings_ms": {
-          "preprocess": 2.136,
-          "sharpness": 4.784,
-          "exposure": 2.843,
-          "contrast": 0.889,
-          "noise": 4.09,
-          "compression": 0.231,
-          "corruption": 0.792,
-          "color": 0.495,
-          "total": 17.398,
-          "inference": 44.61,
-          "sensitivity": 11.417,
-          "regional": 3.367
+          "preprocess": 3.033,
+          "sharpness": 4.194,
+          "exposure": 2.926,
+          "contrast": 0.711,
+          "noise": 2.986,
+          "compression": 0.279,
+          "corruption": 0.726,
+          "color": 0.437,
+          "total": 16.311,
+          "inference": 40.898,
+          "sensitivity": 10.515,
+          "regional": 2.827
         }
       },
       "error": null
@@ -1919,8 +1920,8 @@
       "filename": "scene_q30.jpg",
       "status": "completed",
       "result": {
-        "id": "a7193528-406d-4b80-b0bf-52b176ddb389",
-        "created_at": "2026-12-06T14:17:59.505040Z",
+        "id": "e83695ff-358e-421d-abfd-b09cb436b469",
+        "created_at": "2026-12-06T15:11:51.966700Z",
         "status": "completed",
         "image": {
           "filename": "scene_q30.jpg",
@@ -2807,6 +2808,7 @@
             },
             "limitations": [
               "Corruption measurements react to natural content such as smooth skies, water, horizons and facades. The head fired on 2 % of clean test images and 8 % of clean validation images.",
+              "Natural causes seen on real photographs: strongly saturated colours (a channel near zero reads as a dropped channel), large uniform black or white areas such as a dark surround (read as lost bands), and photographs of screens with moire (abrupt changes of detail between rows). 'Sensitivity to the evidence' shows which measurement drove this result (docs/real-world-evaluation.md).",
               "Block-shuffle damage was the hardest case (test recall 0.68)."
             ]
           }
@@ -3786,20 +3788,20 @@
           "severity_model": "hist_gradient_boosting multiclass (uncalibrated)",
           "quality_model": "hist_gradient_boosting (calibration: sigmoid)"
         },
-        "processing_time_ms": 323.104,
+        "processing_time_ms": 280.505,
         "timings_ms": {
-          "preprocess": 6.094,
-          "sharpness": 70.751,
-          "exposure": 36.945,
-          "contrast": 16.431,
-          "noise": 46.247,
-          "compression": 6.156,
-          "corruption": 12.637,
-          "color": 9.832,
-          "total": 212.571,
-          "inference": 45.369,
-          "sensitivity": 11.361,
-          "regional": 53.192
+          "preprocess": 9.276,
+          "sharpness": 68.452,
+          "exposure": 34.389,
+          "contrast": 17.325,
+          "noise": 47.736,
+          "compression": 5.982,
+          "corruption": 13.511,
+          "color": 8.218,
+          "total": 207.425,
+          "inference": 43.436,
+          "sensitivity": 10.378,
+          "regional": 18.567
         }
       },
       "error": null

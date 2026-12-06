@@ -1,6 +1,6 @@
 {
-  "id": "4b76a9e4-ad79-4f52-bdd0-46120f6ccf4c",
-  "created_at": "2026-12-06T14:17:58.966074Z",
+  "id": "bed1320c-db56-4550-8db4-778f4dfd5369",
+  "created_at": "2026-12-06T15:11:51.475626Z",
   "status": "completed",
   "image": {
     "filename": "small.png",
@@ -887,6 +887,7 @@
       },
       "limitations": [
         "Corruption measurements react to natural content such as smooth skies, water, horizons and facades. The head fired on 2 % of clean test images and 8 % of clean validation images.",
+        "Natural causes seen on real photographs: strongly saturated colours (a channel near zero reads as a dropped channel), large uniform black or white areas such as a dark surround (read as lost bands), and photographs of screens with moire (abrupt changes of detail between rows). 'Sensitivity to the evidence' shows which measurement drove this result (docs/real-world-evaluation.md).",
         "Block-shuffle damage was the hardest case (test recall 0.68)."
       ]
     }
@@ -1869,19 +1870,19 @@
     "severity_model": "hist_gradient_boosting multiclass (uncalibrated)",
     "quality_model": "hist_gradient_boosting (calibration: sigmoid)"
   },
-  "processing_time_ms": 75.658,
+  "processing_time_ms": 76.365,
   "timings_ms": {
-    "preprocess": 2.114,
-    "sharpness": 4.565,
-    "exposure": 2.8,
-    "contrast": 0.692,
-    "noise": 3.636,
-    "compression": 0.248,
-    "corruption": 1.293,
-    "color": 0.555,
-    "total": 16.998,
-    "inference": 43.352,
-    "sensitivity": 11.968,
-    "regional": 2.558
+    "preprocess": 1.86,
+    "sharpness": 6.244,
+    "exposure": 3.273,
+    "contrast": 0.695,
+    "noise": 2.888,
+    "compression": 0.254,
+    "corruption": 0.843,
+    "color": 0.63,
+    "total": 17.831,
+    "inference": 44.187,
+    "sensitivity": 11.131,
+    "regional": 2.444
   }
 }
