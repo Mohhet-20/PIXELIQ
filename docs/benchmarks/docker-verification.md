@@ -136,6 +136,28 @@ with a clean clone, no local changes and the model SHA-256 `275dd294…30bb`.
 - Clean-up: `docker compose down` (the named volume was kept), the clones were deleted, and two empty anonymous
   volumes left by the offline containers were removed.
 
+## Run 5: re-check after the real-world script change, clean clone of 14a75dc (2026-12-06)
+
+No file that goes into either image changed since 18abd2b, so the images were built with the layer cache
+(3 s). Model SHA-256 `275dd294…30bb`; `/ready` reported the feature fingerprint `4954989d…1119`.
+
+- `scripts/docker-smoke.sh`: **22 passed, 0 failed**.
+- **Latency in the container** (`scripts/docker_latency.py`, 30 requests after 3 warm-up requests, mains
+  power; raw output in [`docker-latency-2026-12-06-run5.txt`](docker-latency-2026-12-06-run5.txt)).
+  Inference + decision, median / p95:
+
+  | Image | After the smoke test | Fresh stack, round 1 | Fresh stack, round 2 |
+  |---|---|---|---|
+  | `samples/images/02_blur.png` | 40.0 / **62.1** ms | 38.0 / **53.8** ms | 38.4 / 40.8 ms |
+  | generated 4000×3000 JPEG (12 MP) | — | 37.8 / 41.5 ms | 38.9 / 41.5 ms |
+
+  The 12 MP JPEG of the Phase 0 budget stayed below 50 ms at p95 in all three runs (Run 4 and the two rounds
+  here). The medians are stable at 38–41 ms, but the p95 of the small sample exceeded 50 ms in two of four
+  runs: with 30 requests, p95 is decided by one or two slow requests.
+- The raw file for Run 4 (`docker-latency-2026-12-06.txt`) was cited in commit 4d01cf9 but had not been
+  written. Its content was restored verbatim from the recorded output of that run.
+- Clean-up: `docker compose down` (named volume kept), clone deleted.
+
 ## Not verified
 
 - Docker Desktop, macOS and native Linux hosts.

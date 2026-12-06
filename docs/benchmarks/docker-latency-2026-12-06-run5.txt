@@ -1,0 +1,50 @@
+Run 5: Docker Compose stack from a clean clone of 14a75dc, built with the layer cache (no image input changed
+since 18abd2b), WSL2 on the development machine. Mains power before and after (Win32_Battery.BatteryStatus = 2).
+scripts/docker_latency.py, 3 warm-up and 30 timed requests per image.
+generated_4000x3000.jpeg: backend/scripts/benchmark.py photo_like(4000, 3000, seed 20261206), JPEG quality 90.
+
+-- smoke-test session, one probe after scripts/docker-smoke.sh
+30 requests of 02_blur.png (0.69 MiB):
+  server processing   median 183.2 p95 214.3
+  preprocess          median 16.4 p95 17.6
+  total               median 121.5 p95 131.4
+  inference           median 38.6 p95 45.0
+  sensitivity         median 10.4 p95 12.4
+  regional            median 9.2 p95 12.1
+  inference+decision  median 40.0 p95 62.1
+
+-- latency session, fresh stack, two rounds
+== run 1
+30 requests of 02_blur.png (0.69 MiB):
+  server processing   median 176.9 p95 200.7
+  preprocess          median 16.2 p95 18.1
+  total               median 120.3 p95 131.8
+  inference           median 36.4 p95 42.1
+  sensitivity         median 9.1 p95 12.5
+  regional            median 8.9 p95 9.9
+  inference+decision  median 38.0 p95 53.8
+30 requests of generated_4000x3000.jpeg (2.51 MiB):
+  server processing   median 323.8 p95 362.6
+  preprocess          median 110.5 p95 113.5
+  total               median 265.2 p95 306.6
+  inference           median 35.9 p95 39.7
+  sensitivity         median 9.3 p95 10.4
+  regional            median 9.9 p95 11.9
+  inference+decision  median 37.8 p95 41.5
+== run 2
+30 requests of 02_blur.png (0.69 MiB):
+  server processing   median 162.8 p95 173.2
+  preprocess          median 16.0 p95 17.8
+  total               median 106.2 p95 113.1
+  inference           median 37.4 p95 39.7
+  sensitivity         median 9.5 p95 11.4
+  regional            median 9.1 p95 12.5
+  inference+decision  median 38.4 p95 40.8
+30 requests of generated_4000x3000.jpeg (2.51 MiB):
+  server processing   median 327.1 p95 367.0
+  preprocess          median 111.0 p95 115.0
+  total               median 267.7 p95 308.0
+  inference           median 37.0 p95 39.7
+  sensitivity         median 9.6 p95 11.4
+  regional            median 10.2 p95 12.0
+  inference+decision  median 38.9 p95 41.5
