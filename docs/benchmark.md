@@ -78,7 +78,7 @@ Start-up and memory:
 |---|---|---|---|
 | Decode + resize | < 250 ms | 131 ms median | met at the median |
 | Feature extraction at 1024 px | < 300 ms | 269 ms median (399.6 total − 130.9 decode) | met at the median |
-| Inference + decision | < 50 ms | Windows (run A): inference 41.7 ms median, with a few ms of decision work on top (run C, on battery: 175 ms inference + decision against 171 ms inference). Docker on mains power (§0.5): **41.4 ms median, 43.9 ms p95** over 30 requests; two later 12 MP runs gave 41.5 ms p95 each (`docker-verification.md` Run 5) | met for the 12 MP JPEG in the Docker deployment, median and p95, in three runs on this machine. The p95 for the small PNG sample exceeded 50 ms in two of four runs (62.1, 53.8 ms), so the tail is not robust |
+| Inference + decision | < 50 ms | Windows (run A): inference 41.7 ms median, with a few ms of decision work on top (run C, on battery: 175 ms inference + decision against 171 ms inference). Docker on mains power (§0.5): **41.4 ms median, 43.9 ms p95** over 30 requests; two later 12 MP runs gave 41.5 ms p95 each (`docker-verification.md` Run 5) | met for the 12 MP JPEG in the Docker deployment, median and p95, in three runs on this machine on mains power; on battery (Run 6) the median was 45.6 ms but the p95 58.7 ms. The p95 for the small PNG sample exceeded 50 ms in two of four runs (62.1, 53.8 ms), so the tail is not robust |
 | End-to-end p95 | < 1.5 s | 554 ms client p95 | met |
 
 The sensitivity table (about 11 ms) and the regional maps (about 19 ms) are explanations added after Phase 0.

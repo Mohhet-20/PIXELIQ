@@ -158,6 +158,36 @@ No file that goes into either image changed since 18abd2b, so the images were bu
   written. Its content was restored verbatim from the recorded output of that run.
 - Clean-up: `docker compose down` (named volume kept), clone deleted.
 
+## Run 6: final regression, clean clone of 1e410af, browser check on bd9a0c5 (2026-12-06)
+
+Model SHA-256 `275dd294…30bb`; no local changes in the clone. The laptop was **on battery** throughout
+(`Win32_Battery.BatteryStatus` = 1).
+
+- **A first build attempt failed** after 25 s at the backend's `pip install … && pip check` step; its output
+  was not kept, so the cause is unknown. `docker compose up` then started the previous images, so that
+  attempt's smoke test does not count. A rebuild of the backend with the same inputs succeeded, and the run
+  below was repeated from a fresh clone, stopping if the build failed.
+- `docker compose build --no-cache --pull`: **910 s**, exit 0. Both containers healthy. Image sizes: backend
+  896 MB, frontend 82.1 MB.
+- `scripts/docker-smoke.sh`: **22 passed, 0 failed**.
+- **Latency in the container**, on battery (raw output in
+  [`docker-latency-2026-12-06-run6.txt`](docker-latency-2026-12-06-run6.txt)). Inference + decision, median / p95:
+
+  | Image | Run 6 (battery) | Run 4 (mains) |
+  |---|---|---|
+  | `samples/images/02_blur.png` | 44.4 / **95.0** ms | 39.1 / 44.8 ms |
+  | generated 4000×3000 JPEG (12 MP) | 45.6 / **58.7** ms | 41.4 / 43.9 ms |
+
+  On battery the medians stay below 50 ms but the p95 does not; the < 50 ms goal is met on mains power only.
+- The clone was then fast-forwarded to bd9a0c5 (the regional note now states the synthetic localisation
+  result; no image input other than `backend/src` changed) and rebuilt with the cache (16 s). The smoke test
+  passed again (22/22), and the API returned the new note.
+- Browser check against http://127.0.0.1:8080, headless Chrome: **27 checks, all passed**, no console errors.
+  The screenshots in [`../screenshots/`](../screenshots/) come from this run (the result page shows the
+  ordinal score of decision #37). A second pass with one of the local phone photographs (21 checks, all
+  passed) confirmed that a WhatsApp JPEG displays correctly; its screenshots were not kept in the repository.
+- The stack was left running for the demonstration; the named volume was kept.
+
 ## Not verified
 
 - Docker Desktop, macOS and native Linux hosts.
