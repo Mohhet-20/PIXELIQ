@@ -71,6 +71,12 @@ The split had been evaluated once before for the presence and quality heads; the
 Overall quality (3 classes): accuracy 0.907, macro F1 0.914, top-label ECE 0.019, with a confusion matrix in
 the report. Severity is uncalibrated and weaker at the mild level (macro F1 0.65–0.90).
 
+**What the learned model adds over hand rules** (validation split; rules fitted on train, one measurement and
+threshold per defect; [ml/reports/rule_baseline.md](ml/reports/rule_baseline.md)): presence macro F1 0.767 →
+0.942, severity mean QW κ 0.742 → 0.918, quality accuracy 0.713 → 0.903. Exposure and compression are almost
+solved by one measurement (F1 0.91–0.92 against 0.95–0.99); corruption (0.40 → 0.89), noise (0.70 → 0.92) and
+blur (0.75 → 0.93) need the combination of measurements.
+
 Where the model is weak, and how that was checked:
 - **Failure cases**: false positives, false negatives and uncertain cases per head on the validation split
   ([ml/reports/failure_gallery.md](ml/reports/failure_gallery.md)), with thumbnails where the source licence

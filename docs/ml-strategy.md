@@ -8,8 +8,8 @@ The main differences:
   (`model-training.md` §1, §6).
 - Cross-validation is grouped by photographer (`group_id`), not by `source_id`.
 - Calibrators are fitted on train out-of-fold probabilities and chosen on validation.
-- The candidates are Dummy, logistic regression, random forest and HistGradientBoosting. B0 and XGBoost were
-  not built.
+- The candidates are Dummy, logistic regression, random forest and HistGradientBoosting. XGBoost was
+  not built; the hand-rule baseline B0 was added later as a separate report (§6b of `model-training.md`).
 
 ## 1. Approach
 
@@ -87,7 +87,8 @@ row-wise; column damage is covered by the column jump ratio).
 | M4 | HistGradientBoosting (scikit-learn) | Boosting fallback if XGBoost/scikit-learn compatibility breaks. |
 
 *Implemented (Phase 3):* Dummy (prior), logistic regression, random forest, HistGradientBoosting. XGBoost is
-not installed and was not added; the dummy baseline replaces B0. See `model-training.md` §4.
+not installed and was not added. B0 was built after Phase 3 as a separate report (`ml/scripts/rule_baseline.py`,
+`model-training.md` §6b); it fits on train and is scored on validation only. See `model-training.md` §4.
 
 Each candidate is trained as six per-defect classifiers (one per head), sharing the feature set.
 Hyper-parameters: small random/grid search on train with group-aware CV (`GroupKFold` by `source_id`), scored

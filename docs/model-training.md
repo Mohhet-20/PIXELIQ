@@ -270,6 +270,33 @@ Validation, per defect (selected model):
 | compression | 0.114 | 0.148 | 0.980 | 0.887 |
 | corruption | 0.274 | 0.360 | 0.877 | 0.812 |
 
+## 6b. What the model adds over hand rules (`ml/scripts/rule_baseline.py`)
+
+The planned threshold baseline B0 (`docs/ml-strategy.md`) was built after Phase 3, without touching the model,
+its thresholds or the test split. For each defect it uses the one measurement whose F1-optimal threshold scores
+best on **train**; severity cut-points on the same measurement are fitted on train, and the overall class is the
+dataset's own labelling rule applied to those severities. Rules and frozen model are scored on **validation**
+(`ml/reports/rule_baseline.md`; the model's figures there are slightly optimistic because validation took part
+in its selection).
+
+| Validation | Rule (one feature per defect) | Frozen model |
+|---|---|---|
+| Presence macro F1 | 0.767 | 0.942 |
+| Presence mean ROC-AUC | 0.885 | 0.994 |
+| Severity mean QW κ | 0.742 | 0.918 |
+| Overall quality accuracy / macro F1 | 0.713 / 0.710 | 0.903 / 0.910 |
+
+**Where a single measurement is nearly enough.** Over- and underexposure (rule F1 0.919 and 0.907 against
+0.954 and 0.975) and compression (0.923 against 0.988): brightness percentiles, histogram occupancy and 8-px
+blockiness are direct physical measures of these defects.
+
+**Where learning matters.** Corruption (0.403 against 0.886): each corruption type (truncation, block shuffle,
+band loss, channel dropout) moves a different measurement, so no one threshold covers them. Noise (0.703
+against 0.915) and blur (0.750 against 0.932): the best single measures also respond to scene texture, and to
+other degradations in the same image. Even on isolated degradations, the blur rule reaches only 0.828 (model
+0.942) because one threshold cannot suit both smooth and textured scenes. Severity and the overall class
+gain most, because they need several measurements at once.
+
 ## 7. Test evaluations
 
 The test split has been evaluated **twice**. Every use is recorded in the append-only ledger
