@@ -203,6 +203,22 @@ The Run 6 clone, fast-forwarded to b231fe7 (decision #38) and rebuilt with the l
   condition's message, and the compression card with its detection, an "Uncertain" badge and the note.
 - Laptop on battery. The stack was left running; the named volume was kept.
 
+## Run 8: interface polish, fc0a10b (2026-12-06)
+
+The Run 6 clone, fast-forwarded to b5ff6ad and then fc0a10b (frontend layout and wording, README and docs; no
+backend, model or feature change) and rebuilt with the layer cache (19 s).
+
+- `scripts/docker-smoke.sh`: **22 passed, 0 failed**, on both commits.
+- Browser check against the long-running stack (port 8080), with `02_blur.png`, `08_compound.png` and a
+  truncated PNG: **24 checks, all passed**, no console errors. Run 6 had 27 checks because it uploaded one more
+  valid image; the checks themselves are unchanged.
+- The history of that stack holds earlier test uploads, including local phone photographs, so the screenshots
+  were taken on a second Compose project (`-p pixeliq-shots`, port 8081) with a new, empty volume: **24 of 24**
+  again. The screenshots in [`../screenshots/`](../screenshots/) now come from this run and replace those of
+  Run 6; they show only the sample images. The second project and its volume were then removed
+  (`down -v`); the `pixeliq-data` volume was not touched.
+- Laptop on battery. The main stack was left running.
+
 ## Not verified
 
 - Docker Desktop, macOS and native Linux hosts.

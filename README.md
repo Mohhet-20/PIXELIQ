@@ -244,8 +244,8 @@ also in a clean Linux container on a fresh clone (`bash scripts/ci-local.sh`, th
 
 ## Screenshots
 
-Taken by the headless browser check against the Docker deployment (`docs/benchmarks/docker-verification.md`
-Run 4). The images are the licensed samples in `samples/` ([attribution](samples/ATTRIBUTION.md)).
+Taken by the headless browser check against the Docker deployment, on a fresh database
+(`docs/benchmarks/docker-verification.md` Run 8). The images are the licensed samples in `samples/` ([attribution](samples/ATTRIBUTION.md)).
 
 | Batch with a rejected file | History with filters |
 |---|---|
