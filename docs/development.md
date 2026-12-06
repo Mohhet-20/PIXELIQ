@@ -57,6 +57,7 @@ value stops the server with a message.
 | `PIXELIQ_MAX_WAITING_ANALYSES` | `4` | Requests that may wait for a slot; more are refused with 503 at once. |
 | `PIXELIQ_QUEUE_TIMEOUT_SECONDS` | `15` | A waiting request gives up with 503 after this time. |
 | `PIXELIQ_OPENCV_THREADS` | `1` | OpenCV threads (0 = OpenCV default), set once at start-up. |
+| `PIXELIQ_INFERENCE_THREADS` | `1` | OpenMP threads for each model call (0 = scikit-learn's default, one per logical CPU). Outputs are identical either way; 1 avoids thread start-up cost on single-row predictions (`docs/benchmark.md`). |
 | `PIXELIQ_CORS_ORIGINS` | `http://localhost:5173` | Comma-separated allowed browser origins; `*` is refused. |
 
 Relative paths are resolved from the working directory, so **start the backend from the repository root**.

@@ -42,5 +42,5 @@ files = ["backend/src/pixeliq", "backend/tests", "ml/data_engineering", "ml/feat
          "ml/regional", "ml/scripts/build_regional_reference.py", "ml/tests/test_regional.py"]
 
 [[tool.mypy.overrides]]
-module = ["cv2", "cv2.*", "sklearn", "sklearn.*", "joblib", "joblib.*", "scipy", "scipy.*"]
+module = ["cv2", "cv2.*", "sklearn", "sklearn.*", "joblib", "joblib.*", "scipy", "scipy.*", "threadpoolctl"]
 ignore_missing_imports = true

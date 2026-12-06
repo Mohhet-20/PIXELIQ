@@ -52,6 +52,7 @@ class Settings(BaseSettings):
     max_waiting_analyses: int = Field(default=4, ge=0, le=256)
     queue_timeout_seconds: float = Field(default=15.0, gt=0.0, le=600.0)
     opencv_threads: int = Field(default=1, ge=0, le=64)
+    inference_threads: int = Field(default=1, ge=0, le=64)
 
     # HTTP
     cors_origins: str = "http://localhost:5173"

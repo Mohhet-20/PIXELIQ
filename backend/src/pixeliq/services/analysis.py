@@ -26,6 +26,7 @@ from pixeliq.core.errors import AppError, ImageRejectedError
 from pixeliq.ml.regional import RegionalReference
 from pixeliq.ml.registry import SEVERITY_LEVEL_NAMES, ModelRelease
 from pixeliq.ml.reliability import FeatureReference, ReliabilityAssessment
+from pixeliq.ml.threads import inference_thread_limit
 from pixeliq.schemas.analysis import (
     Agreement,
     AnalysisResult,
@@ -133,6 +134,7 @@ class Analyzer:
     reference: FeatureReference
     preprocessing: PreprocessingConfig
     regional: RegionalReference | None = None
+    inference_threads: int = 1  # OpenMP threads per model call; 0 = library default (pixeliq.ml.threads)
 
     def _model_info(self) -> ModelInfo:
         metadata = self.release.metadata
@@ -162,7 +164,8 @@ class Analyzer:
         vector = extraction.vector()
         inference_started = time.perf_counter()
         try:
-            prediction = self.release.bundle.predict(vector[None, :])
+            with inference_thread_limit(self.inference_threads):
+                prediction = self.release.bundle.predict(vector[None, :])
         except Exception as exc:
             logger.exception("model inference failed")
             raise AppError("The model could not analyse this image.", code="INFERENCE_FAILED") from exc
@@ -181,7 +184,8 @@ class Analyzer:
         """Supplementary, like the regional maps: on failure the analysis is returned without it."""
         started = time.perf_counter()
         try:
-            result = presence_sensitivity(self.release.bundle, vector, self.reference.evidence)
+            with inference_thread_limit(self.inference_threads):
+                result = presence_sensitivity(self.release.bundle, vector, self.reference.evidence)
         except (ValueError, ArithmeticError, MemoryError, KeyError) as exc:
             logger.warning("sensitivity unavailable: %s: %s", type(exc).__name__, exc)
             return None

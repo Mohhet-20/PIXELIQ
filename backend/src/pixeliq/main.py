@@ -56,7 +56,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         services.release, services.reference = release, reference
         regional = load_regional_reference(settings.regional_reference_path, release.feature_fingerprint)
         services.analyzer = Analyzer(release=release, reference=reference, preprocessing=settings.preprocessing,
-                                     regional=regional)
+                                     regional=regional, inference_threads=settings.inference_threads)
         database = Database(settings.database_url)
         database.initialise()
         services.database, services.repository = database, AnalysisRepository(database)
