@@ -40,7 +40,19 @@ upload → size and format checks → strict decode → canonical image (long si
   Measurements carry no confidence. The reliability status is a rule against the training data, not a
   probability. Each defect lists its known limitations.
 
-## Quick start
+## Run with Docker
+
+Requirements: Docker Engine with the Compose plugin (on Windows, inside WSL2). Details:
+[docs/deployment.md](docs/deployment.md).
+
+```bash
+docker compose up --build -d        # backend (FastAPI + frozen model) and frontend (nginx) with health checks
+bash scripts/docker-smoke.sh        # optional end-to-end check: upload, history, errors, restart persistence
+```
+
+Open http://127.0.0.1:8080. History is kept in the `pixeliq-data` volume across restarts.
+
+## Quick start (local development)
 
 Requirements: Python 3.11, Node.js 24. Windows PowerShell shown; on Linux or macOS use `.venv/bin/python`.
 Full details, configuration and troubleshooting: [docs/development.md](docs/development.md).
@@ -108,8 +120,10 @@ checks; httpx2 2.18.0 for the FastAPI test client.
 Router 8.5.3, TanStack Query 5.108.5, Vite 8.4.1, TypeScript 6.0.3, Tailwind CSS 4.3.5, Vitest 5.1.2 with
 Testing Library, ESLint 10.16.0 with typescript-eslint 8.74.0, Prettier 3.10.2.
 
-**Deployment**: no Docker configuration is included. Docker was not available to build and test one
-([docs/architecture.md](docs/architecture.md) §8, decision #28).
+**Deployment**: Docker Compose. The backend image is `python:3.11-slim`, non-root, with a read-only root
+filesystem. The frontend is a Node build served by unprivileged nginx, which also forwards the API. Both have
+health checks. History is kept in a named volume, and the model is mounted read-only
+([docs/deployment.md](docs/deployment.md)).
 
 ## Rebuilding the model
 

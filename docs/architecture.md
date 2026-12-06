@@ -220,15 +220,20 @@ security review.
 
 ## 8. Deployment
 
-As built, PIXELIQ runs as two processes on one machine: uvicorn serving the FastAPI app (one worker), and
-either the Vite dev server or any static web server for `frontend/dist`, with `/api` forwarded to the backend
-(`docs/development.md` §4). The SQLite file in `data/` holds the history.
+**Docker Compose** (`compose.yaml`, `docs/deployment.md`) runs two containers:
+- `backend`: uvicorn with one worker. Non-root, read-only root filesystem, no capabilities, health check on
+  `/ready`. The model release and feature reference are bind-mounted read-only; SQLite lives in the
+  `pixeliq-data` volume.
+- `frontend`: unprivileged nginx serving `frontend/dist`. It forwards `/api/`, `/health` and `/ready` to the
+  backend and enforces the upload limit itself (limit + 64 KiB), with request buffering, so oversized uploads
+  get a JSON 413 instead of a 502. It sets security headers (CSP, frame denial, nosniff) and is the only
+  published port (`127.0.0.1:8080`).
 
-Intended production shape (from Phase 0, **not implemented**: Docker was not available to build or test it):
-a backend container with the model release mounted read-only and a volume for `data/`, and a static frontend
-behind a reverse proxy on the same origin. That reverse proxy should enforce the upload size limit itself (for example nginx
-`client_max_body_size` set to the backend limit plus 64 KiB). Otherwise an oversized upload can surface as
-502 rather than 413 (`docs/development.md` §8).
+`scripts/docker-smoke.sh` verifies a running stack end to end, including restart persistence. For local
+development, the two processes run directly (`docs/development.md` §4); the Vite dev server forwards the API in
+the same way.
+
+Not provided: TLS, authentication, multiple hosts, an image registry.
 
 ---
 
@@ -273,6 +278,7 @@ benchmark run. The Phase 0 budget (inference + decision < 50 ms) is not met: inf
 | 25 | 2026-12-06 | Truncated or malformed files are rejected (422), not analysed under a tolerant decoder | Tolerant decode plus an integrity finding (Phase 0 §7) | Phase 2's extractor rejects them by design; analysing partially decoded pixels would produce predictions on invented content. |
 | 26 | 2026-12-06 | Images and previews are never stored; a schema-version row is checked at start-up instead of Alembic migrations | WebP previews; Alembic (#7) | Fewer stored-payload risks and no image retention. One schema version exists; the check prevents reading a database written by another version. |
 | 27 | 2026-12-06 | Bounded admission gate (2 running, 4 waiting, 15 s) with immediate 503 `SERVICE_BUSY`; OpenCV 1 thread | Unbounded thread-pool queueing | Feature extraction is CPU- and memory-heavy (Phase 2); an unbounded queue would grow latency and memory without limit. |
-| 28 | 2026-12-06 | No Docker deliverable | Dockerfiles + Compose (Phase 0 §8) | Docker is not installed on the development machine, so nothing could be built or tested; shipping untested container files was rejected. |
+| 28 | 2026-12-06 | No Docker deliverable | Dockerfiles + Compose (Phase 0 §8) | Docker is not installed on the development machine, so nothing could be built or tested; shipping untested container files was rejected. Superseded by #31 once Docker Engine was installed in WSL2. |
 | 29 | 2026-12-06 | No chart library or Playwright in the frontend; browser checks use a dependency-free DevTools-protocol script against installed Chrome/Edge | recharts, @playwright/test (Phase 0 stack) | The result view needs bars and tables only. Playwright would add a large dependency and a browser download; the script drives the real browser already installed. |
 | 30 | 2026-12-06 | Overall quality score = 100 × calibrated P(ACCEPTABLE) from the quality classifier, derived on read for older results | No score (#19); a weighted defect aggregate | A number the assessment asks for, with no invented weights: it is the existing calibrated probability on a 0–100 scale. Labelled as a model output (synthetic calibration), not a perceptual rating. |
+| 31 | 2026-12-06 | Docker Compose: non-root backend with a read-only root filesystem, model bind-mounted read-only, SQLite in a named volume; unprivileged nginx serving the UI and forwarding the API with its own body limit | Baking the model into the image; publishing the backend port; Docker Desktop | The registry verifies the mounted artifacts' checksums, so mounting keeps one copy of the frozen files without weakening integrity. A single published port avoids CORS. nginx owns the body limit so oversized uploads return 413, not 502. Verified with Docker Engine in WSL2 (`docs/deployment.md`). |

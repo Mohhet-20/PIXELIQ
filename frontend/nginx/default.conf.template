@@ -1,0 +1,56 @@
+# Rendered at container start (envsubst, PIXELIQ_* variables only). Serves the built UI and forwards the API.
+server {
+    listen 8080;
+    server_name _;
+    root /usr/share/nginx/html;
+    server_tokens off;
+
+    # The backend's upload limit plus its 64 KiB multipart allowance (docs/development.md §8). nginx refuses
+    # larger bodies itself, so the backend never closes a connection mid-upload (which would surface as 502).
+    client_max_body_size ${PIXELIQ_PROXY_MAX_BODY};
+    proxy_request_buffering on;
+    # Answer with the API's own error envelope, not nginx's HTML page.
+    error_page 413 = @too_large;
+    location @too_large {
+        default_type application/json;
+        add_header X-Request-ID $request_id always;
+        return 413 '{"error":{"code":"FILE_TOO_LARGE","message":"The upload exceeds the maximum allowed size.","details":{},"request_id":"$request_id"}}';
+    }
+
+    add_header X-Content-Type-Options "nosniff" always;
+    add_header X-Frame-Options "DENY" always;
+    add_header Referrer-Policy "no-referrer" always;
+    add_header Content-Security-Policy "default-src 'self'; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'" always;
+
+    location = /nginx-health {
+        access_log off;
+        default_type text/plain;
+        return 200 "ok\n";
+    }
+
+    location ~ ^/(api/|health$|ready$) {
+        proxy_pass ${PIXELIQ_BACKEND_URL};
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_set_header X-Request-ID $request_id;
+        proxy_read_timeout 120s;
+    }
+
+    location /assets/ {
+        add_header Cache-Control "public, max-age=31536000, immutable";
+        add_header X-Content-Type-Options "nosniff" always;
+        try_files $uri =404;
+    }
+
+    # Client-side routes (/history, /analyses/<id>, /model, ...) all load the single-page app.
+    location / {
+        add_header Cache-Control "no-cache";
+        add_header X-Content-Type-Options "nosniff" always;
+        add_header X-Frame-Options "DENY" always;
+        add_header Referrer-Policy "no-referrer" always;
+        add_header Content-Security-Policy "default-src 'self'; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'" always;
+        try_files $uri /index.html;
+    }
+}

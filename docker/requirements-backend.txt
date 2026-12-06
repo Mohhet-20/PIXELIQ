@@ -1,0 +1,32 @@
+# Runtime dependencies of the backend container only (no test, lint or type-check tools).
+# Every pin must equal the pin in ml/requirements.txt or backend/requirements.txt, which are the tested
+# environment; backend/tests/test_deployment.py checks this.
+# Model and feature code (ml/):
+numpy==2.4.6
+opencv-python-headless==4.14.0.94
+pillow==13.0.0
+scikit-learn==1.9.1
+scipy==1.17.1
+joblib==1.6.0
+threadpoolctl==3.8.0
+cloudpickle==3.1.3
+narwhals==2.30.0
+# API service:
+fastapi==0.165.2
+uvicorn==0.55.0
+python-multipart==0.0.34
+pydantic-settings==2.16.4
+sqlalchemy==2.1.10
+starlette==1.10.0
+pydantic==2.14.4
+pydantic_core==2.50.5
+annotated-types==0.8.0
+annotated-doc==0.0.7
+typing_extensions==4.16.0
+typing-inspection==0.4.5
+anyio==4.16.0
+idna==3.21
+h11==0.16.0
+click==8.5.1
+python-dotenv==1.2.4
+opentelemetry-api==1.46.1

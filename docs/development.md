@@ -241,7 +241,6 @@ backend; a 1.7 MB image → 201. No production proxy configuration is shipped or
 
 ## 9. Docker
 
-There is no Docker configuration. Docker was not available on the development machine, so no Dockerfile or
-Compose file could be built or tested, and none is shipped untested. The deployment shape intended in Phase 0
-(backend container, static frontend behind a reverse proxy, a volume for `data/`, the model release mounted
-read-only) is still the recommended one; see `docs/architecture.md` §8.
+`docker compose up --build -d` runs the backend and an nginx front end on http://127.0.0.1:8080. The front end
+has a SQLite volume and the model mounted read-only. See `docs/deployment.md` for the configuration, the
+security settings, backups and the verification script (`scripts/docker-smoke.sh`).

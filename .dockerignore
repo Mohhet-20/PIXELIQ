@@ -1,0 +1,25 @@
+# Build context of backend/Dockerfile is the repository root; only code and requirements are needed.
+.git
+.github
+.venv
+venv
+**/__pycache__
+**/*.pyc
+.mypy_cache
+.pytest_cache
+.ruff_cache
+.env
+*.db
+*.db-*
+data
+smoke-output
+docs
+samples
+frontend
+ml/datasets
+ml/artifacts
+ml/reports
+ml/tests
+ml/scripts
+backend/tests
+backend/scripts
