@@ -1,0 +1,927 @@
+{
+  "builder": "python backend/scripts/jpeg_reliability.py",
+  "sources": 90,
+  "split": "validation (clean variants)",
+  "test_split_used": false,
+  "estimator": {
+    "qualities": 100,
+    "exact_estimate": {
+      "opencv": 100,
+      "pillow": 100
+    },
+    "gap_decision_correct": {
+      "opencv": 100,
+      "pillow": 100
+    }
+  },
+  "real_world": {
+    "images": 58,
+    "estimated_quality": {
+      "75": 58
+    },
+    "between_training_bands": 58,
+    "luma_table_equals_ijg_table": 58
+  },
+  "summary": [
+    {
+      "factor": 1.0,
+      "quality": null,
+      "band": "lossless",
+      "n": 90,
+      "detected": {
+        "blur": 0.011111111111111112,
+        "underexposure": 0.0,
+        "overexposure": 0.0,
+        "noise": 0.0,
+        "compression": 0.0,
+        "corruption": 0.07777777777777778
+      },
+      "compression_probability_median": 0.0,
+      "classes": {
+        "ACCEPTABLE": 0.9333333333333333,
+        "DEGRADED": 0.0,
+        "DEFECTIVE": 0.06666666666666667
+      },
+      "score_median": 97.93359236935703,
+      "status": {
+        "supported": 90
+      },
+      "jpeg_condition": 0.0
+    },
+    {
+      "factor": 1.0,
+      "quality": 95,
+      "band": "none",
+      "n": 90,
+      "detected": {
+        "blur": 0.011111111111111112,
+        "underexposure": 0.0,
+        "overexposure": 0.0,
+        "noise": 0.0,
+        "compression": 0.0,
+        "corruption": 0.06666666666666667
+      },
+      "compression_probability_median": 0.0,
+      "classes": {
+        "ACCEPTABLE": 0.9444444444444444,
+        "DEGRADED": 0.0,
+        "DEFECTIVE": 0.05555555555555555
+      },
+      "score_median": 98.72870615830519,
+      "status": {
+        "supported": 90
+      },
+      "jpeg_condition": 0.0
+    },
+    {
+      "factor": 1.0,
+      "quality": 88,
+      "band": "none",
+      "n": 90,
+      "detected": {
+        "blur": 0.011111111111111112,
+        "underexposure": 0.0,
+        "overexposure": 0.0,
+        "noise": 0.0,
+        "compression": 0.022222222222222223,
+        "corruption": 0.05555555555555555
+      },
+      "compression_probability_median": 0.0,
+      "classes": {
+        "ACCEPTABLE": 0.9222222222222223,
+        "DEGRADED": 0.011111111111111112,
+        "DEFECTIVE": 0.06666666666666667
+      },
+      "score_median": 98.3017216039946,
+      "status": {
+        "supported": 90
+      },
+      "jpeg_condition": 0.0
+    },
+    {
+      "factor": 1.0,
+      "quality": 80,
+      "band": "gap",
+      "n": 90,
+      "detected": {
+        "blur": 0.011111111111111112,
+        "underexposure": 0.0,
+        "overexposure": 0.0,
+        "noise": 0.0,
+        "compression": 0.1,
+        "corruption": 0.044444444444444446
+      },
+      "compression_probability_median": 0.004372577575541461,
+      "classes": {
+        "ACCEPTABLE": 0.8222222222222222,
+        "DEGRADED": 0.1111111111111111,
+        "DEFECTIVE": 0.06666666666666667
+      },
+      "score_median": 92.4698812206243,
+      "status": {
+        "limited": 90
+      },
+      "jpeg_condition": 1.0
+    },
+    {
+      "factor": 1.0,
+      "quality": 75,
+      "band": "gap",
+      "n": 90,
+      "detected": {
+        "blur": 0.011111111111111112,
+        "underexposure": 0.0,
+        "overexposure": 0.0,
+        "noise": 0.0,
+        "compression": 0.18888888888888888,
+        "corruption": 0.05555555555555555
+      },
+      "compression_probability_median": 0.057692307692307696,
+      "classes": {
+        "ACCEPTABLE": 0.6333333333333333,
+        "DEGRADED": 0.26666666666666666,
+        "DEFECTIVE": 0.1
+      },
+      "score_median": 79.91587352413529,
+      "status": {
+        "limited": 90
+      },
+      "jpeg_condition": 1.0
+    },
+    {
+      "factor": 1.0,
+      "quality": 70,
+      "band": "gap",
+      "n": 90,
+      "detected": {
+        "blur": 0.022222222222222223,
+        "underexposure": 0.0,
+        "overexposure": 0.0,
+        "noise": 0.011111111111111112,
+        "compression": 0.34444444444444444,
+        "corruption": 0.044444444444444446
+      },
+      "compression_probability_median": 0.2857142857142857,
+      "classes": {
+        "ACCEPTABLE": 0.4444444444444444,
+        "DEGRADED": 0.4222222222222222,
+        "DEFECTIVE": 0.13333333333333333
+      },
+      "score_median": 62.873447102377845,
+      "status": {
+        "limited": 90
+      },
+      "jpeg_condition": 1.0
+    },
+    {
+      "factor": 1.0,
+      "quality": 60,
+      "band": "gap",
+      "n": 90,
+      "detected": {
+        "blur": 0.022222222222222223,
+        "underexposure": 0.0,
+        "overexposure": 0.0,
+        "noise": 0.022222222222222223,
+        "compression": 0.7666666666666667,
+        "corruption": 0.044444444444444446
+      },
+      "compression_probability_median": 0.8461538461538461,
+      "classes": {
+        "ACCEPTABLE": 0.17777777777777778,
+        "DEGRADED": 0.7444444444444445,
+        "DEFECTIVE": 0.07777777777777778
+      },
+      "score_median": 49.02733151621658,
+      "status": {
+        "limited": 90
+      },
+      "jpeg_condition": 1.0
+    },
+    {
+      "factor": 1.0,
+      "quality": 45,
+      "band": "compressed",
+      "n": 90,
+      "detected": {
+        "blur": 0.022222222222222223,
+        "underexposure": 0.0,
+        "overexposure": 0.0,
+        "noise": 0.044444444444444446,
+        "compression": 0.9666666666666667,
+        "corruption": 0.022222222222222223
+      },
+      "compression_probability_median": 1.0,
+      "classes": {
+        "ACCEPTABLE": 0.011111111111111112,
+        "DEGRADED": 0.9444444444444444,
+        "DEFECTIVE": 0.044444444444444446
+      },
+      "score_median": 47.33403341487849,
+      "status": {
+        "supported": 90
+      },
+      "jpeg_condition": 0.0
+    },
+    {
+      "factor": 1.0,
+      "quality": 30,
+      "band": "compressed",
+      "n": 90,
+      "detected": {
+        "blur": 0.03333333333333333,
+        "underexposure": 0.0,
+        "overexposure": 0.0,
+        "noise": 0.03333333333333333,
+        "compression": 1.0,
+        "corruption": 0.0
+      },
+      "compression_probability_median": 1.0,
+      "classes": {
+        "ACCEPTABLE": 0.0,
+        "DEGRADED": 0.9222222222222223,
+        "DEFECTIVE": 0.07777777777777778
+      },
+      "score_median": 47.05834475554964,
+      "status": {
+        "supported": 90
+      },
+      "jpeg_condition": 0.0
+    },
+    {
+      "factor": 1.25,
+      "quality": null,
+      "band": "lossless",
+      "n": 90,
+      "detected": {
+        "blur": 0.1,
+        "underexposure": 0.0,
+        "overexposure": 0.0,
+        "noise": 0.0,
+        "compression": 0.0,
+        "corruption": 0.044444444444444446
+      },
+      "compression_probability_median": 0.0,
+      "classes": {
+        "ACCEPTABLE": 0.8,
+        "DEGRADED": 0.15555555555555556,
+        "DEFECTIVE": 0.044444444444444446
+      },
+      "score_median": 96.20291548235392,
+      "status": {
+        "supported": 90
+      },
+      "jpeg_condition": 0.0
+    },
+    {
+      "factor": 1.25,
+      "quality": 95,
+      "band": "none",
+      "n": 90,
+      "detected": {
+        "blur": 0.06666666666666667,
+        "underexposure": 0.0,
+        "overexposure": 0.0,
+        "noise": 0.0,
+        "compression": 0.0,
+        "corruption": 0.044444444444444446
+      },
+      "compression_probability_median": 0.0,
+      "classes": {
+        "ACCEPTABLE": 0.8666666666666667,
+        "DEGRADED": 0.08888888888888889,
+        "DEFECTIVE": 0.044444444444444446
+      },
+      "score_median": 97.74157547994778,
+      "status": {
+        "supported": 90
+      },
+      "jpeg_condition": 0.0
+    },
+    {
+      "factor": 1.25,
+      "quality": 88,
+      "band": "none",
+      "n": 90,
+      "detected": {
+        "blur": 0.044444444444444446,
+        "underexposure": 0.0,
+        "overexposure": 0.0,
+        "noise": 0.0,
+        "compression": 0.011111111111111112,
+        "corruption": 0.044444444444444446
+      },
+      "compression_probability_median": 0.0,
+      "classes": {
+        "ACCEPTABLE": 0.9,
+        "DEGRADED": 0.05555555555555555,
+        "DEFECTIVE": 0.044444444444444446
+      },
+      "score_median": 97.52803369472795,
+      "status": {
+        "supported": 90
+      },
+      "jpeg_condition": 0.0
+    },
+    {
+      "factor": 1.25,
+      "quality": 80,
+      "band": "gap",
+      "n": 90,
+      "detected": {
+        "blur": 0.044444444444444446,
+        "underexposure": 0.0,
+        "overexposure": 0.0,
+        "noise": 0.0,
+        "compression": 0.07777777777777778,
+        "corruption": 0.044444444444444446
+      },
+      "compression_probability_median": 0.0,
+      "classes": {
+        "ACCEPTABLE": 0.7888888888888889,
+        "DEGRADED": 0.14444444444444443,
+        "DEFECTIVE": 0.06666666666666667
+      },
+      "score_median": 91.86342130456254,
+      "status": {
+        "limited": 90
+      },
+      "jpeg_condition": 1.0
+    },
+    {
+      "factor": 1.25,
+      "quality": 75,
+      "band": "gap",
+      "n": 90,
+      "detected": {
+        "blur": 0.05555555555555555,
+        "underexposure": 0.0,
+        "overexposure": 0.0,
+        "noise": 0.0,
+        "compression": 0.13333333333333333,
+        "corruption": 0.03333333333333333
+      },
+      "compression_probability_median": 0.057692307692307696,
+      "classes": {
+        "ACCEPTABLE": 0.6888888888888889,
+        "DEGRADED": 0.2111111111111111,
+        "DEFECTIVE": 0.1
+      },
+      "score_median": 80.79807715868309,
+      "status": {
+        "limited": 90
+      },
+      "jpeg_condition": 1.0
+    },
+    {
+      "factor": 1.25,
+      "quality": 70,
+      "band": "gap",
+      "n": 90,
+      "detected": {
+        "blur": 0.06666666666666667,
+        "underexposure": 0.0,
+        "overexposure": 0.0,
+        "noise": 0.0,
+        "compression": 0.3,
+        "corruption": 0.044444444444444446
+      },
+      "compression_probability_median": 0.125,
+      "classes": {
+        "ACCEPTABLE": 0.5222222222222223,
+        "DEGRADED": 0.35555555555555557,
+        "DEFECTIVE": 0.12222222222222222
+      },
+      "score_median": 64.90956002425027,
+      "status": {
+        "limited": 90
+      },
+      "jpeg_condition": 1.0
+    },
+    {
+      "factor": 1.25,
+      "quality": 60,
+      "band": "gap",
+      "n": 90,
+      "detected": {
+        "blur": 0.06666666666666667,
+        "underexposure": 0.0,
+        "overexposure": 0.0,
+        "noise": 0.0,
+        "compression": 0.7222222222222222,
+        "corruption": 0.05555555555555555
+      },
+      "compression_probability_median": 0.8333333333333334,
+      "classes": {
+        "ACCEPTABLE": 0.13333333333333333,
+        "DEGRADED": 0.7444444444444445,
+        "DEFECTIVE": 0.12222222222222222
+      },
+      "score_median": 49.25506736793185,
+      "status": {
+        "limited": 90
+      },
+      "jpeg_condition": 1.0
+    },
+    {
+      "factor": 1.25,
+      "quality": 45,
+      "band": "compressed",
+      "n": 90,
+      "detected": {
+        "blur": 0.06666666666666667,
+        "underexposure": 0.0,
+        "overexposure": 0.0,
+        "noise": 0.011111111111111112,
+        "compression": 0.9333333333333333,
+        "corruption": 0.03333333333333333
+      },
+      "compression_probability_median": 1.0,
+      "classes": {
+        "ACCEPTABLE": 0.03333333333333333,
+        "DEGRADED": 0.9,
+        "DEFECTIVE": 0.06666666666666667
+      },
+      "score_median": 47.28016317864233,
+      "status": {
+        "supported": 90
+      },
+      "jpeg_condition": 0.0
+    },
+    {
+      "factor": 1.25,
+      "quality": 30,
+      "band": "compressed",
+      "n": 90,
+      "detected": {
+        "blur": 0.07777777777777778,
+        "underexposure": 0.0,
+        "overexposure": 0.0,
+        "noise": 0.011111111111111112,
+        "compression": 1.0,
+        "corruption": 0.0
+      },
+      "compression_probability_median": 1.0,
+      "classes": {
+        "ACCEPTABLE": 0.0,
+        "DEGRADED": 0.9444444444444444,
+        "DEFECTIVE": 0.05555555555555555
+      },
+      "score_median": 46.63169831659347,
+      "status": {
+        "supported": 90
+      },
+      "jpeg_condition": 0.0
+    },
+    {
+      "factor": 2.0,
+      "quality": null,
+      "band": "lossless",
+      "n": 90,
+      "detected": {
+        "blur": 0.022222222222222223,
+        "underexposure": 0.0,
+        "overexposure": 0.0,
+        "noise": 0.011111111111111112,
+        "compression": 0.022222222222222223,
+        "corruption": 0.2222222222222222
+      },
+      "compression_probability_median": 0.0,
+      "classes": {
+        "ACCEPTABLE": 0.6555555555555556,
+        "DEGRADED": 0.044444444444444446,
+        "DEFECTIVE": 0.3
+      },
+      "score_median": 75.09936821797587,
+      "status": {
+        "supported": 90
+      },
+      "jpeg_condition": 0.0
+    },
+    {
+      "factor": 2.0,
+      "quality": 95,
+      "band": "none",
+      "n": 90,
+      "detected": {
+        "blur": 0.022222222222222223,
+        "underexposure": 0.0,
+        "overexposure": 0.0,
+        "noise": 0.011111111111111112,
+        "compression": 0.06666666666666667,
+        "corruption": 0.3111111111111111
+      },
+      "compression_probability_median": 0.015625,
+      "classes": {
+        "ACCEPTABLE": 0.5888888888888889,
+        "DEGRADED": 0.044444444444444446,
+        "DEFECTIVE": 0.36666666666666664
+      },
+      "score_median": 62.435364823621036,
+      "status": {
+        "supported": 90
+      },
+      "jpeg_condition": 0.0
+    },
+    {
+      "factor": 2.0,
+      "quality": 88,
+      "band": "none",
+      "n": 90,
+      "detected": {
+        "blur": 0.022222222222222223,
+        "underexposure": 0.0,
+        "overexposure": 0.0,
+        "noise": 0.022222222222222223,
+        "compression": 0.36666666666666664,
+        "corruption": 0.25555555555555554
+      },
+      "compression_probability_median": 0.2832277331050109,
+      "classes": {
+        "ACCEPTABLE": 0.3111111111111111,
+        "DEGRADED": 0.3111111111111111,
+        "DEFECTIVE": 0.37777777777777777
+      },
+      "score_median": 43.05015617079184,
+      "status": {
+        "supported": 90
+      },
+      "jpeg_condition": 0.0
+    },
+    {
+      "factor": 2.0,
+      "quality": 80,
+      "band": "gap",
+      "n": 90,
+      "detected": {
+        "blur": 0.022222222222222223,
+        "underexposure": 0.0,
+        "overexposure": 0.0,
+        "noise": 0.022222222222222223,
+        "compression": 0.7666666666666667,
+        "corruption": 0.16666666666666666
+      },
+      "compression_probability_median": 0.8333333333333334,
+      "classes": {
+        "ACCEPTABLE": 0.07777777777777778,
+        "DEGRADED": 0.5888888888888889,
+        "DEFECTIVE": 0.3333333333333333
+      },
+      "score_median": 39.707537100920646,
+      "status": {
+        "limited": 90
+      },
+      "jpeg_condition": 1.0
+    },
+    {
+      "factor": 2.0,
+      "quality": 75,
+      "band": "gap",
+      "n": 90,
+      "detected": {
+        "blur": 0.022222222222222223,
+        "underexposure": 0.0,
+        "overexposure": 0.0,
+        "noise": 0.05555555555555555,
+        "compression": 0.8888888888888888,
+        "corruption": 0.14444444444444443
+      },
+      "compression_probability_median": 0.9,
+      "classes": {
+        "ACCEPTABLE": 0.011111111111111112,
+        "DEGRADED": 0.6666666666666666,
+        "DEFECTIVE": 0.32222222222222224
+      },
+      "score_median": 40.83909408561455,
+      "status": {
+        "limited": 90
+      },
+      "jpeg_condition": 1.0
+    },
+    {
+      "factor": 2.0,
+      "quality": 70,
+      "band": "gap",
+      "n": 90,
+      "detected": {
+        "blur": 0.022222222222222223,
+        "underexposure": 0.0,
+        "overexposure": 0.0,
+        "noise": 0.06666666666666667,
+        "compression": 0.9222222222222223,
+        "corruption": 0.1111111111111111
+      },
+      "compression_probability_median": 1.0,
+      "classes": {
+        "ACCEPTABLE": 0.011111111111111112,
+        "DEGRADED": 0.7333333333333333,
+        "DEFECTIVE": 0.25555555555555554
+      },
+      "score_median": 40.88841169069791,
+      "status": {
+        "limited": 90
+      },
+      "jpeg_condition": 1.0
+    },
+    {
+      "factor": 2.0,
+      "quality": 60,
+      "band": "gap",
+      "n": 90,
+      "detected": {
+        "blur": 0.022222222222222223,
+        "underexposure": 0.0,
+        "overexposure": 0.0,
+        "noise": 0.06666666666666667,
+        "compression": 0.9777777777777777,
+        "corruption": 0.1111111111111111
+      },
+      "compression_probability_median": 1.0,
+      "classes": {
+        "ACCEPTABLE": 0.011111111111111112,
+        "DEGRADED": 0.7444444444444445,
+        "DEFECTIVE": 0.24444444444444444
+      },
+      "score_median": 40.660380674575094,
+      "status": {
+        "limited": 90
+      },
+      "jpeg_condition": 1.0
+    },
+    {
+      "factor": 2.0,
+      "quality": 45,
+      "band": "compressed",
+      "n": 90,
+      "detected": {
+        "blur": 0.022222222222222223,
+        "underexposure": 0.0,
+        "overexposure": 0.0,
+        "noise": 0.08888888888888889,
+        "compression": 0.9888888888888889,
+        "corruption": 0.06666666666666667
+      },
+      "compression_probability_median": 1.0,
+      "classes": {
+        "ACCEPTABLE": 0.0,
+        "DEGRADED": 0.6777777777777778,
+        "DEFECTIVE": 0.32222222222222224
+      },
+      "score_median": 39.942594166422424,
+      "status": {
+        "supported": 90
+      },
+      "jpeg_condition": 0.0
+    },
+    {
+      "factor": 2.0,
+      "quality": 30,
+      "band": "compressed",
+      "n": 90,
+      "detected": {
+        "blur": 0.022222222222222223,
+        "underexposure": 0.0,
+        "overexposure": 0.0,
+        "noise": 0.1111111111111111,
+        "compression": 1.0,
+        "corruption": 0.022222222222222223
+      },
+      "compression_probability_median": 1.0,
+      "classes": {
+        "ACCEPTABLE": 0.0,
+        "DEGRADED": 0.5777777777777777,
+        "DEFECTIVE": 0.4222222222222222
+      },
+      "score_median": 34.12829224716144,
+      "status": {
+        "supported": 90
+      },
+      "jpeg_condition": 0.0
+    },
+    {
+      "factor": 4.0,
+      "quality": null,
+      "band": "lossless",
+      "n": 90,
+      "detected": {
+        "blur": 0.022222222222222223,
+        "underexposure": 0.0,
+        "overexposure": 0.0,
+        "noise": 0.0,
+        "compression": 0.0,
+        "corruption": 0.16666666666666666
+      },
+      "compression_probability_median": 0.0,
+      "classes": {
+        "ACCEPTABLE": 0.7555555555555555,
+        "DEGRADED": 0.044444444444444446,
+        "DEFECTIVE": 0.2
+      },
+      "score_median": 87.4052217381935,
+      "status": {
+        "supported": 90
+      },
+      "jpeg_condition": 0.0
+    },
+    {
+      "factor": 4.0,
+      "quality": 95,
+      "band": "none",
+      "n": 90,
+      "detected": {
+        "blur": 0.022222222222222223,
+        "underexposure": 0.0,
+        "overexposure": 0.0,
+        "noise": 0.011111111111111112,
+        "compression": 0.044444444444444446,
+        "corruption": 0.26666666666666666
+      },
+      "compression_probability_median": 0.0,
+      "classes": {
+        "ACCEPTABLE": 0.6111111111111112,
+        "DEGRADED": 0.05555555555555555,
+        "DEFECTIVE": 0.3333333333333333
+      },
+      "score_median": 74.5963702824356,
+      "status": {
+        "supported": 90
+      },
+      "jpeg_condition": 0.0
+    },
+    {
+      "factor": 4.0,
+      "quality": 88,
+      "band": "none",
+      "n": 90,
+      "detected": {
+        "blur": 0.022222222222222223,
+        "underexposure": 0.0,
+        "overexposure": 0.0,
+        "noise": 0.011111111111111112,
+        "compression": 0.2222222222222222,
+        "corruption": 0.43333333333333335
+      },
+      "compression_probability_median": 0.07692307692307693,
+      "classes": {
+        "ACCEPTABLE": 0.28888888888888886,
+        "DEGRADED": 0.18888888888888888,
+        "DEFECTIVE": 0.5222222222222223
+      },
+      "score_median": 35.26845962064018,
+      "status": {
+        "supported": 90
+      },
+      "jpeg_condition": 0.0
+    },
+    {
+      "factor": 4.0,
+      "quality": 80,
+      "band": "gap",
+      "n": 90,
+      "detected": {
+        "blur": 0.022222222222222223,
+        "underexposure": 0.0,
+        "overexposure": 0.0,
+        "noise": 0.03333333333333333,
+        "compression": 0.4888888888888889,
+        "corruption": 0.4222222222222222
+      },
+      "compression_probability_median": 0.3333333333333333,
+      "classes": {
+        "ACCEPTABLE": 0.08888888888888889,
+        "DEGRADED": 0.32222222222222224,
+        "DEFECTIVE": 0.5888888888888889
+      },
+      "score_median": 26.33049188520915,
+      "status": {
+        "limited": 90
+      },
+      "jpeg_condition": 1.0
+    },
+    {
+      "factor": 4.0,
+      "quality": 75,
+      "band": "gap",
+      "n": 90,
+      "detected": {
+        "blur": 0.022222222222222223,
+        "underexposure": 0.0,
+        "overexposure": 0.0,
+        "noise": 0.03333333333333333,
+        "compression": 0.6222222222222222,
+        "corruption": 0.36666666666666664
+      },
+      "compression_probability_median": 0.6050897801650743,
+      "classes": {
+        "ACCEPTABLE": 0.044444444444444446,
+        "DEGRADED": 0.4111111111111111,
+        "DEFECTIVE": 0.5444444444444444
+      },
+      "score_median": 26.053405355333428,
+      "status": {
+        "limited": 90
+      },
+      "jpeg_condition": 1.0
+    },
+    {
+      "factor": 4.0,
+      "quality": 70,
+      "band": "gap",
+      "n": 90,
+      "detected": {
+        "blur": 0.022222222222222223,
+        "underexposure": 0.0,
+        "overexposure": 0.0,
+        "noise": 0.044444444444444446,
+        "compression": 0.6777777777777778,
+        "corruption": 0.4
+      },
+      "compression_probability_median": 0.8333333333333334,
+      "classes": {
+        "ACCEPTABLE": 0.011111111111111112,
+        "DEGRADED": 0.35555555555555557,
+        "DEFECTIVE": 0.6333333333333333
+      },
+      "score_median": 22.43328858021909,
+      "status": {
+        "limited": 90
+      },
+      "jpeg_condition": 1.0
+    },
+    {
+      "factor": 4.0,
+      "quality": 60,
+      "band": "gap",
+      "n": 90,
+      "detected": {
+        "blur": 0.022222222222222223,
+        "underexposure": 0.0,
+        "overexposure": 0.0,
+        "noise": 0.06666666666666667,
+        "compression": 0.7777777777777778,
+        "corruption": 0.3111111111111111
+      },
+      "compression_probability_median": 0.8461538461538461,
+      "classes": {
+        "ACCEPTABLE": 0.0,
+        "DEGRADED": 0.4222222222222222,
+        "DEFECTIVE": 0.5777777777777777
+      },
+      "score_median": 21.179346876570364,
+      "status": {
+        "limited": 90
+      },
+      "jpeg_condition": 1.0
+    },
+    {
+      "factor": 4.0,
+      "quality": 45,
+      "band": "compressed",
+      "n": 90,
+      "detected": {
+        "blur": 0.022222222222222223,
+        "underexposure": 0.0,
+        "overexposure": 0.0,
+        "noise": 0.14444444444444443,
+        "compression": 0.8666666666666667,
+        "corruption": 0.2
+      },
+      "compression_probability_median": 0.9,
+      "classes": {
+        "ACCEPTABLE": 0.0,
+        "DEGRADED": 0.34444444444444444,
+        "DEFECTIVE": 0.6555555555555556
+      },
+      "score_median": 12.054730801501716,
+      "status": {
+        "supported": 90
+      },
+      "jpeg_condition": 0.0
+    },
+    {
+      "factor": 4.0,
+      "quality": 30,
+      "band": "compressed",
+      "n": 90,
+      "detected": {
+        "blur": 0.022222222222222223,
+        "underexposure": 0.0,
+        "overexposure": 0.0,
+        "noise": 0.16666666666666666,
+        "compression": 0.9,
+        "corruption": 0.16666666666666666
+      },
+      "compression_probability_median": 1.0,
+      "classes": {
+        "ACCEPTABLE": 0.0,
+        "DEGRADED": 0.23333333333333334,
+        "DEFECTIVE": 0.7666666666666667
+      },
+      "score_median": 3.9286918377295397,
+      "status": {
+        "supported": 90
+      },
+      "jpeg_condition": 0.0
+    }
+  ]
+}

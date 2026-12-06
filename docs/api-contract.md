@@ -270,7 +270,7 @@ Recorded on 2026-12-06 from `samples/images/02_blur.png` with the frozen model, 
 | Status | Rule | What it means |
 |---|---|---|
 | `supported` | Fewer than `out_of_distribution_threshold` (k = 10) features outside their training 0.5–99.5 % range, and no warning condition | The measurements look like the training data. This does not guarantee a correct result. |
-| `limited` | A warning condition, fewer than k features outside | A valid image outside some training conditions: `below_training_resolution` (long side < 1024 px), `aspect_ratio_outside_training` (> 2.107), `grayscale_image`, `transparency`, `multiple_frames`. Results are shown but are less certain. |
+| `limited` | A warning condition, fewer than k features outside | A valid image outside some training conditions: `below_training_resolution` (long side < 1024 px), `aspect_ratio_outside_training` (> 2.107), `grayscale_image`, `transparency`, `multiple_frames`, `jpeg_quality_between_training_bands` (a JPEG whose quantisation tables correspond to quality 46–87, which training never contained; the compression result also carries a note). Results are shown but are less certain. |
 | `out_of_distribution` | k or more features outside the training range | The image is unlike the training data; treat the predictions as unreliable. |
 
 Info conditions (`downscaled_for_analysis`, `webp_compression`) do not change the status. k is the smallest

@@ -65,7 +65,9 @@ Error patterns on validation: `docs/explanations.md` §3. Behaviour under distri
 - **Severity scores are not calibrated.** Read them as a ranking of levels. Blur and overexposure severity are
   weak (moderate blur recognised as moderate in 36 % of test cases).
 - **The reliability status misses unfamiliar degradations.** Haze, colour casts, vignetting, gamma changes and
-  WebP compression were reported `supported` in the stress test.
+  WebP compression were reported `supported` in the stress test. JPEG files compressed at quality 46–87, which
+  training never contained, are marked `limited` from their quantisation tables (decision #38); a JPEG
+  re-saved as PNG is not recognised.
 - **Narrow responses.** Gaussian blur at σ 0.8 px, below the mildest training band, is already detected on
   98 % of images. Noise is often missed when JPEG compression is also present.
 - **No learned localisation.** The model sees whole-image measurements. Regional maps are measurements; on

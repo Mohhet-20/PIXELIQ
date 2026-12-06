@@ -98,7 +98,9 @@ Where the model is weak, and how that was checked:
   the service handled all 58 phone photographs, and lossless PNG/WebP copies and EXIF-rotated copies gave
   identical predictions. All 58 are WhatsApp JPEGs of quality ≈ 75, inside the never-labelled 46–87 gap, and
   19 are flagged as compression; 3 are flagged as corrupted, none with a visible corruption artefact
-  ([docs/real-world-evaluation.md](docs/real-world-evaluation.md) §8). Nothing here is human-validated.
+  ([docs/real-world-evaluation.md](docs/real-world-evaluation.md) §8). Such JPEGs are now marked `limited`, with
+  the compression result labelled uncertain; predictions are unchanged
+  ([ml/reports/jpeg_reliability.md](ml/reports/jpeg_reliability.md)). Nothing here is human-validated.
 
 ## Run with Docker
 
@@ -298,7 +300,8 @@ discloses the re-use ([docs/model-training.md](docs/model-training.md) §7).
   outside the training ranges or whose properties (size, aspect ratio, grayscale, transparency) differ from
   the training data. It cannot show that a result is correct.
 - **Training conditions.** Every training image was a PNG with a 1024 px long side. Compression was learned
-  from JPEG qualities 3–45 (compressed) and ≥ 88 (labelled none); qualities 46–87 were never seen. Smaller
+  from JPEG qualities 3–45 (compressed) and ≥ 88 (labelled none); qualities 46–87 were never seen (such
+  JPEG uploads are marked `limited`). Smaller
   images and aspect ratios above 2.1 are outside what was learned.
 - **Operations.** No authentication, rate limiting or TLS; one process with a bounded queue; about 4.6
   analyses per second on the benchmark machine ([docs/benchmark.md](docs/benchmark.md)). Performance was

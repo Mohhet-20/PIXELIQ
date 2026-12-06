@@ -250,12 +250,48 @@ photograph (1280 px long side); later runs, with the laptop on battery, took abo
 requests for one image with no upward drift (so no slowdown with request count). The figures in
 `docs/benchmark.md` were measured separately and are not replaced by these.
 
-**Possible improvements (not implemented; each needs a decision first).**
-- *Report the JPEG quality gap without touching the model:* estimate the upload's JPEG quality from its
-  quantisation tables and add a reliability condition when it lies in 46–87. Service-level only (no model,
-  feature or threshold change); validate on the stress-test JPEG conditions and on these 58 files.
-- *Label the gap:* give qualities 46–87 a defined label and retrain. This changes the dataset definition,
+**Improvements.**
+- *Report the JPEG quality gap without touching the model:* **implemented** (decision #38, §9).
+- *Label the gap* (not implemented): give qualities 46–87 a defined label and retrain. This changes the dataset definition,
   invalidates the frozen model's test evidence and needs a new, untouched test split; it should only follow
   a human decision on where "compression" begins, ideally informed by human labels of real photographs.
-- *Screens and moiré:* add camera-photographed screens to the reference data used by the reliability rule, so
-  such images are reported as out of distribution rather than corrupted.
+- *Screens and moiré* (not implemented): add camera-photographed screens to the reference data used by the
+  reliability rule, so such images are reported as out of distribution rather than corrupted. No labelled
+  screen photographs exist to build or check such a rule.
+
+## 9. JPEG reliability warning and the corruption detections (2026-12-06)
+
+**JPEG quality.** Every one of the 58 files carries exactly the libjpeg quality-75 luminance table, read from
+the file (`ml/reports/jpeg_reliability.md`), and the training never contained qualities 46–87. On real JPEG
+uploads of the 90 clean validation images at 1280 px, the share with compression detected went from 1 % at
+quality 88 to 8 % (80), 13 % (75), 30 % (70) and 72 % (60), and the share classified ACCEPTABLE from 90 % to
+13 %: in this range the outputs depend on details the model was not trained to judge. The feature-range rule
+did not notice (54 of the 58 photographs had no feature outside its range).
+
+Since decision #38 such files get the warning condition `jpeg_quality_between_training_bands`: reliability
+`limited`, and an "Uncertain" note on the compression card. **No prediction changes**: the same 19 photographs
+are still flagged as compression, with the same probabilities. Before: 58 `supported`; after: 58 `limited`.
+Compared image by image, every probability, decision, severity and regional flag of the 58 originals and their
+348 variants is identical before and after; reading the tables takes about 0.2 ms. The lossless PNG/WebP
+copies and the re-encodes at quality 95, 40 and 20 carry no gap tables and stay `supported`; the quality-40
+and -20 re-encodes are still detected as compressed on 58 of 58. The quality-95 re-encode still contains the
+original's quality-75 blocking but is not flagged: the check sees only the last encoding.
+Quality 45 and below raises no warning and stays detected (93–100 % at 1024 and 1280 px). This makes the
+uncertainty visible; it does not make the compression results more accurate, and without human labels no
+accuracy change can be claimed.
+
+**The three corruption detections.** The per-image sensitivity (each evidence feature replaced by its median
+in clean training images) shows what drove each one:
+
+| Photograph | Driving measurement | Value (clean training 95th percentile) | Presence with that value reset |
+|---|---|---|---|
+| ordinary food photograph | `corrupt_dead_channel_fraction`: pixels with a channel ≤ 2 | 0.140 (0.044) | 0.74 → 0.24, below the 0.40 threshold |
+| photograph of a cinema screen, black surround | `corrupt_longest_uniform_run`: longest run of uniform rows | 0.31 (0.031) | 0.74 → 0.00 |
+| photograph of a screen with moiré | `corrupt_row_activity_jump_ratio`: abrupt change of row detail | 2.24 (1.03) | 0.88 → 0.50; with `corrupt_dead_channel_fraction` (0.046) also reset, 0.03 |
+
+The food photograph's strongly saturated orange and red have a near-zero blue channel, which reads as a
+dropped channel; the black surround reads as lost bands; the screen's moiré reads as a band of garbage data.
+Real channel dropout, band loss and row damage produce the same measurements, and there are no labels to tell
+them apart, so neither the prediction nor a warning rule was changed: a rule would be a guess. Instead, the
+corruption card's limitations now name these natural causes and point to "Sensitivity to the evidence",
+which already shows the responsible measurement for each image.

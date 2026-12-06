@@ -35,7 +35,8 @@ not certainty that the image is blurred.
 
 `docs/api-contract.md` §3.3. Briefly: `out_of_distribution` when at least k = 10 of the 60 features fall outside
 their train 0.5–99.5 % range (k chosen so that 0.81 % of validation images are flagged); `limited` for input
-conditions training never had (small images, unusual aspect ratios, grayscale, transparency, frames).
+conditions training never had (small images, unusual aspect ratios, grayscale, transparency, frames, and a
+JPEG compressed at a quality between the training's bands: §3.4).
 
 ## 3. Distribution-shift stress test
 
@@ -89,6 +90,30 @@ pattern (`docs/explanations.md` §3).
   (`services/limitations.py`).
 - What the rule does catch: inputs far from photographs (uniform noise, flat images) and unusual input
   conditions (`limited`).
+
+### 3.4 JPEG uploads between the compression bands (`ml/reports/jpeg_reliability.md`)
+
+Training labelled JPEG quality ≥ 88 as no compression and ≤ 45 as compressed; 46–87 never occurred. The stress
+test above uploads its JPEG conditions as PNG pixels; `backend/scripts/jpeg_reliability.py` uploads the 90
+clean validation images as real JPEG files, at several qualities and upload sizes.
+
+- **The gap is visible in the file.** A JPEG stores its quantisation tables. `pixeliq.ml.jpeg` compares the
+  mean luminance quantiser with the libjpeg tables at quality 88 and 45. For OpenCV and Pillow files the
+  estimated quality was exact at all 100 qualities. All 58 phone photographs (WhatsApp) carry exactly the
+  libjpeg quality-75 table. Other encoders' tables have no exact quality; the mean is then an approximation.
+- **The model is unstable there.** At 1280 px (the WhatsApp size), compression was detected on 0–1 % of
+  images at quality 95 and 88, 8 % at 80, 13 % at 75, 30 % at 70 and 72 % at 60, and ACCEPTABLE fell from
+  87–90 % to 13 %. Enlarging the upload changes this further (at 2× the size, quality 75 is detected on 89 %).
+- **The feature-range rule cannot see it**: the measurements of these images lie between trained values,
+  not outside them (54 of the 58 photographs had no feature outside its range).
+- **Decision #38.** A warning condition `jpeg_quality_between_training_bands` marks such files `limited`,
+  and the compression card says its result is extrapolated. Nothing else changes: on the same file with
+  and without the condition, every probability, decision and severity is identical (tested). Quality 45 and
+  below gave no warning and stayed detected (93–100 % at 1024 and 1280 px).
+- **Not covered.** A JPEG decoded and saved again as PNG has no tables, and a JPEG re-encoded at high quality
+  shows only its last tables, not the earlier compression. Uploads much larger than 1024 px
+  change the compression response even inside the trained bands (quality 88 at 2×: 37 % detected); the
+  enlarged test images are smoother than real photographs, so this was reported, not turned into a rule.
 
 ## 4. Limits of this evidence
 
