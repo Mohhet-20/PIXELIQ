@@ -1,4 +1,4 @@
-# PIXELIQ — Model Training and Evaluation (Phase 3)
+# PIXELIQ — Model Training and Evaluation
 
 Status: implemented, including the Phase 3 severity extension (2026-12-06). Code: `ml/training/`,
 `ml/scripts/{train_models,freeze_model,evaluate_test,audit_training}.py`, configuration

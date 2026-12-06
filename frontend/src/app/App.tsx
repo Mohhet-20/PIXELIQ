@@ -72,6 +72,7 @@ export function Layout() {
         <p className="mt-1">
           Analysis runs on this server with a frozen model. No image is sent to an external service.
         </p>
+        <p className="mt-3">PIXELIQ · developed and maintained by Balaka Mohhet</p>
       </footer>
     </div>
   );

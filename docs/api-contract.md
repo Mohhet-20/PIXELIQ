@@ -1,6 +1,6 @@
 # PIXELIQ — API Contract (v1)
 
-Status: implemented (Phase 4) · Last updated: 2026-12-06
+Status: implemented · Last updated: 2026-12-06
 
 This document describes the API as implemented in `backend/src/pixeliq`. The machine-readable contract is the
 OpenAPI document served at `/api/v1/openapi.json` (interactive docs at `/api/v1/docs`). A snapshot of it is kept

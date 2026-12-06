@@ -21,7 +21,7 @@ curl.exe -F "file=@samples/images/02_blur.png" http://127.0.0.1:8000/api/v1/anal
 
 ## Where they come from
 
-- They are files the Phase 1 dataset pipeline generated (`ml.scripts.generate_degradations`), copied
+- They are files the dataset pipeline generated (`ml.scripts.generate_degradations`), copied
   unchanged. Each one's operations, parameters, measured effect, labels and seed are in `manifest.json`.
 - They come from the **test split**, so the model never saw these images or their source photographs during
   training or model selection.

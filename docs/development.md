@@ -1,6 +1,6 @@
 # PIXELIQ — Development Guide
 
-Status: Phase 4 · Last updated: 2026-12-06
+Status: current · Last updated: 2026-12-06
 
 How to install, run, configure and test the application. Commands are shown for Windows PowerShell from the
 repository root; on Linux or macOS use `.venv/bin/python` instead of `.venv\Scripts\python` and `/` in paths.

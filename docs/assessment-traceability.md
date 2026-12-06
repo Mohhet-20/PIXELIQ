@@ -20,7 +20,7 @@ is missing, and the missing part is named; **NOT MET**.
 | 2 | Overexposure | clipping and histogram features, heads | test F1 0.956 | PASS | severity weak at mild/moderate (F1 0.49/0.44) |
 | 2 | Image noise | flat-region noise estimators, heads | test F1 0.933 | PASS | noise is often missed under strong JPEG compression |
 | 2 | Corruption or severe degradation | strict decoder (truncated or malformed files → 422) and a corruption head | test F1 0.888; error-code tests | PASS | the head fires on 8 % of clean images (stress test) |
-| 2 | Potential visual defect | DEFECTIVE quality class; compression-artifact head (an additional issue); regional "unusual region" flags | test metrics; `docs/regional-maps.md` | PASS | "potential visual defect" is interpreted as these technical outputs; no semantic defects (scratches, objects) |
+| 2 | Potential visual defect | DEFECTIVE quality class; compression-artifact head (an additional issue); regional "unusual region" flags | test metrics; `docs/regional-maps.md` | PARTIAL | interpreted as these technical outputs; there is no detector for physical or semantic defects (dust spots, scratches, flare, obstruction), and the regional flags catch only 0–42 % of synthetic local defects |
 | 2 | Additional issues, justified | compression artifacts (JPEG blockiness) as a sixth head | `docs/feature-extraction.md`; test F1 0.988 | PASS | — |
 | 3 | AI-based decision component | 6 calibrated presence heads, 6 severity heads, 3-class quality classifier (HistGradientBoosting on 60 engineered features: the brief's "hybrid" option) | `ml/reports/model_selection.md` (dummy, logistic regression, random forest, gradient boosting; photographer-grouped CV); hand-rule baseline `ml/reports/rule_baseline.md` (validation macro F1 0.767 vs 0.942) | PASS | — |
 | 3 | Explain model selection, data preparation, training, evaluation | `docs/model-training.md`, `docs/dataset-engineering.md`, `docs/ml-strategy.md` | generated reports in `ml/reports/` | PASS | — |
@@ -44,7 +44,7 @@ is missing, and the missing part is named; **NOT MET**.
 | 9 | Appropriate metrics | precision, recall, F1, ROC-AUC, AP, Brier, ECE, confusion matrices, QW κ | `test_evaluation_2.md` | PASS | — |
 | 9 | Failure cases, limitations, incorrect or uncertain predictions | failure gallery, thumbnails, limitations sections | `ml/reports/failure_gallery.md`, `docs/failure-examples.md`, `docs/model-card.md` | PASS | — |
 | 10 | Explainability | evidence features with training ranges, per-image sensitivity, global importance, regional maps | `docs/explanations.md`; `test_sensitivity.py` | PASS | sensitivity is a model response, not a causal attribution |
-| 11 | Runnable outside the development environment | Docker Compose | clean-clone runs 1–5 (`docs/benchmarks/docker-verification.md`) | PASS | verified on Docker Engine in WSL2 only |
+| 11 | Runnable outside the development environment | Docker Compose | Docker runs 1–8, five of them from clean clones (`docs/benchmarks/docker-verification.md`) | PASS | verified on Docker Engine in WSL2 only |
 | 11 | Setup and deployment instructions | README, `docs/deployment.md`, `docs/development.md` | — | PASS | — |
 | 11 | Docker | `backend/Dockerfile`, `frontend/Dockerfile`, `compose.yaml` | smoke test 22/22 | PASS | — |
 | 11 | Frontend and backend communicate when deployed | nginx proxies `/api/` | smoke and browser checks through nginx | PASS | — |
@@ -57,7 +57,7 @@ is missing, and the missing part is named; **NOT MET**.
 | 13 | Quality heatmaps or localisation | 4 × 4 regional measurement maps with flags, shown over the image | `ml/reports/localization.md`: on synthetic local patches the related map's extreme tile is in the patch in 61–100 % of images (chance 6–25 %); flags hit 0–42 %, with no flags outside the patch | PASS | synthetic local defects only; flags have low recall; no rule for compression or corruption |
 | 13 | Confidence calibration or uncertainty | isotonic/sigmoid calibration; reliability rule | ECE 0.005–0.019 on test; `docs/calibration-and-reliability.md`; JPEG-gap condition `ml/reports/jpeg_reliability.md`, `test_jpeg_reliability.py` | PASS | calibration holds on the synthetic distribution; JPEGs at quality 46–87 (never trained) are marked `limited` (#38) |
 | 13 | Model versioning | model version, SHA-256, schema fingerprint in every result; start-up integrity checks | `/ready`, `test_api_lifecycle.py` | PASS | — |
-| 13 | Automated backend and frontend tests | pytest (456, 90 % line coverage), Vitest (47) | `scripts/verify.sh` | PASS | — |
+| 13 | Automated backend and frontend tests | pytest (489 tests, 89 % line coverage), Vitest (49) | `scripts/verify.sh` | PASS | — |
 | 13 | Performance for simultaneous requests | bounded admission (2 running, 4 waiting, 503 + Retry-After), OpenMP thread limit | `docs/benchmark.md` §0, §3.3 | PASS | measured on one machine |
 | 13 | CI/CD workflow | `.github/workflows/ci.yml` (verify script, then Docker smoke test) | the script passes locally | PARTIAL | **never run on GitHub Actions** (no remote); no deployment stage |
 | 13 | Monitoring or logging | JSON logs with request ids, `GET /metrics` | `test_observability.py`; smoke | PASS | in-memory metrics |
@@ -133,7 +133,7 @@ Their recorded runs are in `docs/benchmarks/docker-verification.md`.
 | — | Observability | JSON logs with request ids, `GET /metrics` (`core/logging.py`, `core/metrics.py`) | `test_observability.py`; Docker smoke checks | `deployment.md` §6 | In-memory metrics, one process. No alerting | Met |
 | — | No external AI/vision APIs | all inference in-process from local artifacts | Dependency review; backend container with `--network none` analysed a sample (201) | `docs/benchmarks/docker-verification.md` Run 3 | Checked for the analysis path; not every endpoint was exercised offline | Met |
 | — | Latency budget (project goal from Phase 0, not in the brief) | OpenMP thread limit around inference (#36) | `backend/scripts/benchmark.py` (Windows); `scripts/docker_latency.py` (Docker); in-process A/B | `docs/benchmark.md` §0, `docs/benchmarks/docker-latency-2026-12-06.txt`, `docker-latency-2026-12-06-run5.txt`, `docker-latency-2026-12-06-run6.txt` | One machine, runs of 20–30 requests. Windows: decode 131 ms, extraction 269 ms and end-to-end p95 554 ms. Docker, 12 MP JPEG: inference + decision p95 43.9, 41.5 and 41.5 ms in three runs. The p95 for a small PNG sample exceeded 50 ms in two of four runs (62.1, 53.8 ms; medians 38–40 ms), so the tail is not robust. On battery (Run 6) the 12 MP p95 was 58.7 ms (median 45.6 ms). Not measured on other hardware | Met for the 12 MP budget (on this machine, mains power only) |
-| — | Test coverage ≥ 85 % lines | — | `verify.sh` (pytest-cov) | `quality-standards.md` §4; 90 % lines over `pixeliq` and `ml` combined (this run, scripts included) | — | Met |
+| — | Test coverage ≥ 85 % lines | — | `verify.sh` (pytest-cov) | `quality-standards.md` §4; 89 % lines over `pixeliq` and `ml` combined (latest `verify.sh` run, scripts included) | — | Met |
 
 ## Cross-cutting constraint
 

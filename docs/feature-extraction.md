@@ -1,6 +1,6 @@
 # PIXELIQ — Feature Extraction Engine
 
-Status: Phase 2 implementation · Feature schema `1.0.0` · 60 features · code in `ml/features/`
+Status: implemented · Feature schema `1.0.0` · 60 features · code in `ml/features/`
 
 The feature engine turns an image into a fixed, ordered vector of **measurements**. It does not predict, it does
 not label, and it applies no quality thresholds. Interpreting the measurements is the job of the trained models

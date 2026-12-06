@@ -1,6 +1,6 @@
 # PIXELIQ — System Architecture
 
-Status: Phase 4 implemented · Last updated: 2026-12-06
+Status: implemented · Last updated: 2026-12-06
 
 This document describes the system as built. The Phase 0 plan is preserved in Git history; every deviation
 from it is recorded in the decision log (§10) with its reason.

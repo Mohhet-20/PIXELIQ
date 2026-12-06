@@ -2,6 +2,8 @@
 
 **Image quality and defect detection with a locally run, frozen machine-learning model.**
 
+Developed and maintained by **Balaka Mohhet**.
+
 PIXELIQ analyses an uploaded image for six technical defects: blur, underexposure, overexposure, noise,
 compression artifacts, and corruption or severe degradation. For each defect it reports a calibrated presence
 probability and a separately predicted severity level (none, mild, moderate, severe). It also gives an overall
@@ -12,8 +14,8 @@ used.
 
 [![Analysis result](docs/screenshots/desktop-result.png)](docs/screenshots/desktop-result.png)
 
-> **Status.** Every mandatory item of the assessment brief is implemented, and seven of its eight optional items
-> are complete; the brief-by-brief mapping with evidence is in [Assessment brief coverage](#assessment-brief-coverage).
+> **Status.** Every mandatory item of the assessment brief is implemented ("potential visual defect" only in a
+> technical sense, see the coverage table), and seven of its eight optional items are complete; the brief-by-brief mapping with evidence is in [Assessment brief coverage](#assessment-brief-coverage).
 > A FastAPI backend serves a frozen, calibrated scikit-learn model with SQLite history; a React frontend offers
 > single and batch upload, results with regional maps and per-image sensitivity, history and a model page; Docker
 > Compose runs both (verified from clean clones).
@@ -30,7 +32,7 @@ used.
 
 [Features](#features) · [Run with Docker](#run-with-docker) · [Local development](#local-development) ·
 [API](#api) · [How it works](#how-it-works) · [Results](#results) · [Limitations](#limitations) ·
-[Testing](#testing) · [Project structure](#project-structure) · [Documentation](#documentation) ·
+[Testing](#testing) · [Screenshots](#screenshots) · [Sample images](#sample-images) · [Project structure](#project-structure) · [Documentation](#documentation) ·
 [Technology](#technology) · [Rebuilding the model](#rebuilding-the-model) ·
 [Assessment brief coverage](#assessment-brief-coverage)
 
@@ -256,6 +258,20 @@ Taken by the headless browser check against the Docker deployment, on a fresh da
 More in [docs/screenshots/](docs/screenshots/): the saved result, an upload error and the analyse page on a
 phone.
 
+## Sample images
+
+Nine images from the locked test split (CC0 sources, never seen in training) and one invalid file, in
+[samples/](samples/). Each carries a known synthetic degradation; the frozen model's output for every one,
+mistakes included, is in [samples/predictions.md](samples/predictions.md) and is checked by a backend test.
+
+| Clean | Blur | Underexposure |
+|---|---|---|
+| <img src="samples/images/01_clean.png" width="250" alt="Clean sample"> | <img src="samples/images/02_blur.png" width="250" alt="Blurred sample"> | <img src="samples/images/03_underexposure.png" width="250" alt="Underexposed sample"> |
+| **Overexposure** | **Noise** | **Compression** |
+| <img src="samples/images/04_overexposure.png" width="250" alt="Overexposed sample"> | <img src="samples/images/05_noise.png" width="250" alt="Noisy sample"> | <img src="samples/images/06_compression.png" width="250" alt="Compressed sample"> |
+| **Corruption** | **Several defects** | **Clean, second source** |
+| <img src="samples/images/07_corruption.png" width="250" alt="Corrupted sample"> | <img src="samples/images/08_compound.png" width="250" alt="Sample with several defects"> | <img src="samples/images/09_clean_second_source.png" width="250" alt="Second clean sample"> |
+
 ## Project structure
 
 ```
@@ -345,7 +361,8 @@ Every item of the original brief, with its evidence: [docs/assessment-traceabili
 
 | Brief section | Where | Status |
 |---|---|---|
-| §1–2 Six detection capabilities, acceptable / degraded / defective | presence, severity and quality heads; strict decoder | PASS (synthetic evaluation) |
+| §1–2 Acceptable / degraded / defective; blur, under- and overexposure, noise, corruption | quality classifier; presence and severity heads; strict decoder | PASS (synthetic evaluation) |
+| §2 Potential visual defect | DEFECTIVE class, compression head, regional "unusual" flags | PARTIAL: technical defects only; no detector for scratches, dust or obstruction |
 | §3 AI decision component, model selection explained | calibrated gradient-boosting heads on 60 features; `docs/model-training.md` | PASS |
 | §4 Image analysis | `ml/features/` | PASS |
 | §5 Backend: REST, validation, JSON, SQLite, history, error codes | `backend/` | PASS |
@@ -354,6 +371,6 @@ Every item of the original brief, with its evidence: [docs/assessment-traceabili
 | §8–9 Unseen-image evaluation, metrics, failure cases | [Results](#results) | PASS (synthetic data; real photos unlabelled) |
 | §10 Explainability | evidence, sensitivity, regional maps | PASS |
 | §11–12 Docker, env vars, health, model loading, submission items | `compose.yaml`, `docs/deployment.md` | PASS |
-| §13 Optional: batch, calibration, versioning, tests, concurrency, monitoring | | PASS |
+| §13 Optional: batch, calibration, versioning, tests, concurrency, monitoring | batch endpoint and page; calibrated heads; version and SHA-256 in every result; pytest and Vitest; bounded request queue; JSON logs and `/metrics` | PASS |
 | §13 Optional: heatmaps / localisation | regional maps; `ml/reports/localization.md` | PASS (measured on synthetic local defects) |
 | §13 Optional: CI/CD | `.github/workflows/ci.yml` | PARTIAL: not yet run on GitHub |

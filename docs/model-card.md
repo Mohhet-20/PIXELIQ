@@ -2,6 +2,7 @@
 
 | | |
 |---|---|
+| Developed and maintained by | Balaka Mohhet |
 | Model version | `pixeliq-hist_gradient_boosting-20261205-1201ad5d` |
 | Artifact | `ml/artifacts/release/model.joblib`, SHA-256 `275dd294ccaf23cea633be7f288ea33a22b64f4a2c62b213981de835942030bb` (verified at every start-up) |
 | Inputs | 60 hand-designed measurements of the image (feature schema 1.0.0, fingerprint `4954989d…1119`, `docs/feature-extraction.md`) |

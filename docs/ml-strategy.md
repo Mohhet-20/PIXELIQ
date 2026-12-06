@@ -1,6 +1,6 @@
 # PIXELIQ — ML Strategy
 
-Status: Phase 0 plan · Features implemented in Phase 2 · Training and evaluation implemented in Phase 3.
+Status: design plan written before implementation, kept as a record · Features implemented in Phase 2 · Training and evaluation implemented in Phase 3.
 **What was actually built in Phase 3, and where it differs from this plan, is in `model-training.md`.**
 The main differences:
 - Phase 3 trains binary presence heads plus a direct 3-class quality classifier. Severity heads were added

@@ -172,8 +172,9 @@ above is unchanged: the 58 photographs still await human labels (sheets `annotat
   other sheets; SHA-256 `f84340983b5df9bfba8b9f27729290e2abb6b381811e322adf8634f4eb4d0a21`). Every row's
   note says the label is AI-generated, and ambiguous cases carry an explanation of the uncertainty.
 - The labels were written before PIXELIQ was run on any of these images, without looking at its output.
-- **Independence is limited.** The AI annotator is the same assistant that built PIXELIQ. Before labelling it
-  had seen the project's aggregate reports, including the stress test showing that the model flags JPEG
+- **Independence is limited.** The AI model that labelled the photographs had also been used as a coding
+  assistant during PIXELIQ's development, so it is not independent of the project. Before labelling it had
+  seen the project's aggregate reports, including the stress test showing that the model flags JPEG
   quality 70–60 as compression; it had not seen any prediction for these photographs. Both could bias the
   labels.
 - No image was excluded: every photograph could be judged, though several labels are marked uncertain.
