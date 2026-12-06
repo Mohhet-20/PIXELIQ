@@ -1,0 +1,5 @@
+# Photographs and filled-in annotations are personal data: they stay local unless you decide otherwise.
+images/
+annotations*.csv
+!annotations_template.csv
+results/

@@ -109,6 +109,7 @@ node node_modules/vitest/vitest.mjs run
 | [docs/development.md](docs/development.md) | Install, run, configuration, model artifacts, database, tests, troubleshooting |
 | [docs/api-contract.md](docs/api-contract.md) | Endpoints, response fields with a real example, reliability rule, error codes |
 | [docs/architecture.md](docs/architecture.md) | Pipeline, modules, output kinds, uncertainty handling, security controls and gaps, decision log |
+| [docs/real-world-evaluation.md](docs/real-world-evaluation.md) | Protocol, annotation template and script for a real-world evaluation (not yet performed: no labelled real images) |
 | [docs/calibration-and-reliability.md](docs/calibration-and-reliability.md) | What is calibrated, reliability tables, distribution-shift stress test and the limits of the out-of-distribution rule |
 | [docs/explanations.md](docs/explanations.md) | Evidence, per-image sensitivity and the validation failure gallery |
 | [docs/regional-maps.md](docs/regional-maps.md) | Regional measurement maps, "unusual region" thresholds and how often they fire |

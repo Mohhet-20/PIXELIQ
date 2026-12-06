@@ -1,0 +1,3 @@
+image_file,annotator,source,licence,blur,underexposure,overexposure,noise,compression,corruption,overall_quality,exclude,notes
+example_001.jpg,A,own phone (camera model),own photo,none,none,none,none,none,none,ACCEPTABLE,no,
+example_002.jpg,A,own phone (camera model),own photo,moderate,none,none,mild,none,none,DEGRADED,no,motion blur from a moving bus
