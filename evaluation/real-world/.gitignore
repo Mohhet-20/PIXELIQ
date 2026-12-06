@@ -4,3 +4,4 @@ annotations*.csv
 !annotations_template.csv
 results/
 source_manifest.csv
+results_ai_exploratory/

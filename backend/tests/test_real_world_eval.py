@@ -128,3 +128,30 @@ def test_init_refuses_bad_annotator_codes_and_empty_folders(script: ModuleType, 
         script.init_sheets(empty, ["A"], tmp_path)
     with pytest.raises(script.AnnotationError, match="no images folder"):
         script.image_files(tmp_path / "missing")
+
+
+def test_ai_labels_are_reported_as_exploratory_never_as_human(script: ModuleType, tmp_path: Path,
+                                                              client: TestClient) -> None:
+    analyzer = client.app.state.services.analyzer  # type: ignore[attr-defined]
+    images = _images(tmp_path / "images")
+    ai = _write(tmp_path / "ai.csv", script, [{"image_file": f"img{i}.png", "annotator": "AI-model"}
+                                              for i in range(3)])
+    with pytest.raises(script.AnnotationError, match="mark AI-generated labels"):
+        script.check_annotations(images, [ai])  # human is the default origin
+    assert script.main(["--images", str(images), "--annotations", str(ai), "--check"]) == 2
+    assert script.main(["--images", str(images), "--annotations", str(ai), "--check", "--label-origin", "ai"]) == 0
+    human_results = ROOT / "evaluation/real-world/results"
+    assert script.main(["--images", str(images), "--annotations", str(ai), "--label-origin", "ai",
+                        "--output", str(human_results)]) == 2
+
+    result: dict[str, Any] = script.evaluate(images, [ai], analyzer, "ai")
+    assert result["label_origin"] == "ai" and result["human_validated"] is False
+    text = script.report(result)
+    assert text.startswith("# Exploratory evaluation with AI-generated labels (not a human real-world evaluation)")
+    assert "not by human annotators" in text and "AI annotator(s)" in text
+
+    human = _write(tmp_path / "human.csv", script, [{"image_file": f"img{i}.png"} for i in range(3)])
+    human_result: dict[str, Any] = script.evaluate(images, [human], analyzer)
+    assert human_result["label_origin"] == "human" and human_result["human_validated"] is True
+    assert script.report(human_result).startswith("# Real-world evaluation") and "Exploratory" not in \
+        script.report(human_result)
