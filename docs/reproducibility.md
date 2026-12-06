@@ -49,7 +49,11 @@ The integrity steps fail if:
 
 `.github/workflows/ci.yml` runs the same script, then the Docker Compose smoke test (`docs/deployment.md` §6).
 **It has not run on GitHub Actions**, because the repository has not been pushed to a remote; only the
-script and the smoke test have been run locally.
+script and the smoke test have been run locally. `bash scripts/ci-local.sh` reproduces the verify job as CI
+would see it: a fresh clone of HEAD in a clean `python:3.11-bookworm` container with Node 24, without the
+local venv, `node_modules`, datasets or git-ignored files. On 2026-12-06 (commit `5cd5e19`) it passed every
+step: 471 tests, 89 % coverage. That shows the checks do not depend on local files; it is still not a
+GitHub Actions run (runner image, caching and the docker job were not exercised there).
 
 ## 4. Docker
 

@@ -201,7 +201,8 @@ node node_modules/vitest/vitest.mjs run
 **All checks at once** (Git Bash or Linux): `bash scripts/verify.sh` runs the Python and frontend checks
 above, the tests with coverage, the frontend build and the integrity checks of the frozen model and feature
 engine. `.github/workflows/ci.yml` runs the same script, then the Docker smoke test. **The workflow has not
-run on GitHub Actions**: the repository has not been pushed to a remote. The script it runs passes locally.
+run on GitHub Actions**: the repository has not been pushed to a remote. The script it runs passes locally,
+also in a clean Linux container on a fresh clone (`bash scripts/ci-local.sh`, the workflow's verify job).
 
 ## Assessment brief coverage
 
