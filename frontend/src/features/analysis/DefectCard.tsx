@@ -25,10 +25,13 @@ export function DefectCard({ defect, caution }: { defect: DefectResult; caution?
   const { presence, severity, agreement } = defect;
   return (
     <article
-      className={`flex flex-col rounded-xl border bg-surface shadow-xs ${agreement.consistent ? "border-line" : "border-warn/50"}`}
+      className={`flex flex-col overflow-hidden rounded-xl border bg-surface shadow-xs ${
+        agreement.consistent ? (presence.detected ? "border-alert/30" : "border-line") : "border-warn/50"
+      }`}
       aria-label={name}
       data-testid={`defect-${defect.type}`}
     >
+      {presence.detected ? <div className="h-1 bg-alert" aria-hidden="true" /> : null}
       <header className="flex flex-wrap items-center justify-between gap-2 border-b border-line px-4 py-3">
         <h3 className="text-sm font-semibold text-ink">{name}</h3>
         <div className="flex flex-wrap gap-1.5">

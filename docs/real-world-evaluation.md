@@ -308,10 +308,9 @@ not a ground truth) none shows band loss, shuffled blocks, a dropped channel or 
 are content outside the training data that the reliability rule does not catch; the food photograph is a plain
 false positive.
 
-**Latency depends on the laptop's power state.** On the first run, server processing was about 350 ms per
-photograph (1280 px long side); later runs, with the laptop on battery, took about 1 s, including 150 repeated
-requests for one image with no upward drift (so no slowdown with request count). The figures in
-`docs/benchmark.md` were measured separately and are not replaced by these.
+**Latency depends on the machine and its power state.** In the reported run, server processing took 1118 ms
+per photograph at the median (p95 1435 ms; `ml/reports/real_world_inference.md`). These are not benchmark
+figures; `architecture.md` §9 describes how to measure latency.
 
 **Improvements.**
 - *Report the JPEG quality gap without touching the model:* **implemented** (decision #38, §9).
@@ -335,7 +334,7 @@ Since decision #38 such files get the warning condition `jpeg_quality_between_tr
 `limited`, and an "Uncertain" note on the compression card. **No prediction changes**: the same 19 photographs
 are still flagged as compression, with the same probabilities. Before: 58 `supported`; after: 58 `limited`.
 Compared image by image, every probability, decision, severity and regional flag of the 58 originals and their
-348 variants is identical before and after; reading the tables takes about 0.2 ms. The lossless PNG/WebP
+348 variants is identical before and after. The lossless PNG/WebP
 copies and the re-encodes at quality 95, 40 and 20 carry no gap tables and stay `supported`; the quality-40
 and -20 re-encodes are still detected as compressed on 58 of 58. The quality-95 re-encode still contains the
 original's quality-75 blocking but is not flagged: the check sees only the last encoding.
@@ -358,3 +357,12 @@ Real channel dropout, band loss and row damage produce the same measurements, an
 them apart, so neither the prediction nor a warning rule was changed: a rule would be a guess. Instead, the
 corruption card's limitations now name these natural causes and point to "Sensitivity to the evidence",
 which already shows the responsible measurement for each image.
+
+## 10. Independent third-party benchmark (LIVE Release 2, 2026-12-07)
+
+A public benchmark was evaluated in the meantime: the LIVE Image Quality Assessment Database, Release 2
+(UT Austin; 29 scenes, 779 distorted images, human DMOS scores). It is independent of PIXELIQ's data and has
+human judgements, but its distortions are applied by software and its labels are distortion types, not
+defect annotations. It therefore complements this protocol and does not replace it: real camera defects
+still need the human labels described above. Method, licence and results: `docs/evaluation.md` §5 and
+`ml/reports/live_evaluation.md`.

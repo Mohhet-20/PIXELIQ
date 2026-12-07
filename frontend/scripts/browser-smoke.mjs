@@ -2,7 +2,9 @@
 //
 // Drives headless Chrome or Edge over the DevTools protocol (no extra dependencies; Node >= 22 for WebSocket):
 // uploads real images through the UI, then visits history, a saved result, an unknown id and the model page at
-// desktop and phone widths, runs basic accessibility checks and records console errors and screenshots.
+// desktop (1366 px), tablet (820 px) and phone (390 px) widths, checks keyboard behaviour (file picker, focus
+// ring, result focus, heatmap arrow keys), runs basic accessibility checks and records console errors and
+// screenshots.
 //
 //   node scripts/browser-smoke.mjs --base http://127.0.0.1:5173 --out ./smoke \
 //     --valid scene.png --valid blur.png --invalid truncated.png [--chrome "C:/.../chrome.exe"]
@@ -130,7 +132,12 @@ try {
 } finally {
   browser.kill();
   await sleep(300);
-  rmSync(profile, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 });
+  try {
+    rmSync(profile, { recursive: true, force: true, maxRetries: 10, retryDelay: 300 });
+  } catch (error) {
+    // Windows can keep the closed browser's profile locked for a moment; a leftover temp folder is harmless.
+    console.warn(`could not remove the temporary browser profile ${profile}: ${String(error)}`);
+  }
 }
 
 check("no JavaScript errors in the console", consoleErrors.length === 0, consoleErrors.join(" | "));
@@ -173,6 +180,7 @@ async function viewport(width, height, mobile) {
 }
 
 async function screenshot(name) {
+  await sleep(300); // let 150 ms colour transitions and entrance animations finish
   const { cssContentSize } = await cdp.send("Page.getLayoutMetrics");
   const { data } = await cdp.send("Page.captureScreenshot", {
     format: "png",
@@ -213,6 +221,11 @@ function auditScript() {
 async function audit(label) {
   const issues = await evaluate(auditScript());
   check(`accessibility basics: ${label}`, issues.length === 0, issues.join("; "));
+}
+
+async function press(key, keyCode) {
+  for (const type of ["keyDown", "keyUp"])
+    await cdp.send("Input.dispatchKeyEvent", { type, key, code: key, windowsVirtualKeyCode: keyCode });
 }
 
 async function upload(file) {
@@ -263,6 +276,11 @@ async function run() {
     reached = await evaluate("document.activeElement?.type === 'file'");
   }
   check("file input reachable by keyboard", reached);
+  // The input is visually hidden, so the focus ring must be drawn on the drop zone around it.
+  check(
+    "drop zone shows a focus ring for the keyboard-focused file input",
+    (await evaluate("getComputedStyle(document.activeElement.closest('label')).outlineStyle")) === "solid",
+  );
 
   const results = [];
   for (const [index, file] of options.valid.entries()) {
@@ -293,7 +311,34 @@ async function run() {
       facts?.uncalibratedSeverityLabels === 6,
     );
     check(`${basename(file)}: regional measurement map drawn (16 tiles)`, facts?.regionalTiles === 16);
-    if (index === 0) await screenshot("desktop-result");
+    if (index === 0) {
+      // A new result takes the keyboard focus (and is announced), and the same file is not resubmitted silently.
+      const focused = await waitFor(
+        "document.activeElement?.hasAttribute('data-result-heading')",
+        "focus on the result heading",
+        5000,
+      ).catch(() => false);
+      check("focus moves to the new result's heading", focused === true);
+      check(
+        "analysed file offers 'Analyse again', not a second plain submit",
+        await evaluate(
+          `[...document.querySelectorAll("button")].some((b) => b.textContent.trim() === "Analyse again")`,
+        ),
+      );
+      // Heatmap: one tab stop; arrow keys move between tiles and the readout follows.
+      await evaluate(`document.querySelector("[data-testid=regional-tile][tabindex='0']").focus()`);
+      await press("ArrowRight", 39);
+      await press("ArrowDown", 40);
+      const readout = await evaluate(
+        `document.querySelector("[data-testid=tile-readout]")?.textContent ?? ""`,
+      );
+      check(
+        "heatmap tiles: arrow keys move focus and the readout follows",
+        readout.startsWith("Row 2, column 2:"),
+        readout,
+      );
+      await screenshot("desktop-result");
+    }
   }
   writeFileSync(join(outDir, "uploads.json"), JSON.stringify(results, null, 2));
 
@@ -331,6 +376,10 @@ async function run() {
       rows.length === batchFiles.length && failedRows === options.invalid.length,
       `${rows.length} rows, ${failedRows} failed`,
     );
+    check(
+      "batch summary counts shown",
+      await evaluate(`!!document.querySelector("[aria-label='Batch summary']")`),
+    );
     await audit("batch (desktop)");
     await screenshot("desktop-batch");
   }
@@ -339,8 +388,17 @@ async function run() {
   await waitFor("document.querySelector('table') || document.querySelector('[role=alert]')", "history table");
   const rows = await evaluate("document.querySelectorAll('tbody tr').length");
   check("history lists stored analyses", rows >= options.valid.length, `${rows} rows`);
+  // Each page names the browser tab (WCAG 2.4.2), also after client-side navigation.
+  check("page title names the page", (await evaluate("document.title")) === "History · PIXELIQ");
   await audit("history (desktop)");
   await screenshot("desktop-history");
+  // Order and filters come from the URL, so a reload or shared link keeps the view.
+  await open("/history?sort=created_at");
+  await waitFor("document.querySelector('table')", "history table, oldest first");
+  check(
+    "history order is read from the URL",
+    (await evaluate(`[...document.querySelectorAll("select")].at(-1)?.value`)) === "created_at",
+  );
 
   const savedId = results.find((entry) => entry.id)?.id;
   await open(`/analyses/${savedId}`);
@@ -364,16 +422,22 @@ async function run() {
   await audit("model page (desktop)");
   await screenshot("desktop-model");
 
-  await viewport(390, 844, true);
-  for (const [path, label] of [
-    ["/", "analyse"],
-    ["/history", "history"],
-    [`/analyses/${savedId}`, "saved-result"],
-    ["/model", "model"],
+  for (const [width, height, device] of [
+    [820, 1180, "tablet"],
+    [390, 844, "phone"],
   ]) {
-    await open(path);
-    await sleep(500);
-    await audit(`${label} (390 px phone width)`);
-    await screenshot(`phone-${label}`);
+    await viewport(width, height, true);
+    for (const [path, label] of [
+      ["/", "analyse"],
+      ["/batch", "batch"],
+      ["/history", "history"],
+      [`/analyses/${savedId}`, "saved-result"],
+      ["/model", "model"],
+    ]) {
+      await open(path);
+      await sleep(500);
+      await audit(`${label} (${String(width)} px ${device} width)`);
+      await screenshot(`${device}-${label}`);
+    }
   }
 }

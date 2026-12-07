@@ -129,7 +129,8 @@ The full dataset passes every check: 0 issues.
 
 - **Signed log1p.** It is used because many features (variances, ratios) span orders of magnitude.
 - **No class weights for HistGradientBoosting.** In scikit-learn 1.9.1, `class_weight` switches binning to a
-  sample-weighted path. That path was 20–50× slower here (6.6 s instead of 0.3 s per fit).
+  sample-weighted path, which was much slower here: training took 4.8× longer over the same 30 fits (§12,
+  `ml/reports/training_audit.md`).
 - **Defect models.** Each defect model is six independent binary classifiers (binary relevance) that share the
   features.
 - **Dependencies.** XGBoost and SHAP are not installed and were not added: scikit-learn covers gradient
@@ -272,7 +273,7 @@ Validation, per defect (selected model):
 
 ## 6b. What the model adds over hand rules (`ml/scripts/rule_baseline.py`)
 
-The planned threshold baseline B0 (`docs/ml-strategy.md`) was built after Phase 3, without touching the model,
+A threshold baseline (one measurement per defect, as a hand rule would use) was built after Phase 3, without touching the model,
 its thresholds or the test split. For each defect it uses the one measurement whose F1-optimal threshold scores
 best on **train**; severity cut-points on the same measurement are fitted on train, and the overall class is the
 dataset's own labelling rule applied to those severities. Rules and frozen model are scored on **validation**
@@ -575,8 +576,8 @@ if missing, and reports are numbered and never overwritten.
 1. **Severity output: done** in the Phase 3 extension (§6, §7.2). Phase 4 must decide how the API reports a
    presence decision without severity, and the reverse. It must not present severity probabilities as
    calibrated.
-2. **Out-of-distribution check and evidence ranges** (`ml-strategy.md` §8–9). These are not implemented. They
-   need train feature ranges, and *k* chosen on validation.
+2. **Out-of-distribution check and evidence ranges.** Implemented later from train feature ranges, with *k*
+   chosen on validation (`calibration-and-reliability.md`, `explanations.md`).
 3. **Per-prediction explanations.** Only global explanations exist. HistGradientBoosting has no built-in
    per-prediction contributions, and SHAP is not installed.
 4. **Real-world evaluation** (Phase 7).

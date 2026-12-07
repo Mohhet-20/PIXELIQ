@@ -9,7 +9,7 @@ pydantic-settings==2.16.4
 sqlalchemy==2.1.10
 # Test client for the API tests (Starlette's TestClient):
 httpx2==2.18.0
-# Coverage measurement (docs/quality-standards.md §4):
+# Coverage measurement (scripts/verify.sh):
 pytest-cov==7.1.0
 coverage==7.18.0
 # Resolved transitive dependencies (pinned so a clean install matches the tested environment):

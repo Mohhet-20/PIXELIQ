@@ -61,4 +61,33 @@ describe("UploadPanel", () => {
     expect(fileInput()).toBeDisabled();
     expect(screen.getByRole("button", { name: "Analysing…" })).toBeDisabled();
   });
+
+  it("uses only the first of several dropped files and says so", () => {
+    stubObjectUrls();
+    render(<UploadPanel onAnalyze={vi.fn()} busy={false} />);
+    fireEvent.drop(screen.getByTestId("dropzone"), {
+      dataTransfer: { files: [imageFile("one.png"), imageFile("two.png")] },
+    });
+    expect(screen.getByRole("img", { name: "Preview of one.png" })).toBeInTheDocument();
+    expect(screen.getByText(/2 files were dropped; only one.png is used. Use Batch/)).toBeInTheDocument();
+  });
+
+  it("asks for a deliberate second submission of a file whose result is shown", async () => {
+    stubObjectUrls();
+    const onAnalyze = vi.fn();
+    const user = userEvent.setup();
+    const file = imageFile("scene.png");
+    const { rerender } = render(<UploadPanel onAnalyze={onAnalyze} busy={false} />);
+    await user.upload(fileInput(), file);
+    rerender(<UploadPanel onAnalyze={onAnalyze} busy={false} analysedFile={file} />);
+
+    expect(screen.queryByRole("button", { name: "Analyse image" })).not.toBeInTheDocument();
+    expect(screen.getByText("Result shown below")).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "Analyse again" }));
+    expect(onAnalyze).toHaveBeenCalledWith(file);
+
+    // A newly chosen file is a fresh submission again.
+    await user.upload(fileInput(), imageFile("other.png"));
+    expect(screen.getByRole("button", { name: "Analyse image" })).toBeEnabled();
+  });
 });

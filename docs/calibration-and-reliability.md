@@ -11,7 +11,7 @@ evaluated once before, for an earlier bundle with the same presence and quality 
 | Output | Calibration | Fitted on | Chosen on | Shown as |
 |---|---|---|---|---|
 | Presence, one head per defect | isotonic | train out-of-fold probabilities | validation (mean ECE: none 0.018, sigmoid 0.010, isotonic 0.008) | probability + frozen threshold |
-| Overall quality (3 classes) | sigmoid (per class, renormalised) | train out-of-fold probabilities | validation (top-label ECE: none 0.062, sigmoid 0.007, isotonic 0.020) | class probabilities; score = 100 × P(ACCEPTABLE) |
+| Overall quality (3 classes) | sigmoid (per class, renormalised) | train out-of-fold probabilities | validation (top-label ECE: none 0.062, sigmoid 0.007, isotonic 0.020) | class probabilities; score = 100 × P(ACCEPTABLE) + 50 × P(DEGRADED) (decision #37) |
 | Severity, one head per defect | **none** | — | — | uncalibrated scores, labelled `calibrated: false`; read as a ranking of levels |
 | Sensitivity | inherits the presence calibration | — | — | perturbed probabilities, labelled non-causal |
 | Measurements, regional maps, reliability rule | not applicable | — | — | no confidence attached |

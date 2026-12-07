@@ -32,6 +32,12 @@ export class ApiError extends Error {
   }
 }
 
+/** Whether retrying the same request might succeed: the service was unreachable, busy or failed internally. */
+export function isTransient(error: unknown): boolean {
+  if (!(error instanceof ApiError)) return true;
+  return error.status === 0 || error.status === 429 || error.status >= 500;
+}
+
 function isErrorBody(value: unknown): value is ApiErrorBody {
   if (typeof value !== "object" || value === null || !("error" in value)) return false;
   const error = value.error;
@@ -95,6 +101,7 @@ export function getAnalysis(id: string, signal?: AbortSignal): Promise<AnalysisR
 
 export function listAnalyses(query: HistoryQuery, signal?: AbortSignal): Promise<HistoryPage> {
   const params = new URLSearchParams({ limit: String(query.limit), offset: String(query.offset) });
+  if (query.sort && query.sort !== "-created_at") params.set("sort", query.sort);
   if (query.quality_class) params.set("quality_class", query.quality_class);
   if (query.defect) params.set("defect", query.defect);
   if (query.reliability) params.set("reliability", query.reliability);

@@ -57,7 +57,7 @@ value stops the server with a message.
 | `PIXELIQ_MAX_WAITING_ANALYSES` | `4` | Requests that may wait for a slot; more are refused with 503 at once. |
 | `PIXELIQ_QUEUE_TIMEOUT_SECONDS` | `15` | A waiting request gives up with 503 after this time. |
 | `PIXELIQ_OPENCV_THREADS` | `1` | OpenCV threads (0 = OpenCV default), set once at start-up. |
-| `PIXELIQ_INFERENCE_THREADS` | `1` | OpenMP threads for each model call (0 = scikit-learn's default, one per logical CPU). Outputs are identical either way; 1 avoids thread start-up cost on single-row predictions (`docs/benchmark.md`). |
+| `PIXELIQ_INFERENCE_THREADS` | `1` | OpenMP threads for each model call (0 = scikit-learn's default, one per logical CPU). Outputs are identical either way; 1 avoids thread start-up cost on single-row predictions. |
 | `PIXELIQ_CORS_ORIGINS` | `http://localhost:5173` | Comma-separated allowed browser origins; `*` is refused. |
 
 Relative paths are resolved from the working directory, so **start the backend from the repository root**.
@@ -180,9 +180,12 @@ What the tests cover:
   timestamps; rollback on a failed write; foreign keys and cascades; refusal of incompatible databases without
   changing them; the OpenAPI snapshot used by the frontend.
 - **Frontend** (`frontend/src/**/*.test.ts(x)`, Vitest + Testing Library on real API fixtures): upload
-  validation and drag-and-drop; loading, error and empty states; result rendering with the disagreement
-  disclosure; limited and out-of-distribution states; history pagination and filters; unknown ids; the model
-  page; the API client's error handling.
+  validation and drag-and-drop, the "Analyse again" guard and retry on transient errors; loading, error and
+  empty states; the result summary (no confidence shown as accuracy) and detected-first defect order; result
+  rendering with the disagreement disclosure; limited and out-of-distribution states; regional-map legend,
+  opacity control and arrow-key tile navigation; history pagination, filters and order read from the URL; batch
+  file list editing and the response-derived summary; unknown ids; the model page; the API client's error
+  handling.
 - The fixtures in `frontend/src/api/__fixtures__/` and the OpenAPI snapshot are real API responses. After an
   API change, regenerate them with `.venv\Scripts\python backend/scripts/export_frontend_contract.py`.
 
@@ -195,10 +198,12 @@ node scripts/browser-smoke.mjs --base http://127.0.0.1:5173 --out ..\smoke-outpu
   --valid C:\path\to\photo.png --invalid C:\path\to\broken.png
 ```
 
-It uploads the images through the real UI, opens history, a saved result, an unknown id and the model page at
-1366 px and 390 px widths, checks keyboard access to the file picker and basic accessibility rules (alt text,
-labels, names, one `h1`, heading order, landmarks, no horizontal page scrolling), fails on console errors, and
-saves screenshots.
+It uploads the images through the real UI, runs a batch, opens history, a saved result, an unknown id and the
+model page, and checks every page at 1366 px, 820 px (tablet) and 390 px (phone) widths. Keyboard checks: the
+file picker is reachable with Tab and its drop zone shows a focus ring, a new result takes the focus, and the
+arrow keys move between regional-map tiles. It also checks that pages have their own browser title and basic
+accessibility rules (alt text, labels, names, one `h1`, heading order, landmarks, unique ids, no horizontal page
+scrolling), fails on console errors, and saves screenshots.
 
 **Everything at once.** `bash scripts/verify.sh` (Git Bash on Windows, or Linux) runs ruff, mypy, pytest with
 coverage, the integrity checks of the frozen artifacts (model SHA-256, feature fingerprint, and no change since
@@ -206,8 +211,8 @@ the Phase 2 and Phase 3 commits) and all frontend checks including the build; `-
 build. GitHub Actions (`.github/workflows/ci.yml`) runs the same script on Ubuntu, then builds the Docker
 Compose stack and runs `scripts/docker-smoke.sh`.
 
-**Benchmark**: `.venv\Scripts\python backend/scripts/benchmark.py` (method and results in
-`docs/benchmark.md`).
+**Benchmark**: `.venv\Scripts\python backend/scripts/benchmark.py --out benchmark.json` measures load time,
+start-up, per-stage latency, memory and concurrency on the current machine (`--quick` for a short run).
 
 ## 8. Troubleshooting
 

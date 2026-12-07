@@ -20,6 +20,7 @@ export function ReliabilityPanel({ reliability }: { reliability: Reliability }) 
   const outside = reliability.features_outside_training_range;
   return (
     <Section
+      id="reliability"
       title="Reliability"
       source={
         "Comparison with the training data (feature ranges and input conditions). A rule, not a probability; " +

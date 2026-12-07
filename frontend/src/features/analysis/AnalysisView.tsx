@@ -1,9 +1,10 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Link } from "react-router";
 
 import type { AnalysisResult, QualityClass } from "../../api/types";
 import { QUALITY_CLASSES } from "../../api/types";
 import { Badge } from "../../components/ui/Badge";
+import { Icon } from "../../components/ui/Icon";
 import { ProbabilityBar } from "../../components/ui/ProbabilityBar";
 import { Section } from "../../components/ui/Section";
 import {
@@ -22,6 +23,7 @@ import { DefectCard } from "./DefectCard";
 import { FeatureTable } from "./FeatureTable";
 import { RegionalPanel } from "./RegionalPanel";
 import { ReliabilityPanel } from "./ReliabilityPanel";
+import { ResultSummary } from "./ResultSummary";
 
 const QUALITY_BAR: Record<QualityClass, string> = {
   ACCEPTABLE: "bg-ok",
@@ -39,6 +41,73 @@ function cautionFor(type: string, result: AnalysisResult): string | undefined {
   return (
     "This JPEG's compression quality lies between the qualities seen in training, so this result is " +
     "extrapolated and may be unreliable. See Reliability below."
+  );
+}
+
+/** The 0–100 score on its scale, with the three class anchors the score is built from. */
+function ScoreScale({ score }: { score: number }) {
+  const position = Math.min(100, Math.max(0, score));
+  return (
+    <div className="mt-3" aria-hidden="true">
+      <div className="relative h-1.5 rounded-full bg-gradient-to-r from-alert/70 via-sev-mild/70 to-ok/70">
+        <div
+          className="absolute top-1/2 h-3.5 w-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-surface bg-ink shadow-sm"
+          style={{ left: `${String(position)}%` }}
+        />
+      </div>
+      <div className="tabular mt-1 flex justify-between text-[11px] text-muted">
+        <span>0</span>
+        <span>50</span>
+        <span>100</span>
+      </div>
+    </div>
+  );
+}
+
+/** The analysed image at its natural size in a modal dialog, for a closer look than the page layout allows. */
+function FullSizeViewer({ src, alt }: { src: string; alt: string }) {
+  const dialog = useRef<HTMLDialogElement>(null);
+  const [open, setOpen] = useState(false);
+  return (
+    <>
+      <button
+        type="button"
+        className="inline-flex items-center gap-1 rounded-md px-2 py-1 text-sm font-medium text-accent transition-colors hover:bg-accent-soft"
+        onClick={() => {
+          setOpen(true);
+          dialog.current?.showModal();
+        }}
+      >
+        <Icon name="expand" className="h-4 w-4" />
+        View full size
+      </button>
+      <dialog
+        ref={dialog}
+        aria-label="Full-size image"
+        onClose={() => {
+          setOpen(false);
+        }}
+        className="m-auto max-h-[92vh] max-w-[94vw] overflow-hidden rounded-xl border border-line bg-surface p-0 shadow-xl backdrop:bg-ink/60"
+      >
+        <div className="flex items-center justify-between gap-3 border-b border-line px-4 py-2">
+          <p className="truncate text-sm font-medium text-ink">{alt}</p>
+          <button
+            type="button"
+            className="inline-flex items-center gap-1 rounded-md px-2 py-1 text-sm font-medium text-ink hover:bg-canvas"
+            onClick={() => {
+              dialog.current?.close();
+              setOpen(false);
+            }}
+          >
+            <Icon name="close" className="h-4 w-4" />
+            Close
+          </button>
+        </div>
+        <div className="max-h-[calc(92vh-3rem)] overflow-auto bg-canvas">
+          {open ? <img src={src} alt={`Full size: ${alt}`} className="block max-w-none" /> : null}
+        </div>
+      </dialog>
+    </>
   );
 }
 
@@ -64,8 +133,14 @@ export function AnalysisView({ result, previewUrl = null, showPermalink = false 
   // The preview URL the browser could not draw; compared with the current URL, so a new upload starts clean.
   const [failedUrl, setFailedUrl] = useState<string | null>(null);
   const previewFailed = previewUrl !== null && failedUrl === previewUrl;
+  const imageAlt = image.filename ? `Analysed image ${image.filename}` : "Analysed image";
+  // Detected defects first, so what needs attention is at the top; the order is otherwise the API's.
+  const defects = [...result.defects].sort(
+    (a, b) => Number(b.presence.detected) - Number(a.presence.detected),
+  );
   return (
     <div className="space-y-6" data-testid="analysis-view">
+      <ResultSummary result={result} />
       <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)]">
         <Section
           title="Image"
@@ -79,14 +154,19 @@ export function AnalysisView({ result, previewUrl = null, showPermalink = false 
           }
         >
           {previewUrl && !previewFailed ? (
-            <img
-              src={previewUrl}
-              alt={image.filename ? `Analysed image ${image.filename}` : "Analysed image"}
-              className="mb-4 max-h-56 w-full rounded-lg bg-canvas object-contain"
-              onError={() => {
-                setFailedUrl(previewUrl);
-              }}
-            />
+            <div className="mb-4">
+              <img
+                src={previewUrl}
+                alt={imageAlt}
+                className="max-h-56 w-full rounded-lg bg-canvas object-contain"
+                onError={() => {
+                  setFailedUrl(previewUrl);
+                }}
+              />
+              <div className="mt-1 flex justify-end">
+                <FullSizeViewer src={previewUrl} alt={image.filename ?? "Analysed image"} />
+              </div>
+            </div>
           ) : previewUrl ? (
             <p className="mb-4 rounded-lg bg-canvas px-3 py-2 text-xs text-muted">
               This browser cannot display the image; the analysis below was made by the server.
@@ -136,6 +216,7 @@ export function AnalysisView({ result, previewUrl = null, showPermalink = false 
               </Badge>
             </div>
           </div>
+          <ScoreScale score={quality.score} />
           <div className="mt-5 space-y-1.5">
             {QUALITY_CLASSES.map((cls) => (
               <ProbabilityBar
@@ -179,15 +260,16 @@ export function AnalysisView({ result, previewUrl = null, showPermalink = false 
         </div>
       ) : null}
 
-      <section aria-label="Defects">
+      <section aria-label="Defects" id="defects">
         <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
           <h2 className="text-sm font-semibold text-ink">Defect predictions</h2>
           <p className="text-xs text-muted">
-            {detected.length} of {result.defects.length} detected · presence is calibrated, severity is not
+            {detected.length} of {result.defects.length} detected, listed first · presence is calibrated,
+            severity is not
           </p>
         </div>
         <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-          {result.defects.map((defect) => (
+          {defects.map((defect) => (
             <DefectCard key={defect.type} defect={defect} caution={cautionFor(defect.type, result)} />
           ))}
         </div>
@@ -197,7 +279,7 @@ export function AnalysisView({ result, previewUrl = null, showPermalink = false 
       {result.regions ? <RegionalPanel regions={result.regions} previewUrl={previewUrl} /> : null}
       <FeatureTable features={result.features} />
 
-      <Section title="Model" source="The frozen release that produced this result.">
+      <Section id="model" title="Model" source="The frozen release that produced this result.">
         <dl className="grid gap-x-6 gap-y-3 sm:grid-cols-2">
           <Fact label="Model version">
             <span className="font-mono text-xs">{result.model.version}</span>

@@ -49,10 +49,17 @@ async def _http_error(_request: Request, exc: Exception) -> JSONResponse:
     return error_response(exc.status_code, code, message)
 
 
-async def _unexpected_error(_request: Request, exc: Exception) -> JSONResponse:
-    logger.exception("unhandled error: %s", type(exc).__name__)
+def internal_error(exc: BaseException) -> JSONResponse:
+    """Log ``exc`` with its traceback and return the generic 500 envelope (no exception text in the body)."""
+    logger.error("unhandled error: %s", type(exc).__name__, exc_info=exc)
     return error_response(500, "INTERNAL_ERROR", "An unexpected error occurred. The request id identifies it in "
                                                  "the server log.")
+
+
+async def _unexpected_error(_request: Request, exc: Exception) -> JSONResponse:
+    # Normally unreachable for HTTP: RequestIdMiddleware answers first so the response and the log line carry
+    # the request id. Kept as the last line of defence.
+    return internal_error(exc)
 
 
 def install_error_handlers(app: FastAPI) -> None:

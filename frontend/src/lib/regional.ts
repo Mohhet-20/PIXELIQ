@@ -33,3 +33,25 @@ export function intensity(map: RegionalMap, value: number): number {
 export function regionalMap(regions: RegionalAnalysis, name: RegionalMapName): RegionalMap | undefined {
   return regions.maps.find((m) => m.name === name);
 }
+
+/** The tile an arrow, Home or End key moves to from `index` in a `grid` × `grid` map, or null for other keys. */
+export function moveTile(index: number, key: string, grid: number): number | null {
+  const row = Math.floor(index / grid);
+  const col = index % grid;
+  switch (key) {
+    case "ArrowLeft":
+      return col > 0 ? index - 1 : index;
+    case "ArrowRight":
+      return col < grid - 1 ? index + 1 : index;
+    case "ArrowUp":
+      return row > 0 ? index - grid : index;
+    case "ArrowDown":
+      return row < grid - 1 ? index + grid : index;
+    case "Home":
+      return 0;
+    case "End":
+      return grid * grid - 1;
+    default:
+      return null;
+  }
+}

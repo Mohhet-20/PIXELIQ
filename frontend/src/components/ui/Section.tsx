@@ -7,15 +7,21 @@ interface SectionProps {
   actions?: ReactNode;
   children: ReactNode;
   className?: string;
+  /** Anchor for in-page links. */
+  id?: string;
 }
 
-export function Section({ title, source, actions, children, className = "" }: SectionProps) {
+export function Section({ title, source, actions, children, className = "", id }: SectionProps) {
   return (
-    <section className={`rounded-xl border border-line bg-surface shadow-xs ${className}`} aria-label={title}>
+    <section
+      id={id}
+      className={`rounded-xl border border-line bg-surface shadow-xs ${className}`}
+      aria-label={title}
+    >
       <header className="flex flex-wrap items-start justify-between gap-2 border-b border-line px-5 py-3.5">
         <div>
           <h2 className="text-sm font-semibold tracking-tight text-ink">{title}</h2>
-          {source ? <p className="mt-0.5 text-xs text-muted">{source}</p> : null}
+          {source ? <p className="mt-0.5 text-xs leading-5 text-muted">{source}</p> : null}
         </div>
         {actions}
       </header>

@@ -195,18 +195,29 @@ def make_handler(sheet: Sheet) -> type[BaseHTTPRequestHandler]:
             else:
                 self._json(HTTPStatus.NOT_FOUND, {"error": "not found"})
 
+        def _refuse(self, status: int, message: str) -> None:
+            """Reply with an error after reading the declared body (up to the size limit). Closing a socket that
+            still holds unread request data makes the OS reset the connection, which can destroy the reply
+            before the client reads it (seen on Windows); a larger body closes the connection instead."""
+            length = int(self.headers.get("Content-Length") or 0)
+            if 0 < length <= MAX_BODY_BYTES:
+                self.rfile.read(length)
+            elif length > MAX_BODY_BYTES:
+                self.close_connection = True
+            self._json(status, {"error": message})
+
         def do_POST(self) -> None:
             if not self.path.startswith("/api/rows/"):
-                self._json(HTTPStatus.NOT_FOUND, {"error": "not found"})
+                self._refuse(HTTPStatus.NOT_FOUND, "not found")
                 return
             # A JSON content type cannot be sent cross-site without a CORS preflight, which this server never
             # answers, so another web page cannot write to the sheet.
             if self.headers.get("Content-Type", "").split(";")[0].strip() != "application/json":
-                self._json(HTTPStatus.UNSUPPORTED_MEDIA_TYPE, {"error": "send application/json"})
+                self._refuse(HTTPStatus.UNSUPPORTED_MEDIA_TYPE, "send application/json")
                 return
             length = int(self.headers.get("Content-Length") or 0)
             if not 0 < length <= MAX_BODY_BYTES:
-                self._json(HTTPStatus.BAD_REQUEST, {"error": "empty or oversized body"})
+                self._refuse(HTTPStatus.BAD_REQUEST, "empty or oversized body")
                 return
             try:
                 fields = json.loads(self.rfile.read(length))

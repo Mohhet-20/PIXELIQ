@@ -1,6 +1,6 @@
-"""The two comparison experiments: their rules, and that the committed reports match their JSON.
+"""The validation experiments: their rules, and that the committed reports match their JSON.
 
-Neither experiment changes the application. These tests run without the dataset: they check the decision
+No experiment changes the application. These tests run without the dataset: they check the decision
 rules on made-up values and re-render the committed reports from the committed JSON.
 """
 
@@ -116,3 +116,73 @@ def test_readiness_report_is_current_validation_only_and_not_human_labelled(prob
     text = READINESS_REPORT.with_suffix(".md").read_text("utf-8")
     assert "not human-labelled real-world accuracy" in text
     assert probe.report(result) == text
+
+
+ROBUSTNESS_REPORT = ROOT / "ml/reports/robustness"
+
+
+@pytest.fixture(scope="module")
+def robustness() -> ModuleType:
+    sys.path.insert(0, str(ROOT / "backend/scripts"))
+    spec = importlib.util.spec_from_file_location("robustness_probe", ROOT / "backend/scripts/robustness_probe.py")
+    assert spec and spec.loader
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def test_robustness_orientations_only_rearrange_pixels(robustness: ModuleType) -> None:
+    rng = np.random.default_rng(1)
+    image = rng.integers(0, 256, size=(30, 50, 3), dtype=np.uint8)
+    pixels = np.sort(image.reshape(-1, 3), axis=0)
+    for name, change in robustness.ORIENTATIONS.items():
+        changed = change(image)
+        assert changed.flags["C_CONTIGUOUS"], name
+        assert np.array_equal(np.sort(changed.reshape(-1, 3), axis=0), pixels), name  # same pixels, moved
+    assert robustness.ORIENTATIONS["rotate 90"](image).shape == (50, 30, 3)
+    assert np.array_equal(robustness.ORIENTATIONS["rotate 180"](image)[0, 0], image[-1, -1])
+    assert np.array_equal(robustness.ORIENTATIONS["mirror"](image)[0, 0], image[0, -1])
+
+
+def test_robustness_resize_and_crop_geometry(robustness: ModuleType) -> None:
+    image = np.full((600, 900, 3), 128, dtype=np.uint8)
+    assert robustness.downscale(image, 300).shape == (200, 300, 3)
+    assert robustness.downscale(image, 1024) is image  # never upscaled
+    assert robustness.downscale(image, 300).dtype == np.uint8
+    assert robustness.centre_crop(image, (1, 1)).shape == (600, 600, 3)
+    assert robustness.centre_crop(image, (2, 1)).shape == (450, 900, 3)
+    assert robustness.centre_crop(image, (1, 2)).shape == (600, 300, 3)
+    marked = image.copy()
+    marked[300, 450] = 0  # the centre survives every crop
+    for ratio in robustness.ASPECTS.values():
+        assert (robustness.centre_crop(marked, ratio) == 0).any()
+
+
+def test_robustness_directional_energy_sees_blur_direction(robustness: ModuleType) -> None:
+    from ml.data_engineering import degradations as deg
+
+    rng = np.random.default_rng(2)
+    image = rng.integers(0, 256, size=(96, 96, 3), dtype=np.uint8)
+    x0, y0 = robustness.directional_energy(image)
+    x1, y1 = robustness.directional_energy(deg.motion_blur(image, 9, 0.0))
+    assert x1 / x0 < 0.5 * (y1 / y0)  # a horizontal blur removes horizontal gradients far more
+    x2, y2 = robustness.directional_energy(deg.motion_blur(image, 9, 90.0))
+    assert y2 / y0 < 0.5 * (x2 / x0)
+    assert robustness.f1([True, False, True], [True, True, False]) == 0.5
+    assert robustness.rate([True, False, False, False]) == {"k": 1, "n": 4, "rate": 0.25,
+                                                            "ci": robustness.wilson(1, 4)}
+
+
+def test_robustness_report_is_current_validation_only_and_not_human_labelled(robustness: ModuleType) -> None:
+    result = json.loads(ROBUSTNESS_REPORT.with_suffix(".json").read_text("utf-8"))
+    assert result["split"] == "validation" and result["test_split_used"] is False
+    assert result["human_labelled"] is False
+    assert all(entry["n"] == result["samples"] for entry in result["orientation"].values())
+    assert result["repeatability"]["bit_identical"] == result["repeatability"]["analyses"]
+    by_op = result["corruption_by_operation"]
+    assert set(by_op) == set(robustness.ORIENTATIONS)
+    assert sum(entry["n"] for entry in by_op["identity"].values()) == 89  # the validation corruption variants
+    assert all(by_op[name][op]["n"] == by_op["identity"][op]["n"] for name in by_op for op in by_op[name])
+    text = ROBUSTNESS_REPORT.with_suffix(".md").read_text("utf-8")
+    assert "not human-labelled real-world accuracy" in text
+    assert robustness.report(result) == text

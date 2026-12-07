@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 
 import { ApiError } from "../../api/client";
 import { limitText } from "../../lib/limits";
+import { Icon } from "./Icon";
 
 export function Spinner({ label }: { label: string }) {
   return (
@@ -15,16 +16,26 @@ export function Spinner({ label }: { label: string }) {
   );
 }
 
-export function ErrorNotice({ error, title = "Something went wrong" }: { error: unknown; title?: string }) {
+interface ErrorNoticeProps {
+  error: unknown;
+  title?: string;
+  /** An optional recovery action, such as a retry button. */
+  action?: ReactNode;
+}
+
+export function ErrorNotice({ error, title = "Something went wrong", action }: ErrorNoticeProps) {
   const apiError = error instanceof ApiError ? error : null;
   const message = apiError?.message ?? (error instanceof Error ? error.message : "Unknown error.");
   const limit = limitText(apiError?.details);
   return (
     <div
       role="alert"
-      className="rounded-lg border border-alert/30 bg-alert-soft px-4 py-3 text-sm text-alert"
+      className="animate-enter rounded-lg border border-alert/30 bg-alert-soft px-4 py-3 text-sm text-alert"
     >
-      <p className="font-semibold">{title}</p>
+      <p className="flex items-center gap-2 font-semibold">
+        <Icon name="warning" className="h-4 w-4 shrink-0" />
+        {title}
+      </p>
       <p className="mt-1 text-ink">{message}</p>
       {limit ? <p className="mt-1 text-ink">{limit}</p> : null}
       {apiError ? (
@@ -38,6 +49,7 @@ export function ErrorNotice({ error, title = "Something went wrong" }: { error: 
           ) : null}
         </p>
       ) : null}
+      {action ? <div className="mt-3">{action}</div> : null}
     </div>
   );
 }

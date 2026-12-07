@@ -10,7 +10,7 @@ from typing import Any
 
 from starlette.types import ASGIApp, Message, Receive, Scope, Send
 
-from pixeliq.api.errors import error_response
+from pixeliq.api.errors import error_response, internal_error
 from pixeliq.core.logging import FIELDS_ATTRIBUTE, request_id_var
 from pixeliq.core.metrics import Metrics
 
@@ -34,11 +34,11 @@ class RequestIdMiddleware:
         request_id = supplied if _VALID_REQUEST_ID.match(supplied) else str(uuid.uuid4())
         token = request_id_var.set(request_id)
         started = time.perf_counter()
-        status = {"code": 500}
+        status = {"code": 500, "started": False}
 
         async def send_with_id(message: Message) -> None:
             if message["type"] == "http.response.start":
-                status["code"] = message["status"]
+                status["code"], status["started"] = message["status"], True
                 headers = list(message.get("headers", []))
                 headers.append((b"x-request-id", request_id.encode("latin-1")))
                 message["headers"] = headers
@@ -46,6 +46,13 @@ class RequestIdMiddleware:
 
         try:
             await self.app(scope, receive, send_with_id)
+        except Exception as exc:
+            # Answer an unhandled error here, while the request id is still set, so the 500 response carries
+            # it (header and body) and the logged traceback has it too. Starlette's own handler runs outside
+            # this middleware, after the id is gone.
+            if status["started"]:
+                raise
+            await internal_error(exc)(scope, receive, send_with_id)
         finally:
             elapsed = (time.perf_counter() - started) * 1000.0
             path = str(scope.get("path"))

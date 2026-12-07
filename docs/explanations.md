@@ -24,7 +24,7 @@ the model's response to them, never about objects or pixels "causing" a defect.
 3. Report the calibrated probability, its change from the actual probability (in percentage points) and
    whether it would still reach the frozen threshold.
 
-All rows go through one batched `defect_probabilities` call on the frozen bundle (about 30 ms per image). The
+All rows go through one batched `defect_probabilities` call on the frozen bundle. The
 predictions themselves are untouched: `backend/tests/test_sensitivity.py` checks that each perturbed
 probability equals an independent model call, that a feature already at its reference value changes nothing,
 that the returned predictions equal a direct call, and that older results without the field still load.

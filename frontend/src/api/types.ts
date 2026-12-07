@@ -46,7 +46,11 @@ export interface QualityResult {
   probabilities: Record<QualityClass, number>;
   calibrated: true;
   calibration_method: string;
-  /** 100 × probabilities.ACCEPTABLE: a model output on a 0–100 scale, not a perceptual rating. */
+  /**
+   * 100 × probabilities.ACCEPTABLE + 50 × probabilities.DEGRADED (the expected quality class; older stored
+   * results used 100 × probabilities.ACCEPTABLE, see score_definition). A model output on a 0–100 scale, not a
+   * perceptual rating.
+   */
   score: number;
   score_definition: string;
 }
@@ -276,9 +280,13 @@ export interface HistoryPage {
   offset: number;
 }
 
+export type HistorySort = "-created_at" | "created_at";
+
 export interface HistoryQuery {
   limit: number;
   offset: number;
+  /** Newest first ("-created_at", the API's default) or oldest first. */
+  sort?: HistorySort | undefined;
   quality_class?: QualityClass | undefined;
   defect?: DefectType | undefined;
   reliability?: ReliabilityStatus | undefined;

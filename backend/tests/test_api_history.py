@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import datetime as dt
 import json
+import logging
 import uuid
 from pathlib import Path
 from typing import Any
@@ -11,9 +12,10 @@ from typing import Any
 import pytest
 from fastapi.testclient import TestClient
 from sqlalchemy import LargeBinary, inspect, select, text
-from sqlalchemy.exc import IntegrityError
+from sqlalchemy.exc import IntegrityError, OperationalError
 
 from pixeliq.core.errors import DatabaseUnavailableError
+from pixeliq.core.logging import request_id_var
 from pixeliq.core.settings import Settings
 from pixeliq.db.models import Analysis, AnalysisDefect, Base, SchemaInfo
 from pixeliq.db.repository import AnalysisRepository
@@ -289,6 +291,68 @@ def test_readiness_reports_the_database(client: TestClient, monkeypatch: pytest.
     monkeypatch.setattr(client.app.state.services.database, "ping", lambda: False)  # type: ignore[attr-defined]
     response = client.get("/ready")
     assert response.status_code == 503 and response.json()["checks"]["database"] == "unavailable"
+
+
+def _broken_database(client: TestClient, monkeypatch: pytest.MonkeyPatch) -> None:
+    """Make every new connection and session fail the way a missing or locked SQLite file does."""
+    database = client.app.state.services.database  # type: ignore[attr-defined]
+
+    def refuse(*_args: Any, **_kwargs: Any) -> Any:
+        raise OperationalError("SELECT 1", {}, Exception("unable to open database file /secret/path.db"))
+    monkeypatch.setattr(database.engine, "connect", refuse)
+    monkeypatch.setattr(database, "session", refuse)
+
+
+def test_a_failing_database_read_returns_503_for_history_and_detail(client: TestClient,
+                                                                     monkeypatch: pytest.MonkeyPatch) -> None:
+    posted = _analyse(client, encode(scene(seed=9)))
+    _broken_database(client, monkeypatch)
+    for path in ("/api/v1/analyses", f"/api/v1/analyses/{posted['id']}"):
+        response = client.get(path)
+        assert response.status_code == 503, path
+        assert response.headers["retry-after"] == "5"
+        error = response.json()["error"]
+        assert error["code"] == "DATABASE_UNAVAILABLE" and error["request_id"] == response.headers["x-request-id"]
+        assert "secret" not in response.text and "SELECT" not in response.text  # no driver detail leaks
+    monkeypatch.undo()
+    assert client.get(f"/api/v1/analyses/{posted['id']}").json() == posted  # nothing was lost
+
+
+def test_a_raising_database_ping_makes_readiness_fail_not_crash(client: TestClient,
+                                                                monkeypatch: pytest.MonkeyPatch) -> None:
+    _broken_database(client, monkeypatch)
+    response = client.get("/ready")
+    assert response.status_code == 503
+    assert response.json()["status"] == "not_ready" and response.json()["checks"]["database"] == "unavailable"
+    assert client.get("/health").status_code == 200  # liveness does not depend on the database
+
+
+def test_an_unexpected_error_returns_a_generic_500(client: TestClient, monkeypatch: pytest.MonkeyPatch) -> None:
+    analyzer = client.app.state.services.analyzer  # type: ignore[attr-defined]
+
+    def explode(_self: Any, _data: bytes, _filename: str) -> Any:
+        raise RuntimeError("internal detail at C:/private/module.py line 42")
+    monkeypatch.setattr(type(analyzer), "analyze", explode)
+    logged: list[tuple[str, str, bool]] = []
+
+    class Capture(logging.Handler):
+        def emit(self, record: logging.LogRecord) -> None:
+            logged.append((record.getMessage(), request_id_var.get(), record.exc_info is not None))
+    handler = Capture(level=logging.ERROR)
+    logging.getLogger("pixeliq.api.errors").addHandler(handler)
+    try:
+        response = client.post("/api/v1/analyze", files={"file": ("a.png", encode(scene(256, 256)), "image/png")},
+                               headers={"X-Request-ID": "trace-500"})
+    finally:
+        logging.getLogger("pixeliq.api.errors").removeHandler(handler)
+    assert response.status_code == 500 and response.headers["x-request-id"] == "trace-500"
+    error = response.json()["error"]
+    assert error["code"] == "INTERNAL_ERROR" and error["request_id"] == "trace-500"
+    assert "private" not in response.text and "RuntimeError" not in response.text
+    # The traceback is logged once, under the same request id the client was given.
+    assert logged == [("unhandled error: RuntimeError", "trace-500", True)]
+    monkeypatch.undo()
+    assert client.get("/api/v1/analyses").json()["total"] == 0  # nothing half-saved
 
 
 def test_model_card(client: TestClient) -> None:

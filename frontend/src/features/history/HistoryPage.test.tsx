@@ -79,4 +79,45 @@ describe("HistoryPage", () => {
       expect(fetchMock.mock.calls.at(-1)?.[0]).toBe("/api/v1/analyses?limit=20&offset=0&defect=blur");
     });
   });
+
+  it("reads filters, order and page from the URL", async () => {
+    const fetchMock = mockFetch(() => jsonResponse({ ...PAGE, total: 45, offset: 20, limit: 20 }));
+    renderAt(<HistoryPage />, {
+      path: "/history?quality=DEFECTIVE&reliability=limited&sort=created_at&offset=20",
+      pattern: "/history",
+    });
+    await screen.findByRole("table");
+    expect(fetchMock.mock.calls[0]?.[0]).toBe(
+      "/api/v1/analyses?limit=20&offset=20&sort=created_at&quality_class=DEFECTIVE&reliability=limited",
+    );
+    expect(screen.getByLabelText("Quality class")).toHaveValue("DEFECTIVE");
+    expect(screen.getByLabelText("Order")).toHaveValue("created_at");
+    expect(screen.getByText(/page 2 of 3/)).toBeInTheDocument();
+  });
+
+  it("ignores invalid URL values instead of sending them", async () => {
+    const fetchMock = mockFetch(() => jsonResponse(PAGE));
+    renderAt(<HistoryPage />, { path: "/history?quality=GREAT&sort=size&offset=-5", pattern: "/history" });
+    await screen.findByRole("table");
+    expect(fetchMock.mock.calls[0]?.[0]).toBe("/api/v1/analyses?limit=20&offset=0");
+  });
+
+  it("sorts oldest first through the API and clears filters in one step", async () => {
+    const fetchMock = mockFetch(() => jsonResponse(PAGE));
+    const user = userEvent.setup();
+    renderAt(<HistoryPage />, { path: "/history?defect=noise", pattern: "/history" });
+    await screen.findByRole("table");
+
+    await user.selectOptions(screen.getByLabelText("Order"), "created_at");
+    await waitFor(() => {
+      expect(fetchMock.mock.calls.at(-1)?.[0]).toBe(
+        "/api/v1/analyses?limit=20&offset=0&sort=created_at&defect=noise",
+      );
+    });
+    await user.click(screen.getByRole("button", { name: "Clear filters" }));
+    await waitFor(() => {
+      expect(fetchMock.mock.calls.at(-1)?.[0]).toBe("/api/v1/analyses?limit=20&offset=0&sort=created_at");
+    });
+    expect(screen.queryByRole("button", { name: "Clear filters" })).not.toBeInTheDocument();
+  });
 });

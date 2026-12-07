@@ -5,6 +5,8 @@ const PATHS = {
   warning: "M10 4 3 16h14L10 4Zm0 5v3m0 2.5h.01",
   info: "M10 17a7 7 0 1 0 0-14 7 7 0 0 0 0 14Zm0-7.5V14m0-7.5h.01",
   check: "M10 17a7 7 0 1 0 0-14 7 7 0 0 0 0 14Zm-3-7 2 2 4-4",
+  close: "M6 6l8 8M14 6l-8 8",
+  expand: "M4 8V4h4M16 12v4h-4M4 4l5 5M16 16l-5-5",
 } as const;
 
 export type IconName = keyof typeof PATHS;

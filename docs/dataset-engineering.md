@@ -234,9 +234,8 @@ Labels are computed only by `ml/data_engineering/labeling.py`, only from the rec
 
 **Scope of "potential visual defects".** The dataset labels the six defects above and nothing else. It has
 no labels for semantic or physical defects (scratches, stains, sensor dust, lens flare, missing objects),
-and none will be invented. Localised measurements such as regional clipping, regional blur and colour cast
-are planned as rule-based observations at inference time (see `ml-strategy.md` §2). They are not dataset
-labels.
+and none will be invented. Localised measurements such as regional clipping and regional blur are reported
+at inference time as rule-based per-tile measurements (`regional-maps.md`). They are not dataset labels.
 
 ## 7. Metadata schema
 
@@ -280,7 +279,7 @@ versions), and `validation_report.json`.
 | Same photographer / scene across splits | group-aware split by author; ≤ 2 images per author at acquisition | `cross_partition_leakage` (group level) |
 | Duplicate or near-duplicate sources | SHA-256 and dHash (≤ 6 bits) de-duplication before splitting | `duplicate_source_images`, near-duplicates across splits |
 | Container format reveals label | single lossless format for all samples | §5.3 |
-| Tuning on test | screening thresholds and bands are set from source statistics and visual inspection, never from model results. The test split is reserved for final evaluation in Phase 3. | process rule (`quality-standards.md`) |
+| Tuning on test | screening thresholds and bands are set from source statistics and visual inspection, never from model results. The test split is reserved for final evaluation in Phase 3. | process rule |
 
 `validate_dataset` fails the dataset if any source or group appears in more than one split, if a sample's split
 differs from its source's, or if near-duplicate sources sit in different splits.

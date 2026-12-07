@@ -7,6 +7,7 @@ export function FeatureTable({ features }: { features: FeatureValue[] }) {
   const families = [...new Set(features.map((f) => f.family))];
   return (
     <Section
+      id="measurements"
       title="Measured image features"
       source="Deterministic measurements of the pixels (60 features, schema 1.0.0). No confidence applies."
     >

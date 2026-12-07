@@ -23,7 +23,9 @@ PIXELIQ accepts an uploaded image and returns a quality assessment produced loca
 - Stored history of results (never the images).
 
 Out of scope: semantic defects ("scratch on a product", "face out of focus"), aesthetic judgement, any
-external AI or vision API, authentication. See `ml-strategy.md` §2 for the defect scope.
+external AI or vision API, authentication. Localised "potential defects" (clipped or crushed regions, regions
+far less sharp than the rest of the image) are reported as rule-based per-tile measurements, not learned
+detections (`regional-maps.md`).
 
 ---
 
@@ -140,10 +142,18 @@ is set once at start-up.
 ### 4.6 Frontend
 
 React 19, TypeScript, Vite, Tailwind CSS 4, TanStack Query, React Router. Screens: Analyse (upload, preview,
-result), History (filters, pagination; a table on wide screens, a card list on phones), Saved analysis,
-Model. The API types mirror the backend schemas, and the tests run against real API responses
-(`frontend/src/api/__fixtures__`). The UI does not compute predictions; it displays the response and labels
-each part by its source.
+result), Batch, History (filters, newest or oldest first, pagination, all kept in the URL; a table on wide
+screens, a card list on phones), Saved analysis, Model. The API types mirror the backend schemas, and the tests
+run against real API responses (`frontend/src/api/__fixtures__`). The UI does not compute predictions; it
+displays the response and labels each part by its source.
+
+A result opens with a summary (quality class, score, the classifier's probability for that class, detected
+defects with severity, reliability status) that repeats only values from the response and states that
+probabilities are model outputs, not guarantees. The regional map has a colour legend on the clean-training
+range, an opacity control over the uploaded image, and tiles that can be inspected with the arrow keys (one tab
+stop for the whole map). There is no upload or analysis progress bar: the API answers only when the analysis is
+complete, so the UI shows elapsed seconds instead. A file whose result is on screen can be resubmitted only
+with an explicit "Analyse again"; transient failures (network, 429, 5xx) offer a retry, rejected files do not.
 
 ---
 
@@ -209,7 +219,7 @@ them (over-sharpening on 24 %), while the models' outputs changed substantially.
 | Path traversal / overwrite | Client file names are only display text (sanitised, length-capped); nothing is written to disk from a request except the multipart spool, which Starlette deletes | Filename test; e2e: no temporary files left after 10 uploads |
 | Model tampering | Checksums verified at start-up; no API endpoint writes or replaces artifacts (only `POST /analyze` writes, and only to the database) | Five tamper tests refuse start-up; OpenAPI lists only GET routes besides `/analyze`; `PUT /api/v1/model` → 405 |
 | Untrusted pickle | The bundle is a joblib pickle: loaded only from the configured local directory after the checksum check | — |
-| Resource exhaustion | Admission gate (2 running + 4 waiting, 15 s wait), upload bytes read into memory only once a running slot is held, OpenCV 1 thread, image limits bound each analysis | e2e: 12 simultaneous uploads → 6 analysed, 6 refused with 503 in about 0.1 s; benchmark: 8 concurrent clients → 12 of 48 requests refused |
+| Resource exhaustion | Admission gate (2 running + 4 waiting, 15 s wait), upload bytes read into memory only once a running slot is held, OpenCV 1 thread, image limits bound each analysis | `test_busy_service_refuses_instead_of_queueing` (a full gate answers 503 `SERVICE_BUSY` at once, without queueing); `test_api_batch.py` (the same refusal per file in a batch) |
 | Partial writes | One transaction per analysis; failed write → rollback and 503; failed analysis → nothing written | Tests (atomic failure, DB failure); e2e: 6 refused requests left no rows |
 | SQL injection | ORM and bound parameters only | — |
 | Cross-origin abuse | CORS allow-list, no wildcard, GET/POST only | e2e: foreign origin gets no `Access-Control-Allow-Origin`, preflight 400 |
@@ -249,16 +259,22 @@ Not provided: TLS, authentication, multiple hosts, an image registry.
 
 ## 9. Performance
 
-Final measurement on one development machine, on mains power (`docs/benchmark.md` §0):
-- end to end over HTTP: about 0.27–0.30 s per sample image and 0.51 s median (0.55 s p95) for a 12-megapixel
-  JPEG;
-- model inference about 41 ms;
-- about 4.6 analyses per second with the default limits;
-- peak memory 438 MiB.
+No latency, throughput or memory figures are published: they depend on the machine and on its power state
+(on the development laptop, every stage was several times slower on battery than on mains power). Two scripts
+measure them on the hardware at hand:
 
-Inference was 246 ms before the OpenMP thread limit (#36). In the Docker deployment, a 12 MP JPEG measured
-41.4 ms median and 43.9 ms p95 for inference + decision, over 30 requests on mains power. Every stage of the
-Phase 0 budget was therefore within its limit in these runs, on this single machine.
+- `backend/scripts/benchmark.py` launches a real server process with a temporary database and generated
+  images. It reports model load time, start-up until `GET /ready` answers, end-to-end `POST /api/v1/analyze` latency
+  per image size and format with the server's per-stage timings (decode, features, inference), memory after
+  start-up and at peak, and throughput and refusals under concurrent clients. Run
+  `python backend/scripts/benchmark.py --out benchmark.json` from the repository root; `--quick` gives a short
+  run.
+- `scripts/docker_latency.py` measures a running deployment from the stage timings each analysis reports:
+  `python3 scripts/docker_latency.py http://127.0.0.1:8080 samples/images/02_blur.png 30` sends 3 warm-up and
+  30 timed requests. Each request is stored in the deployment's history.
+
+Model calls use one OpenMP thread by default (`PIXELIQ_INFERENCE_THREADS`, decision #36). That is faster for
+one image at a time and does not change any output.
 
 ---
 
@@ -301,6 +317,6 @@ Phase 0 budget was therefore within its limit in these runs, on this single mach
 | 33 | 2026-12-06 | Synchronous batch endpoint: files analysed sequentially, each through the existing admission gate and stored in its own transaction; per-file outcome, HTTP 200 | Background jobs with a queue and polling; analysing the files in parallel; all-or-nothing storage | Reuses the single-image path unchanged and keeps the concurrency limits meaningful (a batch holds at most one slot). With 10 files of typical size a batch finishes in seconds, so a job system would add state without need. Per-file results match how users read a batch: one bad file must not discard nine good results. |
 | 34 | 2026-12-06 | Per-image explanation by controlled perturbation of each head's evidence features (to the training no-defect median), plus a validation failure gallery | SHAP / TreeSHAP values; LIME; per-image explanations over all 60 features | Uses only the frozen bundle's public probability call, so it explains exactly the deployed model without new dependencies or artifacts. Limited to the evidence features already shown, so the UI stays readable. Wording and limits (correlated features, unrealistic vectors, baseline choice) are stated next to every table (`docs/explanations.md`). |
 | 35 | 2026-12-06 | Observability without new dependencies: JSON log lines with request ids, in-process counters at `GET /metrics` (internal, not proxied); one verification script shared by developers and GitHub Actions | Prometheus client and exporter; OpenTelemetry; separate CI-only commands | The service is a single process on one host; JSON logs and a small JSON snapshot cover debugging and capacity questions without another moving part. Keeping metrics off the public proxy avoids disclosing load and versions. One script means CI cannot check less than a developer does, and it includes the frozen-artifact integrity checks. |
-| 36 | 2026-12-06 | Limit OpenMP to one thread around model calls (`PIXELIQ_INFERENCE_THREADS`, default 1) | scikit-learn's default (one thread per logical CPU); retraining smaller models; batching requests | A single-row prediction through 13 models spent most of its time starting OpenMP threads. The limit changes scheduling only: outputs are identical on every sample image (tested), and the frozen model is untouched. Inference fell from 246 ms to 45 ms (median, in-process A/B), and concurrent analyses no longer oversubscribe the CPU. |
+| 36 | 2026-12-06 | Limit OpenMP to one thread around model calls (`PIXELIQ_INFERENCE_THREADS`, default 1) | scikit-learn's default (one thread per logical CPU); retraining smaller models; batching requests | A single-row prediction through 13 models spent most of its time starting OpenMP threads. The limit changes scheduling only: outputs are identical on every sample image (tested), and the frozen model is untouched. Median inference time fell several-fold in an in-process A/B comparison, and concurrent analyses no longer oversubscribe the CPU. |
 | 37 | 2026-12-06 | Overall quality score = 100 × P(ACCEPTABLE) + 50 × P(DEGRADED): the expected quality class (ACCEPTABLE 100, DEGRADED 50, DEFECTIVE 0) from the calibrated classifier; results stored with #30 are re-scored on read | keep #30; a weighted defect aggregate; a learned regressor | Under #30 every DEGRADED and DEFECTIVE image scored about 0–2, so a mild blur and a destroyed file looked the same (validation: DEGRADED vs DEFECTIVE ROC-AUC 0.59; Spearman with the true class 0.56; 38 % of scores outside the predicted class's third of the scale). The ordinal score keeps clean images near 100 and gives 0.95, 0.85 and 3 % (`ml/reports/quality_score.md`). It costs some separation of ACCEPTABLE from the rest (ROC-AUC 0.992 → 0.967), so `P(ACCEPTABLE)` stays visible. The weight 50 is a chosen equal spacing, not measured; the model, its calibration and the class decisions are unchanged. |
 | 38 | 2026-12-06 | Reliability condition `jpeg_quality_between_training_bands` (warning, status `limited`) when the upload's luminance quantisation table lies between the libjpeg tables of quality 88 and 45; a note on the compression card; no prediction changes | Retraining with the 46–87 range labelled (needs a labelling decision, invalidates the frozen test evidence); an info-level note only; hiding the compression result | All 58 phone photographs (WhatsApp, q75) were `supported` although their quality never occurred in training. On real JPEG uploads of validation images the compression head and the quality class change strongly across 46–87 (`ml/reports/jpeg_reliability.md`), so the status should say so. The tables are read from the file, exactly for libjpeg encoders; the edges come from `ml/configs/dataset.toml`, not from tuning. Predictions are unchanged. |

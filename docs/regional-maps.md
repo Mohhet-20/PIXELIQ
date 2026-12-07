@@ -22,7 +22,6 @@ constants at analysis resolution (long side ≤ 1024 px).
 `ml/tests/test_regional.py` checks that those aggregates equal the model's features exactly. The maps are
 not model inputs: the feature schema (1.0.0, fingerprint `4954989d…1119`) and the frozen model are unchanged,
 and `backend/tests/test_regional_api.py` checks that the model outputs are identical with and without the maps.
-Computing them takes about 12–19 ms per image.
 
 ## 2. "Unusual region" flags
 

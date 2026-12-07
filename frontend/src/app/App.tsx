@@ -2,6 +2,7 @@ import { type QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Link, NavLink, Outlet, Route, Routes } from "react-router";
 
 import { EmptyState } from "../components/ui/States";
+import { useDocumentTitle } from "../lib/useDocumentTitle";
 
 import { AnalysisDetailPage } from "../features/analysis/AnalysisDetailPage";
 import { AnalyzePage } from "../features/analysis/AnalyzePage";
@@ -79,6 +80,7 @@ export function Layout() {
 }
 
 function NotFound() {
+  useDocumentTitle("Page not found");
   return (
     <EmptyState title="This page does not exist">
       <Link to="/" className="font-medium text-accent hover:underline">

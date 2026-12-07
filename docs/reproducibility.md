@@ -28,6 +28,8 @@ How to reproduce every artifact and report, what is pinned, and how to check tha
 | Model-family experiment (ExtraTrees, Isolation Forest) | `python -m ml.scripts.model_family_experiment` | local dataset (train and validation only) | about 6 min |
 | Relative tile-flag experiment | `python backend/scripts/localization_relative_experiment.py` | local dataset (train and validation only) | about 12 min (6 workers) |
 | Readiness audit (motion-blur direction, saturation) | `python backend/scripts/readiness_probe.py` | local dataset (validation only) | about 5 min (6 workers) |
+| Independent LIVE evaluation | `python backend/scripts/live_evaluation.py --live-root <folder with dmos.mat>` | the LIVE Release 2 download (password from the LIVE website; not redistributed) | about 1 min (6 workers) |
+| Robustness probe (rotation, size, crop, blur direction, repeatability) | `python backend/scripts/robustness_probe.py` | local dataset (validation only) | 20–30 min (6 workers, 6 716 analyses) |
 
 **Rebuilding the model.** The application needs only the committed release in `ml/artifacts/release/`. To
 rebuild the dataset, features and model (details in [dataset-engineering.md](dataset-engineering.md) §10 and
@@ -81,21 +83,5 @@ GitHub Actions run (runner image, caching and the docker job were not exercised 
 
 `docker compose up --build -d` builds both images from pinned inputs: Python and Node base image tags, pinned
 wheels, `npm ci`. Base images are referenced by tag, not digest, so a rebuild months later can pull patched
-base layers. The application's Python and npm dependencies stay pinned. Recorded runs, including a clean-clone
-build without cache, are in `docs/benchmarks/docker-verification.md`.
-
-## 5. Commit ids in raw outputs
-
-The Git history was rewritten on 2026-12-06 to correct commit metadata and wording before publication. The
-code, model, data references and reports in each commit are unchanged, but every commit id changed. The
-documents above quote the current ids. Raw output files in `docs/benchmarks/` are kept exactly as they were
-written, so they quote the earlier ids:
-
-| Earlier id | Current id | Quoted in |
-|---|---|---|
-| `fc48467` | `f213b14` | `benchmark-2026-12-06-windows.json` |
-| `069bdc1` | `59198ba` | `benchmark-2026-12-06-final-windows-069bdc1.txt` (also in its name), `benchmark-2026-12-06-final-windows-threads0.json` |
-| `18abd2b` | `613c98e` | `benchmark-2026-12-06-final-windows-battery.json`, `docker-latency-2026-12-06.txt`, `docker-latency-2026-12-06-run5.txt` |
-| `4d01cf9` | `13d15f9` | `docker-latency-2026-12-06.txt` |
-| `14a75dc` | `7630264` | `docker-latency-2026-12-06-run5.txt` |
-| `1e410af` | `953f834` | `docker-latency-2026-12-06-run6.txt` |
+base layers. The application's Python and npm dependencies stay pinned. `scripts/docker-smoke.sh` checks a running
+stack end to end.

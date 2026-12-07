@@ -1,4 +1,4 @@
-import { screen, within } from "@testing-library/react";
+import { screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
 
@@ -66,5 +66,54 @@ describe("AnalyzePage", () => {
     expect(alert).toHaveTextContent("IMAGE_TOO_SMALL");
     expect(alert).toHaveTextContent("req-42");
     expect(screen.queryByTestId("analysis-view")).not.toBeInTheDocument();
+  });
+
+  it("moves focus to the result and announces it", async () => {
+    stubObjectUrls();
+    mockFetch(() => jsonResponse(disagreement, 201));
+    renderAt(<AnalyzePage />);
+    await chooseAndAnalyse();
+    const heading = await screen.findByRole("heading", { level: 2, name: "Defective" });
+    await waitFor(() => {
+      expect(heading).toHaveFocus();
+    });
+    expect(
+      screen.getByText(/^Analysis complete: Defective, quality score \d+ of 100\.$/),
+    ).toBeInTheDocument();
+  });
+
+  it("offers a retry when the service was unreachable, and sends the same file again", async () => {
+    stubObjectUrls();
+    let calls = 0;
+    const fetchMock = mockFetch(() => {
+      calls += 1;
+      if (calls === 1) throw new TypeError("Failed to fetch");
+      return jsonResponse(disagreement, 201);
+    });
+    const user = userEvent.setup();
+    renderAt(<AnalyzePage />);
+    await chooseAndAnalyse();
+
+    const alert = await screen.findByRole("alert");
+    expect(alert).toHaveTextContent("NETWORK_ERROR");
+    await user.click(within(alert).getByRole("button", { name: "Try again" }));
+    expect(await screen.findByTestId("analysis-view")).toBeInTheDocument();
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+    const sent = (fetchMock.mock.calls[1]?.[1]?.body as FormData).get("file") as File;
+    expect(sent.name).toBe("scene.png");
+  });
+
+  it("does not offer a retry for a rejected image", async () => {
+    stubObjectUrls();
+    mockFetch(() =>
+      jsonResponse(
+        { error: { code: "UNSUPPORTED_MEDIA_TYPE", message: "Not an image.", request_id: "r" } },
+        415,
+      ),
+    );
+    renderAt(<AnalyzePage />);
+    await chooseAndAnalyse();
+    const alert = await screen.findByRole("alert");
+    expect(within(alert).queryByRole("button", { name: "Try again" })).not.toBeInTheDocument();
   });
 });

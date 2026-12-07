@@ -126,8 +126,6 @@ docker compose exec -T backend python -c "import urllib.request; print(urllib.re
 
 They are in memory and reset on restart; there is no Prometheus endpoint or alerting.
 
-Recorded runs, with the exact commands and output, are in `docs/benchmarks/docker-verification.md`.
-
 `python3 scripts/docker_latency.py http://127.0.0.1:8080 <image> 30` measures the server's stage timings in a
 running stack, using the standard library only. Each request is stored in the history.
 

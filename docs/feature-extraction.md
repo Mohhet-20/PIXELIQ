@@ -66,10 +66,10 @@ grows with image size: the native RGB array (up to 150 MB at 50 MP), Pillow's de
 intermediates at analysis resolution (about 8 MB each at 1024 px) and on the native crop (up to 32 MB).
 Measured peaks of NumPy/Python allocations (Pillow and OpenCV buffers come on top):
 
-| Image | Measured peak | Extraction time |
-|---|---|---|
-| 1024-px dataset sample | about 106 MB | — |
-| 33 MP image | about 372 MB | about 1.1 s |
+| Image | Measured peak |
+|---|---|
+| 1024-px dataset sample | about 106 MB |
+| 33 MP image | about 372 MB |
 
 A 50 MP upload can therefore need well over 0.5 GB. Serving must bound concurrency accordingly (§10).
 
@@ -122,6 +122,12 @@ Notation: Y' is luma (0–255) at analysis resolution, and "tiles" means a 4×4 
 Blur removes high spatial frequencies, so each feature measures high-frequency content differently. All of
 them also scale with scene contrast and texture: a sharp photograph of a plain wall scores low. The
 normalised, spectral and tile features help separate softness from content.
+
+All twelve are **isotropic**: they measure detail in every direction together, never per direction. A motion
+blur along one axis leaves the detail along the other, so it lowers them less than a diagonal blur of the same
+length: with a 9 px blur, the median `sharp_laplacian_var` falls to 0.11 of its clean value horizontally and
+0.04 diagonally, and the model detects 64 % and 99 % of those images (`ml/reports/robustness.md` §4, validation
+images). A per-direction measurement would close the gap, but it is a schema change and was not made.
 
 | Feature | Unit | Definition |
 |---|---|---|
@@ -353,7 +359,8 @@ else:
    (Laplacian variance, Tenengrad, jump ratios). Tree models need no transform; linear models should use
    `log1p` on these. That choice is made in Phase 3, on train/validation data.
 4. Several features are strongly correlated by construction: luma percentiles, the three blockiness values,
-   the uniform-row variants. Feature selection follows `ml-strategy.md` §3 (train split only).
+   the uniform-row variants. No feature selection was applied: all 60 features are used, and the tree models
+tolerate the redundancy (`model-training.md` §1).
 5. Failed extractions are excluded from training and become an explicit `integrity` result at serving time,
    never a prediction.
 
@@ -435,32 +442,9 @@ model's performance per degradation operation.
 
 ## 9. Performance
 
-**All numbers in this section are environment-dependent.** They come from one development laptop (Windows 11,
-Python 3.11.9, 1024-px PNG dataset samples, decode included). They change with:
-- the CPU and its power state (mains or battery, power plan, thermal state);
-- the number of parallel workers and the OpenCV thread setting;
-- the image size and sample;
-- background load.
-
-They are evidence of order of magnitude, not a guarantee. Two kinds of measurement are reported and must not
-be mixed:
-
-- **Latency**: the time for one image in one process, which is what a single upload waits for.
-- **Throughput**: images per second across parallel workers. In these runs, per-image time inside each worker
-  rises because the workers compete for cores and memory bandwidth.
-
-| Measurement | Conditions | Result |
-|---|---|---|
-| Latency, p50 | 1 process, OpenCV 1 thread, 40 train samples, mains power | 268 ms |
-| Latency, p50 | same samples, OpenCV default threading, mains power | 344 ms |
-| Latency, p50 | same samples, either thread setting, **on battery** (CPU at about 2.3 GHz) | about 575–600 ms |
-| Per-image time inside a worker, p50 / p95 | 8 worker processes, OpenCV 1 thread each, full dataset | 416 / 546 ms |
-| Throughput | 4 workers, 6,615 images | 525 s, about 12.6 images/s |
-| Throughput | 8 workers, 6,615 images | 355 s, about 18.6 images/s |
-
-The roadmap target of < 300 ms at 1024 px was reached in one configuration only: single process, OpenCV
-limited to one thread, laptop on mains power. **It is not met in general**: on battery the same code took about
-twice as long. Whether the target holds must be measured on the target serving hardware.
+No timing figures are given here. Extraction time depends on the CPU and its power state, the number of
+parallel workers, the OpenCV thread setting, the image size and background load; `backend/scripts/benchmark.py`
+measures it on the hardware at hand (`architecture.md` §9).
 
 Results are numerically identical with one OpenCV thread and with the default thread pool, and with 4 and 8
 workers: the extracted feature tables are byte-identical. The thread setting therefore affects speed only.
@@ -475,10 +459,6 @@ The Phase 2 performance changes left every value bit-for-bit unchanged:
 - a single RGBA conversion for alpha images.
 
 The re-extracted table was verified to be byte-identical after these changes.
-
-A repeatable benchmark (a fixed sample list, warm-up, latency and throughput reported separately, and the
-conditions recorded) does not exist yet. It should be added to the repository in Phase 4, together with the
-serving configuration, and run on the target hardware.
 
 ## 10. Limitations
 
@@ -498,7 +478,9 @@ serving configuration, and run on the target hardware.
    artefacts are not measured. Containers' quantization tables are deliberately ignored.
 5. **Corruption features cover common structural damage only:** constant fills in scan order, garbage rows,
    displaced blocks and a missing channel. Column-wise fills, damage that resembles natural content, and
-   semantic defects are not recognised. Truncated files are rejected by the strict decoder, not measured. A
+   semantic defects are not recognised. Measured: rotated a quarter turn, validation band-loss images are
+   detected 1 time in 28 instead of 27, and truncation fills 0 times in 17 instead of 17
+   (`ml/reports/robustness.md` §1). Truncated files are rejected by the strict decoder, not measured. A
    tolerant "partial decode" mode for uploads was not implemented. Each corruption feature also responds to
    ordinary content: sky, water, studio backgrounds, horizons, facades, blue skies (§4.6). They are model
    inputs, not standalone detectors.

@@ -30,6 +30,16 @@
   --color-sev-mild: #8a6a00;
   --color-sev-moderate: #b04a0c;
   --color-sev-severe: #a3261f;
+
+  /* One short entrance for content that appears after an action (a result, a summary). Disabled for users who
+     ask for reduced motion (see the media query below). */
+  --animate-enter: enter 180ms ease-out both;
+  @keyframes enter {
+    from {
+      opacity: 0;
+      transform: translateY(4px);
+    }
+  }
 }
 
 @layer base {
@@ -42,6 +52,23 @@
   }
   :focus-visible {
     @apply outline-2 outline-offset-2 outline-accent;
+  }
+  /* In-page targets (result sections) stay clear of the sticky header when jumped to. */
+  [id] {
+    scroll-margin-top: 5rem;
+  }
+  summary {
+    @apply rounded-sm;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      animation-duration: 1ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 1ms !important;
+      scroll-behavior: auto !important;
+    }
   }
 }
 

@@ -1,4 +1,4 @@
-import { screen, within } from "@testing-library/react";
+import { screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
 
@@ -112,5 +112,60 @@ describe("checkBatch", () => {
     expect(
       checkBatch([imageFile("a.png", "image/png", 600), imageFile("b.png", "image/png", 600)], 10, 1000),
     ).toMatch(/a batch can be at most/);
+  });
+
+  it("adds further choices to the list, keeps a repeated file once, and removes files", async () => {
+    const user = userEvent.setup();
+    mockFetch(() => jsonResponse(BATCH));
+    renderAt(<BatchPage />);
+    const a = imageFile("a.png");
+    await user.upload(screen.getByLabelText(/choose images/i), [a, imageFile("b.png")]);
+    await user.upload(screen.getByLabelText(/choose images/i), [a, imageFile("c.png")]);
+    const list = screen.getByRole("list", { name: "Chosen files" });
+    expect(
+      within(list)
+        .getAllByRole("listitem")
+        .map((item) => item.textContent),
+    ).toEqual([
+      expect.stringContaining("a.png"),
+      expect.stringContaining("b.png"),
+      expect.stringContaining("c.png"),
+    ]);
+    await user.click(screen.getByRole("button", { name: "Remove b.png" }));
+    expect(within(list).getAllByRole("listitem")).toHaveLength(2);
+    await user.click(screen.getByRole("button", { name: "Clear all" }));
+    expect(screen.queryByRole("list", { name: "Chosen files" })).not.toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Analyse images" })).toBeDisabled();
+  });
+
+  it("summarises the batch from the response and asks before re-running it", async () => {
+    const user = userEvent.setup({ applyAccept: false });
+    const fetchMock = mockFetch(() => jsonResponse(BATCH));
+    renderAt(<BatchPage />);
+    await user.upload(screen.getByLabelText(/choose images/i), [
+      imageFile("small.png"),
+      imageFile("notes.txt", "text/plain"),
+      imageFile("scene_q30.jpg", "image/jpeg"),
+    ]);
+    await user.click(screen.getByRole("button", { name: "Analyse 3 images" }));
+
+    await screen.findByRole("region", { name: "Batch results" });
+    const summary = screen.getByLabelText("Batch summary");
+    const value = (term: string) =>
+      within(summary).getByText(term, { selector: "dt" }).nextElementSibling?.textContent;
+    const analysed = BATCH.items.flatMap((item) => (item.result ? [item.result] : []));
+    expect(value("Defective")).toBe(
+      String(analysed.filter((r) => r.quality.predicted_class === "DEFECTIVE").length),
+    );
+    expect(value("Outside training conditions")).toBe(
+      String(analysed.filter((r) => r.reliability.status !== "supported").length),
+    );
+    expect(value("Not analysed")).toBe(String(BATCH.failed));
+
+    expect(screen.queryByRole("button", { name: "Analyse 3 images" })).not.toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "Analyse again" }));
+    await waitFor(() => {
+      expect(fetchMock).toHaveBeenCalledTimes(2);
+    });
   });
 });
