@@ -204,6 +204,13 @@ Full results, methods and failure cases are in [docs/evaluation.md](docs/evaluat
 - **Operations.** There is no authentication or TLS, and rate limiting is off by default. Deploy PIXELIQ only on
   trusted networks or behind an authenticating proxy.
 
+## Licence
+
+The original PIXELIQ source code and documentation are released under the [MIT licence](LICENSE). The licence
+does not extend to the trained model in `ml/artifacts/`, the sample and example images, the training source
+list, the LIVE evaluation data or the software dependencies; these keep their own terms, listed in
+[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
 ## Author
 
 Developed and maintained by Balaka Mohhet.
