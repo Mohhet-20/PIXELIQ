@@ -62,7 +62,7 @@ these checks fails, the service does not start.
 | Image analysis and model | Python 3.11, NumPy, OpenCV, Pillow, scikit-learn (HistGradientBoosting) |
 | Backend | FastAPI, Pydantic, SQLAlchemy, SQLite |
 | Frontend | React 19, TypeScript, Vite, Tailwind CSS, TanStack Query |
-| Deployment | Docker Compose, nginx |
+| Deployment | Docker Compose, nginx; Render (API) and Vercel (UI) |
 
 Exact versions are pinned in `ml/requirements.txt`, `backend/requirements.txt` and
 `frontend/package-lock.json`.
@@ -129,6 +129,9 @@ bash scripts/docker-smoke.sh     # optional end-to-end check
 
 Open http://127.0.0.1:8080. History is kept in the `pixeliq-data` volume. Configuration, including optional
 per-client rate limiting, is described in [docs/deployment.md](docs/deployment.md).
+
+For a hosted deployment, `render.yaml` runs the API on Render with a persistent disk, and `frontend/vercel.json`
+serves the UI on Vercel ([docs/deployment.md](docs/deployment.md) §8).
 
 ## API overview
 

@@ -56,6 +56,17 @@ class Settings(BaseSettings):
 
     # HTTP
     cors_origins: str = "http://localhost:5173"
+    # Operational endpoints: /metrics and the interactive API documentation (/api/v1/docs, /api/v1/openapi.json).
+    # Turn them off where the service is reachable without a proxy that blocks them.
+    metrics_enabled: bool = True
+    api_docs_enabled: bool = True
+    # Optional in-process limit on the two analysis endpoints, 0 = off (Docker Compose limits in nginx instead).
+    # Per client address: rate_limit_per_minute requests a minute plus a burst of rate_limit_burst. The global
+    # limit counts all clients together, so it holds even when a client forges its address.
+    rate_limit_per_minute: int = Field(default=0, ge=0, le=100_000)
+    rate_limit_burst: int = Field(default=10, ge=0, le=100_000)
+    rate_limit_global_per_minute: int = Field(default=0, ge=0, le=1_000_000)
+    rate_limit_global_burst: int = Field(default=30, ge=0, le=1_000_000)
 
     @field_validator("allowed_formats")
     @classmethod

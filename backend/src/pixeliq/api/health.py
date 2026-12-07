@@ -37,7 +37,11 @@ def ready(services: Annotated[AppServices, Depends(get_services)]) -> JSONRespon
     return JSONResponse(status_code=200 if ok else 503, content=body.model_dump())
 
 
-@router.get("/metrics", summary="Request, analysis and admission counters of this process (JSON)")
+# Separate router: the application includes it only when PIXELIQ_METRICS_ENABLED is true.
+metrics_router = APIRouter(tags=["health"])
+
+
+@metrics_router.get("/metrics", summary="Request, analysis and admission counters of this process (JSON)")
 def metrics(services: Annotated[AppServices, Depends(get_services)]) -> dict[str, Any]:
     gate = services.gate
     return services.metrics.snapshot(

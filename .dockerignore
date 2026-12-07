@@ -23,3 +23,6 @@ ml/tests
 ml/scripts
 backend/tests
 backend/scripts
+# The frozen model release and its feature reference are copied into the image (backend/Dockerfile).
+!ml/artifacts/release
+!ml/artifacts/reference

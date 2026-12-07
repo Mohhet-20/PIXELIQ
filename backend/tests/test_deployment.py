@@ -84,11 +84,32 @@ def test_rate_limit_is_optional_off_by_default_and_answers_with_the_error_envelo
         line.strip() for line in general.strip().splitlines()]
 
 
-def test_model_artifacts_are_mounted_read_only_not_baked_in() -> None:
+def test_image_holds_only_the_release_model_and_compose_mounts_it_read_only() -> None:
     compose = (ROOT / "compose.yaml").read_text(encoding="utf-8")
     assert "./ml/artifacts/release:/app/ml/artifacts/release:ro" in compose
     assert "./ml/artifacts/reference:/app/ml/artifacts/reference:ro" in compose
     ignored = (ROOT / ".dockerignore").read_text(encoding="utf-8").splitlines()
     assert {"ml/artifacts", "ml/datasets", ".venv", ".env", "data"} <= set(ignored)
+    # Of ml/artifacts only the release and its reference come back into the build context (not training runs).
+    assert [line for line in ignored if line.startswith("!")] == ["!ml/artifacts/release", "!ml/artifacts/reference"]
+    assert ignored.index("!ml/artifacts/release") > ignored.index("ml/artifacts")
     dockerfile = (ROOT / "backend/Dockerfile").read_text(encoding="utf-8")
-    assert "USER pixeliq" in dockerfile and "HEALTHCHECK" in dockerfile
+    assert "COPY --chmod=0755 ml/artifacts/release ml/artifacts/release" in dockerfile
+    assert "COPY --chmod=0755 ml/artifacts/reference ml/artifacts/reference" in dockerfile
+    assert "HEALTHCHECK" in dockerfile and "PIXELIQ_DATABASE_URL=sqlite:////app/data/pixeliq.db" in dockerfile
+
+
+def test_backend_never_runs_as_root() -> None:
+    dockerfile = (ROOT / "backend/Dockerfile").read_text(encoding="utf-8")
+    assert "useradd --uid 10001" in dockerfile and "chown pixeliq:pixeliq /app/data" in dockerfile
+    assert 'ENTRYPOINT ["/bin/sh", "/usr/local/bin/pixeliq-entrypoint"]' in dockerfile
+    # Compose starts the container as the service user (with all capabilities dropped).
+    compose = (ROOT / "compose.yaml").read_text(encoding="utf-8")
+    backend = compose.split("\n  backend:\n", 1)[1].split("\n  frontend:\n", 1)[0]
+    assert '    user: "10001:10001"' in backend and "cap_drop: [ALL]" in backend
+    # Started as root, the entrypoint only fixes the data directory's owner, then drops root before the server.
+    script = [line.strip() for line in (ROOT / "backend/docker-entrypoint.sh").read_text(encoding="utf-8")
+              .splitlines() if line.strip() and not line.lstrip().startswith("#")]
+    assert script == ["set -eu", 'if [ "$(id -u)" = "0" ]; then', "chown -R 10001:10001 /app/data",
+                      'exec setpriv --reuid=10001 --regid=10001 --clear-groups --no-new-privs -- "$@"', "fi",
+                      'exec "$@"']

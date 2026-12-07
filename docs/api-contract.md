@@ -27,8 +27,8 @@ Conventions:
 | GET | `/api/v1/analyses` | Stored results, paginated and filterable | 200 |
 | GET | `/api/v1/analyses/{analysis_id}` | One stored result, in full | 200 |
 | GET | `/api/v1/model` | The deployed model release (model card) | 200 |
-| GET | `/metrics` | Internal counters and latency percentiles since start-up (not forwarded by nginx; §2) | 200 |
-| GET | `/api/v1/openapi.json`, `/api/v1/docs` | OpenAPI document and Swagger UI | 200 |
+| GET | `/metrics` | Internal counters and latency percentiles since start-up (not forwarded by nginx; 404 when `PIXELIQ_METRICS_ENABLED=false`; §2) | 200 |
+| GET | `/api/v1/openapi.json`, `/api/v1/docs` | OpenAPI document and Swagger UI (404 when `PIXELIQ_API_DOCS_ENABLED=false`) | 200 |
 
 `/health` and `/ready` sit at the root, not under `/api/v1`, so that process supervisors can probe them
 without knowing the API version (decision #20).
@@ -385,6 +385,7 @@ Every error has the same envelope and never contains stack traces or server path
 | 422 | `UNSUPPORTED_DIMENSIONS` | Aspect ratio above the limit | `max_aspect_ratio` |
 | 422 | `IMAGE_NOT_MEASURABLE` | A feature could not be computed or was not finite | — |
 | 422 | `VALIDATION_ERROR` | Invalid query or path parameters, including an analysis id that is not a UUID | `problems` |
+| 429 | `RATE_LIMITED` | Too many analysis requests (nginx's optional limit, or the backend's `PIXELIQ_RATE_LIMIT_*`); `Retry-After` | — |
 | 500 | `INFERENCE_FAILED` | The model raised an error or returned non-finite values (nothing stored) | — |
 | 500 | `INTERNAL_ERROR` | Unexpected failure (logged with the request id) | — |
 | 503 | `SERVICE_BUSY` | All analysis slots and waiting places taken, or the wait timed out; `Retry-After: 5` | limits |

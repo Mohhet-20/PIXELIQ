@@ -1,8 +1,10 @@
-# PIXELIQ — Deployment (Docker Compose)
+# PIXELIQ — Deployment
+
+Sections 1–7 cover Docker Compose on one machine; section 8 covers the hosted deployment (Render and Vercel).
 
 Two containers on one machine. `frontend` is unprivileged nginx serving the built UI; it forwards `/api/`,
 `/health` and `/ready` to `backend`, which is FastAPI with the frozen model. SQLite history lives in a named
-volume. The model release is mounted read-only.
+volume. The model release is part of the backend image, and Compose also mounts it read-only.
 
 ```
 browser ──► :8080 frontend (nginx, uid 101) ──/api, /health, /ready──► backend:8000 (uvicorn, uid 10001)
@@ -51,8 +53,8 @@ docker compose down -v             # stop and delete the history volume
 | Health check | `GET /ready` returns 200: model verified and loaded, database usable | `GET /nginx-health` |
 | Published port | none (reachable only from `frontend`) | `127.0.0.1:8080` |
 
-- **Model mounting.** `ml/artifacts/release` and `ml/artifacts/reference` are bind-mounted read-only. At
-  start-up the registry checks the model SHA-256 (`275dd294…30bb`), the freeze record, the feature schema
+- **Model files.** The backend image contains `ml/artifacts/release` and `ml/artifacts/reference`, and Compose
+  bind-mounts the working tree's copies read-only over them. At start-up the registry checks the model SHA-256 (`275dd294…30bb`), the freeze record, the feature schema
   version and fingerprint, and the reference's model binding. If any check fails, the backend refuses to start
   and stays unhealthy, and `frontend` does not start.
 - **Upload limit.** nginx refuses bodies over `PIXELIQ_PROXY_MAX_BODY` (default `15424k`, the backend's 15 MiB
@@ -133,6 +135,54 @@ running stack, using the standard library only. Each request is stored in the hi
 
 - **No TLS and no authentication.** Put the stack behind a TLS-terminating proxy, and do not expose it to
   untrusted networks (`docs/architecture.md` §7).
-- **Single host only.** No orchestration and no image registry. Images are built locally.
+- **Single host only.** No orchestration and no image registry. Images are built locally. For the hosted
+  deployment, see section 8.
 - **Docker on Windows.** Docker Desktop was not used or tested; the verified setup is Docker Engine inside
   WSL2.
+
+## 8. Hosted deployment: Render (API) and Vercel (UI)
+
+The API runs on Render from `render.yaml`, built from the same `backend/Dockerfile` with the repository root as
+context. The UI is a static Vite build on Vercel (`frontend/vercel.json`), which calls the API directly over
+HTTPS, so the API allows the UI's origin through CORS.
+
+```
+browser ──HTTPS──► Vercel: static UI (frontend/dist, SPA rewrites, security headers)
+   │
+   └──HTTPS, CORS──► Render: pixeliq-api (uvicorn :8000, uid 10001) ── /app/data ← persistent disk (SQLite)
+```
+
+**Render service (`render.yaml`).**
+
+| Setting | Value | Why |
+|---|---|---|
+| Plan | `standard`: 2 GB, 1 CPU | Measured peak memory: 388 MiB (12 MP), 503 MiB (24 MP), 860 MiB (50 MP, the default limit), 1235 MiB (two 50 MP analyses at once). A 512 MB instance is killed by one 50 MP upload. |
+| Health check | `/ready` | 200 only when the model passed its checks and the database works. |
+| Disk | 1 GB at `/app/data` | SQLite history survives restarts and deploys. A disk stops zero-downtime deploys: Render stops the old instance before starting the new one. |
+| Deploys | after the GitHub checks pass on `main` | |
+| `PIXELIQ_CORS_ORIGINS` | the exact Vercel production URL | Entered in the Render Dashboard (`sync: false`). No wildcard, no trailing slash. |
+| `PIXELIQ_METRICS_ENABLED` | `false` | Nothing in front of the service blocks `/metrics`. |
+| `PIXELIQ_API_DOCS_ENABLED` | `true` | The OpenAPI documentation at `/api/v1/docs` describes the public API and holds no secrets. |
+| `PIXELIQ_RATE_LIMIT_*` | 30 a minute per client (burst 10); 120 a minute overall (burst 30) | Applied to the two analysis endpoints only, answering `429 RATE_LIMITED`. The per-client address comes from proxy headers a client can forge; the overall limit cannot be avoided that way. |
+
+Start-up as root: Render may mount the disk owned by root. The container then starts as root only long enough
+for `backend/docker-entrypoint.sh` to give `/app/data` to UID 10001, and `setpriv` drops root with no new
+privileges before uvicorn starts. Docker Compose starts the container as 10001, so the entrypoint only runs the
+command there. Tested locally with a root-owned directory mounted at `/app/data`: the server ran as UID 10001
+with no effective capabilities, and the database was created there owned by 10001.
+
+A smaller plan works only with a smaller image limit. On 512 MB, set `PIXELIQ_MAX_IMAGE_PIXELS=16000000` and
+`PIXELIQ_MAX_CONCURRENT_ANALYSES=1`; larger photographs are then refused with `IMAGE_TOO_LARGE_PIXELS`.
+
+**Vercel project.** Root directory `frontend`; `frontend/vercel.json` sets the Vite build, rewrites every route to
+`index.html` (client-side routing), long caching for `/assets/`, and the same security headers as nginx. Its
+Content-Security-Policy allows API calls to `https://*.onrender.com`; narrow it to the exact Render URL once it
+is known. Environment variables, set before the build:
+
+| Variable | Value |
+|---|---|
+| `VITE_API_BASE_URL` | `https://<render-service>.onrender.com/api/v1` |
+| `VITE_MAX_UPLOAD_BYTES`, `VITE_MAX_BATCH_FILES`, `VITE_MAX_BATCH_BYTES` | Only if the backend limits differ from the defaults (15 MiB, 10 files, 50 MiB). |
+
+**Not provided.** There is no authentication: anyone with the URL can analyse images and read the stored
+history. Uploaded images are not stored, only their results. HTTPS is provided by Render and Vercel.

@@ -10,6 +10,8 @@ services:
       dockerfile: backend/Dockerfile
     image: pixeliq-backend:local
     restart: unless-stopped
+    # The unprivileged service user of the image; the named volume below is owned by it.
+    user: "10001:10001"
     environment:
       PIXELIQ_LOG_LEVEL: ${PIXELIQ_LOG_LEVEL:-INFO}
       PIXELIQ_LOG_FORMAT: ${PIXELIQ_LOG_FORMAT:-json}
@@ -22,7 +24,8 @@ services:
     volumes:
       # SQLite history; survives container restarts and rebuilds.
       - pixeliq-data:/app/data
-      # The frozen model and feature reference, read-only. The registry checks their SHA-256 at start-up.
+      # The frozen model and feature reference, read-only (the image holds the same files; these mounts make
+      # Compose serve the working tree's release). The registry checks their SHA-256 at start-up.
       - ./ml/artifacts/release:/app/ml/artifacts/release:ro
       - ./ml/artifacts/reference:/app/ml/artifacts/reference:ro
     read_only: true

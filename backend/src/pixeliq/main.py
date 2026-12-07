@@ -23,6 +23,7 @@ from pixeliq.api import analyze, health, history
 from pixeliq.api.dependencies import AppServices
 from pixeliq.api.errors import install_error_handlers
 from pixeliq.api.middleware import RequestIdMiddleware, UploadLimitMiddleware
+from pixeliq.api.ratelimit import RateLimitMiddleware
 from pixeliq.core.logging import configure_logging
 from pixeliq.core.settings import Settings
 from pixeliq.db.repository import AnalysisRepository
@@ -72,16 +73,23 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         title="PIXELIQ API",
         version=__version__,
         summary="Image quality and defect analysis with a frozen, locally run model.",
-        openapi_url=f"{API_PREFIX}/openapi.json",
-        docs_url=f"{API_PREFIX}/docs",
+        openapi_url=f"{API_PREFIX}/openapi.json" if settings.api_docs_enabled else None,
+        docs_url=f"{API_PREFIX}/docs" if settings.api_docs_enabled else None,
         redoc_url=None,
         lifespan=lifespan,
     )
     app.state.services = services
     install_error_handlers(app)
     app.include_router(health.router)
+    if settings.metrics_enabled:
+        app.include_router(health.metrics_router)
     app.include_router(analyze.router, prefix=API_PREFIX)
     app.include_router(history.router, prefix=API_PREFIX)
+    # Inside CORS, so a 429 still carries the CORS headers and the browser can read the error.
+    app.add_middleware(RateLimitMiddleware, paths=(f"{API_PREFIX}/analyze", f"{API_PREFIX}/analyze/batch"),
+                       per_minute=settings.rate_limit_per_minute, burst=settings.rate_limit_burst,
+                       global_per_minute=settings.rate_limit_global_per_minute,
+                       global_burst=settings.rate_limit_global_burst)
     app.add_middleware(CORSMiddleware, allow_origins=settings.cors_origin_list, allow_methods=["GET", "POST"],
                        allow_headers=["Content-Type", "X-Request-ID"], expose_headers=["X-Request-ID", "Location"])
     app.add_middleware(UploadLimitMiddleware, paths=(f"{API_PREFIX}/analyze",),

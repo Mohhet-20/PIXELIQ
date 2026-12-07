@@ -1,0 +1,52 @@
+# Render Blueprint for the PIXELIQ API (FastAPI backend). The frontend is deployed separately (Vercel,
+# frontend/vercel.json). Schema: https://render.com/schema/render.yaml.json
+services:
+  - type: web
+    name: pixeliq-api
+    runtime: docker
+    repo: https://github.com/Mohhet-20/PIXELIQ
+    branch: main
+    # Same image as Docker Compose: repository root as build context, the backend Dockerfile, its entrypoint and
+    # CMD (uvicorn on port 8000, one worker). The image contains the frozen model; no start command is overridden.
+    dockerContext: .
+    dockerfilePath: ./backend/Dockerfile
+    # 2 GB of memory and 1 CPU. Measured peaks: 860 MiB for one 50-megapixel upload (the default limit) and
+    # 1235 MiB for two at once; a 512 MB instance is killed for lack of memory by a single 50-megapixel image.
+    plan: standard
+    # Readiness: 200 only when the frozen model passed its checksum and fingerprint checks and the database works.
+    healthCheckPath: /ready
+    # Deploy a new commit on main only after its GitHub checks (the CI workflow) have passed.
+    autoDeployTrigger: checksPass
+    # SQLite history (PIXELIQ_DATABASE_URL=sqlite:////app/data/pixeliq.db in the Dockerfile). The container starts
+    # as root only to hand this directory to the service user (UID 10001), then drops root before the server
+    # starts (backend/docker-entrypoint.sh).
+    disk:
+      name: pixeliq-data
+      mountPath: /app/data
+      sizeGB: 1
+    envVars:
+      # The image listens on 8000 (its CMD); PORT tells Render which port to route traffic to.
+      - key: PORT
+        value: "8000"
+      - key: PIXELIQ_ENV
+        value: production
+      - key: PIXELIQ_LOG_FORMAT
+        value: json
+      # Exact browser origin(s) allowed by CORS, comma-separated, no trailing slash: the Vercel production URL,
+      # e.g. https://<project>.vercel.app. Wildcards are rejected at start-up. Entered in the Render Dashboard.
+      - key: PIXELIQ_CORS_ORIGINS
+        sync: false
+      # No nginx in front of the service here: /metrics is switched off, and the analysis endpoints are rate
+      # limited in the backend (per client address, plus a global ceiling that forged addresses cannot avoid).
+      - key: PIXELIQ_METRICS_ENABLED
+        value: "false"
+      - key: PIXELIQ_API_DOCS_ENABLED
+        value: "true"
+      - key: PIXELIQ_RATE_LIMIT_PER_MINUTE
+        value: "30"
+      - key: PIXELIQ_RATE_LIMIT_BURST
+        value: "10"
+      - key: PIXELIQ_RATE_LIMIT_GLOBAL_PER_MINUTE
+        value: "120"
+      - key: PIXELIQ_RATE_LIMIT_GLOBAL_BURST
+        value: "30"
